@@ -1,0 +1,20 @@
+{
+  "module": "CP1-M4-appearance",
+  "success": true,
+  "model": "gpt-6.3-astra",
+  "model_calls": 0,
+  "max_output_tokens": 128000,
+  "reasoning_effort_requested": null,
+  "source_candidate": {
+    "path": "../proposal_geometry/scene_candidate.json",
+    "sha256": "a8e60ee50d5a1300838f9661a843080a01ef1a08ac9b317dc972ca2a27d8edcf"
+  },
+  "source_scene_sha256": "73aef1f1dd957fe576b3ee67c5737114e9e7ff42968f0286c02d36f595a63bc9",
+  "code_sha256": {
+    "colorize_scene.py": "4565764f9033b499ed42e2ebaf325463859f709c762298c7b3a5f82390083dbf",
+    "appearance.py": "d5193708ce0f9fac4b052cdad87c9205a2228c4ce5f49c91edf75a1d61c45035",
+    "blender_colorize.py": "32bc18c40823b140b36e893b6a1a08dbed16b1ffbaf2fb52836167e88a7f8d53",
+    "mesh_density.py": "d98a0637585814fbef741c25dd5c338cac91a9c3e016cfb33d0af3e329c016fb"
+  },
+  "mask_erosion_px": 3
+}

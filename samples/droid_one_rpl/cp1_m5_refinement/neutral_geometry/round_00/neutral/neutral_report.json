@@ -1,0 +1,78 @@
+{
+  "mode": "opaque_magenta_diffuse_geometry_review",
+  "source_scene_sha256": "73aef1f1dd957fe576b3ee67c5737114e9e7ff42968f0286c02d36f595a63bc9",
+  "source_scene_unchanged": true,
+  "geometry_and_poses_unchanged": true,
+  "cameras_unchanged": true,
+  "objects": {
+    "beverage_can": {
+      "mesh_sha256": "69f6f4ef69e436321f9993296dae4f7cde6675aad6d754aa2f083a5a35e035d4",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.45765960216522217
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.08420145511627197
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0860000029206276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "receiving_bowl": {
+      "mesh_sha256": "9ceaff9629fe875525ef1fe97d0a626c7b9829782c80d854b0e4fc480c4108ba",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.5574191808700562
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.25997471809387207
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0860000029206276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "color_linear_rgba": [
+    1.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "samples": 32,
+  "scene_views": "all target objects plus original support",
+  "isolated_views": "target only, support/other objects hidden",
+  "appearance_policy": "No textures, transmission or specular material. Diagnostic only; source appearance retained.",
+  "blender_version": "4.5.3 LTS"
+}

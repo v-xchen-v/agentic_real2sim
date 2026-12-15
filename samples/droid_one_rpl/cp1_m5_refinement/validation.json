@@ -1,0 +1,13 @@
+{
+  "tests_passed": 55,
+  "local_edit_only_bowl_shape": true,
+  "all_M3_dimensions_unchanged": true,
+  "poses_cameras_support_time_unchanged": true,
+  "all_selected_asset_references_present": true,
+  "replay_model_calls": 0,
+  "replay_selected_candidate_JSON_equal": true,
+  "replay_OBJ_bytes_equal": true,
+  "replay_render_pixels_equal": true,
+  "manual_visual_acceptance": false,
+  "checkpoint1": "not_reached"
+}

@@ -1,0 +1,5 @@
+{
+  "mode": "max-edge",
+  "max_edge_m": 0.002,
+  "max_faces_per_object": 500000
+}

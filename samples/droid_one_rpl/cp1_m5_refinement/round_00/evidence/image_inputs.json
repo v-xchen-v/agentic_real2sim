@@ -1,0 +1,134 @@
+[
+  {
+    "path": "ext1_real.jpg",
+    "kind": "real",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "5043d2afb6a9fa43fb82316923e8de3a1cfcc63b15bf6005eeb818c9b233a8f5",
+    "source_sha256": "acc912619664400f7819764dbd5019a19eb5b8f32d385b93239e8358697387f1"
+  },
+  {
+    "path": "ext1_render.jpg",
+    "kind": "render",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "02826ba1b3496df9f31116b6a7deb114cdb330ce583c2938aa51f5a66e1e8440",
+    "source_sha256": "a127213419887c80b6a72661e6dda72e26e8632c49b4cc50a3c5c1216865f5d2"
+  },
+  {
+    "path": "ext1_beverage_can_detail.jpg",
+    "kind": "object_comparison",
+    "camera_role": "ext1",
+    "object_id": "beverage_can",
+    "observation_id": "ext1_000000",
+    "source_crop_xyxy": [
+      263,
+      486,
+      367,
+      624
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "render",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "f0229229c794f80f255d620e9e0859b528f398764bfbb13236f61369f167090c"
+  },
+  {
+    "path": "ext1_receiving_bowl_detail.jpg",
+    "kind": "object_comparison",
+    "camera_role": "ext1",
+    "object_id": "receiving_bowl",
+    "observation_id": "ext1_000000",
+    "source_crop_xyxy": [
+      506,
+      453,
+      697,
+      616
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "render",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "f11f7a9feea894acad6841d97629b25d3962cdacce1e746fc6ea0e0caced2b5f"
+  },
+  {
+    "path": "ext2_real.jpg",
+    "kind": "real",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "0a650fdff12ac9e269dd891ec4f68ec10ebc39ff9b38a405c40d706cb30f3beb",
+    "source_sha256": "0417870fcce4e70c94518dfe515875c0cda8298e8f082dfe97e7eb75d9fd3d52"
+  },
+  {
+    "path": "ext2_render.jpg",
+    "kind": "render",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "72e79b2dfb5382ba9d25717d973ae30c5579ae3d7196e23f2a6435b347afad0c",
+    "source_sha256": "8419deff6bf8a3b5e10320228a2a7e5a96cec416126e6351449158b817475118"
+  },
+  {
+    "path": "ext2_beverage_can_detail.jpg",
+    "kind": "object_comparison",
+    "camera_role": "ext2",
+    "object_id": "beverage_can",
+    "observation_id": "ext2_000000",
+    "source_crop_xyxy": [
+      691,
+      457,
+      788,
+      607
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "render",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "4296bafa3e2585862ba823effb69796a9f5c531b03d92e5bc6f8f214a9af8f0d"
+  },
+  {
+    "path": "ext2_receiving_bowl_detail.jpg",
+    "kind": "object_comparison",
+    "camera_role": "ext2",
+    "object_id": "receiving_bowl",
+    "observation_id": "ext2_000000",
+    "source_crop_xyxy": [
+      794,
+      363,
+      979,
+      508
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "render",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "8e48ca46fbe18c31cef61efa50b55e79201af86d86b709f2308c599136111c5f"
+  }
+]

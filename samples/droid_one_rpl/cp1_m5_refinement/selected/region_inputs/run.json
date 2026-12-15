@@ -1,0 +1,47 @@
+{
+  "module": "CP1-M3",
+  "success": true,
+  "created_at": "2026-12-15T08:06:55.068257+00:00",
+  "requested_model": "gpt-6.3-astra",
+  "model_calls_budget": 0,
+  "max_output_tokens": 128000,
+  "read_timeout_seconds": 240,
+  "geometry_backend": "OpenCV StereoSGBM + SIFT diagnostic + numpy RANSAC/SVD",
+  "geometry_config": {
+    "num_disparities": 256,
+    "block_size": 7,
+    "lr_tolerance_px": 1.0,
+    "min_texture_std": 2.0,
+    "min_depth_m": 0.25,
+    "max_depth_m": 4.0,
+    "boundary_erosion_px": 3,
+    "plane_inlier_distance_m": 0.008,
+    "min_plane_points": 100,
+    "plane_min_inlier_fraction": 0.55,
+    "plane_trials": 512,
+    "cross_view_plane_angle_deg": 5.0,
+    "cross_view_plane_distance_m": 0.02,
+    "random_seed": 0
+  },
+  "software": {
+    "python": "3.10.18",
+    "opencv": "4.11.0",
+    "numpy": "1.26.4"
+  },
+  "code_sha256": {
+    "measurements.py": "e24b2051c958cd7752c4957af8f6940dc63175595f67f1a77bcd0b141952e070",
+    "measurement_geometry.py": "9e3b6508e852f22727fead8e089921dd9637f9d173fb7c607eae4c9a678eee96",
+    "astra_client.py": "6339a79421fa010d7de051675180887e1270b701869698d5c1fc93a1dec4ddd0"
+  },
+  "source_inputs": [
+    {
+      "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+      "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+    },
+    {
+      "path": "../cp1_m3_calibration/rectified_stereo.json",
+      "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+    }
+  ],
+  "status": "partial_candidates_pending_review"
+}

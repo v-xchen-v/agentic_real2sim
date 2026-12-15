@@ -1,0 +1,14 @@
+{
+  "mode": "reuse_M3_object_silhouettes",
+  "model_calls": 0,
+  "files": {
+    "regions.json": "308586231ded9f33e0fc59ac2bd0009fbd71e28d9d4c632f4e66bf6169934621",
+    "run.json": "82f8101999f38160cc3047355631dc5b3d122a3df65171f9e3dcc80c4409395e",
+    "image_inputs.json": "83a6360b3f08a8e370910fc3622f808de34d3eea86a17ef6da33ae5697771042"
+  },
+  "original_regions_sha256": "308586231ded9f33e0fc59ac2bd0009fbd71e28d9d4c632f4e66bf6169934621",
+  "erosion_px": 3,
+  "source_image_identity": "exact PNG hash, eye, frame, time, dimensions and pixel transform checked",
+  "depth_validity_mask_used": false,
+  "mask_acceptance": "pending_visual_review"
+}

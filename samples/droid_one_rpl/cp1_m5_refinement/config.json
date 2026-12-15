@@ -1,0 +1,17 @@
+{
+  "module": "CP1-M5",
+  "model": "gpt-6.3-astra",
+  "max_edits": 2,
+  "max_reviews": 3,
+  "max_output_tokens": 128000,
+  "reasoning_effort_requested": null,
+  "max_translation_m": 0.05,
+  "max_assumed_dimension_fraction": 0.3,
+  "minimum_mean_iou_gain": 0.002,
+  "max_view_iou_regression": 0.02,
+  "source_hashes": {
+    "candidate": "e2df08e4b15e4527f9829e64701b42d608c3ed0ad7559d2b73327ec551206b7c",
+    "geometry": "7414d83c138d7eac44f883352c11b52bee4c5162abb276d12f374e30ece111d4",
+    "regions": "308586231ded9f33e0fc59ac2bd0009fbd71e28d9d4c632f4e66bf6169934621"
+  }
+}

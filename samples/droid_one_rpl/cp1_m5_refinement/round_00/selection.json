@@ -1,0 +1,13 @@
+{
+  "accepted": true,
+  "mean_iou_gain": 0.005617323385282508,
+  "per_view_iou_delta": {
+    "ext1/beverage_can": 0.0,
+    "ext1/receiving_bowl": 0.007793753890387611,
+    "ext2/beverage_can": 0.0,
+    "ext2/receiving_bowl": 0.01467553965074242
+  },
+  "min_mean_gain": 0.002,
+  "max_view_regression": 0.02,
+  "interpretation": "Fit to reused coarse input-view annotations, not ground truth or CP1 acceptance"
+}

@@ -1,0 +1,22 @@
+{
+  "appearance": {
+    "path": "../cp1_m4_scene/appearance_dense_2mm/scene_candidate.json",
+    "sha256": "e2df08e4b15e4527f9829e64701b42d608c3ed0ad7559d2b73327ec551206b7c"
+  },
+  "geometry": {
+    "path": "../cp1_m4_scene/scene_candidate.json",
+    "sha256": "7414d83c138d7eac44f883352c11b52bee4c5162abb276d12f374e30ece111d4"
+  },
+  "regions": {
+    "path": "../cp1_m4_scene/appearance_m3_masks/region_inputs/regions.json",
+    "sha256": "308586231ded9f33e0fc59ac2bd0009fbd71e28d9d4c632f4e66bf6169934621"
+  },
+  "M2": {
+    "path": "../cp1_m2_scene_spec/scene_spec.json",
+    "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+  },
+  "M3": {
+    "path": "../cp1_m3_measurements/measurements.json",
+    "sha256": "885c8306749d6bdf4661b37199ebcfecb128ad1a403912dcb46abf00632de38c"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "tests_passed": 57,
+  "legacy_evidence_8_images_metadata_hashes_and_metrics_identical": true,
+  "neutral_evidence_images": 12,
+  "model_calls": 1,
+  "accepted_edits": 0,
+  "input_selected_artifacts_byte_identical": true,
+  "appearance_geometry_companions_unchanged": true,
+  "all_selected_asset_references_present": true,
+  "neutral_render_invariants": {
+    "geometry_and_poses_unchanged": true,
+    "cameras_unchanged": true,
+    "source_scene_unchanged": true
+  },
+  "replay_model_calls": 0,
+  "replay_selected_artifacts_byte_identical": true,
+  "replay_neutral_render_pixels_identical": true,
+  "replay_request_JPEG_bytes_identical": true,
+  "replay_PNG_note": "Blender PNG metadata differs between runs; decoded pixels and actual request JPEGs match. Source PNG hashes correctly record each run.",
+  "manual_visual_acceptance": false,
+  "checkpoint1": "not_reached"
+}

@@ -1,0 +1,9 @@
+{
+  "model_run": "outputs/astra63_droid_checkpoint1/astra/cp1_m5_neutral_run01",
+  "model_run_report_sha256": "ec9d6b54ee699527148fd885dfc836a925119ec6dca701d841c83e1e15b6f0d5",
+  "starting_candidate": "../selected/scene_candidate.json",
+  "starting_geometry": "../selected_geometry/scene_candidate.json",
+  "history_policy": "Previous M5 results preserved; this run only adds neutral geometry review.",
+  "replay_run": "outputs/astra63_droid_checkpoint1/astra/cp1_m5_neutral_run02_replay",
+  "replay_report_sha256": "2d46729e834aac1f1882553b390cda19e968646388c18ace927f865ea881a7f3"
+}
