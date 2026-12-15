@@ -1,0 +1,16 @@
+# Regenerate with scene_builder --plan-file; retain model evidence and scene_candidate.json.
+/*.png
+/*_api.jpg
+/scene.blend*
+/meshes/
+/renders/
+/blender_job.json
+/placements.json
+/blender_report.json
+/summary.md
+/build_scene.py
+/blender.log
+/blender_command.json
+/context.json
+/plan_source.json
+/run.json

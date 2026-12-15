@@ -1,0 +1,19 @@
+{
+  "schema_version": "ar2s.astra63.m4_sample_inputs.v1",
+  "files": [
+    {
+      "path": "../cp1_m2_scene_spec/scene_spec.json",
+      "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+    },
+    {
+      "path": "../cp1_m3_measurements/measurements.json",
+      "sha256": "885c8306749d6bdf4661b37199ebcfecb128ad1a403912dcb46abf00632de38c"
+    },
+    {
+      "path": "../cp1_m3_measurements/rectified_stereo.json",
+      "sha256": "da0790ca74749bb2bb47ae61f77c3b85f61899633c3662f8b73aed8400fda730"
+    }
+  ],
+  "image_reconstruction": "Decode prepared MP4 at image_inputs.json frame_index, split stereo eyes. Later shape images use left eye. JPEG quality 90. Camera/frame/timing and original hashes are recorded.",
+  "recipe": "Replay build_plan.json with python -m ar2s.astra63.scene_builder --plan-file <this plan> --output <new directory> --blender <Blender executable>; no new model call."
+}

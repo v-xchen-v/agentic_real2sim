@@ -1,0 +1,901 @@
+{
+  "schema_version": "ar2s.astra63.scene_candidate.v1",
+  "module": "CP1-M4",
+  "status": "candidate_pending_M5_validation",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "target": {
+    "pair_id": "pair_000",
+    "t_init_estimated_capture_ms": 1701398967154,
+    "reference_observation_id": "ext1_000000"
+  },
+  "units": "metres",
+  "world_frame": "Source calibration world; no recentering or axis change",
+  "scene": "scene.blend",
+  "build_plan": "build_plan.json",
+  "blender_job": "color_job.json",
+  "objects": [
+    {
+      "object_id": "beverage_can",
+      "mesh": "meshes/beverage_can.obj",
+      "geometry": "closed_revolution",
+      "parameters": {
+        "height": {
+          "value_m": 0.104,
+          "source": "m3_estimate",
+          "explanation": "原样保留M3总高度共识估计，4个保留样本的范围为0.099至0.105米。该高度包含上下端部，不另行增加卷边高度。"
+        },
+        "outer_diameter": {
+          "value_m": 0.057,
+          "source": "m3_estimate",
+          "explanation": "原样保留M3外径共识估计，7个保留样本的范围为0.055至0.064米。将其作为罐身最大外径，而非收口处直径。"
+        },
+        "inner_opening_diameter": {
+          "value_m": null,
+          "source": "not_applicable",
+          "explanation": "采用封闭旋转体表示饮料罐外部几何，不建立罐盖饮用开口或内部容积。"
+        },
+        "cavity_depth": {
+          "value_m": null,
+          "source": "not_applicable",
+          "explanation": "封闭外形模型不需要内腔深度，图像也无法可靠确定罐内结构。"
+        }
+      },
+      "placement": {
+        "object_id": "beverage_can",
+        "T_world_from_object": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.4576595876799615
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.08420145374061125
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.086
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "method": "two_view_base_landmarks_with_fixed_support_plane",
+        "fit": {
+          "proposed_base_world_m": [
+            0.4576595876799615,
+            0.08420145374061125,
+            -0.086
+          ],
+          "shift_from_projected_m3_center_m": 0.0027768836410240064,
+          "rank": 2,
+          "accepted": true,
+          "guard": "Reject >10 cm lateral correction; retain M3 initialization and flag for M5"
+        },
+        "landmark_reprojection": [
+          {
+            "observation_id": "ext1_000000",
+            "observed_px": [
+              321.0,
+              589.0
+            ],
+            "projected_px": [
+              319.95058135539875,
+              589.5026606612744
+            ],
+            "residual_px": 1.1635923822496907
+          },
+          {
+            "observation_id": "ext2_000000",
+            "observed_px": [
+              736.0,
+              573.0
+            ],
+            "projected_px": [
+              736.3992071906614,
+              570.6612797978372
+            ],
+            "residual_px": 2.372546852030562
+          }
+        ],
+        "initial_center_prior_world_m": [
+          0.455,
+          0.085,
+          -0.036
+        ],
+        "projected_prior_base_world_m": [
+          0.455,
+          0.085,
+          -0.086
+        ],
+        "assumptions": [
+          "Object local origin is bottom-axis center; +Z follows support normal",
+          "Initially upright and in contact with support; not independently measured",
+          "Yaw fixed to support basis; axisymmetric geometry cannot determine label-facing yaw"
+        ],
+        "support_residual_m": 0.0
+      },
+      "local_frame": "bottom-axis origin, +Z support normal; metres",
+      "unresolved": [
+        "底面实际凹陷、支承环宽度及底部卷边截面不可见，暂以较小平底近似。",
+        "上下收口的精确高度、半径和卷边截面尚未测得。",
+        "拉环形状、罐盖开口状态及内部结构未确定，当前封闭几何不代表真实密封状态。",
+        "底面轴心由轮廓推断，受透视、台面阴影和底缘分辨率影响。",
+        "轴对称模型无法确定包装绕轴朝向；不根据后续搬运姿态设置初始偏航。"
+      ]
+    },
+    {
+      "object_id": "receiving_bowl",
+      "mesh": "meshes/receiving_bowl.obj",
+      "geometry": "open_bowl",
+      "parameters": {
+        "height": {
+          "value_m": 0.098,
+          "source": "modeling_assumption",
+          "explanation": "M3未保留有效高度估计。依据宽口、明显的侧壁高度以及向下收窄的轮廓，初设总高为外径的约49.5%。该值用于产生可检验的碗形包络，不是测量结果；考虑半透明底部和透视影响，初步允许约0.02米量级的高度调整。"
+        },
+        "outer_diameter": {
+          "value_m": 0.198,
+          "source": "m3_estimate",
+          "explanation": "原样保留M3外径共识估计，8个保留样本的范围为0.194至0.201米。将最大直径设置在碗口外缘，对应最大外半径0.099米。"
+        },
+        "inner_opening_diameter": {
+          "value_m": 0.192,
+          "source": "modeling_assumption",
+          "explanation": "M3未测得内开口直径。可见口沿相对于整体直径较薄，初设内径为0.192米，使径向壁厚为(0.198-0.192)/2=0.003米。该厚度是便于构造有效开放内腔的几何假设，半透明边缘不足以确定实际壁厚，后续应允许毫米量级调整。"
+        },
+        "cavity_depth": {
+          "value_m": 0.09,
+          "source": "modeling_assumption",
+          "explanation": "M3未测得内腔深度。初设口沿至内底的深度为0.09米，在假设总高0.098米下保留0.008米底部材料高度，使内底高于外底且保有明显容纳空间。隐藏底部可能存在弧形过渡或底圈，因此该值并非实测，需与总高联合复核。"
+        }
+      },
+      "placement": {
+        "object_id": "receiving_bowl",
+        "T_world_from_object": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.5574191965433649
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.2599747237392787
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.086
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "method": "two_view_base_landmarks_with_fixed_support_plane",
+        "fit": {
+          "proposed_base_world_m": [
+            0.5574191965433649,
+            -0.2599747237392787,
+            -0.086
+          ],
+          "shift_from_projected_m3_center_m": 0.016092367300351334,
+          "rank": 2,
+          "accepted": true,
+          "guard": "Reject >10 cm lateral correction; retain M3 initialization and flag for M5"
+        },
+        "landmark_reprojection": [
+          {
+            "observation_id": "ext1_000000",
+            "observed_px": [
+              601.0,
+              569.0
+            ],
+            "projected_px": [
+              598.3631153727572,
+              567.7390218765064
+            ],
+            "residual_px": 2.9228798068546853
+          },
+          {
+            "observation_id": "ext2_000000",
+            "observed_px": [
+              873.0,
+              466.0
+            ],
+            "projected_px": [
+              875.3371269249049,
+              462.3910873428007
+            ],
+            "residual_px": 4.299582867024266
+          }
+        ],
+        "initial_center_prior_world_m": [
+          0.573,
+          -0.264,
+          -0.037
+        ],
+        "projected_prior_base_world_m": [
+          0.573,
+          -0.264,
+          -0.086
+        ],
+        "assumptions": [
+          "Object local origin is bottom-axis center; +Z follows support normal",
+          "Initially upright and in contact with support; not independently measured",
+          "Yaw fixed to support basis; axisymmetric geometry cannot determine label-facing yaw"
+        ],
+        "support_residual_m": 0.0
+      },
+      "local_frame": "bottom-axis origin, +Z support normal; metres",
+      "unresolved": [
+        "半透明碗壁造成内外边缘和背景叠加，真实壁厚、壁厚随高度的变化及口沿截面均未知。",
+        "真实内底高度、内底曲率、底部材料厚度及是否存在独立支承底圈不可直接观察。",
+        "外高度、内开口直径和内腔深度均为初始建模假设，尚未通过渲染对比验证。",
+        "底部支承半径及下部弧面收缩程度尚未测得，平底近似可能影响接触轮廓。",
+        "两个视角的底面轴心均为推断值，半透明侧壁、阴影及台面低对比度可能导致系统偏差。",
+        "实际开口圆度及局部非轴对称形变未知；当前采用圆形旋转对称近似。"
+      ]
+    }
+  ],
+  "cameras": {
+    "ext1": {
+      "K_left": [
+        [
+          525.4359,
+          0.0,
+          648.12085
+        ],
+        [
+          0.0,
+          525.4359,
+          374.60468
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_left_camera_from_world": [
+        [
+          0.08535481244325638,
+          -0.9946595430374146,
+          0.05802593752741814,
+          -0.3720126450061798
+        ],
+        [
+          -0.28952130675315857,
+          -0.08048593997955322,
+          -0.9537816643714905,
+          0.3333929479122162
+        ],
+        [
+          0.9533582925796509,
+          0.06461010873317719,
+          -0.29484498500823975,
+          0.20806248486042023
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "eye_size": [
+        1280,
+        720
+      ],
+      "serial": "24013089",
+      "T_world_from_blender_camera": [
+        [
+          0.08535480588525976,
+          0.2895212924356798,
+          -0.9533582292281325,
+          -0.07008065786548469
+        ],
+        [
+          -0.9946594836995812,
+          0.08048594059251878,
+          -0.06461010457444004,
+          -0.35663539931678473
+        ],
+        [
+          0.058025930498512096,
+          0.953781629988549,
+          0.2948449690676012,
+          0.400916626082896
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_test_points": [
+        {
+          "world_m": [
+            0.9096348040509479,
+            -0.08102050691355062,
+            0.23753371541387472
+          ],
+          "expected_px": [
+            543.0336700000001,
+            295.78929500000004
+          ]
+        },
+        {
+          "world_m": [
+            0.8662066101855959,
+            -0.09309339800242844,
+            0.0944664709155924
+          ],
+          "expected_px": [
+            543.03367,
+            374.60468000000003
+          ]
+        },
+        {
+          "world_m": [
+            0.822778416320244,
+            -0.10516628909130626,
+            -0.04860077358268999
+          ],
+          "expected_px": [
+            543.03367,
+            453.420065
+          ]
+        },
+        {
+          "world_m": [
+            0.9267057652279999,
+            -0.27995240365346685,
+            0.24913890151357715
+          ],
+          "expected_px": [
+            648.1208500000001,
+            295.78929500000004
+          ]
+        },
+        {
+          "world_m": [
+            0.8832775713626478,
+            -0.2920252947423447,
+            0.1060716570152948
+          ],
+          "expected_px": [
+            648.1208500000001,
+            374.60468000000003
+          ]
+        },
+        {
+          "world_m": [
+            0.8398493774972958,
+            -0.3040981858312225,
+            -0.036995587482987535
+          ],
+          "expected_px": [
+            648.1208500000001,
+            453.420065
+          ]
+        },
+        {
+          "world_m": [
+            0.9437767264050518,
+            -0.47888430039338314,
+            0.2607440876132796
+          ],
+          "expected_px": [
+            753.2080300000001,
+            295.789295
+          ]
+        },
+        {
+          "world_m": [
+            0.9003485325396998,
+            -0.49095719148226097,
+            0.11767684311499721
+          ],
+          "expected_px": [
+            753.20803,
+            374.60468
+          ]
+        },
+        {
+          "world_m": [
+            0.8569203386743478,
+            -0.5030300825711388,
+            -0.025390401383285077
+          ],
+          "expected_px": [
+            753.20803,
+            453.42006499999997
+          ]
+        }
+      ]
+    },
+    "ext2": {
+      "K_left": [
+        [
+          523.1531,
+          0.0,
+          648.82477
+        ],
+        [
+          0.0,
+          523.1531,
+          354.74423
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_left_camera_from_world": [
+        [
+          -0.45985764265060425,
+          -0.8879824876785278,
+          -0.004267069976776838,
+          0.3843610882759094
+        ],
+        [
+          -0.2626447379589081,
+          0.14060242474079132,
+          -0.9545935392379761,
+          0.27158868312835693
+        ],
+        [
+          0.8482621908187866,
+          -0.43785637617111206,
+          -0.29788094758987427,
+          0.21743148565292358
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "eye_size": [
+        1280,
+        720
+      ],
+      "serial": "25047636",
+      "T_world_from_blender_camera": [
+        [
+          -0.4598575840329875,
+          0.2626446626441314,
+          -0.8482621819564641,
+          0.06364377306307614
+        ],
+        [
+          -0.8879823404228511,
+          -0.1406024039022343,
+          0.437856347097603,
+          0.39832359306622095
+        ],
+        [
+          -0.004267047037576531,
+          0.9545934316902156,
+          0.2978809837928173,
+          0.32566556473263897
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_test_points": [
+        {
+          "world_m": [
+            1.0432741712227573,
+            0.11697335346785304,
+            0.17182700510086932
+          ],
+          "expected_px": [
+            544.1941499999999,
+            276.271265
+          ]
+        },
+        {
+          "world_m": [
+            1.0038774718261378,
+            0.13806371405318812,
+            0.028637990347336995
+          ],
+          "expected_px": [
+            544.1941499999999,
+            354.74422999999996
+          ]
+        },
+        {
+          "world_m": [
+            0.964480772429518,
+            0.1591540746385233,
+            -0.11455102440619536
+          ],
+          "expected_px": [
+            544.19415,
+            433.217195
+          ]
+        },
+        {
+          "world_m": [
+            0.9513026544161599,
+            -0.06062311461671721,
+            0.170973595693354
+          ],
+          "expected_px": [
+            648.82477,
+            276.271265
+          ]
+        },
+        {
+          "world_m": [
+            0.9119059550195402,
+            -0.03953275403138207,
+            0.027784580939821668
+          ],
+          "expected_px": [
+            648.82477,
+            354.74423
+          ]
+        },
+        {
+          "world_m": [
+            0.8725092556229205,
+            -0.018442393446046923,
+            -0.11540443381371068
+          ],
+          "expected_px": [
+            648.8247700000001,
+            433.21719500000006
+          ]
+        },
+        {
+          "world_m": [
+            0.8593311376095624,
+            -0.23821958270128746,
+            0.1701201862858387
+          ],
+          "expected_px": [
+            753.4553900000001,
+            276.271265
+          ]
+        },
+        {
+          "world_m": [
+            0.8199344382129427,
+            -0.21712922211595226,
+            0.02693117153230634
+          ],
+          "expected_px": [
+            753.45539,
+            354.74423
+          ]
+        },
+        {
+          "world_m": [
+            0.780537738816323,
+            -0.19603886153061717,
+            -0.11625784322122601
+          ],
+          "expected_px": [
+            753.45539,
+            433.21719500000006
+          ]
+        }
+      ]
+    }
+  },
+  "support": {
+    "object_id": "countertop",
+    "T_world_from_object": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.5075393921116632
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.08788663499933373
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.086
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "color_rgb": [
+      0.78,
+      0.78,
+      0.78
+    ],
+    "roughness": 0.7,
+    "thickness_m": 0.025,
+    "extent_status": "modeling_assumption_local_patch_not_full_table"
+  },
+  "provided_robot_asset": {
+    "status": "not_supplied_not_reconstructed",
+    "required_ids": []
+  },
+  "assumptions": [
+    "仅重建beverage_can和receiving_bowl两个独立前景物体，另设局部支撑片；不生成绿色杯子、海绵、水槽、机械臂或其他背景几何。",
+    "保持M3世界坐标与固定支撑平面不变，采用法向量(0,0,1)及平面方程z+0.086=0，两个物体的局部底面z=0均落在世界z=-0.086米处。",
+    "两个物体初始均直立，局部正Z轴对齐支撑面向上法向；绕对称轴的偏航统一按零角度约定设置，不从运动帧猜测。",
+    "初始横向位置仅由ext1_000000和ext2_000000左眼原始1280×720像素底面轴心标志点在固定支撑平面上联合拟合。所有标志点均为人工轮廓推断，不具有亚像素测量精度。",
+    "保留原始相机内参、外参与图像尺寸，不通过修改相机消除轮廓误差。后续帧只作为物体不随时间变化的外形证据。",
+    "归一化轮廓第一列为相对于总高度的高度比例，第二列为相对于最大外半径的半径比例。轮廓节点间采用分段过渡，未独立测得的局部形状比例均属于建模假设。",
+    "M3保留的非空尺寸直接使用，不用常见商品规格替代。碗的缺失尺寸以显式初始假设补全，满足内径小于外径、内腔深度小于总高以及内底处内半径为正的条件。",
+    "颜色和粗糙度仅为不透明几何预览参数，不代表恢复的纹理、光学属性或物理属性。不指定质量、惯量或摩擦参数。",
+    "本方案是待确定性Blender执行及M5双视角渲染比较的候选参数计划，尚未执行几何生成或独立精度验证，不代表检查点已完成。",
+    "采用沿世界X、Y方向全长分别为0.46米和0.68米的有限矩形局部支撑片，建议以两物体初始底面轴心在支撑平面上的中点为片区中心。根据M3初始中心先验，两物体的水平坐标差约为0.118米和0.349米；此范围兼顾较大的碗口半径、罐身半径及后续横向拟合余量。支撑片尺寸是局部建模覆盖范围假设，不是对完整操作台尺寸、真实台沿或水槽开孔的测量，也不表示片区内所有背景位置均具有真实物理支撑。",
+    "Support slab thickness 0.025 m is a display assumption; extent is not the real table boundary",
+    "Opaque visible surfaces use projected observed colors with baked illumination; explicit translucent materials are assumptions, not recovered optics; other unobserved surfaces retain base color; no background reconstruction"
+  ],
+  "validation": {
+    "mesh_topology_and_dimensions": "passed",
+    "camera_conversion": "passed",
+    "support_contact": [
+      {
+        "object_id": "beverage_can",
+        "minimum_support_local_z_m": 0.0,
+        "inside_support_patch": true
+      },
+      {
+        "object_id": "receiving_bowl",
+        "minimum_support_local_z_m": 0.0,
+        "inside_support_patch": true
+      }
+    ],
+    "independent_metric_accuracy": "not_verified",
+    "M5_render_review": "pending",
+    "checkpoint1": "not_reached",
+    "mujoco_physics_ready": false
+  },
+  "renders": {
+    "ext1": {
+      "render": "renders/ext1.png",
+      "comparison": "renders/ext1_comparison.jpg"
+    },
+    "ext2": {
+      "render": "renders/ext2.png",
+      "comparison": "renders/ext2_comparison.jpg"
+    }
+  },
+  "appearance": {
+    "method": "calibrated_visible_vertex_projection",
+    "report": "appearance_report.json",
+    "regions": "color_regions.json",
+    "shader": "unlit observed colors with baked illumination; explicit tinted transmission materials use Principled BSDF, optical values are assumptions",
+    "coverage": {
+      "beverage_can": {
+        "vertices": 80354,
+        "observed_vertices": 44071,
+        "observed_vertex_fraction": 0.548460562013092,
+        "approx_observed_area_fraction": 0.5089886377564784,
+        "view_assignment": {
+          "ext1": 20971,
+          "ext2": 23100
+        },
+        "diagnostics": {
+          "ext1": {
+            "eligible_mask_pixels": 3904,
+            "vertices_in_mask_and_front_facing": 25590,
+            "visible_updates": 25587
+          },
+          "ext2": {
+            "eligible_mask_pixels": 4270,
+            "vertices_in_mask_and_front_facing": 24994,
+            "visible_updates": 23100
+          }
+        },
+        "status": "partially_observed_vertex_colors",
+        "unique_observed_rgb_8bit": 8661,
+        "local_extent_m": [
+          0.05700000002980232,
+          0.05700000002980232,
+          0.10400000214576721
+        ],
+        "transform_unchanged": true,
+        "mesh_check": {
+          "vertices": 80354,
+          "faces": 160704,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.00026081837944032596,
+          "local_extent_m": [
+            0.05700000002980232,
+            0.05700000002980232,
+            0.10400000214576721
+          ],
+          "finite_closed_material_volume": true
+        },
+        "lid_diagnostic": {
+          "vertices": 4033,
+          "observed_vertices": 3563,
+          "approx_observed_area_fraction": 0.8581814221507931,
+          "interpretation": "Flat geometric lid; observed highlights/tab appearance are baked colors, not recovered relief or metal BRDF"
+        }
+      },
+      "receiving_bowl": {
+        "vertices": 159746,
+        "observed_vertices": 0,
+        "observed_vertex_fraction": 0.0,
+        "approx_observed_area_fraction": 0.0,
+        "view_assignment": {
+          "ext1": 0,
+          "ext2": 0
+        },
+        "diagnostics": {
+          "ext1": {
+            "eligible_mask_pixels": 0,
+            "vertices_in_mask_and_front_facing": 0,
+            "visible_updates": 0
+          },
+          "ext2": {
+            "eligible_mask_pixels": 0,
+            "vertices_in_mask_and_front_facing": 0,
+            "visible_updates": 0
+          }
+        },
+        "status": "assumed_tinted_transmission_material",
+        "unique_observed_rgb_8bit": 0,
+        "local_extent_m": [
+          0.1979999989271164,
+          0.1979999989271164,
+          0.09799999743700027
+        ],
+        "transform_unchanged": true,
+        "mesh_check": {
+          "vertices": 159746,
+          "faces": 319488,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.00021910724098306446,
+          "local_extent_m": [
+            0.1979999989271164,
+            0.1979999989271164,
+            0.09799999743700027
+          ],
+          "finite_closed_material_volume": true,
+          "cavity_axis_test": {
+            "hit": true,
+            "hit_z_m": 0.008000016212463379,
+            "expected_floor_z_m": 0.008000000000000007,
+            "open_to_floor": true
+          }
+        },
+        "material": {
+          "object_id": "receiving_bowl",
+          "mode": "tinted_transmission",
+          "base_color_linear_rgb": [
+            0.82,
+            0.85,
+            0.84
+          ],
+          "transmission_weight": 0.65,
+          "roughness": 0.3,
+          "ior": 1.47,
+          "source": "modeling_assumption",
+          "explanation": "按用户要求为半透明碗添加有色透射材质。沿用 M4 预览的浅灰绿线性 RGB 作为初始色调；透射权重、粗糙度、折射率为可调整的初始假设，没有从背景混合像素反演物理材质。"
+        },
+        "material_export": "scene.blend and scene_candidate.json; OBJ RGB contains tint only, not transmission"
+      }
+    },
+    "validation": "pending_visual_review",
+    "materials": {
+      "schema_version": "ar2s.astra63.appearance_materials.v1",
+      "objects": [
+        {
+          "object_id": "receiving_bowl",
+          "mode": "tinted_transmission",
+          "base_color_linear_rgb": [
+            0.82,
+            0.85,
+            0.84
+          ],
+          "transmission_weight": 0.65,
+          "roughness": 0.3,
+          "ior": 1.47,
+          "source": "modeling_assumption",
+          "explanation": "按用户要求为半透明碗添加有色透射材质。沿用 M4 预览的浅灰绿线性 RGB 作为初始色调；透射权重、粗糙度、折射率为可调整的初始假设，没有从背景混合像素反演物理材质。"
+        }
+      ],
+      "limitations": [
+        "这些参数不是独立测量或经过图像拟合的材质属性，仍待视觉调整。",
+        "当前场景只包含局部支撑片和任务对象，没有完整背景或真实环境照明，因此透射和反射不可能完全匹配实拍。",
+        "使用 Principled BSDF 透射而非 alpha 镂空；完整光学材质保存在 Blend 和候选 JSON，OBJ 顶点 RGB 只保存色调。",
+        "碗的壁厚和内腔几何也来自 M4 建模假设，会影响透光效果。"
+      ]
+    },
+    "region_source": "region_source.json"
+  },
+  "mesh_density": {
+    "config": {
+      "mode": "max-edge",
+      "max_edge_m": 0.002,
+      "max_faces_per_object": 500000
+    },
+    "objects": {
+      "beverage_can": {
+        "method": "conforming_metric_edge_midpoints",
+        "max_edge_m_requested": 0.002,
+        "max_faces_per_object": 500000,
+        "before": {
+          "vertices": 962,
+          "triangles": 1920,
+          "max_edge_m": 0.08582026766642353
+        },
+        "after": {
+          "vertices": 80354,
+          "triangles": 160704,
+          "max_edge_m": 0.001984599944349247,
+          "p95_edge_m": 0.0015694693211390025,
+          "edges_over_target": 0
+        },
+        "passes": 6,
+        "target_met": true,
+        "stop_reason": "target_met",
+        "surface_policy": "midpoints on original triangulated surface; no smoothing or displacement",
+        "stored_max_edge_m": 0.0019846002018943996,
+        "geometry_preserved": true,
+        "signed_volume_relative_change": 9.604423922837668e-10
+      },
+      "receiving_bowl": {
+        "method": "conforming_metric_edge_midpoints",
+        "max_edge_m_requested": 0.002,
+        "max_faces_per_object": 500000,
+        "before": {
+          "vertices": 1634,
+          "triangles": 3264,
+          "max_edge_m": 0.05784226256974297
+        },
+        "after": {
+          "vertices": 159746,
+          "triangles": 319488,
+          "max_edge_m": 0.0019948501341072265,
+          "p95_edge_m": 0.0018152944176809663,
+          "edges_over_target": 0
+        },
+        "passes": 6,
+        "target_met": true,
+        "stop_reason": "target_met",
+        "surface_policy": "midpoints on original triangulated surface; no smoothing or displacement",
+        "stored_max_edge_m": 0.001994852940368888,
+        "geometry_preserved": true,
+        "signed_volume_relative_change": -3.564146533463486e-09
+      }
+    },
+    "scope": "all reconstructed target objects; support patch excluded",
+    "all_targets_met": true
+  }
+}

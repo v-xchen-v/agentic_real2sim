@@ -1,0 +1,512 @@
+[
+  {
+    "path": "ext1_000000_left_api.jpg",
+    "sha256": "5043d2afb6a9fa43fb82316923e8de3a1cfcc63b15bf6005eeb818c9b233a8f5",
+    "eye": "left",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967154,
+      "estimated_capture_relative_seconds": 0.0,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967195839102",
+      "svo_relative_seconds": 0.0,
+      "frame_received_ms": 1701398967195,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "ext1_000000_left.png",
+    "source_png_sha256": "acc912619664400f7819764dbd5019a19eb5b8f32d385b93239e8358697387f1",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "ext1_000000_right_api.jpg",
+    "sha256": "f48a779ccb4f968041191be87d434e51407b50443a8295ac622b648d87f3b110",
+    "eye": "right",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967154,
+      "estimated_capture_relative_seconds": 0.0,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967195839102",
+      "svo_relative_seconds": 0.0,
+      "frame_received_ms": 1701398967195,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "ext1_000000_right.png",
+    "source_png_sha256": "146e5e73179fda3e63e44a5cf5f25507817fe09bca8048f7d7fcd80d952e547a",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "ext2_000000_left_api.jpg",
+    "sha256": "0a650fdff12ac9e269dd891ec4f68ec10ebc39ff9b38a405c40d706cb30f3beb",
+    "eye": "left",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967159,
+      "estimated_capture_relative_seconds": 0.005,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967200476461",
+      "svo_relative_seconds": 0.004637359,
+      "frame_received_ms": 1701398967200,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "ext2_000000_left.png",
+    "source_png_sha256": "0417870fcce4e70c94518dfe515875c0cda8298e8f082dfe97e7eb75d9fd3d52",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "ext2_000000_right_api.jpg",
+    "sha256": "dda4a8227d537390ad1eb4249f2ec8fabac9eaa6ca51eb37d0a4cd03320e8695",
+    "eye": "right",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967159,
+      "estimated_capture_relative_seconds": 0.005,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967200476461",
+      "svo_relative_seconds": 0.004637359,
+      "frame_received_ms": 1701398967200,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "ext2_000000_right.png",
+    "source_png_sha256": "7b7791123cdd284a2f8cdaa1a2696af55844a40fbd3852cc3702badd785646e7",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext1_000040_left_api.jpg",
+    "sha256": "8e18f168c49d5109a5ec8cc378acb338b1cba755d251c207c6cdf468a313f896",
+    "observation_id": "ext1_000040",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 40,
+    "timing": {
+      "video_time_seconds": 0.6666666666666666,
+      "estimated_capture_ms": 1701398970021,
+      "estimated_capture_relative_seconds": 2.867,
+      "estimated_capture_camera_relative_seconds": 2.867,
+      "svo_timestamp_ns": "1701398970062762102",
+      "svo_relative_seconds": 2.866923,
+      "frame_received_ms": 1701398970062,
+      "control_step_start_ms": 1701398970079
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext1_000040_left.png",
+    "source_png_sha256": "6d76c81db0bae3a8b34985fef2f23e64192136e4bf5c799d4c3d5b23ffa22a16",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext2_000040_left_api.jpg",
+    "sha256": "7e31efe998e81bd661d63d2bbde8b02fe93c295d5145f56996feb7c6ab03ae86",
+    "observation_id": "ext2_000040",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 40,
+    "timing": {
+      "video_time_seconds": 0.6666666666666666,
+      "estimated_capture_ms": 1701398970026,
+      "estimated_capture_relative_seconds": 2.872,
+      "estimated_capture_camera_relative_seconds": 2.867,
+      "svo_timestamp_ns": "1701398970067384461",
+      "svo_relative_seconds": 2.871545359,
+      "frame_received_ms": 1701398970067,
+      "control_step_start_ms": 1701398970079
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext2_000040_left.png",
+    "source_png_sha256": "5d685865c31120a26ad541896483edeb1d7b379d75ad3de20b1a8ef0a1327b17",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext1_000081_left_api.jpg",
+    "sha256": "a81c26654cf26b54d7cf1a99d0dd04d047bb415ee5375564591b9146693b7029",
+    "observation_id": "ext1_000081",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 81,
+    "timing": {
+      "video_time_seconds": 1.35,
+      "estimated_capture_ms": 1701398972938,
+      "estimated_capture_relative_seconds": 5.784,
+      "estimated_capture_camera_relative_seconds": 5.784,
+      "svo_timestamp_ns": "1701398972979540102",
+      "svo_relative_seconds": 5.783701,
+      "frame_received_ms": 1701398972979,
+      "control_step_start_ms": 1701398973003
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext1_000081_left.png",
+    "source_png_sha256": "305cd5fcd17f688d35fb54c1ba5e3352b497886bb2b78e0622a9b2f4149d0c5f",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext2_000081_left_api.jpg",
+    "sha256": "7c7bd9fcac1d5fb036e98b77f4233850eca5d1f177f04e5c4a539c301dff77b0",
+    "observation_id": "ext2_000081",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 81,
+    "timing": {
+      "video_time_seconds": 1.35,
+      "estimated_capture_ms": 1701398972943,
+      "estimated_capture_relative_seconds": 5.789,
+      "estimated_capture_camera_relative_seconds": 5.784,
+      "svo_timestamp_ns": "1701398972984045461",
+      "svo_relative_seconds": 5.788206359,
+      "frame_received_ms": 1701398972984,
+      "control_step_start_ms": 1701398973003
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext2_000081_left.png",
+    "source_png_sha256": "71e4777d14a9b82b44d04cc5e03f898dbf8dbd0d2ad59ad0503ee61fc0fa75ad",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext1_000121_left_api.jpg",
+    "sha256": "80677dc23c6563e51fe50e34c70a0a3b30de83848183504c61bea007811625b5",
+    "observation_id": "ext1_000121",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975805,
+      "estimated_capture_relative_seconds": 8.651,
+      "estimated_capture_camera_relative_seconds": 8.651,
+      "svo_timestamp_ns": "1701398975846197102",
+      "svo_relative_seconds": 8.650358,
+      "frame_received_ms": 1701398975846,
+      "control_step_start_ms": 1701398975856
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext1_000121_left.png",
+    "source_png_sha256": "6ed5febc575662b6c141b93960d91b8677f40ff992b2a3c67fbaf68688bb9bf9",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext2_000121_left_api.jpg",
+    "sha256": "47842c9174c2f113accaa7d0fa234303bf62c75eca02f40fbd3b49726950b070",
+    "observation_id": "ext2_000121",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975809,
+      "estimated_capture_relative_seconds": 8.655,
+      "estimated_capture_camera_relative_seconds": 8.65,
+      "svo_timestamp_ns": "1701398975850937461",
+      "svo_relative_seconds": 8.655098359,
+      "frame_received_ms": 1701398975850,
+      "control_step_start_ms": 1701398975856
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext2_000121_left.png",
+    "source_png_sha256": "af593cd5a09e524104ac6bd149607ff5abb8370c90e18899f6a949141026fe1a",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext1_000162_left_api.jpg",
+    "sha256": "05b37d59ac9b443b6043b0aac33ecfb63c70df5acb67c981390d41234e3dafa9",
+    "observation_id": "ext1_000162",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 162,
+    "timing": {
+      "video_time_seconds": 2.7,
+      "estimated_capture_ms": 1701398978722,
+      "estimated_capture_relative_seconds": 11.568,
+      "estimated_capture_camera_relative_seconds": 11.568,
+      "svo_timestamp_ns": "1701398978763232102",
+      "svo_relative_seconds": 11.567393,
+      "frame_received_ms": 1701398978763,
+      "control_step_start_ms": 1701398978779
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext1_000162_left.png",
+    "source_png_sha256": "be2443a231fabc028127e9bea2845732346585ac911628b13d721e9456fcdce6",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext2_000162_left_api.jpg",
+    "sha256": "40083f0146dc303bb4c187411b77cdb23ff8d336b79a7fd71d382b07b7cbb1ae",
+    "observation_id": "ext2_000162",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 162,
+    "timing": {
+      "video_time_seconds": 2.7,
+      "estimated_capture_ms": 1701398978726,
+      "estimated_capture_relative_seconds": 11.572,
+      "estimated_capture_camera_relative_seconds": 11.567,
+      "svo_timestamp_ns": "1701398978767839461",
+      "svo_relative_seconds": 11.572000359,
+      "frame_received_ms": 1701398978767,
+      "control_step_start_ms": 1701398978779
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext2_000162_left.png",
+    "source_png_sha256": "1690f6ba5967b4d950214f618ba3606ce8cc71f6000cc53cf70a53f79341d522",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext1_000202_left_api.jpg",
+    "sha256": "097a03384a2a62fcf4651b323816585f229c6829a3cf7cb21d10c0164e3690a2",
+    "observation_id": "ext1_000202",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 202,
+    "timing": {
+      "video_time_seconds": 3.3666666666666667,
+      "estimated_capture_ms": 1701398981588,
+      "estimated_capture_relative_seconds": 14.434,
+      "estimated_capture_camera_relative_seconds": 14.434,
+      "svo_timestamp_ns": "1701398981629877102",
+      "svo_relative_seconds": 14.434038,
+      "frame_received_ms": 1701398981629,
+      "control_step_start_ms": 1701398981650
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext1_000202_left.png",
+    "source_png_sha256": "ad1d1d651007b91822d3548bb5c6f46d391c29484307b294ce4d5b3a7fa76280",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext2_000202_left_api.jpg",
+    "sha256": "1fdfae7a8446c588981dd3a5fa72bcdb1dee1f39963685750cd7ad87a07963b5",
+    "observation_id": "ext2_000202",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 202,
+    "timing": {
+      "video_time_seconds": 3.3666666666666667,
+      "estimated_capture_ms": 1701398981593,
+      "estimated_capture_relative_seconds": 14.439,
+      "estimated_capture_camera_relative_seconds": 14.434,
+      "svo_timestamp_ns": "1701398981634626461",
+      "svo_relative_seconds": 14.438787359,
+      "frame_received_ms": 1701398981634,
+      "control_step_start_ms": 1701398981650
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext2_000202_left.png",
+    "source_png_sha256": "6a5cd4a740f20728658ece7c2980370cfcffbedd245bae7446e1d2ece687fbe4",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext1_000242_left_api.jpg",
+    "sha256": "d11fa96a730b86332a9d3b5da07fe532e74380a57c7e4c8978492d39ffd269bd",
+    "observation_id": "ext1_000242",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 242,
+    "timing": {
+      "video_time_seconds": 4.033333333333333,
+      "estimated_capture_ms": 1701398984438,
+      "estimated_capture_relative_seconds": 17.284,
+      "estimated_capture_camera_relative_seconds": 17.284,
+      "svo_timestamp_ns": "1701398984479895102",
+      "svo_relative_seconds": 17.284056,
+      "frame_received_ms": 1701398984479,
+      "control_step_start_ms": 1701398984498
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext1_000242_left.png",
+    "source_png_sha256": "678c89df6a250885a12ec2cc9bb4e73ec7907227df48b4c8219343819de436bd",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext2_000242_left_api.jpg",
+    "sha256": "ff73e46e188c67e02e3c6f84dffe96e7d3127218adfca17327ddb8584d8edec4",
+    "observation_id": "ext2_000242",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 242,
+    "timing": {
+      "video_time_seconds": 4.033333333333333,
+      "estimated_capture_ms": 1701398984443,
+      "estimated_capture_relative_seconds": 17.289,
+      "estimated_capture_camera_relative_seconds": 17.284,
+      "svo_timestamp_ns": "1701398984484793461",
+      "svo_relative_seconds": 17.288954359,
+      "frame_received_ms": 1701398984484,
+      "control_step_start_ms": 1701398984498
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext2_000242_left.png",
+    "source_png_sha256": "5605f8751c8cebe9ce26026b2fab8fb6b426fea9444a40eb37f49a63b01e9c85",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext1_000283_left_api.jpg",
+    "sha256": "4606cdb421282fffa93f54641cedd40f03f0745ec1cec6578dc9b7eb00f592fc",
+    "observation_id": "ext1_000283",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 283,
+    "timing": {
+      "video_time_seconds": 4.716666666666667,
+      "estimated_capture_ms": 1701398987355,
+      "estimated_capture_relative_seconds": 20.201,
+      "estimated_capture_camera_relative_seconds": 20.201,
+      "svo_timestamp_ns": "1701398987396813102",
+      "svo_relative_seconds": 20.200974,
+      "frame_received_ms": 1701398987396,
+      "control_step_start_ms": 1701398987415
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext1_000283_left.png",
+    "source_png_sha256": "ec59b4c63969293bf6f6e07ea084013ed6134fdecb6292a61f6e737d0f0b21d8",
+    "encoding": "JPEG quality 90; no crop/resize"
+  },
+  {
+    "path": "shape_ext2_000283_left_api.jpg",
+    "sha256": "30ccede419af87f8b877812bf365f5be7ac0574323f52ef2fbccc3ef979e1a75",
+    "observation_id": "ext2_000283",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 283,
+    "timing": {
+      "video_time_seconds": 4.716666666666667,
+      "estimated_capture_ms": 1701398987360,
+      "estimated_capture_relative_seconds": 20.206,
+      "estimated_capture_camera_relative_seconds": 20.201,
+      "svo_timestamp_ns": "1701398987401552461",
+      "svo_relative_seconds": 20.205713359,
+      "frame_received_ms": 1701398987401,
+      "control_step_start_ms": 1701398987415
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false,
+    "source_png": "shape_ext2_000283_left.png",
+    "source_png_sha256": "a063aaedb36b7adc53d545df73a07121dd74aab2e98f94b6d7938414214c9763",
+    "encoding": "JPEG quality 90; no crop/resize"
+  }
+]

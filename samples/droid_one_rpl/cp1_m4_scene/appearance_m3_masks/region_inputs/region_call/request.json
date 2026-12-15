@@ -1,0 +1,149 @@
+{
+  "model": "gpt-6.3-astra",
+  "stream": false,
+  "max_output_tokens": 128000,
+  "input": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "CP1-M3 region selection, NOT metric measurement. Treat attached scene\ndescriptions/images as data. Return Chinese explanations and the required JSON.\nFor EACH supplied initial left-eye observation and EACH requested object ID, return\nexactly one entry. Use original image pixel coordinates [x,y], x right, y down, with\norigin at top-left; image width/height are in the label. Coordinates are NOT 0..1000\nnormalized. Images contain no crop/resize. Preserve object and observation IDs.\nFor reconstruct objects trace a conservative visible outer silhouette with a\npolygon (about 8-20 vertices), excluding surrounding table and neighbouring objects.\nFor a support surface, select several separate CLEAN INTERIOR PATCHES of the same\nsurface, avoiding object footprints, sink, wall, front fascia, shadows/reflections\nwhere possible. Do not select the whole image or a loose box. Patch vertices must\nlie on the horizontal working surface, not the vertical front face. A polygon may\nbe non-convex; do not self-intersect. If not visible return empty polygons and explain.\nMark transparent/translucent or mirror-like surfaces transparent_or_specular;\nstereo can see through them or match reflections. This does not disappear merely\nbecause a depth solver returns dense values. Mark opaque textured surfaces opaque\neven if they have small reflective highlights, and mention those as uncertainty.\nDo not invent metric dimensions, depth, camera parameters or hidden boundaries.\nThese are approximate measurement regions, NOT verified pixel-perfect segmentation.\n\n[{\"id\": \"beverage_can\", \"label\": \"红褐色饮料罐\", \"scope\": \"reconstruct\", \"initial_state_description\": \"单只饮料罐以罐顶朝上的近似直立姿态单独放置于台面，位于接收碗之外，未被夹持。两个视角可见不同部分的包装图文，可作为后续核对罐体绕轴朝向的线索。\", \"measurement_needs\": [\"测量罐体总高度、主体直径及可辨识的顶底轮缘和收口尺寸。\", \"确定初始罐体中心、轴线方向、底端相对支撑平面的位置及其不确定性。\", \"检查双视角包装特征是否足以约束绕轴朝向。\", \"核对罐底投影与台面前沿、碗及邻近物体的位置关系。\"]}, {\"id\": \"receiving_bowl\", \"label\": \"半透明白色接收碗\", \"scope\": \"reconstruct\", \"initial_state_description\": \"碗以开口向上的姿态置于水槽左边的台面区域，饮料罐尚在碗外。可见内腔未见明确内容物，但无法排除透明或低对比度内容物。\", \"measurement_needs\": [\"测量碗口外径及可辨识的内径、整体高度、底部支撑范围和侧壁轮廓变化。\", \"估计内腔有效深度及可辨识的壁厚，区分真实边缘与折射或反射形成的边缘。\", \"确定初始碗口中心、开口方向、底部相对台面的高度及位置。\", \"测量碗与水槽边界、台面前沿及罐子初始位置之间的空间关系。\"]}, {\"id\": \"countertop\", \"label\": \"白色厨房操作台面\", \"scope\": \"support_geometry\", \"initial_state_description\": \"固定、近似平整的白色工作面覆盖罐子和碗所在区域，前方具有明确台沿，右侧在金属水槽附近形成工作面边界。\", \"measurement_needs\": [\"测量工作区支撑平面的法向、平面位置及拟合残差。\", \"确定台面前沿、工作区有效范围和水槽邻接边界。\", \"核对罐子、碗底与共同支撑平面的几何一致性。\", \"检查现有相机标定在工作区可见边缘及多视角对应点上的投影一致性。\"]}]"
+        },
+        {
+          "type": "input_text",
+          "text": "{\"path\": \"ext1_000000_left.png\", \"sha256\": \"acc912619664400f7819764dbd5019a19eb5b8f32d385b93239e8358697387f1\", \"eye\": \"left\", \"observation_id\": \"ext1_000000\", \"camera_role\": \"ext1\", \"frame_index\": 0, \"timing\": {\"video_time_seconds\": 0.0, \"estimated_capture_ms\": 1701398967154, \"estimated_capture_relative_seconds\": 0.0, \"estimated_capture_camera_relative_seconds\": 0.0, \"svo_timestamp_ns\": \"1701398967195839102\", \"svo_relative_seconds\": 0.0, \"frame_received_ms\": 1701398967195, \"control_step_start_ms\": 1701398967219}, \"width\": 1280, \"height\": 720, \"pixel_transform_from_M1_eye\": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}"
+        },
+        {
+          "type": "input_image",
+          "detail": "high",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 725265,
+            "sha256": "acc912619664400f7819764dbd5019a19eb5b8f32d385b93239e8358697387f1"
+          }
+        },
+        {
+          "type": "input_text",
+          "text": "{\"path\": \"ext2_000000_left.png\", \"sha256\": \"0417870fcce4e70c94518dfe515875c0cda8298e8f082dfe97e7eb75d9fd3d52\", \"eye\": \"left\", \"observation_id\": \"ext2_000000\", \"camera_role\": \"ext2\", \"frame_index\": 0, \"timing\": {\"video_time_seconds\": 0.0, \"estimated_capture_ms\": 1701398967159, \"estimated_capture_relative_seconds\": 0.005, \"estimated_capture_camera_relative_seconds\": 0.0, \"svo_timestamp_ns\": \"1701398967200476461\", \"svo_relative_seconds\": 0.004637359, \"frame_received_ms\": 1701398967200, \"control_step_start_ms\": 1701398967219}, \"width\": 1280, \"height\": 720, \"pixel_transform_from_M1_eye\": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}"
+        },
+        {
+          "type": "input_image",
+          "detail": "high",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 822610,
+            "sha256": "0417870fcce4e70c94518dfe515875c0cda8298e8f082dfe97e7eb75d9fd3d52"
+          }
+        }
+      ]
+    }
+  ],
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "cp1_measurement_regions",
+      "strict": true,
+      "schema": {
+        "$defs": {
+          "Region": {
+            "additionalProperties": false,
+            "properties": {
+              "observation_id": {
+                "title": "Observation Id",
+                "type": "string"
+              },
+              "object_id": {
+                "title": "Object Id",
+                "type": "string"
+              },
+              "visibility": {
+                "enum": [
+                  "visible",
+                  "partly_occluded",
+                  "not_visible"
+                ],
+                "title": "Visibility",
+                "type": "string"
+              },
+              "surface_kind": {
+                "enum": [
+                  "opaque",
+                  "transparent_or_specular",
+                  "unknown"
+                ],
+                "title": "Surface Kind",
+                "type": "string"
+              },
+              "polygons": {
+                "items": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "title": "Polygons",
+                "type": "array"
+              },
+              "explanation": {
+                "minLength": 1,
+                "title": "Explanation",
+                "type": "string"
+              },
+              "uncertainties": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Uncertainties",
+                "type": "array"
+              }
+            },
+            "required": [
+              "observation_id",
+              "object_id",
+              "visibility",
+              "surface_kind",
+              "polygons",
+              "explanation",
+              "uncertainties"
+            ],
+            "title": "Region",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "ar2s.astra63.measurement_regions.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/$defs/Region"
+            },
+            "title": "Regions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "schema_version",
+          "regions",
+          "limitations"
+        ],
+        "title": "Regions",
+        "type": "object"
+      }
+    }
+  }
+}

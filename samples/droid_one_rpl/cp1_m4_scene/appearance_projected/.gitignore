@@ -1,0 +1,16 @@
+# Rebuild with colorize_scene --regions-file against the rebuilt parent geometry.
+/*.png
+/*.jpg
+/*.npz
+/scene.blend*
+/meshes/
+/renders/
+/color_job.json
+/appearance_report.json
+/summary.md
+/blender_colorize.py
+/blender_scene.py
+/blender.log
+/blender_command.json
+/region_source.json
+/run.json

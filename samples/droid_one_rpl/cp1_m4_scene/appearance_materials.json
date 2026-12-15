@@ -1,0 +1,21 @@
+{
+  "schema_version": "ar2s.astra63.appearance_materials.v1",
+  "objects": [
+    {
+      "object_id": "receiving_bowl",
+      "mode": "tinted_transmission",
+      "base_color_linear_rgb": [0.82, 0.85, 0.84],
+      "transmission_weight": 0.65,
+      "roughness": 0.3,
+      "ior": 1.47,
+      "source": "modeling_assumption",
+      "explanation": "按用户要求为半透明碗添加有色透射材质。沿用 M4 预览的浅灰绿线性 RGB 作为初始色调；透射权重、粗糙度、折射率为可调整的初始假设，没有从背景混合像素反演物理材质。"
+    }
+  ],
+  "limitations": [
+    "这些参数不是独立测量或经过图像拟合的材质属性，仍待视觉调整。",
+    "当前场景只包含局部支撑片和任务对象，没有完整背景或真实环境照明，因此透射和反射不可能完全匹配实拍。",
+    "使用 Principled BSDF 透射而非 alpha 镂空；完整光学材质保存在 Blend 和候选 JSON，OBJ 顶点 RGB 只保存色调。",
+    "碗的壁厚和内腔几何也来自 M4 建模假设，会影响透光效果。"
+  ]
+}

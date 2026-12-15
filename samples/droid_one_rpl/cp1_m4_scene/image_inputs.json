@@ -1,0 +1,458 @@
+[
+  {
+    "path": "ext1_000000_left.png",
+    "sha256": "acc912619664400f7819764dbd5019a19eb5b8f32d385b93239e8358697387f1",
+    "eye": "left",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967154,
+      "estimated_capture_relative_seconds": 0.0,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967195839102",
+      "svo_relative_seconds": 0.0,
+      "frame_received_ms": 1701398967195,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "path": "ext1_000000_right.png",
+    "sha256": "146e5e73179fda3e63e44a5cf5f25507817fe09bca8048f7d7fcd80d952e547a",
+    "eye": "right",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967154,
+      "estimated_capture_relative_seconds": 0.0,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967195839102",
+      "svo_relative_seconds": 0.0,
+      "frame_received_ms": 1701398967195,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "path": "ext2_000000_left.png",
+    "sha256": "0417870fcce4e70c94518dfe515875c0cda8298e8f082dfe97e7eb75d9fd3d52",
+    "eye": "left",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967159,
+      "estimated_capture_relative_seconds": 0.005,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967200476461",
+      "svo_relative_seconds": 0.004637359,
+      "frame_received_ms": 1701398967200,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "path": "ext2_000000_right.png",
+    "sha256": "7b7791123cdd284a2f8cdaa1a2696af55844a40fbd3852cc3702badd785646e7",
+    "eye": "right",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "frame_index": 0,
+    "timing": {
+      "video_time_seconds": 0.0,
+      "estimated_capture_ms": 1701398967159,
+      "estimated_capture_relative_seconds": 0.005,
+      "estimated_capture_camera_relative_seconds": 0.0,
+      "svo_timestamp_ns": "1701398967200476461",
+      "svo_relative_seconds": 0.004637359,
+      "frame_received_ms": 1701398967200,
+      "control_step_start_ms": 1701398967219
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "path": "shape_ext1_000040_left.png",
+    "sha256": "6d76c81db0bae3a8b34985fef2f23e64192136e4bf5c799d4c3d5b23ffa22a16",
+    "observation_id": "ext1_000040",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 40,
+    "timing": {
+      "video_time_seconds": 0.6666666666666666,
+      "estimated_capture_ms": 1701398970021,
+      "estimated_capture_relative_seconds": 2.867,
+      "estimated_capture_camera_relative_seconds": 2.867,
+      "svo_timestamp_ns": "1701398970062762102",
+      "svo_relative_seconds": 2.866923,
+      "frame_received_ms": 1701398970062,
+      "control_step_start_ms": 1701398970079
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext2_000040_left.png",
+    "sha256": "5d685865c31120a26ad541896483edeb1d7b379d75ad3de20b1a8ef0a1327b17",
+    "observation_id": "ext2_000040",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 40,
+    "timing": {
+      "video_time_seconds": 0.6666666666666666,
+      "estimated_capture_ms": 1701398970026,
+      "estimated_capture_relative_seconds": 2.872,
+      "estimated_capture_camera_relative_seconds": 2.867,
+      "svo_timestamp_ns": "1701398970067384461",
+      "svo_relative_seconds": 2.871545359,
+      "frame_received_ms": 1701398970067,
+      "control_step_start_ms": 1701398970079
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext1_000081_left.png",
+    "sha256": "305cd5fcd17f688d35fb54c1ba5e3352b497886bb2b78e0622a9b2f4149d0c5f",
+    "observation_id": "ext1_000081",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 81,
+    "timing": {
+      "video_time_seconds": 1.35,
+      "estimated_capture_ms": 1701398972938,
+      "estimated_capture_relative_seconds": 5.784,
+      "estimated_capture_camera_relative_seconds": 5.784,
+      "svo_timestamp_ns": "1701398972979540102",
+      "svo_relative_seconds": 5.783701,
+      "frame_received_ms": 1701398972979,
+      "control_step_start_ms": 1701398973003
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext2_000081_left.png",
+    "sha256": "71e4777d14a9b82b44d04cc5e03f898dbf8dbd0d2ad59ad0503ee61fc0fa75ad",
+    "observation_id": "ext2_000081",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 81,
+    "timing": {
+      "video_time_seconds": 1.35,
+      "estimated_capture_ms": 1701398972943,
+      "estimated_capture_relative_seconds": 5.789,
+      "estimated_capture_camera_relative_seconds": 5.784,
+      "svo_timestamp_ns": "1701398972984045461",
+      "svo_relative_seconds": 5.788206359,
+      "frame_received_ms": 1701398972984,
+      "control_step_start_ms": 1701398973003
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext1_000121_left.png",
+    "sha256": "6ed5febc575662b6c141b93960d91b8677f40ff992b2a3c67fbaf68688bb9bf9",
+    "observation_id": "ext1_000121",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975805,
+      "estimated_capture_relative_seconds": 8.651,
+      "estimated_capture_camera_relative_seconds": 8.651,
+      "svo_timestamp_ns": "1701398975846197102",
+      "svo_relative_seconds": 8.650358,
+      "frame_received_ms": 1701398975846,
+      "control_step_start_ms": 1701398975856
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext2_000121_left.png",
+    "sha256": "af593cd5a09e524104ac6bd149607ff5abb8370c90e18899f6a949141026fe1a",
+    "observation_id": "ext2_000121",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975809,
+      "estimated_capture_relative_seconds": 8.655,
+      "estimated_capture_camera_relative_seconds": 8.65,
+      "svo_timestamp_ns": "1701398975850937461",
+      "svo_relative_seconds": 8.655098359,
+      "frame_received_ms": 1701398975850,
+      "control_step_start_ms": 1701398975856
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext1_000162_left.png",
+    "sha256": "be2443a231fabc028127e9bea2845732346585ac911628b13d721e9456fcdce6",
+    "observation_id": "ext1_000162",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 162,
+    "timing": {
+      "video_time_seconds": 2.7,
+      "estimated_capture_ms": 1701398978722,
+      "estimated_capture_relative_seconds": 11.568,
+      "estimated_capture_camera_relative_seconds": 11.568,
+      "svo_timestamp_ns": "1701398978763232102",
+      "svo_relative_seconds": 11.567393,
+      "frame_received_ms": 1701398978763,
+      "control_step_start_ms": 1701398978779
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext2_000162_left.png",
+    "sha256": "1690f6ba5967b4d950214f618ba3606ce8cc71f6000cc53cf70a53f79341d522",
+    "observation_id": "ext2_000162",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 162,
+    "timing": {
+      "video_time_seconds": 2.7,
+      "estimated_capture_ms": 1701398978726,
+      "estimated_capture_relative_seconds": 11.572,
+      "estimated_capture_camera_relative_seconds": 11.567,
+      "svo_timestamp_ns": "1701398978767839461",
+      "svo_relative_seconds": 11.572000359,
+      "frame_received_ms": 1701398978767,
+      "control_step_start_ms": 1701398978779
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext1_000202_left.png",
+    "sha256": "ad1d1d651007b91822d3548bb5c6f46d391c29484307b294ce4d5b3a7fa76280",
+    "observation_id": "ext1_000202",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 202,
+    "timing": {
+      "video_time_seconds": 3.3666666666666667,
+      "estimated_capture_ms": 1701398981588,
+      "estimated_capture_relative_seconds": 14.434,
+      "estimated_capture_camera_relative_seconds": 14.434,
+      "svo_timestamp_ns": "1701398981629877102",
+      "svo_relative_seconds": 14.434038,
+      "frame_received_ms": 1701398981629,
+      "control_step_start_ms": 1701398981650
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext2_000202_left.png",
+    "sha256": "6a5cd4a740f20728658ece7c2980370cfcffbedd245bae7446e1d2ece687fbe4",
+    "observation_id": "ext2_000202",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 202,
+    "timing": {
+      "video_time_seconds": 3.3666666666666667,
+      "estimated_capture_ms": 1701398981593,
+      "estimated_capture_relative_seconds": 14.439,
+      "estimated_capture_camera_relative_seconds": 14.434,
+      "svo_timestamp_ns": "1701398981634626461",
+      "svo_relative_seconds": 14.438787359,
+      "frame_received_ms": 1701398981634,
+      "control_step_start_ms": 1701398981650
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext1_000242_left.png",
+    "sha256": "678c89df6a250885a12ec2cc9bb4e73ec7907227df48b4c8219343819de436bd",
+    "observation_id": "ext1_000242",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 242,
+    "timing": {
+      "video_time_seconds": 4.033333333333333,
+      "estimated_capture_ms": 1701398984438,
+      "estimated_capture_relative_seconds": 17.284,
+      "estimated_capture_camera_relative_seconds": 17.284,
+      "svo_timestamp_ns": "1701398984479895102",
+      "svo_relative_seconds": 17.284056,
+      "frame_received_ms": 1701398984479,
+      "control_step_start_ms": 1701398984498
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext2_000242_left.png",
+    "sha256": "5605f8751c8cebe9ce26026b2fab8fb6b426fea9444a40eb37f49a63b01e9c85",
+    "observation_id": "ext2_000242",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 242,
+    "timing": {
+      "video_time_seconds": 4.033333333333333,
+      "estimated_capture_ms": 1701398984443,
+      "estimated_capture_relative_seconds": 17.289,
+      "estimated_capture_camera_relative_seconds": 17.284,
+      "svo_timestamp_ns": "1701398984484793461",
+      "svo_relative_seconds": 17.288954359,
+      "frame_received_ms": 1701398984484,
+      "control_step_start_ms": 1701398984498
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext1_000283_left.png",
+    "sha256": "ec59b4c63969293bf6f6e07ea084013ed6134fdecb6292a61f6e737d0f0b21d8",
+    "observation_id": "ext1_000283",
+    "camera_role": "ext1",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 283,
+    "timing": {
+      "video_time_seconds": 4.716666666666667,
+      "estimated_capture_ms": 1701398987355,
+      "estimated_capture_relative_seconds": 20.201,
+      "estimated_capture_camera_relative_seconds": 20.201,
+      "svo_timestamp_ns": "1701398987396813102",
+      "svo_relative_seconds": 20.200974,
+      "frame_received_ms": 1701398987396,
+      "control_step_start_ms": 1701398987415
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  },
+  {
+    "path": "shape_ext2_000283_left.png",
+    "sha256": "a063aaedb36b7adc53d545df73a07121dd74aab2e98f94b6d7938414214c9763",
+    "observation_id": "ext2_000283",
+    "camera_role": "ext2",
+    "eye": "left",
+    "width": 1280,
+    "height": 720,
+    "frame_index": 283,
+    "timing": {
+      "video_time_seconds": 4.716666666666667,
+      "estimated_capture_ms": 1701398987360,
+      "estimated_capture_relative_seconds": 20.206,
+      "estimated_capture_camera_relative_seconds": 20.201,
+      "svo_timestamp_ns": "1701398987401552461",
+      "svo_relative_seconds": 20.205713359,
+      "frame_received_ms": 1701398987401,
+      "control_step_start_ms": 1701398987415
+    },
+    "purpose": "time_invariant_shape_and_dimensions_only",
+    "initial_pose_evidence": false
+  }
+]

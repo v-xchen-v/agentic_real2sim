@@ -1,0 +1,31 @@
+{
+  "run_path": "outputs/astra63_droid_checkpoint1/astra/cp1_m4_color_m3_masks_run02",
+  "run": {
+    "module": "CP1-M4-appearance",
+    "success": true,
+    "model": "gpt-6.3-astra",
+    "model_calls": 0,
+    "max_output_tokens": 128000,
+    "reasoning_effort_requested": null,
+    "source_candidate": {
+      "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m4_scene/scene_candidate.json",
+      "sha256": "7414d83c138d7eac44f883352c11b52bee4c5162abb276d12f374e30ece111d4"
+    },
+    "source_scene_sha256": "40c386056450032d86da0b35a716d17b989344441df9848eef4bdc0cf3e38f38",
+    "code_sha256": {
+      "colorize_scene.py": "422bf473b87c42da0381b3e162473e5c03aa01c034e7a3c6d681d477d7746c46",
+      "appearance.py": "e68517f256b329f268f5f1f2b175966a5ddc671216745382fbd64fe27aa8ef59",
+      "blender_colorize.py": "af93bd4955fd1525ede66afe71a6ad1b523d4e9832c8c2e875498e2e76daa088"
+    },
+    "mask_erosion_px": 3
+  },
+  "source_geometry": {
+    "path": "../scene_candidate.json",
+    "sha256": "7414d83c138d7eac44f883352c11b52bee4c5162abb276d12f374e30ece111d4"
+  },
+  "source_mask_run": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_run02",
+  "original_region_model_run": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_run01",
+  "model_calls_for_color": 0,
+  "exact_mask_reuse_checked_both_views": true,
+  "note": "Copied immutable original M3 annotation and image identity. Current default M3 direct metric predictions do not generate masks."
+}
