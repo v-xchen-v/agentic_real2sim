@@ -1,0 +1,11 @@
+{
+  "schema_and_references": "passed",
+  "independent_semantic_review": "pending",
+  "metric_geometry": "not_run",
+  "checkpoint1": "not_reached",
+  "blockers_and_dependencies": [
+    "Independent visual review of object identity, initial state and scope is pending",
+    "Metric dimensions, poses and support plane have not been measured (CP1-M3)",
+    "Model requested supplementary observations; none fetched automatically"
+  ]
+}

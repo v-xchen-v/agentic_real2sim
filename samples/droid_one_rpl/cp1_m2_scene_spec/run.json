@@ -1,0 +1,25 @@
+{
+  "module": "CP1-M2",
+  "success": true,
+  "requested_model": "gpt-6.3-astra",
+  "created_at": "2026-12-15T07:51:11.868361+00:00",
+  "image_count": 16,
+  "budget": {
+    "requests": 1,
+    "automatic_retries": 0,
+    "read_timeout_seconds": 240.0,
+    "max_output_tokens": 16000
+  },
+  "code": {
+    "scene_spec.py": "6a97559b154d3e588089cfe7aba482117bb7c8156636ff15afefeeb80276ebd6",
+    "scene_contract.py": "6ab08717bf4f94c62039e49e34bb9bef1ec21a4f849d0c14e651db32cab80fad",
+    "astra_client.py": "d66aade919c3e982a91906fa281c032267e906b1d504f23eca30b364b32bcb43"
+  },
+  "software": {
+    "python": "3.10.18",
+    "pydantic": "2.14.4",
+    "requests": "2.34.2",
+    "numpy": "1.26.4"
+  },
+  "status": "candidate_pending_independent_review"
+}

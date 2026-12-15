@@ -1,0 +1,25 @@
+{
+  "schema_version": "ar2s.astra63.m2_reference_provenance.v1",
+  "source_run": "outputs/astra63_droid_checkpoint1/astra/cp1_m2_run03",
+  "source_run_created_at": "2026-12-15T07:51:11.868361+00:00",
+  "original_run_sha256": {
+    "inputs.json": "9c1627af1f073f34e39044ec1f85b43c11dcc8461924c1a74ffdf27863e3dd0f",
+    "request.json": "db3f3c0d8ab30d73f0566528e82eb5cd2448a639ecb714be440356afbbca096f",
+    "response.json": "fb81f7def6aaea344da3f51900020400bc58e8c8b7efb72e57d0652a933e4481",
+    "run.json": "e5bda070272d93735c9df2e2db2e6af29d9c3acc5a239c3319a6a74222dca140",
+    "scene_spec.json": "919069720551d52dc9516992834b2af077836c858b8b0762e5e63847d82f7633",
+    "scene_understanding.json": "430a0a05d3f4575ab812e9752e91b443ee4ac15d0fb33413de6cb606b2dee28b",
+    "summary.md": "2be720529d66e9892307bc2ed66da383f4199285757a3ec1551558bb2297f0ed",
+    "validation.json": "ad93504ec7f8fcb83a3d8942b07797367383c03cfca1de7378f5baeb763a8800"
+  },
+  "relocated_files": [
+    "inputs.json",
+    "scene_spec.json"
+  ],
+  "changes": "Only filesystem references in inputs.json and scene_spec.json were rebased to this directory. Model output, prompt, response, run settings and validation status are preserved. Source run remains unchanged.",
+  "input_reference": "../cp1_m1_observations/manifest.json",
+  "review_status": "candidate_pending_independent_review",
+  "actual_run_max_output_tokens": 16000,
+  "current_code_default_max_output_tokens": 128000,
+  "note": "The candidate was generated before the user-requested default budget change. It has not been rerun with the new default."
+}

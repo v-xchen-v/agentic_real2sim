@@ -1,4 +1,8 @@
-# Astra 路径：M1 观测准备
+# Astra 可选路径：CP1-M1 与 CP1-M2
+
+本目录包含两个独立入口：本文详细说明 **CP1-M1 观测准备**；[CP1-M2 场景理解与目标定义](scene_spec.md)读取这些观测，调用 Astra 并输出可审阅的 `SceneSpec`。编号只覆盖检查点 1 之前的流程。两者都不改动原 AR2S 默认入口。
+
+## CP1-M1 观测准备
 
 独立可选入口，不改变原 AR2S pipeline 或默认模型。M1 不调用 Astra，也不依赖 Blender、ZED SDK 或 API key。依赖 `numpy`、`opencv-python`（headless 版本也可）和 `h5py`；这些包已在本次数据准备环境中可用。
 

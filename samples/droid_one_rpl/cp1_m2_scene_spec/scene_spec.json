@@ -1,0 +1,939 @@
+{
+  "schema_version": "ar2s.astra63.scene_spec.v1",
+  "module": "CP1-M2",
+  "status": "candidate_pending_independent_review",
+  "episode": {
+    "uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+    "task": "pnp-table-to-bowl-cans",
+    "success_from_metadata": true,
+    "action_rows": 286
+  },
+  "provenance": {
+    "observations": "inputs.json",
+    "understanding": "scene_understanding.json",
+    "request": "request.json",
+    "response": "response.json",
+    "model": "gpt-6.3-astra",
+    "manual_object_or_frame_overrides": []
+  },
+  "target": {
+    "pair_id": "pair_000",
+    "suitability": "suitable",
+    "reason": "最早可用的双视角同时显示抓取前的饮料罐、接收碗、邻近杯子和海绵，以及连续的台面区域。罐子与碗的主体轮廓清楚、彼此分离，夹爪未遮挡主要任务物体。两个视角的互补信息足以定义初始场景对象和定性布局，无需沿用后续运动状态。碗的半透明边界及底部接触区域仍需在后续阶段核查。此适用性判断不是对标定或重建精度的独立验证。",
+    "motion_and_timing_uncertainty": "初始对中 ext2 的估计采集时间比 ext1 晚约5毫秒，SVO 时间差约4.64毫秒，尚未证实精确曝光同步。初始罐子和碗没有明显运动迹象，机械臂可能已在运动，不能将两个视角中的夹爪轮廓视为严格同步。后续各对同样存在约4至5毫秒的估计时间偏移，且机械臂和被夹持罐子均发生运动；不同视角的投影重叠不能直接解释为实际接触。抽样帧只能限定抓取、离台和释放的大致阶段，不能确定精确事件时刻。",
+    "reference_observation_id": "ext1_000000",
+    "t_init_estimated_capture_ms": 1701398967154,
+    "t_init_relative_seconds": 0.0,
+    "initial_frames": [
+      {
+        "pair_id": "pair_000",
+        "path": "../cp1_m1_observations/previews/ext1_000000_left.jpg",
+        "sha256": "3f50787ccffcca7eed7469bb0fa76ca550baebe3fb99039dc0fd4750d1a9059b",
+        "width": 640,
+        "height": 360,
+        "observation_id": "ext1_000000",
+        "eye": "left",
+        "label": "ext1 / 24013089 / left / frame 0 / estimated capture t=0.000s",
+        "pixel_transform_preview_from_full_eye": [
+          [
+            0.5,
+            0.0,
+            -0.25
+          ],
+          [
+            0.0,
+            0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "pixel_transform_full_eye_from_preview": [
+          [
+            2.0,
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            2.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "K_preview": [
+          [
+            262.71795,
+            0.0,
+            323.810425
+          ],
+          [
+            0.0,
+            262.71795,
+            187.05234
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_role": "ext1",
+        "serial": "24013089",
+        "frame_index": 0,
+        "h5_row": 0,
+        "timing": {
+          "video_time_seconds": 0.0,
+          "estimated_capture_ms": 1701398967154,
+          "estimated_capture_relative_seconds": 0.0,
+          "estimated_capture_camera_relative_seconds": 0.0,
+          "svo_timestamp_ns": "1701398967195839102",
+          "svo_relative_seconds": 0.0,
+          "frame_received_ms": 1701398967195,
+          "control_step_start_ms": 1701398967219
+        },
+        "source_video": "../prepared_episode/24013089-stereo.mp4",
+        "source_crop_xywh": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "offset_from_t_init_ms": 0
+      },
+      {
+        "pair_id": "pair_000",
+        "path": "../cp1_m1_observations/previews/ext2_000000_left.jpg",
+        "sha256": "054cc329bbb597a078026355949a2812456ce5036d2e694febb7d44923a4d481",
+        "width": 640,
+        "height": 360,
+        "observation_id": "ext2_000000",
+        "eye": "left",
+        "label": "ext2 / 25047636 / left / frame 0 / estimated capture t=0.005s",
+        "pixel_transform_preview_from_full_eye": [
+          [
+            0.5,
+            0.0,
+            -0.25
+          ],
+          [
+            0.0,
+            0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "pixel_transform_full_eye_from_preview": [
+          [
+            2.0,
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            2.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "K_preview": [
+          [
+            261.57655,
+            0.0,
+            324.162385
+          ],
+          [
+            0.0,
+            261.57655,
+            177.122115
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_role": "ext2",
+        "serial": "25047636",
+        "frame_index": 0,
+        "h5_row": 0,
+        "timing": {
+          "video_time_seconds": 0.0,
+          "estimated_capture_ms": 1701398967159,
+          "estimated_capture_relative_seconds": 0.005,
+          "estimated_capture_camera_relative_seconds": 0.0,
+          "svo_timestamp_ns": "1701398967200476461",
+          "svo_relative_seconds": 0.004637359,
+          "frame_received_ms": 1701398967200,
+          "control_step_start_ms": 1701398967219
+        },
+        "source_video": "../prepared_episode/25047636-stereo.mp4",
+        "source_crop_xywh": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "offset_from_t_init_ms": 5
+      }
+    ],
+    "pair_timing": {
+      "id": "pair_000",
+      "reference_observation_id": "ext1_000000",
+      "observation_ids": [
+        "ext1_000000",
+        "ext2_000000"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 5,
+      "ext2_minus_ext1_svo_ms": 4.637359
+    },
+    "exact_exposure_synchronization_verified": false
+  },
+  "coordinates": {
+    "length_unit": "metre",
+    "time_basis": {
+      "matching": "H5 estimated_capture_ms; same epoch, nearest timestamp, earlier on ties",
+      "relative_origin_camera": "ext1",
+      "estimated_capture_origin_ms": 1701398967154,
+      "svo_origin_ns": "1701398967195839102",
+      "ns_encoding": "decimal strings to avoid JSON consumer integer precision loss",
+      "exposure_time_accuracy": "estimated; exact exposure synchronization not established"
+    },
+    "world": "Source calibration world; no recentering or axis change",
+    "extrinsics": "T_left_camera_from_world maps world to OpenCV left camera",
+    "camera_axes": "x right, y down, z forward",
+    "blender_conversion": "not performed; requires explicit tested conversion in CP1-M4",
+    "object_dimensions_and_poses": "unmeasured; CP1-M3/M4"
+  },
+  "cameras": {
+    "ext1": {
+      "K_left": [
+        [
+          525.4359,
+          0.0,
+          648.12085
+        ],
+        [
+          0.0,
+          525.4359,
+          374.60468
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "baseline_m": 0.12015763092041015,
+      "T_left_camera_from_world": [
+        [
+          0.08535481244325638,
+          -0.9946595430374146,
+          0.05802593752741814,
+          -0.3720126450061798
+        ],
+        [
+          -0.28952130675315857,
+          -0.08048593997955322,
+          -0.9537816643714905,
+          0.3333929479122162
+        ],
+        [
+          0.9533582925796509,
+          0.06461010873317719,
+          -0.29484498500823975,
+          0.20806248486042023
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsics_source_field": "refined_extrinsics",
+      "K_right": null,
+      "right_calibration_note": "Not supplied by prepared K.txt; not inferred from left K",
+      "camera_axes": "OpenCV: x right, y down, z forward; translation in metres",
+      "extrinsics_quality": "source calibration retained; projection accuracy not yet verified",
+      "serial": "24013089",
+      "source_video": "../prepared_episode/24013089-stereo.mp4",
+      "side_by_side_size": [
+        2560,
+        720
+      ],
+      "eye_size": [
+        1280,
+        720
+      ],
+      "decoded_frames": 284,
+      "nominal_fps": 60.0,
+      "pixel_transform_sbs_from_eye": {
+        "left": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "right": [
+          [
+            1,
+            0,
+            1280
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "ext2": {
+      "K_left": [
+        [
+          523.1531,
+          0.0,
+          648.82477
+        ],
+        [
+          0.0,
+          523.1531,
+          354.74423
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "baseline_m": 0.12003207397460937,
+      "T_left_camera_from_world": [
+        [
+          -0.45985764265060425,
+          -0.8879824876785278,
+          -0.004267069976776838,
+          0.3843610882759094
+        ],
+        [
+          -0.2626447379589081,
+          0.14060242474079132,
+          -0.9545935392379761,
+          0.27158868312835693
+        ],
+        [
+          0.8482621908187866,
+          -0.43785637617111206,
+          -0.29788094758987427,
+          0.21743148565292358
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsics_source_field": "refined_extrinsics",
+      "K_right": null,
+      "right_calibration_note": "Not supplied by prepared K.txt; not inferred from left K",
+      "camera_axes": "OpenCV: x right, y down, z forward; translation in metres",
+      "extrinsics_quality": "source calibration retained; projection accuracy not yet verified",
+      "serial": "25047636",
+      "source_video": "../prepared_episode/25047636-stereo.mp4",
+      "side_by_side_size": [
+        2560,
+        720
+      ],
+      "eye_size": [
+        1280,
+        720
+      ],
+      "decoded_frames": 284,
+      "nominal_fps": 60.0,
+      "pixel_transform_sbs_from_eye": {
+        "left": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "right": [
+          [
+            1,
+            0,
+            1280
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "task_interpretation": "场景为厨房水槽旁的白色操作台。结合双视角时序图像，可识别出机械臂从台面抓取一只红褐色饮料罐，将其移至半透明白色碗内并松开夹爪的操作。绿色杯子和黄色海绵是邻近物体，未见其被抓取。初始重建目标为抓取前的饮料罐、接收碗及其所在的台面支撑区域，而不是操作结束时罐子位于碗内的状态。元数据与观察到的操作一致，但物体身份及操作结果以图像证据为依据。",
+  "objects": [
+    {
+      "id": "beverage_can",
+      "label": "红褐色饮料罐",
+      "category": "圆柱形金属饮料罐",
+      "roles": [
+        "manipulated_target"
+      ],
+      "scope": "reconstruct",
+      "scope_reason": "这是图像中唯一明确被夹爪抓起、搬运并释放到碗内的物体，必须保留其抓取前的独立物体身份和初始位置。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "可见红褐色圆柱罐身、白色图文标识及金属色顶面，外观符合饮料罐。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "从侧上方可见圆形金属罐顶、细长罐身及红褐色包装，与另一视角为同一物体。"
+        },
+        {
+          "observation_id": "ext1_000162",
+          "description": "夹爪之间的罐子具有相同颜色、白色标识和罐身轮廓，支持跨时间身份对应。"
+        },
+        {
+          "observation_id": "ext2_000283",
+          "description": "碗内露出的金属罐顶和红褐色罐身与被搬运的饮料罐一致。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "罐子直立在白色台面的前部，位于绿色杯子的左前方、黄色海绵及半透明碗的左侧；上部未被夹爪覆盖。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "罐子位于画面下方偏中位置，靠近台面前沿，绿色杯子在其后方，黄色海绵和碗在其右侧；罐底轮廓接近台面。"
+        }
+      ],
+      "shape_reference_observation_ids": [
+        "ext1_000000",
+        "ext2_000000",
+        "ext1_000040",
+        "ext2_000040",
+        "ext1_000162",
+        "ext2_000202"
+      ],
+      "initial_state_description": "单只饮料罐以罐顶朝上的近似直立姿态单独放置于台面，位于接收碗之外，未被夹持。两个视角可见不同部分的包装图文，可作为后续核对罐体绕轴朝向的线索。",
+      "occlusion_and_unknowns": [
+        "底面及与台面实际接触的底缘不可直接观察，罐体背面仅部分可见。",
+        "罐顶拉环、开口状态及上下收口细节在预览中分辨率有限。",
+        "圆柱形主体存在绕轴方向歧义，需依靠可辨识的包装图案辅助判断；罐内状态不可由图像确定。"
+      ],
+      "modeling_suggestion": "后续可优先检验轴对称圆柱主体配合上下收口及端部轮缘的几何假设，以可见轮廓决定简化程度。将包装图文作为身份和朝向线索，不将其当作凸起几何。不可依据常见饮料罐规格直接指定尺寸。",
+      "measurement_needs": [
+        "测量罐体总高度、主体直径及可辨识的顶底轮缘和收口尺寸。",
+        "确定初始罐体中心、轴线方向、底端相对支撑平面的位置及其不确定性。",
+        "检查双视角包装特征是否足以约束绕轴朝向。",
+        "核对罐底投影与台面前沿、碗及邻近物体的位置关系。"
+      ]
+    },
+    {
+      "id": "receiving_bowl",
+      "label": "半透明白色接收碗",
+      "category": "敞口碗状容器",
+      "roles": [
+        "destination_container"
+      ],
+      "scope": "reconstruct",
+      "scope_reason": "时序图像显示机械臂将饮料罐送入该容器并释放。碗口、内腔及底部支撑区域是区分容器内部和台面的关键几何。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "水槽左侧可见浅白半透明容器，具有宽圆形开口及向底部收窄的碗状轮廓。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "斜侧视角显示敞开的椭圆投影口沿、透光侧壁和较窄的下部，与另一视角的白色碗相符。"
+        },
+        {
+          "observation_id": "ext2_000242",
+          "description": "被夹持的饮料罐下降到该容器内，侧壁遮挡罐体下部。"
+        },
+        {
+          "observation_id": "ext1_000283",
+          "description": "机械臂离开后饮料罐仍位于该碗内，确认其为实际接收容器而非绿色杯子或水槽。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "碗在白色台面上开口向上，紧邻水槽左侧，位于罐子和绿色杯子右侧；碗内未见饮料罐或其他明确物体。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "碗位于黄色海绵后方、绿色杯子右侧，碗口及部分内壁可见，与台面前部的罐子有明显间隔。"
+        }
+      ],
+      "shape_reference_observation_ids": [
+        "ext1_000000",
+        "ext2_000000",
+        "ext1_000040",
+        "ext2_000040",
+        "ext1_000081",
+        "ext2_000121",
+        "ext1_000283",
+        "ext2_000283"
+      ],
+      "initial_state_description": "碗以开口向上的姿态置于水槽左边的台面区域，饮料罐尚在碗外。可见内腔未见明确内容物，但无法排除透明或低对比度内容物。",
+      "occlusion_and_unknowns": [
+        "半透明碗壁与白色台面颜色接近，透射、反光和背景叠加使部分内外轮廓难以区分。",
+        "近侧碗壁遮挡部分内底，外底及其实际支撑轮廓不可直接看清。",
+        "开口真实圆度、壁厚、内腔深度以及底部是否有独立底圈均尚未确定。"
+      ],
+      "modeling_suggestion": "可将上宽下窄的开放式旋转曲面作为待检验假设，分别表示外轮廓、口沿、内壁和内底，保留可容纳物体的内腔。应依据多视角轮廓约束决定是否采用轴对称近似，不应将碗简化为封闭实心体，也不应凭透光区域补造隐藏结构。",
+      "measurement_needs": [
+        "测量碗口外径及可辨识的内径、整体高度、底部支撑范围和侧壁轮廓变化。",
+        "估计内腔有效深度及可辨识的壁厚，区分真实边缘与折射或反射形成的边缘。",
+        "确定初始碗口中心、开口方向、底部相对台面的高度及位置。",
+        "测量碗与水槽边界、台面前沿及罐子初始位置之间的空间关系。"
+      ]
+    },
+    {
+      "id": "countertop",
+      "label": "白色厨房操作台面",
+      "category": "固定工作台支撑面",
+      "roles": [
+        "support_surface"
+      ],
+      "scope": "support_geometry",
+      "scope_reason": "饮料罐与碗初始均由该台面承托，台面提供二者初始布局所需的共同支撑基准。需保留工作区域及邻近水槽的有效边界，而非重建整套橱柜。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "画面下方连续白色平面从左侧咖啡机延伸至右侧金属水槽，前方可见台沿。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "斜视角清楚显示白色工作面的纵深、前边缘以及嵌入式水槽所在区域。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "饮料罐、绿色杯子、黄色海绵和碗均位于水槽左侧同一连续白色表面上。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "罐子靠近可见台面前沿，碗靠近水槽边框，二者之间存在可见的连续台面。"
+        }
+      ],
+      "shape_reference_observation_ids": [
+        "ext1_000000",
+        "ext2_000000",
+        "ext1_000040",
+        "ext2_000040",
+        "ext1_000202",
+        "ext2_000202"
+      ],
+      "initial_state_description": "固定、近似平整的白色工作面覆盖罐子和碗所在区域，前方具有明确台沿，右侧在金属水槽附近形成工作面边界。",
+      "occlusion_and_unknowns": [
+        "罐底、碗底及其他台面物体遮住了局部支撑面。",
+        "白色表面纹理较弱，局部反光可能影响视觉对应；台面精确平面参数尚未测量。",
+        "水槽边框与台面的高度差、开孔轮廓及部分外边界尚不清楚。"
+      ],
+      "modeling_suggestion": "后续优先拟合覆盖任务区域的有限平面或简化台板，利用可见台沿和水槽边界限制有效支撑范围。避免将水槽凹陷区域误作完整的连续支撑平面；不需要生成下方柜体及装饰纹理。",
+      "measurement_needs": [
+        "测量工作区支撑平面的法向、平面位置及拟合残差。",
+        "确定台面前沿、工作区有效范围和水槽邻接边界。",
+        "核对罐子、碗底与共同支撑平面的几何一致性。",
+        "检查现有相机标定在工作区可见边缘及多视角对应点上的投影一致性。"
+      ]
+    },
+    {
+      "id": "green_cup",
+      "label": "绿色敞口杯",
+      "category": "杯状容器",
+      "roles": [
+        "context"
+      ],
+      "scope": "exclude",
+      "scope_reason": "属于工作区邻近物体，但未见被抓取、移动或用来接收罐子；不应因其容器外形而误认作任务目标。当前最小重建范围不包含该杯。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "罐子后方可见绿色杯身、浅色内壁及圆形杯口。"
+        },
+        {
+          "observation_id": "ext2_000202",
+          "description": "绿色杯子仍独立位于碗左侧，夹持的罐子则在碗上方。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext2_000000",
+          "description": "绿色杯子在饮料罐后方、白碗左侧，开口朝上。"
+        }
+      ],
+      "shape_reference_observation_ids": [],
+      "initial_state_description": "独立直立于台面，未与夹爪接触。",
+      "occlusion_and_unknowns": [
+        "杯内是否有内容物不能确定；搬运过程中与罐子的投影局部重叠不等于发生接触。"
+      ],
+      "modeling_suggestion": "仅保留为场景识别及遮挡解释的上下文，不建模。",
+      "measurement_needs": []
+    },
+    {
+      "id": "yellow_sponge",
+      "label": "黄色矩形清洁海绵",
+      "category": "清洁用品",
+      "roles": [
+        "context"
+      ],
+      "scope": "exclude",
+      "scope_reason": "位于任务物体附近，但各抽样帧未见被操作或承担罐子、碗的支撑功能。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "台面前部可见扁平黄色矩形物体，下缘呈深色，外观符合清洁海绵。"
+        },
+        {
+          "observation_id": "ext2_000283",
+          "description": "相同黄色矩形物体仍在碗前方，区别于被移动的饮料罐。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "海绵平放于罐子右侧与碗左前方的台面上。"
+        }
+      ],
+      "shape_reference_observation_ids": [],
+      "initial_state_description": "平放在工作区前部，与罐子和碗分离。",
+      "occlusion_and_unknowns": [
+        "底层结构及材质无法由预览确认。"
+      ],
+      "modeling_suggestion": "作为邻近背景物体记录，不生成几何。",
+      "measurement_needs": []
+    },
+    {
+      "id": "robot_arm",
+      "label": "机械臂及两指夹爪",
+      "category": "机器人操作系统",
+      "roles": [
+        "robot"
+      ],
+      "scope": "exclude",
+      "scope_reason": "机器人是动作执行者，不属于本次从图像重建的对象。M2未提供机器人模型资产，不能从外观推定具体型号或生成其几何；如后续需要机器人重放，应另行提供模型。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000040",
+          "description": "可见白色机械臂末端、黑色两指夹爪和连接线缆。"
+        },
+        {
+          "observation_id": "ext2_000121",
+          "description": "同一末端夹爪包围罐体上部，机械臂与夹爪构成操作执行机构。"
+        },
+        {
+          "observation_id": "ext1_000283",
+          "description": "夹爪打开并撤离碗口，罐子留在碗内。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "画面顶部偏左可见打开的黑色夹爪，位于任务物体上方，未夹持罐子。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "夹爪从画面上缘局部进入视野，与台面物体存在明显间隔。"
+        }
+      ],
+      "shape_reference_observation_ids": [],
+      "initial_state_description": "夹爪张开、空载，机械臂大部分位于初始画面之外。",
+      "occlusion_and_unknowns": [
+        "初始视角未完整显示机械臂、基座和关节，不能据此确定完整机器人构型。"
+      ],
+      "modeling_suggestion": "禁止从图像重建机器人。若后续需要重放，可使用另行提供的机器人模型与源H5内记录的状态和动作；本阶段未检查这些记录。",
+      "measurement_needs": []
+    },
+    {
+      "id": "sink_fixture",
+      "label": "双槽水槽及水龙头",
+      "category": "固定厨房设施",
+      "roles": [
+        "context"
+      ],
+      "scope": "exclude",
+      "scope_reason": "水槽是碗旁的固定环境设施，并非饮料罐的接收容器。仅需在台面支撑几何中考虑其邻接边界，无需重建槽腔、水龙头或排水结构。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "右侧可见两个金属槽腔、排水口和上方水龙头。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "另一视角显示金属水槽嵌入白色台面，半透明碗独立放在其旁边。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "水槽位于碗右侧，其金属边框与白色工作面相接。"
+        }
+      ],
+      "shape_reference_observation_ids": [],
+      "initial_state_description": "固定于工作台右侧，无明确任务接触。",
+      "occlusion_and_unknowns": [
+        "部分槽腔和边框轮廓受视角及反光影响。"
+      ],
+      "modeling_suggestion": "只将可见水槽边缘作为台面有效范围的参考。",
+      "measurement_needs": []
+    },
+    {
+      "id": "kitchen_background",
+      "label": "厨房设备、柜体及其他背景设施",
+      "category": "静态环境上下文",
+      "roles": [
+        "context"
+      ],
+      "scope": "exclude",
+      "scope_reason": "咖啡机及咖啡壶、远端台面设备、墙砖、插座、壁挂分配器、清洁液瓶、上下柜体及画面边缘杂物均未参与目标操作，不属于必要支撑几何；不生成背景纹理或场景级重建。",
+      "identity_evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "左侧咖啡机与金属咖啡壶、后方瓷砖墙、壁挂装置、清洁液瓶和蓝色上柜可见。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "侧视角补充显示远端设备、下柜和画面右下角杂物。"
+        }
+      ],
+      "initial_state_evidence": [
+        {
+          "observation_id": "ext2_000000",
+          "description": "上述设施分布于操作区外围及后方，未遮挡主要任务物体的主体。"
+        }
+      ],
+      "shape_reference_observation_ids": [],
+      "initial_state_description": "构成厨房环境背景，与目标搬运操作无明确交互。",
+      "occlusion_and_unknowns": [],
+      "modeling_suggestion": "整体排除，不恢复背景外观或几何。",
+      "measurement_needs": []
+    }
+  ],
+  "initial_relations": [
+    {
+      "subject_id": "beverage_can",
+      "relation": "supported_by",
+      "object_id": "countertop",
+      "evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "直立罐身的下缘与白色台面相接，未见其他承托物。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "侧视角显示罐子底端位于台面前部，底缘附近有接触阴影。"
+        }
+      ],
+      "certainty": "inferred",
+      "uncertainty": "双视角外观强烈支持台面承托，但底面实际接触区域不可直接观察，尚未测量其相对高度。"
+    },
+    {
+      "subject_id": "receiving_bowl",
+      "relation": "supported_by",
+      "object_id": "countertop",
+      "evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "碗的下部轮廓落在水槽左侧的白色台面区域。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "侧视角显示碗底附近的阴影及周围连续台面，未见其他支架。"
+        }
+      ],
+      "certainty": "inferred",
+      "uncertainty": "半透明碗底与台面边界低对比，具体支撑轮廓及接触位置尚不可确定。"
+    },
+    {
+      "subject_id": "green_cup",
+      "relation": "supported_by",
+      "object_id": "countertop",
+      "evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "绿色杯子直立，杯底靠在白色工作面上。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "杯子下部位于饮料罐后方的台面区域，未见其他承托物。"
+        }
+      ],
+      "certainty": "inferred",
+      "uncertainty": "杯底实际接触面不可见。"
+    },
+    {
+      "subject_id": "yellow_sponge",
+      "relation": "supported_by",
+      "object_id": "countertop",
+      "evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "黄色海绵宽面朝上平放，深色下缘与白色台面相邻。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "侧视角可见海绵低矮轮廓及其下方阴影。"
+        }
+      ],
+      "certainty": "inferred",
+      "uncertainty": "底部接触区域被海绵自身遮挡。"
+    },
+    {
+      "subject_id": "beverage_can",
+      "relation": "near",
+      "object_id": "green_cup",
+      "evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "罐子与绿色杯子相邻，罐子偏左且靠前。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "罐子位于绿色杯子前方，两者轮廓接近但仍可区分。"
+        }
+      ],
+      "certainty": "visible",
+      "uncertainty": "邻近为定性描述，实际间距尚未测量。"
+    },
+    {
+      "subject_id": "yellow_sponge",
+      "relation": "near",
+      "object_id": "receiving_bowl",
+      "evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "海绵紧邻碗的左前方，两者之间可见少量台面。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "海绵位于碗前方，短距离相邻。"
+        }
+      ],
+      "certainty": "visible",
+      "uncertainty": "不据此推断海绵与碗实际接触。"
+    },
+    {
+      "subject_id": "receiving_bowl",
+      "relation": "near",
+      "object_id": "sink_fixture",
+      "evidence": [
+        {
+          "observation_id": "ext1_000000",
+          "description": "碗右侧轮廓靠近水槽左侧金属边框。"
+        },
+        {
+          "observation_id": "ext2_000000",
+          "description": "碗置于水槽旁的台面区域，碗和水槽边界可分别辨识。"
+        }
+      ],
+      "certainty": "visible",
+      "uncertainty": "碗与金属边框的最小间隙及是否存在局部接触尚不确定。"
+    }
+  ],
+  "scope": {
+    "reconstruct_object_ids": [
+      "beverage_can",
+      "receiving_bowl"
+    ],
+    "support_object_ids": [
+      "countertop"
+    ],
+    "full_background": "excluded",
+    "robot_geometry": "provided asset only; no asset supplied in M2",
+    "physics_and_replay": "outside CP1"
+  },
+  "additional_observations": [
+    {
+      "object_id": "receiving_bowl",
+      "camera_role": "either",
+      "request": "从现有M1完整数据包或原始双目视频读取两台相机第0帧的原始分辨率图像，优先检查左眼中的碗口、内底、外底和水槽交界区域；必要时比较现有右眼图像及抓取前相邻帧的轮廓。",
+      "reason": "当前预览足以确定容器身份和初始布局，但半透明材质使内外轮廓和底部支撑边界的区分存在困难。此请求使用已有数据，支撑后续几何测量，不依赖新增拍摄。"
+    },
+    {
+      "object_id": "beverage_can",
+      "camera_role": "either",
+      "request": "调取已有的两视角第0帧全分辨率图像，检查罐顶、罐底轮缘和包装图案；可辅以现有抓取前帧进行形状辨识。",
+      "reason": "提高细小轮缘与字样的可辨识度，为罐体轮廓和绕轴朝向的后续约束提供依据，不用后续搬运位置替代初始位置。"
+    },
+    {
+      "object_id": "countertop",
+      "camera_role": "either",
+      "request": "利用现有第0帧双视角全分辨率图像检查台面前沿、水槽左边框及物体之间的无遮挡表面；后续结合M1已有左眼内外参和双目基线核对几何对应。",
+      "reason": "拟合支撑平面及确定工作面边界需要更可靠的边缘和对应特征。M1已提供标定信息，但投影精度尚未验证；如使用右眼进行定量处理，需核实其适用的成像参数，不能假设已提供独立右眼内参。"
+    }
+  ],
+  "unresolved_questions": [
+    "半透明碗的真实内壁轮廓、内底高度、外底支撑范围及壁厚能否通过现有双视角全分辨率数据充分约束？若不能，应在后续模型中明确保留几何假设和不确定性；本固定片段无法新增拍摄视角。",
+    "罐体绕轴朝向能否由第0帧两个视角的可见包装特征可靠确定？罐顶和底缘的细节是否足以支持更精细的几何表示？",
+    "台面平面、有效边界、任务物体实际尺寸及初始位姿均尚未测量，需在M3结合已有标定检验工作区投影一致性并估计。",
+    "抽样帧未精确显示夹爪首次夹紧、罐底离台及松爪的瞬间。如后续需要动作时序分析，可检查已有完整帧序列和H5记录；这些信息不是确定本次初始布局的前提。",
+    "机器人模型资产未提供，本次已将其排除。若后续需要带机器人几何的重放，仍需独立提供与记录相匹配的模型资产，不能以图像重建替代。"
+  ],
+  "validation": {
+    "schema_and_references": "passed",
+    "independent_semantic_review": "pending",
+    "metric_geometry": "not_run",
+    "checkpoint1": "not_reached",
+    "blockers_and_dependencies": [
+      "Independent visual review of object identity, initial state and scope is pending",
+      "Metric dimensions, poses and support plane have not been measured (CP1-M3)",
+      "Model requested supplementary observations; none fetched automatically"
+    ]
+  }
+}
