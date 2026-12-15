@@ -30,7 +30,8 @@ def summarize_request(value: object) -> object:
 
 
 def request_json(*, base_url: str, model: str, content: list[dict], schema: dict,
-                 output: Path, timeout: float = 180, max_output_tokens: int = 128000) -> dict:
+                 output: Path, timeout: float = 180, max_output_tokens: int = 128000,
+                 schema_name: str = "cp1_scene_understanding", max_request_bytes: int = 4800000) -> dict:
     """One call, no automatic retries/fallback; retain a sanitized failure record."""
     url = urlsplit(base_url)
     if (url.scheme not in {"http", "https"} or not url.hostname or url.username
@@ -41,12 +42,23 @@ def request_json(*, base_url: str, model: str, content: list[dict], schema: dict
     payload = {
         "model": model, "stream": False, "max_output_tokens": max_output_tokens,
         "input": [{"role": "user", "content": content}],
-        "text": {"format": {"type": "json_schema", "name": "cp1_scene_understanding",
+        "text": {"format": {"type": "json_schema", "name": schema_name,
                             "strict": True, "schema": schema}},
     }
     write_json(output / "request.json", summarize_request(payload))
+    # The local Copilot proxy strips early images above its 5 MB wire ceiling.
+    # Fail locally rather than silently accepting a different visual input set.
+    encoded = json.dumps(payload, allow_nan=False).encode("utf-8")
+    write_json(output / "request_transport.json", {
+        "bytes": len(encoded), "max_request_bytes": max_request_bytes,
+        "image_count": sum(part.get("type") == "input_image" for part in content),
+        "payload_sha256": hashlib.sha256(encoded).hexdigest(),
+        "under_limit": len(encoded) <= max_request_bytes,
+    })
+    if len(encoded) > max_request_bytes:
+        raise ValueError(f"Request has {len(encoded)} bytes, exceeding local budget {max_request_bytes}; compress or batch images explicitly")
     record = {"requested_model": model, "endpoint": base_url.rstrip("/") + "/responses",
-              "automatic_retries": 0, "success": False}
+              "automatic_retries": 0, "success": False, "request_bytes": len(encoded)}
     start = time.monotonic()
     try:
         with requests.Session() as session:
@@ -54,7 +66,7 @@ def request_json(*, base_url: str, model: str, content: list[dict], schema: dict
             key = os.environ.get("ASTRA_API_KEY")
             if key:
                 session.headers["Authorization"] = f"Bearer {key}"
-            response = session.post(record["endpoint"], json=payload,
+            response = session.post(record["endpoint"], data=encoded, headers={"Content-Type": "application/json"},
                                     timeout=(10, timeout), allow_redirects=False)
         record["http_status"] = response.status_code
         if response.status_code != 200:

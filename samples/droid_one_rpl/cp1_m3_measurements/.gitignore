@@ -1,0 +1,9 @@
+# Full original run and decoded PNG evidence are local-only.
+/full/
+# Deterministic caches restored from saved responses and prepared videos.
+/pair_*/*_api.jpg
+/pair_*/prediction.json
+/dimension_aggregation.json
+/summary.md
+/validation.json
+/restoration.json

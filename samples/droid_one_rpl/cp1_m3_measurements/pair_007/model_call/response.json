@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 686693,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 8419,
+    "input_tokens_details": {
+      "cache_write_tokens": 8416,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1343,
+    "output_tokens_details": {
+      "reasoning_tokens": 57
+    },
+    "total_tokens": 9762
+  },
+  "text": "{\"schema_version\":\"ar2s.astra63.dimension_frame.v1\",\"pair_id\":\"pair_007\",\"objects\":[{\"object_id\":\"beverage_can\",\"dimensions\":[{\"dimension\":\"height_m\",\"value_m\":null,\"evidence\":\"occluded\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"两个视角均能看到罐顶及部分红褐色罐身，但罐底位于半透明碗壁之后，无法可靠辨认底部端面或接触位置。罐轴可能略有倾斜，不能将可见罐身的图像高度作为完整轴向高度。\"},{\"dimension\":\"outer_diameter_m\",\"value_m\":0.056,\"evidence\":\"sufficient\",\"basis\":\"stereo_correspondence_estimate\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"ext1 左图罐身上部两侧轮廓约在 x=582 和 x=623，横向宽度约41像素；罐顶中心在左右图分别约为 x=602 和 x=514，视差约88像素。结合焦距525.44像素和基线0.12016米，估计相机深度约0.718米，按近似圆柱体横向尺度换算得到约0.056米。ext2 可见的罐身宽度也与该尺度相容，右眼局部受夹爪遮挡。\"},{\"dimension\":\"inner_opening_diameter_m\",\"value_m\":null,\"evidence\":\"not_applicable\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"罐顶为带拉环的金属端盖，不是具有完整圆形内口的敞口容器；不能把端盖外缘直径当作内开口直径。\"},{\"dimension\":\"cavity_depth_m\",\"value_m\":null,\"evidence\":\"not_applicable\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"饮料罐由金属端盖封覆，不具有本任务所指的可从敞口测量的接收腔，图像也无法显示内部底面。\"}],\"shape_hypothesis\":\"红褐色近圆柱形金属饮料罐，顶部有略收缩的肩部和银色拉环端盖。当前已置于白色接收碗内，罐身下部被碗壁遮挡，仍作为独立物体重建。\"},{\"object_id\":\"receiving_bowl\",\"dimensions\":[{\"dimension\":\"height_m\",\"value_m\":0.105,\"evidence\":\"ambiguous\",\"basis\":\"calibrated_image_geometry_estimate\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"ext1 可见碗口椭圆及约 y=595 附近的底部外轮廓，ext2 可见碗口及约 y=485 附近的底部轮廓。根据碗口双目尺度、相机俯视方向及碗体近似竖直的假设，扣除口沿和底部圆周透视投影对图像纵向跨度的贡献，暂估高度约0.105米。半透明底部与台面阴影混合，底面中心及接触边界难以确定，因此证据不足以确认为可靠高度。\"},{\"dimension\":\"outer_diameter_m\",\"value_m\":0.196,\"evidence\":\"sufficient\",\"basis\":\"stereo_correspondence_estimate\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"ext1 左图碗口外缘横向约从 x=534 至 x=677，右图约从 x=445 至 x=591，口沿投影中心视差约87至88像素。利用标定基线和焦距估计口沿中心深度约0.72米，以近似水平圆口的横向长径约143像素换算，外径约0.196米。ext2 左图的外缘横跨约137像素，结合该视角约78像素的中心视差及离轴透视，与此估计大致相符。\"},{\"dimension\":\"inner_opening_diameter_m\",\"value_m\":null,\"evidence\":\"ambiguous\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"可以辨认碗口的整体椭圆轮廓，但白色半透明薄壁的内外唇缘在图像中大多重合，局部还有反光，ext2 的部分口沿受夹爪遮挡。无法稳定区分内缘与外缘对应点，不能直接用外径代替内开口直径。\"},{\"dimension\":\"cavity_depth_m\",\"value_m\":null,\"evidence\":\"occluded\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000283\",\"ext2_000283\"],\"explanation\":\"饮料罐占据碗腔中央，前侧半透明碗壁进一步遮挡内底。两个视角均不能可靠定位内腔最低点及其与口沿平面的轴向距离，外底轮廓也不能替代内底位置。\"}],\"shape_hypothesis\":\"半透明白色敞口碗，近似旋转对称，圆形宽口、向下逐渐收拢的弧形侧壁及较窄的底部，开口朝上置于台面。碗内的红褐色饮料罐不属于碗体轮廓。\"}],\"initial_geometry\":null}",
+  "elapsed_seconds": 21.457
+}

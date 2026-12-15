@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 707677,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 8422,
+    "input_tokens_details": {
+      "cache_write_tokens": 8419,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1299,
+    "output_tokens_details": {
+      "reasoning_tokens": 83
+    },
+    "total_tokens": 9721
+  },
+  "text": "{\"schema_version\":\"ar2s.astra63.dimension_frame.v1\",\"pair_id\":\"pair_006\",\"objects\":[{\"object_id\":\"beverage_can\",\"dimensions\":[{\"dimension\":\"height_m\",\"value_m\":null,\"evidence\":\"occluded\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"罐顶金属卷边部分可见，但夹爪遮挡上端，罐底已进入半透明碗内。两个视角均无法明确定位底端圆周，且罐轴有倾斜，不能用图像中的可见高度替代完整轴向高度。\"},{\"dimension\":\"outer_diameter_m\",\"value_m\":0.061,\"evidence\":\"ambiguous\",\"basis\":\"stereo_correspondence_estimate\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"红褐色罐身在夹爪与碗沿之间露出部分侧壁。ext1中罐身横向投影约43至46像素，左右图对应的罐身图案视差约90像素；结合约0.120米基线，并考虑罐轴倾斜，估计直径约0.061米。ext2可见的罐身宽度提供辅助约束，但夹指遮盖部分侧缘，不能确定最大截面的两侧切线。\"},{\"dimension\":\"inner_opening_diameter_m\",\"value_m\":null,\"evidence\":\"not_applicable\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"该物体具有金属顶盖，并非具有完整圆形敞口的容器。顶盖外缘直径不能作为内开口直径。\"},{\"dimension\":\"cavity_depth_m\",\"value_m\":null,\"evidence\":\"not_applicable\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"罐体具有顶盖，不具备本任务所指的可从敞口测量的接收腔体，无法定义相应的敞口至内底深度。\"}],\"shape_hypothesis\":\"红褐色近圆柱形饮料罐，金属顶盖，上端略收肩。当前由机械夹爪夹持，罐轴略倾斜，下部进入接收碗，仍是独立于碗的物体。\"},{\"object_id\":\"receiving_bowl\",\"dimensions\":[{\"dimension\":\"height_m\",\"value_m\":0.087,\"evidence\":\"ambiguous\",\"basis\":\"calibrated_image_geometry_estimate\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"两个视角可见碗沿及向下收缩的外壁。ext2中碗口椭圆中心约在纵坐标407像素，底部轮廓中心约在465像素附近；结合碗沿约78像素的双目视差、相机俯视方向以及近似竖直的碗轴，估计外高约0.087米。半透明底部与台面阴影混合，无法可靠确定实际底面中心，因此仅作暂估。\"},{\"dimension\":\"outer_diameter_m\",\"value_m\":0.194,\"evidence\":\"sufficient\",\"basis\":\"stereo_correspondence_estimate\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"碗口左右外缘在ext2中清楚可辨，左图约从横坐标812至951像素，右图约从738至870像素。按对应外缘估计中心视差约78像素，结合523.15像素焦距及0.120米基线，碗口中心相机深度约0.81米。考虑碗口位于光轴右侧、圆口斜视形成椭圆及两侧深度差后，外径约0.194米。ext1中可见的两侧外轮廓及其双目尺度也支持这一量级。\"},{\"dimension\":\"inner_opening_diameter_m\",\"value_m\":null,\"evidence\":\"ambiguous\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"碗口轮廓可见，但半透明材料使内缘、外缘及高光相互混合，后方部分碗沿还被夹爪和罐体遮挡。无法独立定位两侧内壁边界，不能以外径直接代替内开口直径。\"},{\"dimension\":\"cavity_depth_m\",\"value_m\":null,\"evidence\":\"occluded\",\"basis\":\"unknown\",\"observation_ids\":[\"ext1_000242\",\"ext2_000242\"],\"explanation\":\"罐体位于碗内，遮挡内底中央区域；透过前壁看到的暗色轮廓不能可靠区分罐底、碗内底和台面。缺少可对应的内底标志，无法测得碗口平面至内底的轴向距离。\"}],\"shape_hypothesis\":\"半透明白色、近似旋转对称的敞口圆碗，口沿较宽，弧形侧壁向底部收拢，较窄的底部支承在台面上，碗轴近似竖直。\"}],\"initial_geometry\":null}",
+  "elapsed_seconds": 21.843
+}

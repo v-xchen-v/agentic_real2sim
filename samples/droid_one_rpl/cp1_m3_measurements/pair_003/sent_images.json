@@ -1,0 +1,166 @@
+[
+  {
+    "path": "ext1_000121_left_api.jpg",
+    "sha256": "80677dc23c6563e51fe50e34c70a0a3b30de83848183504c61bea007811625b5",
+    "eye": "left",
+    "observation_id": "ext1_000121",
+    "camera_role": "ext1",
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975805,
+      "estimated_capture_relative_seconds": 8.651,
+      "estimated_capture_camera_relative_seconds": 8.651,
+      "svo_timestamp_ns": "1701398975846197102",
+      "svo_relative_seconds": 8.650358,
+      "frame_received_ms": 1701398975846,
+      "control_step_start_ms": 1701398975856
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "../full/pair_003/ext1_000121_left.png",
+    "source_png_sha256": "6ed5febc575662b6c141b93960d91b8677f40ff992b2a3c67fbaf68688bb9bf9",
+    "encoding": "JPEG quality 90; no crop/resize",
+    "source_png_local_only": true
+  },
+  {
+    "path": "ext1_000121_right_api.jpg",
+    "sha256": "0e0ea4161ffbada094d4b2b14e275fdc24ef6518ff9feb4d7aa2c9b084b94af9",
+    "eye": "right",
+    "observation_id": "ext1_000121",
+    "camera_role": "ext1",
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975805,
+      "estimated_capture_relative_seconds": 8.651,
+      "estimated_capture_camera_relative_seconds": 8.651,
+      "svo_timestamp_ns": "1701398975846197102",
+      "svo_relative_seconds": 8.650358,
+      "frame_received_ms": 1701398975846,
+      "control_step_start_ms": 1701398975856
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "../full/pair_003/ext1_000121_right.png",
+    "source_png_sha256": "a123026e5d448f2460318e0079349df3f2958e4381b00798a2a5eb073ad69d95",
+    "encoding": "JPEG quality 90; no crop/resize",
+    "source_png_local_only": true
+  },
+  {
+    "path": "ext2_000121_left_api.jpg",
+    "sha256": "47842c9174c2f113accaa7d0fa234303bf62c75eca02f40fbd3b49726950b070",
+    "eye": "left",
+    "observation_id": "ext2_000121",
+    "camera_role": "ext2",
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975809,
+      "estimated_capture_relative_seconds": 8.655,
+      "estimated_capture_camera_relative_seconds": 8.65,
+      "svo_timestamp_ns": "1701398975850937461",
+      "svo_relative_seconds": 8.655098359,
+      "frame_received_ms": 1701398975850,
+      "control_step_start_ms": 1701398975856
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "../full/pair_003/ext2_000121_left.png",
+    "source_png_sha256": "af593cd5a09e524104ac6bd149607ff5abb8370c90e18899f6a949141026fe1a",
+    "encoding": "JPEG quality 90; no crop/resize",
+    "source_png_local_only": true
+  },
+  {
+    "path": "ext2_000121_right_api.jpg",
+    "sha256": "2e573ff42f1540c6e069519d71681bd87850133cc30d0aab34c62c64ee4977e2",
+    "eye": "right",
+    "observation_id": "ext2_000121",
+    "camera_role": "ext2",
+    "frame_index": 121,
+    "timing": {
+      "video_time_seconds": 2.0166666666666666,
+      "estimated_capture_ms": 1701398975809,
+      "estimated_capture_relative_seconds": 8.655,
+      "estimated_capture_camera_relative_seconds": 8.65,
+      "svo_timestamp_ns": "1701398975850937461",
+      "svo_relative_seconds": 8.655098359,
+      "frame_received_ms": 1701398975850,
+      "control_step_start_ms": 1701398975856
+    },
+    "width": 1280,
+    "height": 720,
+    "pixel_transform_from_M1_eye": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_png": "../full/pair_003/ext2_000121_right.png",
+    "source_png_sha256": "44190e383a37ee03b6f127f41b7702ac02613d41e4b1e3e0fd2bc5daaddf32b3",
+    "encoding": "JPEG quality 90; no crop/resize",
+    "source_png_local_only": true
+  }
+]

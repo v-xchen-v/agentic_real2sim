@@ -1,0 +1,33 @@
+{
+  "module": "CP1-M3",
+  "method": "astra_direct_consensus",
+  "success": true,
+  "created_at": "2026-12-15T08:34:35.361176+00:00",
+  "model": "gpt-6.3-astra",
+  "max_output_tokens": 128000,
+  "reasoning_effort_requested": null,
+  "planned_calls": 8,
+  "api_calls_attempted": 8,
+  "completed_pairs": [
+    "pair_000",
+    "pair_001",
+    "pair_002",
+    "pair_003",
+    "pair_004",
+    "pair_005",
+    "pair_006",
+    "pair_007"
+  ],
+  "geometry_solver_called": false,
+  "code_sha256": "6db5fdbf8dbbc50582347eef25cb6a1ef825553d7a6dd9e51db7b2c257481cd3",
+  "source_inputs": [
+    {
+      "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+      "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+    },
+    {
+      "path": "../cp1_m3_calibration/rectified_stereo.json",
+      "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+    }
+  ]
+}

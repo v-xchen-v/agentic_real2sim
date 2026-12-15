@@ -178,6 +178,15 @@ class SceneSpecTests(unittest.TestCase):
 
 
 class ResponsesTests(unittest.TestCase):
+    def test_oversize_payload_is_rejected_before_proxy_can_strip_images(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("ar2s.astra63.astra_client.requests.Session") as session:
+            with self.assertRaisesRegex(ValueError, "exceeding local budget"):
+                request_json(base_url="http://localhost:4142/v1", model="test-model", output=Path(tmp),
+                             content=[{"type": "input_text", "text": "x" * 1000}], schema={}, max_request_bytes=500)
+            session.assert_not_called()
+            report = json.loads((Path(tmp) / "request_transport.json").read_text())
+            self.assertFalse(report["under_limit"])
+
     def test_failures_have_evidence_and_never_fallback_or_retry(self):
         for case in ["http", "model", "incomplete", "json", "refusal", "timeout", "success"]:
             with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:

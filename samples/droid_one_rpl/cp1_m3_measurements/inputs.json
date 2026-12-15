@@ -1,0 +1,27 @@
+{
+  "schema_version": "ar2s.astra63.m3_sample_inputs.v1",
+  "files": [
+    {
+      "path": "../cp1_m2_scene_spec/scene_spec.json",
+      "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+    },
+    {
+      "path": "../cp1_m1_observations/manifest.json",
+      "sha256": "47c3a24564908931367aa649fb243cd778e560d136f0ecfcf61aa2a560130636"
+    },
+    {
+      "path": "rectified_stereo.json",
+      "sha256": "da0790ca74749bb2bb47ae61f77c3b85f61899633c3662f8b73aed8400fda730"
+    },
+    {
+      "path": "../prepared_episode/24013089-stereo.mp4",
+      "sha256": "fb573fae4e53cc4a9a25474eb40ce56b1e624d8e30cea3f19ecf27e58e0d145e"
+    },
+    {
+      "path": "../prepared_episode/25047636-stereo.mp4",
+      "sha256": "cd92508c241965a2ccd744cb618c769f87645b958641763324da668d96784c09"
+    }
+  ],
+  "png_reconstruction": "Decode prepared stereo MP4 sequentially through frame_index; crop left/right eye at original resolution. See each pair image_inputs.json for frame, camera, eye, timestamp and PNG hash.",
+  "actual_model_inputs": "pair_*/sent_images.json records actual JPEG hashes and encoding. JPEGs and full/ source PNGs are ignored caches restored offline from the tracked prepared videos."
+}
