@@ -1,0 +1,521 @@
+{
+  "module": "CP1-M4",
+  "status": "candidate_pending_M5_validation",
+  "tests": {
+    "command": "python -m unittest discover -s tests -p test_astra_*.py -v",
+    "passed": 49
+  },
+  "build_call": {
+    "input_tokens": 36540,
+    "input_tokens_details": {
+      "cache_write_tokens": 36537,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2941,
+    "output_tokens_details": {
+      "reasoning_tokens": 71
+    },
+    "total_tokens": 39481
+  },
+  "build_call_elapsed_seconds": 47.463,
+  "geometry_report": {
+    "blender_version": "4.5.3 LTS",
+    "objects": {
+      "beverage_can": {
+        "vertices": 962,
+        "faces": 1056,
+        "nonmanifold_edges": 0,
+        "signed_volume_m3": 0.00026081837918982495,
+        "local_extent_m": [
+          0.05700000002980232,
+          0.05700000002980232,
+          0.10400000214576721
+        ],
+        "finite_closed_material_volume": true
+      },
+      "receiving_bowl": {
+        "vertices": 1634,
+        "faces": 1728,
+        "nonmanifold_edges": 0,
+        "signed_volume_m3": 0.00021910724176399477,
+        "local_extent_m": [
+          0.1979999989271164,
+          0.1979999989271164,
+          0.09799999743700027
+        ],
+        "finite_closed_material_volume": true,
+        "cavity_axis_test": {
+          "hit": true,
+          "hit_z_m": 0.008000016212463379,
+          "expected_floor_z_m": 0.008000000000000007,
+          "open_to_floor": true
+        }
+      }
+    },
+    "camera_projection_tests": {
+      "ext1": {
+        "max_error_px": 6.001156870179253e-05,
+        "points": 9
+      },
+      "ext2": {
+        "max_error_px": 3.963135267574859e-05,
+        "points": 9
+      }
+    },
+    "render_engine": "CYCLES",
+    "render_samples": 16,
+    "physical_robot_created": false,
+    "physics_properties_assigned": false,
+    "support": {
+      "vertices": 8,
+      "faces": 6,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.00782000034064055,
+      "local_extent_m": [
+        0.46000000834465027,
+        0.6800000071525574,
+        0.02500000037252903
+      ],
+      "finite_closed_material_volume": true
+    }
+  },
+  "original_color_report": {
+    "method": "calibrated_visible_vertex_projection",
+    "objects": {
+      "beverage_can": {
+        "vertices": 64514,
+        "observed_vertices": 5074,
+        "observed_vertex_fraction": 0.07864959543664941,
+        "approx_observed_area_fraction": 0.3192785317413671,
+        "view_assignment": {
+          "ext1": 2738,
+          "ext2": 2336
+        },
+        "diagnostics": {
+          "ext1": {
+            "eligible_mask_pixels": 2466,
+            "vertices_in_mask_and_front_facing": 2909,
+            "visible_updates": 2909
+          },
+          "ext2": {
+            "eligible_mask_pixels": 2722,
+            "vertices_in_mask_and_front_facing": 2498,
+            "visible_updates": 2336
+          }
+        },
+        "status": "partially_observed_vertex_colors",
+        "unique_observed_rgb_8bit": 1454,
+        "local_extent_m": [
+          0.05700000934302807,
+          0.05700000748038292,
+          0.104000024497509
+        ],
+        "transform_unchanged": true,
+        "mesh_check": {
+          "vertices": 64514,
+          "faces": 64512,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.0002608184295227827,
+          "local_extent_m": [
+            0.05700000934302807,
+            0.05700000748038292,
+            0.104000024497509
+          ],
+          "finite_closed_material_volume": true
+        }
+      },
+      "receiving_bowl": {
+        "vertices": 1634,
+        "observed_vertices": 0,
+        "observed_vertex_fraction": 0.0,
+        "approx_observed_area_fraction": 0.0,
+        "view_assignment": {
+          "ext1": 0,
+          "ext2": 0
+        },
+        "diagnostics": {
+          "ext1": {
+            "eligible_mask_pixels": 0,
+            "vertices_in_mask_and_front_facing": 0,
+            "visible_updates": 0
+          },
+          "ext2": {
+            "eligible_mask_pixels": 0,
+            "vertices_in_mask_and_front_facing": 0,
+            "visible_updates": 0
+          }
+        },
+        "status": "base_color_only_no_eligible_surface",
+        "unique_observed_rgb_8bit": 0,
+        "local_extent_m": [
+          0.1979999989271164,
+          0.1979999989271164,
+          0.09799999743700027
+        ],
+        "transform_unchanged": true,
+        "mesh_check": {
+          "vertices": 1634,
+          "faces": 1728,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.00021910724176399477,
+          "local_extent_m": [
+            0.1979999989271164,
+            0.1979999989271164,
+            0.09799999743700027
+          ],
+          "finite_closed_material_volume": true,
+          "cavity_axis_test": {
+            "hit": true,
+            "hit_z_m": 0.008000016212463379,
+            "expected_floor_z_m": 0.008000000000000007,
+            "open_to_floor": true
+          }
+        }
+      }
+    },
+    "shader": "unlit observed colors; source illumination is baked, not recovered albedo",
+    "unobserved_surface_policy": "retain base material color; mark unobserved, never hallucinate photo evidence",
+    "geometry_policy": "SIMPLE subdivision only, no smoothing/shape/pose or camera changes",
+    "blender_version": "4.5.3 LTS"
+  },
+  "reused_mask_color_report": {
+    "method": "calibrated_visible_vertex_projection",
+    "objects": {
+      "beverage_can": {
+        "vertices": 64514,
+        "observed_vertices": 25294,
+        "observed_vertex_fraction": 0.39206993830796416,
+        "approx_observed_area_fraction": 0.5039231263458077,
+        "view_assignment": {
+          "ext1": 11683,
+          "ext2": 13611
+        },
+        "diagnostics": {
+          "ext1": {
+            "eligible_mask_pixels": 3904,
+            "vertices_in_mask_and_front_facing": 15624,
+            "visible_updates": 15594
+          },
+          "ext2": {
+            "eligible_mask_pixels": 4270,
+            "vertices_in_mask_and_front_facing": 14914,
+            "visible_updates": 13611
+          }
+        },
+        "status": "partially_observed_vertex_colors",
+        "unique_observed_rgb_8bit": 5418,
+        "local_extent_m": [
+          0.05700000934302807,
+          0.05700000748038292,
+          0.104000024497509
+        ],
+        "transform_unchanged": true,
+        "mesh_check": {
+          "vertices": 64514,
+          "faces": 64512,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.0002608184295227827,
+          "local_extent_m": [
+            0.05700000934302807,
+            0.05700000748038292,
+            0.104000024497509
+          ],
+          "finite_closed_material_volume": true
+        },
+        "lid_diagnostic": {
+          "vertices": 4993,
+          "observed_vertices": 4251,
+          "approx_observed_area_fraction": 0.8609922608115752,
+          "interpretation": "Flat geometric lid; observed highlights/tab appearance are baked colors, not recovered relief or metal BRDF"
+        }
+      },
+      "receiving_bowl": {
+        "vertices": 1634,
+        "observed_vertices": 0,
+        "observed_vertex_fraction": 0.0,
+        "approx_observed_area_fraction": 0.0,
+        "view_assignment": {
+          "ext1": 0,
+          "ext2": 0
+        },
+        "diagnostics": {
+          "ext1": {
+            "eligible_mask_pixels": 0,
+            "vertices_in_mask_and_front_facing": 0,
+            "visible_updates": 0
+          },
+          "ext2": {
+            "eligible_mask_pixels": 0,
+            "vertices_in_mask_and_front_facing": 0,
+            "visible_updates": 0
+          }
+        },
+        "status": "base_color_only_no_eligible_surface",
+        "unique_observed_rgb_8bit": 0,
+        "local_extent_m": [
+          0.1979999989271164,
+          0.1979999989271164,
+          0.09799999743700027
+        ],
+        "transform_unchanged": true,
+        "mesh_check": {
+          "vertices": 1634,
+          "faces": 1728,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.00021910724176399477,
+          "local_extent_m": [
+            0.1979999989271164,
+            0.1979999989271164,
+            0.09799999743700027
+          ],
+          "finite_closed_material_volume": true,
+          "cavity_axis_test": {
+            "hit": true,
+            "hit_z_m": 0.008000016212463379,
+            "expected_floor_z_m": 0.008000000000000007,
+            "open_to_floor": true
+          }
+        }
+      }
+    },
+    "shader": "unlit observed colors; source illumination is baked, not recovered albedo",
+    "unobserved_surface_policy": "retain base material color; mark unobserved, never hallucinate photo evidence",
+    "geometry_policy": "SIMPLE subdivision only, no smoothing/shape/pose or camera changes",
+    "blender_version": "4.5.3 LTS"
+  },
+  "reused_mask_run": {
+    "module": "CP1-M4-appearance",
+    "success": true,
+    "model": "gpt-6.3-astra",
+    "model_calls": 0,
+    "max_output_tokens": 128000,
+    "reasoning_effort_requested": null,
+    "source_candidate": {
+      "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m4_scene/scene_candidate.json",
+      "sha256": "7414d83c138d7eac44f883352c11b52bee4c5162abb276d12f374e30ece111d4"
+    },
+    "source_scene_sha256": "40c386056450032d86da0b35a716d17b989344441df9848eef4bdc0cf3e38f38",
+    "code_sha256": {
+      "colorize_scene.py": "422bf473b87c42da0381b3e162473e5c03aa01c034e7a3c6d681d477d7746c46",
+      "appearance.py": "e68517f256b329f268f5f1f2b175966a5ddc671216745382fbd64fe27aa8ef59",
+      "blender_colorize.py": "af93bd4955fd1525ede66afe71a6ad1b523d4e9832c8c2e875498e2e76daa088"
+    },
+    "mask_erosion_px": 3
+  },
+  "reused_mask_checks": {
+    "exact_M3_can_masks_both_views": true,
+    "exact_source_image_identity": true,
+    "geometry_vertices_faces_equal_to_prior_colored_candidate": true,
+    "replay_decoded_render_pixels_equal": true,
+    "additional_model_calls": 0,
+    "manual_visual_acceptance": false
+  },
+  "limits": [
+    "M3 sizes are model estimates, not independent metric ground truth",
+    "Bowl height/opening/cavity are modeling assumptions",
+    "Region reuse prevents reannotation inconsistency, not preexisting mask errors",
+    "Color coverage is not texture correctness",
+    "No measured optical material, lid relief, robot, MuJoCo dynamics or background reconstruction; bowl transmission is an explicit assumption"
+  ],
+  "dense2mm_transmission": {
+    "source_run": "cp1_m4_dense2mm_tint_run02",
+    "appearance_report": {
+      "method": "calibrated_visible_vertex_projection",
+      "objects": {
+        "beverage_can": {
+          "vertices": 80354,
+          "observed_vertices": 44071,
+          "observed_vertex_fraction": 0.548460562013092,
+          "approx_observed_area_fraction": 0.5089886377564784,
+          "view_assignment": {
+            "ext1": 20971,
+            "ext2": 23100
+          },
+          "diagnostics": {
+            "ext1": {
+              "eligible_mask_pixels": 3904,
+              "vertices_in_mask_and_front_facing": 25590,
+              "visible_updates": 25587
+            },
+            "ext2": {
+              "eligible_mask_pixels": 4270,
+              "vertices_in_mask_and_front_facing": 24994,
+              "visible_updates": 23100
+            }
+          },
+          "status": "partially_observed_vertex_colors",
+          "unique_observed_rgb_8bit": 8661,
+          "local_extent_m": [
+            0.05700000002980232,
+            0.05700000002980232,
+            0.10400000214576721
+          ],
+          "transform_unchanged": true,
+          "mesh_check": {
+            "vertices": 80354,
+            "faces": 160704,
+            "nonmanifold_edges": 0,
+            "signed_volume_m3": 0.00026081837944032596,
+            "local_extent_m": [
+              0.05700000002980232,
+              0.05700000002980232,
+              0.10400000214576721
+            ],
+            "finite_closed_material_volume": true
+          },
+          "lid_diagnostic": {
+            "vertices": 4033,
+            "observed_vertices": 3563,
+            "approx_observed_area_fraction": 0.8581814221507931,
+            "interpretation": "Flat geometric lid; observed highlights/tab appearance are baked colors, not recovered relief or metal BRDF"
+          }
+        },
+        "receiving_bowl": {
+          "vertices": 159746,
+          "observed_vertices": 0,
+          "observed_vertex_fraction": 0.0,
+          "approx_observed_area_fraction": 0.0,
+          "view_assignment": {
+            "ext1": 0,
+            "ext2": 0
+          },
+          "diagnostics": {
+            "ext1": {
+              "eligible_mask_pixels": 0,
+              "vertices_in_mask_and_front_facing": 0,
+              "visible_updates": 0
+            },
+            "ext2": {
+              "eligible_mask_pixels": 0,
+              "vertices_in_mask_and_front_facing": 0,
+              "visible_updates": 0
+            }
+          },
+          "status": "assumed_tinted_transmission_material",
+          "unique_observed_rgb_8bit": 0,
+          "local_extent_m": [
+            0.1979999989271164,
+            0.1979999989271164,
+            0.09799999743700027
+          ],
+          "transform_unchanged": true,
+          "mesh_check": {
+            "vertices": 159746,
+            "faces": 319488,
+            "nonmanifold_edges": 0,
+            "signed_volume_m3": 0.00021910724098306446,
+            "local_extent_m": [
+              0.1979999989271164,
+              0.1979999989271164,
+              0.09799999743700027
+            ],
+            "finite_closed_material_volume": true,
+            "cavity_axis_test": {
+              "hit": true,
+              "hit_z_m": 0.008000016212463379,
+              "expected_floor_z_m": 0.008000000000000007,
+              "open_to_floor": true
+            }
+          },
+          "material": {
+            "object_id": "receiving_bowl",
+            "mode": "tinted_transmission",
+            "base_color_linear_rgb": [
+              0.82,
+              0.85,
+              0.84
+            ],
+            "transmission_weight": 0.65,
+            "roughness": 0.3,
+            "ior": 1.47,
+            "source": "modeling_assumption",
+            "explanation": "按用户要求为半透明碗添加有色透射材质。沿用 M4 预览的浅灰绿线性 RGB 作为初始色调；透射权重、粗糙度、折射率为可调整的初始假设，没有从背景混合像素反演物理材质。"
+          },
+          "material_export": "scene.blend and scene_candidate.json; OBJ RGB contains tint only, not transmission"
+        }
+      },
+      "shader": "unlit observed colors with baked illumination; explicit tinted transmission materials use Principled BSDF, optical values are assumptions",
+      "unobserved_surface_policy": "retain base material color; mark unobserved, never hallucinate photo evidence",
+      "geometry_policy": "metric triangle edge refinement for all target objects, or explicit legacy SIMPLE; no smoothing/shape/pose or camera changes",
+      "density": {
+        "config": {
+          "mode": "max-edge",
+          "max_edge_m": 0.002,
+          "max_faces_per_object": 500000
+        },
+        "objects": {
+          "beverage_can": {
+            "method": "conforming_metric_edge_midpoints",
+            "max_edge_m_requested": 0.002,
+            "max_faces_per_object": 500000,
+            "before": {
+              "vertices": 962,
+              "triangles": 1920,
+              "max_edge_m": 0.08582026766642353
+            },
+            "after": {
+              "vertices": 80354,
+              "triangles": 160704,
+              "max_edge_m": 0.001984599944349247,
+              "p95_edge_m": 0.0015694693211390025,
+              "edges_over_target": 0
+            },
+            "passes": 6,
+            "target_met": true,
+            "stop_reason": "target_met",
+            "surface_policy": "midpoints on original triangulated surface; no smoothing or displacement",
+            "stored_max_edge_m": 0.0019846002018943996,
+            "geometry_preserved": true,
+            "signed_volume_relative_change": 9.604423922837668e-10
+          },
+          "receiving_bowl": {
+            "method": "conforming_metric_edge_midpoints",
+            "max_edge_m_requested": 0.002,
+            "max_faces_per_object": 500000,
+            "before": {
+              "vertices": 1634,
+              "triangles": 3264,
+              "max_edge_m": 0.05784226256974297
+            },
+            "after": {
+              "vertices": 159746,
+              "triangles": 319488,
+              "max_edge_m": 0.0019948501341072265,
+              "p95_edge_m": 0.0018152944176809663,
+              "edges_over_target": 0
+            },
+            "passes": 6,
+            "target_met": true,
+            "stop_reason": "target_met",
+            "surface_policy": "midpoints on original triangulated surface; no smoothing or displacement",
+            "stored_max_edge_m": 0.001994852940368888,
+            "geometry_preserved": true,
+            "signed_volume_relative_change": -3.564146533463486e-09
+          }
+        },
+        "scope": "all reconstructed target objects; support patch excluded",
+        "all_targets_met": true
+      },
+      "blender_version": "4.5.3 LTS",
+      "render_samples": 64,
+      "transmission_bounces": 8
+    },
+    "saved_blend_material_verification": {
+      "transmission_weight": 0.6499999761581421,
+      "roughness": 0.30000001192092896,
+      "ior": 1.4700000286102295,
+      "alpha": 1.0,
+      "base_color_linear_rgb": [
+        0.8199999928474426,
+        0.8500000238418579,
+        0.8399999737739563
+      ],
+      "principled_surface_connected": true,
+      "vertices": 159746
+    },
+    "exact_previous_masks": true,
+    "exact_parameters_and_poses": true,
+    "new_model_calls": 0,
+    "manual_visual_acceptance": false
+  }
+}
