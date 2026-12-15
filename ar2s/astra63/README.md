@@ -1,0 +1,80 @@
+# Astra 路径：M1 观测准备
+
+独立可选入口，不改变原 AR2S pipeline 或默认模型。M1 不调用 Astra，也不依赖 Blender、ZED SDK 或 API key。依赖 `numpy`、`opencv-python`（headless 版本也可）和 `h5py`；这些包已在本次数据准备环境中可用。
+
+从仓库根目录运行：
+
+```bash
+python -m ar2s.astra63.observations \
+  --sample samples/droid_one_rpl/prepared_episode \
+  --output outputs/astra63_droid_checkpoint1/astra/m1_run01
+```
+
+`--output` 必须是新目录，且不能位于 sample 内。程序先验证输入，在临时目录生成全部产物，成功后发布完整目录；失败时清理自己生成的临时目录。sample 全程只读，运行产物不进入 Git。
+
+## 观测包是什么？
+
+观测包就是图片及描述其来源/对应关系的 JSON。每张图可追溯到 episode、相机、左右眼、视频帧号、H5 行、时间戳、标定和源文件哈希。缩略图还保存缩放坐标变换，因此模型选中的图像区域可以映射回原图供后续测量使用。
+
+M1 的输入为已准备的 DROID sample：`SHA256SUMS`、`preparation_provenance.json`、一份 `metadata_*.json`、一份 `*_cameras.json`、`trajectory.h5`，以及 ext1/ext2 对应的 MP4、K 和时间 CSV。它不是原始 SVO 下载/解码入口，也不接受缺少时间侧文件的任意视频。
+
+输出如下：
+
+```text
+m1_run01/
+├── observations.json       所有帧的来源、时间、标定、图像路径/哈希和检查结果
+├── model_inputs.json       拟送给 M2 的有序左眼预览、文字标签和坐标映射
+├── contact_sheet.jpg       所选两机位画面按时间排列的人工检查预览
+├── frames/
+│   ├── ext1/{left,right}/frame_000000.png …
+│   └── ext2/{left,right}/frame_000000.png …
+└── previews/               所选左眼帧的 JPEG 缩略图
+```
+
+所有输出图片均为真实文件。JSON 中图片路径相对观测包根目录；`source.sample_root_relative_to_bundle` 指向原 sample，用于复查原视频/H5 等源文件。图片和标准化标定随包保存；若要在另一台机器访问原始源文件，需同时保留 sample 或更新其路径引用。
+
+仓库另存 [cp1_m1_observations](../../samples/droid_one_rpl/cp1_m1_observations/README.md)，包含本次 16 张预览、拼图和相对路径 manifest。它是可直接 checkout 的精简参考；本机完整包另存该目录下的 `full/`，被 Git 忽略。本参考的 schema 为 `ar2s.astra63.m1_reference.v1`，其 `manifest.images` 自带标签、源帧和时间信息，不依赖完整运行目录。
+
+## 默认选哪些帧？
+
+全量解码两段视频，拆出并保存**所有帧的原分辨率左右眼 PNG**。本 sample 为 284 帧 × 两机位 × 两眼，共 1,136 张 PNG。这里保留的是解码后像素，没有声称恢复 MP4 压缩前的原始传感器数据。
+
+供 M2 阅读的输入单独选择：默认以 ext1 为参考，在 H5 `estimated_capture` 时间范围内均匀选 8 个时刻，包含开始和结束；再为每个时刻寻找 ext2 中时间最近的帧，平局取更早一帧。它不是均匀取 8 个帧号，也不保证两个机位使用相同帧号。若片段太短或映射重复，实际参考帧数可能小于请求数；实际选择记录在 manifest 中。
+
+每组提供两个左眼预览，共默认 16 张。右眼完整图用于后续双目测量。预览默认宽度上限 640 像素、不放大、保持比例，sample 的预览为 640×360。图像标签含相机角色、序列号、左右眼、原视频帧号和相对估计采集时间。
+
+可显式改变选择，不修改原 sample：
+
+```bash
+python -m ar2s.astra63.observations \
+  --output outputs/astra63_droid_checkpoint1/astra/m1_selected \
+  --reference-camera ext1 --frames 0 94 188 283 --preview-width 960
+```
+
+`--frames` 和 `--num-frames` 互斥。它们只控制给 M2 的预览选择，完整四路 PNG 仍全部导出。`model_inputs.json` 标记为 `proposed_inputs_not_sent_to_model`，不是 API 调用日志；真正送入模型的内容应由 M2 另行记录。
+
+## 时间与坐标约定
+
+- `video_time_seconds`：MP4 的标称播放时间，不是实际演示时间。本 sample 的视频约 4.73 秒，采集跨度约 20.20 秒。
+- `estimated_capture_ms`：H5 估计采集时间；M1 以其进行跨机位匹配。相对时间统一减去参考相机首帧的此时间，不能分别归零后假装两机位同时开始。
+- `estimated_capture_camera_relative_seconds`：原 CSV `capture_relative_seconds`，相对该机位自己的首帧。该字段源于 H5 estimated_capture，不是 SVO 时间。
+- `svo_timestamp_ns`：SVO 时间，接近 H5 frame_received；以十进制字符串存储，避免 JavaScript 等消费者丢失纳秒整数精度。`svo_relative_seconds` 使用参考相机首帧的 SVO 时间为共同原点。
+- 每个选择组分别记录 ext2−ext1 的 estimated_capture 时间差和 SVO 时间差。最近时间匹配不等于验证了曝光同步，不能当作运动物体的严格同步多视角观测。
+
+内参对应原分辨率左眼；外参保留 world→left-camera 的方向和米制平移，未转换成 Blender 相机坐标或重新估计。右眼 K 和外参没有由准备好的文件直接提供，因此不编造它们；保留双目基线供后续测量工具使用。
+
+完整眼图只做左右半图裁剪，不缩放。每台相机的 `pixel_transform_sbs_from_eye` 给出眼图到并排原视频的像素变换。左眼预览按 OpenCV resize 的像素中心约定记录：`u' = (u + 0.5) × sx - 0.5`，同理处理 v。manifest 同时保存变换、逆变换及 `K_preview = A × K_left`。后续几何优先使用原分辨率眼图与原 K；不要给缩略图错误地配上原 K。
+
+## 已检查和仍未检查的内容
+
+程序检查全体 sample 哈希、所需文件身份、视频完整解码与 CSV 帧数一致、CSV/H5 时间逐项一致、帧号连续、时间单调、相机矩阵合法，以及原动作行与导出图像的对应。动作没有图像的行单独列出，本 sample 为每机位的 284、285 行；不裁动作、不补图像。
+
+M1 不识别任务对象、不选择最终 `t_init`、不验证遮挡或外参投影精度，也不生成深度/网格。frame 0 仍是待检查候选。矩阵合法不代表物理标定准确；全量图片保存和 API 能收图也不代表场景理解已经完成。
+
+测试：
+
+```bash
+python -m unittest discover -s tests -p test_astra_observations.py -v
+```
+
+测试使用有意设置的不规则时间和错位机位，检查按时间而非帧号配对、像素拆分、缩放投影与逆映射、源数据只读、不覆盖旧结果，以及损坏哈希、CSV/H5 不一致、视频截断和无效外参的拒绝行为。

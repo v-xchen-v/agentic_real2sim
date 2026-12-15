@@ -1,0 +1,88 @@
+{
+  "uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "raw_id": "RPL_success_2023-11-30-20-49-27",
+  "files": [
+    {
+      "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json",
+      "resolved_url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json",
+      "bytes": 1735,
+      "sha256": "3ec8c517eba49b3053a52b75f1d20d168eb93756026e57a48f05c1fb3a94eb02",
+      "etag": "\"f4b5bd39073c24f05e64a6fe7ba5d3a5\"",
+      "downloaded_at": "2026-12-15T06:04:45.414729+00:00",
+      "source_filename": "metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json",
+      "path": "droid/RPL_success_2023-11-30-20-49-27/metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json"
+    },
+    {
+      "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/trajectory.h5",
+      "resolved_url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/trajectory.h5",
+      "bytes": 1895026,
+      "sha256": "eafbe9cac224eede804fb82b081ca18164276de5986644c98ff7e7ba6cd25321",
+      "etag": "\"6d5c840ea28d702c2e8b5ddb4dd55634\"",
+      "downloaded_at": "2026-12-15T06:04:46.143328+00:00",
+      "source_filename": "trajectory.h5",
+      "path": "droid/RPL_success_2023-11-30-20-49-27/trajectory.h5"
+    },
+    {
+      "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/recordings/SVO/24013089.svo",
+      "resolved_url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/recordings/SVO/24013089.svo",
+      "bytes": 12969130,
+      "sha256": "a9cf7c40d40e505128014d5af9a7c0c2c239692328f6b4d59c054ca09347356d",
+      "etag": "\"c9e04237f6434e1ff16a93f5ecefd86e\"",
+      "downloaded_at": "2026-12-15T06:04:46.829453+00:00",
+      "source_filename": "24013089.svo",
+      "path": "droid/RPL_success_2023-11-30-20-49-27/recordings/SVO/24013089.svo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NVlabs/PointWorld/data/real/droid_zed_calibrations/SN24013089.conf",
+      "resolved_url": "https://raw.githubusercontent.com/NVlabs/PointWorld/data/real/droid_zed_calibrations/SN24013089.conf",
+      "bytes": 1560,
+      "sha256": "e58bdb4a69817b2894ac001152b6872fe4e58ef5857a94b8432578143b80f7a8",
+      "etag": "W/\"d7aaa4e0cac7b39cf5f1e30a4f4169db5f716b64979f8e4f0f4c4d2a74a2ddc8\"",
+      "downloaded_at": "2026-12-15T06:04:45.485851+00:00",
+      "source_filename": "SN24013089.conf",
+      "path": "calibration/zed/SN24013089.conf"
+    },
+    {
+      "url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/recordings/SVO/25047636.svo",
+      "resolved_url": "https://storage.googleapis.com/gresearch/robotics/droid_raw/1.0.1/RPL/success/2023-11-30/Thu_Nov_30_20:49:27_2023/recordings/SVO/25047636.svo",
+      "bytes": 12944733,
+      "sha256": "5c3d55fde2c839c6db3a6cb98909a11edb94de600cb4112ba53de47d9a180b23",
+      "etag": "\"50ac5d3041555471f87feca3f9531838\"",
+      "downloaded_at": "2026-12-15T06:04:47.235732+00:00",
+      "source_filename": "25047636.svo",
+      "path": "droid/RPL_success_2023-11-30-20-49-27/recordings/SVO/25047636.svo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NVlabs/PointWorld/data/real/droid_zed_calibrations/SN25047636.conf",
+      "resolved_url": "https://raw.githubusercontent.com/NVlabs/PointWorld/data/real/droid_zed_calibrations/SN25047636.conf",
+      "bytes": 1569,
+      "sha256": "34f60f2b445fc1adb749d97cac4c909e2b58560d0c68d4d2344efc95c10e6d9f",
+      "etag": "W/\"8c7390a7ab52bd432280f73b0629ec4585ba73dcc8ade5c61e563ed50a57ad5d\"",
+      "downloaded_at": "2026-12-15T06:04:45.877325+00:00",
+      "source_filename": "SN25047636.conf",
+      "path": "calibration/zed/SN25047636.conf"
+    },
+    {
+      "url": "https://huggingface.co/datasets/nvidia/PointWorld-DROID/resolve/main/droid/cameras/package.tar.zst.part-0000",
+      "archive_member": "droid/cameras/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+      "bytes": 2130,
+      "sha256": "6d22a94ec892fecc885e2eae9c1dc7ba4e892c30dc8863b53e914fadf449a88e",
+      "source_filename": "RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+      "path": "calibration/pointworld/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json"
+    }
+  ],
+  "note": "Seven original source files copied byte-for-byte; includes only the selected two external cameras, not the wrist video. No SVO decoding or extrinsics field adaptation is performed here.",
+  "pointworld_archive": {
+    "bytes": 19472217,
+    "sha256": "2640e62bf700e92312b5e328daf0e2e8a2f0cfa4b8aa3662b029d949b2893d7c",
+    "reused_from_previous_download": true,
+    "selected_member": "droid/cameras/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+    "member_matches_source_json": true,
+    "included": false
+  },
+  "selection": {
+    "ext1": "24013089",
+    "ext2": "25047636",
+    "wrist_video_included": false
+  }
+}

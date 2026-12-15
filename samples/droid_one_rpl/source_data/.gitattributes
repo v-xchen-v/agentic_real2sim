@@ -1,0 +1,4 @@
+# Preserve exact upstream file bytes and stable checksums.
+* -text
+calibration/** -whitespace
+licenses/** -whitespace
