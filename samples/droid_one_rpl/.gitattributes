@@ -1,0 +1,4 @@
+# Preserve the frozen sample's exact bytes, including source CRLF and notices.
+* -text
+*-timestamps.csv whitespace=cr-at-eol
+provenance/** -whitespace
