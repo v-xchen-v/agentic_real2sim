@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real / Sim · CP1 场景对照</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8edf5;background:#10151e;color-scheme:dark}*{box-sizing:border-box}body{margin:0}main{max-width:1600px;margin:auto;padding:32px 28px 60px}h1{font-size:32px;letter-spacing:-1px;margin:6px 0 10px}p{line-height:1.7;color:#aab8ca;margin:8px 0}.eyebrow{color:#7ad5c2;font-size:12px;letter-spacing:2px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.badge{border:1px solid #63563b;color:#e6c786;background:#29251d;border-radius:20px;padding:7px 12px;font-size:13px}.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:18px 0}.group{display:flex;gap:4px;padding:4px;border:1px solid #334053;border-radius:10px;background:#1a2331}button,select{font:inherit;font-size:14px;padding:9px 13px;border-radius:7px;border:1px solid transparent;cursor:pointer;background:#202c3c;color:#d9e3ef}button:hover,select:hover{background:#304058}button[aria-pressed="true"]{background:#66d1bb;color:#10271f}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #8ce7d4;outline-offset:3px}.spacer{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{margin:0;border:1px solid #334053;border-radius:12px;overflow:hidden;background:#192332}.panel figcaption{padding:12px 16px;font-weight:600;display:flex;justify-content:space-between;gap:8px}.panel figcaption span{font-size:12px;font-weight:400;color:#9badc1}.panel canvas{display:block;width:100%;height:auto;background:#202c3c}.sim-tag{color:#7ad5c2}.real-tag{color:#c3d7ff}.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#99aac0;padding:14px 0}.overlay-box{max-width:1100px;margin:auto}.slider{display:flex;align-items:center;gap:12px;padding:12px 0}input[type=range]{width:min(360px,55vw);accent-color:#66d1bb}details{margin-top:24px;padding:18px 20px;border:1px solid #334053;border-radius:10px;background:#151e2b}summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px;margin:20px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #334053}th{color:#99aac0}li{line-height:1.8;color:#b9c6d6;margin:6px 0}.hint{font-size:13px;color:#b8a784}.error{color:#ffb1b1}a{color:#8ce7d4}[hidden]{display:none!important}@media(max-width:720px){main{padding:22px 14px}.grid{grid-template-columns:1fr}h1{font-size:26px}.spacer{display:none}.toolbar{gap:9px}table{font-size:12px}th,td{padding:8px 5px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">CHECKPOINT 1 · 初始场景</div><h1>Real / Sim 对照</h1><p>同一初始时刻、同一标定机位。查看形状、摆放与外观的差异。</p></div><div class="badge" id="status">正在读取结果</div></header>
+<p>本次重建：饮料罐、碗、局部台面。机器人、水槽与完整背景未重建；SIM 展示 Blender 静态场景。</p>
+<div class="toolbar">
+  <div class="group" id="cameras" aria-label="选择相机"></div>
+  <label>查看区域 <select id="region" aria-label="选择对照区域"></select></label>
+  <div class="spacer"></div>
+  <div class="group" aria-label="对照模式"><button id="sideButton" aria-pressed="true">并排对比</button><button id="overlayButton" aria-pressed="false">透明叠加</button></div>
+  <button id="download">下载当前对照</button>
+</div>
+<p id="loading" role="status">正在加载图片…</p>
+<div id="side" class="grid" hidden>
+  <figure class="panel"><figcaption class="real-tag">REAL <span>真实相机画面</span></figcaption><canvas id="realCanvas" aria-label="真实相机画面"></canvas></figure>
+  <figure class="panel"><figcaption class="sim-tag">SIM <span>M6 场景重新加载后的渲染</span></figcaption><canvas id="simCanvas" aria-label="重建场景渲染"></canvas></figure>
+</div>
+<div id="overlay" class="overlay-box" hidden>
+  <div class="slider"><label for="alpha">SIM 不透明度</label><input id="alpha" type="range" min="0" max="100" value="50"><output id="alphaValue">50%</output></div>
+  <figure class="panel"><figcaption>REAL + SIM <span>0% 只看 REAL · 100% 只看 SIM</span></figcaption><canvas id="overlayCanvas" aria-label="真实与重建画面的透明叠加"></canvas></figure>
+</div>
+<div class="meta"><span id="observation"></span><span id="crop"></span></div>
+<p class="hint">两侧使用完全相同的像素裁剪；没有额外对齐、形变或调色。局部放大不增加源图细节。</p>
+<details><summary>尺寸来源与待核查项</summary>
+  <p>技术检查通过说明文件与场景内部一致。真实形状、尺度与布局仍需独立核查，透明碗的边界歧义尚未消除。</p>
+  <table><thead><tr><th>物体</th><th>参数</th><th>尺寸</th><th>来源</th></tr></thead><tbody id="dimensions"></tbody></table>
+  <ul id="unresolved"></ul>
+</details>
+<p id="episode" style="font-size:12px;margin-top:24px;overflow-wrap:anywhere"></p>
+<noscript><p>请启用 JavaScript 查看交互对照；同目录 overview.jpg 提供两机位静态对照。</p></noscript>
+</main>
+<script id="viewer-data" type="application/json">__VIEWER_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('viewer-data').textContent);
+const $=id=>document.getElementById(id);
+let active=0,mode='side',ready=false;
+const images=[];
+function cropImage(canvas,image,box){const [x0,y0,x1,y1]=box;canvas.width=x1-x0;canvas.height=y1-y0;canvas.getContext('2d').drawImage(image,x0,y0,x1-x0,y1-y0,0,0,canvas.width,canvas.height);}
+function region(){return data.views[active].regions.find(r=>r.id===$('region').value);}
+function redraw(){if(!ready)return;const view=data.views[active],box=region().xyxy;cropImage($('realCanvas'),images[active].real,box);cropImage($('simCanvas'),images[active].sim,box);const c=$('overlayCanvas');c.width=$('realCanvas').width;c.height=$('realCanvas').height;const ctx=c.getContext('2d');ctx.drawImage($('realCanvas'),0,0);ctx.globalAlpha=Number($('alpha').value)/100;ctx.drawImage($('simCanvas'),0,0);ctx.globalAlpha=1;$('alphaValue').textContent=$('alpha').value+'%';$('side').hidden=mode!=='side';$('overlay').hidden=mode!=='overlay';$('sideButton').setAttribute('aria-pressed',mode==='side');$('overlayButton').setAttribute('aria-pressed',mode==='overlay');$('observation').textContent=view.role.toUpperCase()+' · '+view.observation_id;$('crop').textContent=`原图 ${view.size.join(' × ')} px · 裁剪 [${box.join(', ')}]`;
+document.querySelectorAll('#cameras button').forEach((b,i)=>b.setAttribute('aria-pressed',i===active));}
+function selectView(index){const prior=$('region').value;active=index;$('region').replaceChildren();data.views[index].regions.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.label;$('region').append(o);});if(data.views[index].regions.some(r=>r.id===prior))$('region').value=prior;redraw();}
+data.views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.role.toUpperCase();b.setAttribute('aria-pressed',i===0);b.onclick=()=>selectView(i);$('cameras').append(b);});
+$('region').onchange=redraw;$('alpha').oninput=redraw;$('sideButton').onclick=()=>{mode='side';redraw();};$('overlayButton').onclick=()=>{mode='overlay';redraw();};
+$('download').onclick=()=>{if(!ready)return;const real=$('realCanvas'),sim=$('simCanvas'),c=document.createElement('canvas'),h=38;c.width=mode==='side'?real.width*2:real.width;c.height=real.height+h;const ctx=c.getContext('2d');ctx.fillStyle='#192332';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#e8edf5';ctx.font='14px sans-serif';ctx.fillText(`${data.views[active].role.toUpperCase()} / ${mode==='side'?'REAL':'REAL + SIM '+$('alpha').value+'%'}`,8,24);if(mode==='side'){ctx.fillText('SIM / BLENDER',real.width+8,24);ctx.drawImage(real,0,h);ctx.drawImage(sim,real.width,h);}else ctx.drawImage($('overlayCanvas'),0,h);const link=document.createElement('a');link.download=`${data.views[active].role}_${region().id}_${mode}.png`;link.href=c.toDataURL('image/png');link.click();};
+const names={height:'高度',outer_diameter:'外径',inner_opening_diameter:'内开口直径',cavity_depth:'内腔深度'};
+data.dimensions.forEach(o=>Object.entries(o.parameters).forEach(([key,p])=>{if(p.value_m===null)return;const tr=document.createElement('tr');[o.label,names[key]||key,(p.value_m*1000).toFixed(1)+' mm',p.source==='modeling_assumption'?'建模假设':'Astra 尺寸估计'].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td);});$('dimensions').append(tr);}));
+data.acceptance.unresolved.forEach(text=>{const li=document.createElement('li');li.textContent=text;$('unresolved').append(li);});
+$('status').textContent=(data.acceptance.technical==='passed'?'技术检查通过':'技术检查未通过')+' · 几何待独立复核';$('episode').textContent=data.episode+' · 初始组 '+data.target.pair_id;
+selectView(0);
+function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('图片加载失败'));im.src=src;});}
+Promise.all(data.views.map(async v=>({real:await loadImage(v.real),sim:await loadImage(v.sim)}))).then(loaded=>{images.push(...loaded);ready=true;$('loading').hidden=true;redraw();}).catch(error=>{$('loading').textContent=error.message;$('loading').className='error';});
+</script>
+</body></html>
