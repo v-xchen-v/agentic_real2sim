@@ -8,7 +8,8 @@
 | --- | --- | --- |
 | 本机 Astra 接口验证 | 文本、多图、JSON Schema、工具调用与返回结果均已实测；视频和 Blender 执行仍待验证 | [独立脚本](../../scripts/astra_local_smoke.py) · [验证记录](investigation/astra-local-api.md) |
 | M1 观测准备 | 已生成完整眼图、时间/标定索引和供 M2 使用的预览；6 项测试与真实输入验证通过 | [M1 代码](../../ar2s/astra63/observations.py) · [使用说明](../../ar2s/astra63/README.md) · [运行记录](investigation/m1-observations.md) |
-| M2～M6 | 尚未实现；没有场景规格、深度或重建场景结果 | [实现规划](checkpoint1-implementation-plan.md#modules) |
+| CP1-M2 场景理解与目标定义 | 已用本地 Astra 读取 16 张预览并生成 SceneSpec 候选；待独立视觉复核 | [契约与用法](../../ar2s/astra63/scene_spec.md) · [运行记录](investigation/cp1-m2-scene-spec.md) |
+| CP1-M3～M6 | 尚未实现；没有深度或重建场景结果 | [实现规划](checkpoint1-implementation-plan.md#modules) |
 
 ## M1 读什么、输出什么？
 
@@ -26,15 +27,41 @@ M1 校验文件和时间对应，拆分并保存两机位的全部左右眼图�
 samples/droid_one_rpl/
 ├── source_data/            本例选用的七个原始来源文件，Git 跟踪
 ├── prepared_episode/                  固定输入，Git 跟踪
-└── cp1_m1_observations/
-    ├── manifest.json       可移植的精简观测索引
-    ├── previews/          Git 跟踪的 16 张预览
-    ├── contact_sheet.jpg  Git 跟踪的拼图
-    └── full/              仅本地：完整眼图、observations.json、model_inputs.json
+├── cp1_m1_observations/
+│   ├── manifest.json       可移植的精简观测索引
+│   ├── previews/          Git 跟踪的 16 张预览
+│   ├── contact_sheet.jpg  Git 跟踪的拼图
+│   └── full/              仅本地：完整眼图、observations.json、model_inputs.json
+└── cp1_m2_scene_spec/      可由 Git 跟踪的第三轮场景规格候选及调用证据
+    ├── scene_spec.json    初始时刻、对象范围、证据和相机
+    └── summary.md         可读摘要；独立语义复核待完成
 ```
 
 [观测输出说明](../../samples/droid_one_rpl/cp1_m1_observations/README.md)给出文件接口和重新生成命令。M1 默认输入为 `samples/droid_one_rpl/prepared_episode`，拒绝覆盖既有输出。原输出路径通过软链接仍可访问；完整包被 Git 忽略。
 
+## CP1-M2 读什么、输出什么？
+
+独立入口：`python -m ar2s.astra63.scene_spec --observations samples/droid_one_rpl/cp1_m1_observations --output <新目录>`。模型默认为专属配置中的 `gpt-6.3-astra`，使用本机 Responses 代理；原 AR2S 模型和默认入口未改动。
+
+```mermaid
+flowchart LR
+  M1[M1 精简或完整观测包] --> V[程序核对来源/图片/时间/标定]
+  V --> A[Astra 读取 16 张预览\n对象、动作、初始组、参考帧、未知项]
+  A --> U[scene_understanding.json\n模型判断]
+  U --> C[程序检查引用与初始证据范围]
+  C --> S[scene_spec.json\n加入真实时间与相机信息]
+  S --> R[独立看图复核及补图需求]
+  R --> M3[CP1-M3 米制测量：待实现]
+```
+
+模型只从 M1 中已有的帧组选择初始时刻。程序读取该组的真实时间，保留两个机位的时间差；形状参考可以用后续帧，初始状态/支撑关系证据只能用目标组。标定和米制基线是已有输入；对象的米制尺寸和初始位姿仍没有测量。
+
+每对象列出稳定 ID、角色、重建/支撑/排除范围、初始证据、形状参考、建模建议、测量需求和遮挡。机器人只能排除或要求提供已有模型，不能由图片猜测网格。桌面局部支撑几何与完整静态背景分开，后者不在 CP1 范围内。
+
+输出含 `inputs.json`、精确提示/schema、已发图片哈希、实际返回模型名、用量/耗时、原始理解 JSON、场景规格、验证状态和可读摘要。模型要求补图时记录请求，首版不自动抓取或重试；不足的结果不会被提升为验收通过。完整接口和失败处理见[CP1-M2 使用说明](../../ar2s/astra63/scene_spec.md)，实际候选见[运行记录](investigation/cp1-m2-scene-spec.md)。
+
+第三轮输出的可移植副本位于 [samples/droid_one_rpl/cp1_m2_scene_spec](../../samples/droid_one_rpl/cp1_m2_scene_spec/README.md)。样例只调整输入文件引用，保留原始回答、历史预算和验证状态；原 `outputs/` 运行记录保持原样。
+
 ## 当前还没确认什么？
 
-M1 的矩阵检查不代表标定投影准确，预览生成不代表物体清单或初始时刻已确定。对象、遮挡与初始状态仍需核查。接下来按[实现规划中的 M2（步骤 2+3）](checkpoint1-implementation-plan.md#modules)读取观测并形成场景规格。
+M1 的矩阵检查不代表标定投影准确，预览生成不代表物体清单或初始时刻已确定。CP1-M2 已给出对象、遮挡与初始状态的模型解释，但仍需独立核查。先审阅 [M2 运行记录](investigation/cp1-m2-scene-spec.md)与候选，再按规划进入 CP1-M3 米制测量。

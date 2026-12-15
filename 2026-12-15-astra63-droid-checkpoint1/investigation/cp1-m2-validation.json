@@ -1,0 +1,425 @@
+{
+  "module": "CP1-M2",
+  "date": "2026-12-15",
+  "selected_candidate": "cp1_m2_run03",
+  "independent_visual_review": "pending",
+  "tests": {
+    "total": 15,
+    "m1": 6,
+    "m2": 9,
+    "status": "passed"
+  },
+  "reasoning_effort_requested": null,
+  "runs": [
+    {
+      "output_directory": "outputs/astra63_droid_checkpoint1/astra/cp1_m2_run01",
+      "run": {
+        "module": "CP1-M2",
+        "success": true,
+        "requested_model": "gpt-6.3-astra",
+        "created_at": "2026-12-15T07:46:33.327746+00:00",
+        "image_count": 16,
+        "budget": {
+          "requests": 1,
+          "automatic_retries": 0,
+          "read_timeout_seconds": 180,
+          "max_output_tokens": 10000
+        },
+        "code": {
+          "scene_spec.py": "cebdd7e4d45190f8f7ecf3edd6eac9c6d1e3d86fa1e56bf32a37f8975becff2d",
+          "scene_contract.py": "6ab08717bf4f94c62039e49e34bb9bef1ec21a4f849d0c14e651db32cab80fad",
+          "astra_client.py": "d66aade919c3e982a91906fa281c032267e906b1d504f23eca30b364b32bcb43"
+        },
+        "software": {
+          "python": "3.10.18",
+          "pydantic": "2.14.4",
+          "requests": "2.34.2",
+          "numpy": "1.26.4"
+        },
+        "status": "candidate_pending_independent_review"
+      },
+      "response": {
+        "requested_model": "gpt-6.3-astra",
+        "endpoint": "http://127.0.0.1:4142/v1/responses",
+        "automatic_retries": 0,
+        "success": true,
+        "http_status": 200,
+        "model": "gpt-6.3-astra",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 9228,
+          "input_tokens_details": {
+            "cache_write_tokens": 9225,
+            "cached_tokens": 0
+          },
+          "output_tokens": 7811,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 17039
+        },
+        "elapsed_seconds": 106.237
+      },
+      "artifact_sha256": {
+        "inputs.json": "9c1627af1f073f34e39044ec1f85b43c11dcc8461924c1a74ffdf27863e3dd0f",
+        "request.json": "286fd8147087b9f5d8f603c88d339ba118e14e88015771edb88e661726a35154",
+        "response.json": "1ed2dd04803bd4ffc0c1e1a54958a48c674b270cfac2c11455c9c0673f8644f1",
+        "run.json": "83c3cff8367b6dc9235822b1f1835ac7ef35e1c248f492956b648316ea764543",
+        "scene_spec.json": "dad82af7f5ecce6ee306206a6021daffb60ccd76486d0fffdc8b75c1f4c919c9",
+        "scene_understanding.json": "b49fb7cde8c279a261e268f4db6f04204e504afcac5f7f7714e62fbeedc10462",
+        "summary.md": "75904f86e7ae7ac8f86a1120ebe237d93f4d8979812d034ef0ad63fa197a28f5",
+        "validation.json": "ad93504ec7f8fcb83a3d8942b07797367383c03cfca1de7378f5baeb763a8800"
+      },
+      "candidate": {
+        "target_pair": "pair_000",
+        "t_init_estimated_capture_ms": 1701398967154,
+        "initial_frames": [
+          {
+            "observation_id": "ext1_000000",
+            "offset_from_t_init_ms": 0
+          },
+          {
+            "observation_id": "ext2_000000",
+            "offset_from_t_init_ms": 5
+          }
+        ],
+        "objects": [
+          {
+            "id": "drink_can",
+            "label": "红褐色饮料罐",
+            "scope": "reconstruct"
+          },
+          {
+            "id": "target_bowl",
+            "label": "半透明白色碗",
+            "scope": "reconstruct"
+          },
+          {
+            "id": "countertop",
+            "label": "白色厨房操作台",
+            "scope": "support_geometry"
+          },
+          {
+            "id": "robot_arm",
+            "label": "机械臂及双指夹爪",
+            "scope": "exclude"
+          },
+          {
+            "id": "green_cup",
+            "label": "绿色敞口杯",
+            "scope": "exclude"
+          },
+          {
+            "id": "yellow_sponge",
+            "label": "黄色矩形海绵状物",
+            "scope": "exclude"
+          },
+          {
+            "id": "double_sink",
+            "label": "金属双槽水槽",
+            "scope": "exclude"
+          },
+          {
+            "id": "sink_faucet",
+            "label": "水槽龙头",
+            "scope": "exclude"
+          },
+          {
+            "id": "coffee_maker",
+            "label": "左侧咖啡机及咖啡壶",
+            "scope": "exclude"
+          },
+          {
+            "id": "right_appliance",
+            "label": "右端台面电器",
+            "scope": "exclude"
+          },
+          {
+            "id": "wall_dispenser",
+            "label": "壁挂式分配器",
+            "scope": "exclude"
+          },
+          {
+            "id": "sink_bottle",
+            "label": "水槽后方瓶状物",
+            "scope": "exclude"
+          },
+          {
+            "id": "kitchen_background",
+            "label": "厨房固定背景",
+            "scope": "exclude"
+          },
+          {
+            "id": "lower_right_equipment",
+            "label": "右下角局部设备及开放收纳区域",
+            "scope": "exclude"
+          }
+        ],
+        "validation": {
+          "schema_and_references": "passed",
+          "independent_semantic_review": "pending",
+          "metric_geometry": "not_run",
+          "checkpoint1": "not_reached",
+          "blockers_and_dependencies": [
+            "Independent visual review of object identity, initial state and scope is pending",
+            "Metric dimensions, poses and support plane have not been measured (CP1-M3)",
+            "Model requested supplementary observations; none fetched automatically"
+          ]
+        }
+      }
+    },
+    {
+      "output_directory": "outputs/astra63_droid_checkpoint1/astra/cp1_m2_run02",
+      "run": {
+        "module": "CP1-M2",
+        "success": false,
+        "requested_model": "gpt-6.3-astra",
+        "created_at": "2026-12-15T07:48:45.781153+00:00",
+        "image_count": 16,
+        "budget": {
+          "requests": 1,
+          "automatic_retries": 0,
+          "read_timeout_seconds": 180,
+          "max_output_tokens": 10000
+        },
+        "code": {
+          "scene_spec.py": "4f1d619456d6fa15fdc0990d1c87c58a1b2fcf7f278836c12d36d56774c81a85",
+          "scene_contract.py": "6ab08717bf4f94c62039e49e34bb9bef1ec21a4f849d0c14e651db32cab80fad",
+          "astra_client.py": "d66aade919c3e982a91906fa281c032267e906b1d504f23eca30b364b32bcb43"
+        },
+        "software": {
+          "python": "3.10.18",
+          "pydantic": "2.14.4",
+          "requests": "2.34.2",
+          "numpy": "1.26.4"
+        },
+        "error_type": "RuntimeError"
+      },
+      "response": {
+        "requested_model": "gpt-6.3-astra",
+        "endpoint": "http://127.0.0.1:4142/v1/responses",
+        "automatic_retries": 0,
+        "success": false,
+        "http_status": 200,
+        "model": "gpt-6.3-astra",
+        "status": "incomplete",
+        "usage": {
+          "input_tokens": 9563,
+          "input_tokens_details": {
+            "cache_write_tokens": 9560,
+            "cached_tokens": 0
+          },
+          "output_tokens": 10000,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 19563
+        },
+        "error_type": "RuntimeError",
+        "elapsed_seconds": 117.547
+      },
+      "artifact_sha256": {
+        "inputs.json": "9c1627af1f073f34e39044ec1f85b43c11dcc8461924c1a74ffdf27863e3dd0f",
+        "request.json": "ecb4b413cdb436a07009a2355d4e92b4895bbafc0a8321ec90692a4a298620b7",
+        "response.json": "d6d98c6eaf089d212bca04b812392d12b08a6fc9356d1010365a3bf23b0b747c",
+        "run.json": "5dc8a259abea4830290ca78ae4691aa01d0a566a7e9ba09866a7b0b4306f745c"
+      }
+    },
+    {
+      "output_directory": "outputs/astra63_droid_checkpoint1/astra/cp1_m2_run03",
+      "run": {
+        "module": "CP1-M2",
+        "success": true,
+        "requested_model": "gpt-6.3-astra",
+        "created_at": "2026-12-15T07:51:11.868361+00:00",
+        "image_count": 16,
+        "budget": {
+          "requests": 1,
+          "automatic_retries": 0,
+          "read_timeout_seconds": 240.0,
+          "max_output_tokens": 16000
+        },
+        "code": {
+          "scene_spec.py": "6a97559b154d3e588089cfe7aba482117bb7c8156636ff15afefeeb80276ebd6",
+          "scene_contract.py": "6ab08717bf4f94c62039e49e34bb9bef1ec21a4f849d0c14e651db32cab80fad",
+          "astra_client.py": "d66aade919c3e982a91906fa281c032267e906b1d504f23eca30b364b32bcb43"
+        },
+        "software": {
+          "python": "3.10.18",
+          "pydantic": "2.14.4",
+          "requests": "2.34.2",
+          "numpy": "1.26.4"
+        },
+        "status": "candidate_pending_independent_review"
+      },
+      "response": {
+        "requested_model": "gpt-6.3-astra",
+        "endpoint": "http://127.0.0.1:4142/v1/responses",
+        "automatic_retries": 0,
+        "success": true,
+        "http_status": 200,
+        "model": "gpt-6.3-astra",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 9621,
+          "input_tokens_details": {
+            "cache_write_tokens": 9618,
+            "cached_tokens": 0
+          },
+          "output_tokens": 7928,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 17549
+        },
+        "elapsed_seconds": 101.023
+      },
+      "artifact_sha256": {
+        "inputs.json": "9c1627af1f073f34e39044ec1f85b43c11dcc8461924c1a74ffdf27863e3dd0f",
+        "request.json": "db3f3c0d8ab30d73f0566528e82eb5cd2448a639ecb714be440356afbbca096f",
+        "response.json": "fb81f7def6aaea344da3f51900020400bc58e8c8b7efb72e57d0652a933e4481",
+        "run.json": "e5bda070272d93735c9df2e2db2e6af29d9c3acc5a239c3319a6a74222dca140",
+        "scene_spec.json": "919069720551d52dc9516992834b2af077836c858b8b0762e5e63847d82f7633",
+        "scene_understanding.json": "430a0a05d3f4575ab812e9752e91b443ee4ac15d0fb33413de6cb606b2dee28b",
+        "summary.md": "2be720529d66e9892307bc2ed66da383f4199285757a3ec1551558bb2297f0ed",
+        "validation.json": "ad93504ec7f8fcb83a3d8942b07797367383c03cfca1de7378f5baeb763a8800"
+      },
+      "candidate": {
+        "target_pair": "pair_000",
+        "t_init_estimated_capture_ms": 1701398967154,
+        "initial_frames": [
+          {
+            "observation_id": "ext1_000000",
+            "offset_from_t_init_ms": 0
+          },
+          {
+            "observation_id": "ext2_000000",
+            "offset_from_t_init_ms": 5
+          }
+        ],
+        "objects": [
+          {
+            "id": "beverage_can",
+            "label": "红褐色饮料罐",
+            "scope": "reconstruct"
+          },
+          {
+            "id": "receiving_bowl",
+            "label": "半透明白色接收碗",
+            "scope": "reconstruct"
+          },
+          {
+            "id": "countertop",
+            "label": "白色厨房操作台面",
+            "scope": "support_geometry"
+          },
+          {
+            "id": "green_cup",
+            "label": "绿色敞口杯",
+            "scope": "exclude"
+          },
+          {
+            "id": "yellow_sponge",
+            "label": "黄色矩形清洁海绵",
+            "scope": "exclude"
+          },
+          {
+            "id": "robot_arm",
+            "label": "机械臂及两指夹爪",
+            "scope": "exclude"
+          },
+          {
+            "id": "sink_fixture",
+            "label": "双槽水槽及水龙头",
+            "scope": "exclude"
+          },
+          {
+            "id": "kitchen_background",
+            "label": "厨房设备、柜体及其他背景设施",
+            "scope": "exclude"
+          }
+        ],
+        "validation": {
+          "schema_and_references": "passed",
+          "independent_semantic_review": "pending",
+          "metric_geometry": "not_run",
+          "checkpoint1": "not_reached",
+          "blockers_and_dependencies": [
+            "Independent visual review of object identity, initial state and scope is pending",
+            "Metric dimensions, poses and support plane have not been measured (CP1-M3)",
+            "Model requested supplementary observations; none fetched automatically"
+          ]
+        }
+      }
+    }
+  ],
+  "reported_totals": {
+    "api_calls": 3,
+    "tokens": 54151,
+    "elapsed_api_seconds": 324.807
+  },
+  "current_default_max_output_tokens": 128000,
+  "budget_acceptance_check": {
+    "output_directory": "outputs/astra63_droid_checkpoint1/connectivity/cp1_m2_budget128000",
+    "requested_max_output_tokens": 128000,
+    "response": {
+      "requested_model": "gpt-6.3-astra",
+      "endpoint": "http://127.0.0.1:4142/v1/responses",
+      "automatic_retries": 0,
+      "success": true,
+      "http_status": 200,
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 50,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 16,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 66
+      },
+      "text": "{\"ok\":true}",
+      "elapsed_seconds": 2.555
+    },
+    "limitation": "Verifies parameter acceptance with short JSON; does not establish exact maximum or long-output capacity.",
+    "artifact_sha256": {
+      "request.json": "fae20375720a032d2fa8cacfd3df13b92cc054a1344f4a7630e1216f19ae789e",
+      "response.json": "1bb6ba9df9b3e1a36b3a3a48415ee6825e9f8ec3d577df444652da9687c80cd3"
+    }
+  },
+  "model_catalog_check": {
+    "endpoint": "http://127.0.0.1:4142/v1/models",
+    "exact_model_listed": false,
+    "advertised_max_output_tokens": {
+      "gpt-6-astra": 128000,
+      "gpt-6.2-astra": 128000
+    },
+    "exact_model_hard_limit": "not established"
+  },
+  "sample_reference": {
+    "directory": "samples/droid_one_rpl/cp1_m2_scene_spec",
+    "source_run": "cp1_m2_run03",
+    "relocated_files": [
+      "inputs.json",
+      "scene_spec.json"
+    ],
+    "artifact_sha256": {
+      ".gitattributes": "2d857bb52bda32674df9f771a7a5c687800aad1a819e789e6a8c9e709a8f8476",
+      "README.md": "d1ad96dd14a7a8d1e271d327e6c2cfe8dfba7d4343a8f6bdec5e6501e204bb3a",
+      "inputs.json": "04d7fdbc17a9b0832232c2354ea2e646f01454bab644a66d9fb485644df2377f",
+      "reference_provenance.json": "14536badaf5742831b5bf926fa9c04b375c53de11d2f6d9fd5daeaf83fbd2398",
+      "request.json": "db3f3c0d8ab30d73f0566528e82eb5cd2448a639ecb714be440356afbbca096f",
+      "response.json": "fb81f7def6aaea344da3f51900020400bc58e8c8b7efb72e57d0652a933e4481",
+      "run.json": "e5bda070272d93735c9df2e2db2e6af29d9c3acc5a239c3319a6a74222dca140",
+      "scene_spec.json": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc",
+      "scene_understanding.json": "430a0a05d3f4575ab812e9752e91b443ee4ac15d0fb33413de6cb606b2dee28b",
+      "summary.md": "2be720529d66e9892307bc2ed66da383f4199285757a3ec1551558bb2297f0ed",
+      "validation.json": "ad93504ec7f8fcb83a3d8942b07797367383c03cfca1de7378f5baeb763a8800"
+    },
+    "relocation_validation": "All file references and hashes verified in an isolated copied sample without outputs/ or M1 full/. Model outputs and original run bytes preserved."
+  }
+}
