@@ -1,0 +1,398 @@
+{
+  "report": {
+    "schema_version": "ar2s.astra63.refinement_report.v1",
+    "module": "CP1-M5",
+    "success": true,
+    "rounds": [
+      {
+        "round": 0,
+        "review": "round_00/review.json",
+        "decision": "propose_edits",
+        "reason": "饮料罐在两个输入视角中的几何均已接近实图。碗的主要可修正问题是ext2下部侧壁收缩过快，而ext1的底缘和口沿高度已较接近。若将粗标注质心差反向作为理想修正，ext1需要约向右4.84、向下1.79像素，ext2需要约向左5.05、向下5.60像素。所给碗的支承平面雅可比显示，正du虽可使两视角分别向右、向左移动，却同时使两者向上移动；负dv虽可使ext1向右下移动，却使ext2向右上移动。因此不宜用一次平移追逐这组残差。优先使用一次保守的下部外轮廓修正，保留碗口、总高和内腔假设，下一轮再检查双视角实际渲染及拟合指标变化。",
+        "mean_iou": 0.8932911373321354,
+        "proposal": {
+          "geometry": "round_00/proposal_geometry/scene_candidate.json",
+          "appearance": "round_00/proposal_appearance/scene_candidate.json",
+          "gate": {
+            "accepted": true,
+            "mean_iou_gain": 0.005617323385282508,
+            "per_view_iou_delta": {
+              "ext1/beverage_can": 0.0,
+              "ext1/receiving_bowl": 0.007793753890387611,
+              "ext2/beverage_can": 0.0,
+              "ext2/receiving_bowl": 0.01467553965074242
+            },
+            "min_mean_gain": 0.002,
+            "max_view_regression": 0.02,
+            "interpretation": "Fit to reused coarse input-view annotations, not ground truth or CP1 acceptance"
+          },
+          "edits": [
+            {
+              "object_id": "receiving_bowl",
+              "translation_in_support_plane_m": null,
+              "height_m": null,
+              "inner_opening_diameter_m": null,
+              "cavity_depth_m": null,
+              "outer_profile_zr": [
+                [
+                  0.0,
+                  0.51
+                ],
+                [
+                  0.035,
+                  0.59
+                ],
+                [
+                  0.1,
+                  0.69
+                ],
+                [
+                  0.2,
+                  0.77
+                ],
+                [
+                  0.36,
+                  0.85
+                ],
+                [
+                  0.55,
+                  0.915
+                ],
+                [
+                  0.76,
+                  0.965
+                ],
+                [
+                  0.92,
+                  0.99
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ],
+              "evidence_observation_ids": [
+                "ext1_000000",
+                "ext2_000000"
+              ],
+              "reason": "ext2实图中左下侧壁和底部过渡比当前投影更丰满，现有轮廓在低高度处收缩偏快；ext1的下部轮廓也允许有限外扩，但口沿和整体高度已较接近。将归一化高度0至0.36范围内的半径比例增加0.03至0.05，向上逐渐减小改变量，保持口沿最大半径、支承平面位置及全部尺寸参数不变。该修改针对局部外形，不将透射阴影或粗标注质心直接当作真实位置。",
+              "expected_effect": "增加碗下部的投影宽度，使侧壁向底部的过渡更饱满，并使近侧底部轮廓略向下延伸，预计可减轻ext2左下区域的缺失；ext1主要表现为底部小幅外扩，口沿基本不变。维持开放内腔、原有正壁厚及0.008米的假设底厚，底面仍在原支承平面。下一轮需检查ext1是否出现过度外扩，以及ext2右侧是否恶化，不预先认定拟合指标一定改善。"
+            }
+          ]
+        }
+      },
+      {
+        "round": 1,
+        "review": "round_01/review.json",
+        "decision": "insufficient_evidence",
+        "reason": "饮料罐在两个视角中均可接受，碗在ext1中的整体外形也较接近实图。上一轮碗下部外扩使两个视角的粗标注拟合均有所改善，但ext2仍有右上偏移和左下轮廓不足。若仅按当前粗标注质心反推，ext1希望向右约4.89像素、向下约0.26像素，ext2希望向左约4.99像素、向下约4.59像素。碗的支承面雅可比表明，正du能够产生两视角所需的相反水平移动，却会使两者同时向上；负dv可以使ext1向右下移动，却会使ext2向右上移动。例如[0.005,-0.004]米的平移预计使ext1移动[3.39,-1.95]像素、ext2移动[-0.85,-1.96]像素，反而加重ext2的垂直偏差。进一步对称外扩下部也可能使ext1已贴合的底缘和ext2右侧轮廓恶化；降低碗高则不能直接修正固定底面附近的偏差。实图不足以为这些相互牵制的修改提供可靠依据，因此保留上一轮结果，不消耗最后一次编辑机会。该判断仅针对当前两个输入视角，不代表独立几何验证或检查点验收。",
+        "mean_iou": 0.8989084607174179
+      }
+    ],
+    "model_calls": 2,
+    "checkpoint1": "not_reached",
+    "independent_metric_accuracy": "not_verified",
+    "source_code_sha256": {
+      "refinement.py": "beb41bc3e4085cc3294c6e333275d5d8e6afc7b8170dbcc3335893273bebb68d",
+      "refinement_contract.py": "3d6be92b5d738765b8ca2ac15ea0b23bd10dfff18a18253309260c742e0c2f41",
+      "refinement_evidence.py": "3e422751d853b307284940fb71d04e31d0dc43d7df2f6ab938bbc463018f12d0",
+      "scene_edits.py": "f1b6bbb63d3c0253b59028b9233fcbd6d2d9ac5779fd7b02be08e0c5c277d8b4",
+      "blender_scene_edit.py": "4ae1e1c85c04ecaa7ae4d484a039b0d4063ce68abb4e667e9f791d4e8a665074"
+    },
+    "initial_metrics": {
+      "ext1/beverage_can": {
+        "iou": 0.9188337273443656,
+        "centroid_delta_px": [
+          -1.4085117034741756,
+          1.7426925817272831
+        ],
+        "symmetric_boundary_distance_px": 1.3733713626861572,
+        "reference_pixels": 4816,
+        "rendered_pixels": 4924
+      },
+      "ext1/receiving_bowl": {
+        "iou": 0.9104249252381946,
+        "centroid_delta_px": [
+          -4.841729708415187,
+          -1.7870603230405777
+        ],
+        "symmetric_boundary_distance_px": 2.787123680114746,
+        "reference_pixels": 13699,
+        "rendered_pixels": 13771
+      },
+      "ext2/beverage_can": {
+        "iou": 0.9101042790363179,
+        "centroid_delta_px": [
+          1.9653524690468203,
+          -0.641158220056468
+        ],
+        "symmetric_boundary_distance_px": 1.6089293956756592,
+        "reference_pixels": 5206,
+        "rendered_pixels": 5418
+      },
+      "ext2/receiving_bowl": {
+        "iou": 0.8338016177096637,
+        "centroid_delta_px": [
+          5.049560484605649,
+          -5.595831245824968
+        ],
+        "symmetric_boundary_distance_px": 4.81641960144043,
+        "reference_pixels": 10978,
+        "rendered_pixels": 10560
+      }
+    },
+    "stop_reason": "insufficient_evidence",
+    "selected_metrics": {
+      "ext1/beverage_can": {
+        "iou": 0.9188337273443656,
+        "centroid_delta_px": [
+          -1.4085117034741756,
+          1.7426925817272831
+        ],
+        "symmetric_boundary_distance_px": 1.3733713626861572,
+        "reference_pixels": 4816,
+        "rendered_pixels": 4924
+      },
+      "ext1/receiving_bowl": {
+        "iou": 0.9182186791285822,
+        "centroid_delta_px": [
+          -4.8938944244087,
+          -0.2625475525304637
+        ],
+        "symmetric_boundary_distance_px": 2.5417909622192383,
+        "reference_pixels": 13699,
+        "rendered_pixels": 14213
+      },
+      "ext2/beverage_can": {
+        "iou": 0.9101042790363179,
+        "centroid_delta_px": [
+          1.9653524690468203,
+          -0.641158220056468
+        ],
+        "symmetric_boundary_distance_px": 1.6089293956756592,
+        "reference_pixels": 5206,
+        "rendered_pixels": 5418
+      },
+      "ext2/receiving_bowl": {
+        "iou": 0.8484771573604061,
+        "centroid_delta_px": [
+          4.992957951594576,
+          -4.590159244907909
+        ],
+        "symmetric_boundary_distance_px": 4.3896989822387695,
+        "reference_pixels": 10978,
+        "rendered_pixels": 10871
+      }
+    },
+    "selected_candidate": "selected/scene_candidate.json",
+    "selected_geometry": "selected_geometry/scene_candidate.json",
+    "selected_source_candidate_sha256": "c9b62e17db81c28aa2bde2cee3da4228d682d4bfd909cea90898a9010742b998"
+  },
+  "checks": {
+    "tests_passed": 55,
+    "local_edit_only_bowl_shape": true,
+    "all_M3_dimensions_unchanged": true,
+    "poses_cameras_support_time_unchanged": true,
+    "all_selected_asset_references_present": true,
+    "replay_model_calls": 0,
+    "replay_selected_candidate_JSON_equal": true,
+    "replay_OBJ_bytes_equal": true,
+    "replay_render_pixels_equal": true,
+    "manual_visual_acceptance": false,
+    "checkpoint1": "not_reached"
+  },
+  "replay_report": {
+    "schema_version": "ar2s.astra63.refinement_report.v1",
+    "module": "CP1-M5",
+    "success": true,
+    "rounds": [
+      {
+        "round": 0,
+        "review": "round_00/review.json",
+        "decision": "propose_edits",
+        "reason": "饮料罐在两个输入视角中的几何均已接近实图。碗的主要可修正问题是ext2下部侧壁收缩过快，而ext1的底缘和口沿高度已较接近。若将粗标注质心差反向作为理想修正，ext1需要约向右4.84、向下1.79像素，ext2需要约向左5.05、向下5.60像素。所给碗的支承平面雅可比显示，正du虽可使两视角分别向右、向左移动，却同时使两者向上移动；负dv虽可使ext1向右下移动，却使ext2向右上移动。因此不宜用一次平移追逐这组残差。优先使用一次保守的下部外轮廓修正，保留碗口、总高和内腔假设，下一轮再检查双视角实际渲染及拟合指标变化。",
+        "mean_iou": 0.8932911373321354,
+        "proposal": {
+          "geometry": "round_00/proposal_geometry/scene_candidate.json",
+          "appearance": "round_00/proposal_appearance/scene_candidate.json",
+          "gate": {
+            "accepted": true,
+            "mean_iou_gain": 0.005617323385282508,
+            "per_view_iou_delta": {
+              "ext1/beverage_can": 0.0,
+              "ext1/receiving_bowl": 0.007793753890387611,
+              "ext2/beverage_can": 0.0,
+              "ext2/receiving_bowl": 0.01467553965074242
+            },
+            "min_mean_gain": 0.002,
+            "max_view_regression": 0.02,
+            "interpretation": "Fit to reused coarse input-view annotations, not ground truth or CP1 acceptance"
+          },
+          "edits": [
+            {
+              "object_id": "receiving_bowl",
+              "translation_in_support_plane_m": null,
+              "height_m": null,
+              "inner_opening_diameter_m": null,
+              "cavity_depth_m": null,
+              "outer_profile_zr": [
+                [
+                  0.0,
+                  0.51
+                ],
+                [
+                  0.035,
+                  0.59
+                ],
+                [
+                  0.1,
+                  0.69
+                ],
+                [
+                  0.2,
+                  0.77
+                ],
+                [
+                  0.36,
+                  0.85
+                ],
+                [
+                  0.55,
+                  0.915
+                ],
+                [
+                  0.76,
+                  0.965
+                ],
+                [
+                  0.92,
+                  0.99
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ],
+              "evidence_observation_ids": [
+                "ext1_000000",
+                "ext2_000000"
+              ],
+              "reason": "ext2实图中左下侧壁和底部过渡比当前投影更丰满，现有轮廓在低高度处收缩偏快；ext1的下部轮廓也允许有限外扩，但口沿和整体高度已较接近。将归一化高度0至0.36范围内的半径比例增加0.03至0.05，向上逐渐减小改变量，保持口沿最大半径、支承平面位置及全部尺寸参数不变。该修改针对局部外形，不将透射阴影或粗标注质心直接当作真实位置。",
+              "expected_effect": "增加碗下部的投影宽度，使侧壁向底部的过渡更饱满，并使近侧底部轮廓略向下延伸，预计可减轻ext2左下区域的缺失；ext1主要表现为底部小幅外扩，口沿基本不变。维持开放内腔、原有正壁厚及0.008米的假设底厚，底面仍在原支承平面。下一轮需检查ext1是否出现过度外扩，以及ext2右侧是否恶化，不预先认定拟合指标一定改善。"
+            }
+          ]
+        }
+      },
+      {
+        "round": 1,
+        "review": "round_01/review.json",
+        "decision": "insufficient_evidence",
+        "reason": "饮料罐在两个视角中均可接受，碗在ext1中的整体外形也较接近实图。上一轮碗下部外扩使两个视角的粗标注拟合均有所改善，但ext2仍有右上偏移和左下轮廓不足。若仅按当前粗标注质心反推，ext1希望向右约4.89像素、向下约0.26像素，ext2希望向左约4.99像素、向下约4.59像素。碗的支承面雅可比表明，正du能够产生两视角所需的相反水平移动，却会使两者同时向上；负dv可以使ext1向右下移动，却会使ext2向右上移动。例如[0.005,-0.004]米的平移预计使ext1移动[3.39,-1.95]像素、ext2移动[-0.85,-1.96]像素，反而加重ext2的垂直偏差。进一步对称外扩下部也可能使ext1已贴合的底缘和ext2右侧轮廓恶化；降低碗高则不能直接修正固定底面附近的偏差。实图不足以为这些相互牵制的修改提供可靠依据，因此保留上一轮结果，不消耗最后一次编辑机会。该判断仅针对当前两个输入视角，不代表独立几何验证或检查点验收。",
+        "mean_iou": 0.8989084607174179
+      }
+    ],
+    "model_calls": 0,
+    "checkpoint1": "not_reached",
+    "independent_metric_accuracy": "not_verified",
+    "source_code_sha256": {
+      "refinement.py": "2188a03f6a2e1601ce99cc0dbbf47cc87ec6484561cc74e3667ea4a11c14b088",
+      "refinement_contract.py": "01c5f42008f1f2b7344752a93766e92e2e67b77a8b99bf705056d7b1e6712966",
+      "refinement_evidence.py": "3e422751d853b307284940fb71d04e31d0dc43d7df2f6ab938bbc463018f12d0",
+      "scene_edits.py": "f1b6bbb63d3c0253b59028b9233fcbd6d2d9ac5779fd7b02be08e0c5c277d8b4",
+      "blender_scene_edit.py": "4ae1e1c85c04ecaa7ae4d484a039b0d4063ce68abb4e667e9f791d4e8a665074"
+    },
+    "replay": {
+      "source_config_sha256": "8c9cded157e6c54bfd8c80243902072e3d69755e9ba1b633b7bb977375016ba6",
+      "additional_profile_bound": 0.15,
+      "note": "Original model responses are reused unchanged; current edit guards also apply"
+    },
+    "initial_metrics": {
+      "ext1/beverage_can": {
+        "iou": 0.9188337273443656,
+        "centroid_delta_px": [
+          -1.4085117034741756,
+          1.7426925817272831
+        ],
+        "symmetric_boundary_distance_px": 1.3733713626861572,
+        "reference_pixels": 4816,
+        "rendered_pixels": 4924
+      },
+      "ext1/receiving_bowl": {
+        "iou": 0.9104249252381946,
+        "centroid_delta_px": [
+          -4.841729708415187,
+          -1.7870603230405777
+        ],
+        "symmetric_boundary_distance_px": 2.787123680114746,
+        "reference_pixels": 13699,
+        "rendered_pixels": 13771
+      },
+      "ext2/beverage_can": {
+        "iou": 0.9101042790363179,
+        "centroid_delta_px": [
+          1.9653524690468203,
+          -0.641158220056468
+        ],
+        "symmetric_boundary_distance_px": 1.6089293956756592,
+        "reference_pixels": 5206,
+        "rendered_pixels": 5418
+      },
+      "ext2/receiving_bowl": {
+        "iou": 0.8338016177096637,
+        "centroid_delta_px": [
+          5.049560484605649,
+          -5.595831245824968
+        ],
+        "symmetric_boundary_distance_px": 4.81641960144043,
+        "reference_pixels": 10978,
+        "rendered_pixels": 10560
+      }
+    },
+    "stop_reason": "insufficient_evidence",
+    "selected_metrics": {
+      "ext1/beverage_can": {
+        "iou": 0.9188337273443656,
+        "centroid_delta_px": [
+          -1.4085117034741756,
+          1.7426925817272831
+        ],
+        "symmetric_boundary_distance_px": 1.3733713626861572,
+        "reference_pixels": 4816,
+        "rendered_pixels": 4924
+      },
+      "ext1/receiving_bowl": {
+        "iou": 0.9182186791285822,
+        "centroid_delta_px": [
+          -4.8938944244087,
+          -0.2625475525304637
+        ],
+        "symmetric_boundary_distance_px": 2.5417909622192383,
+        "reference_pixels": 13699,
+        "rendered_pixels": 14213
+      },
+      "ext2/beverage_can": {
+        "iou": 0.9101042790363179,
+        "centroid_delta_px": [
+          1.9653524690468203,
+          -0.641158220056468
+        ],
+        "symmetric_boundary_distance_px": 1.6089293956756592,
+        "reference_pixels": 5206,
+        "rendered_pixels": 5418
+      },
+      "ext2/receiving_bowl": {
+        "iou": 0.8484771573604061,
+        "centroid_delta_px": [
+          4.992957951594576,
+          -4.590159244907909
+        ],
+        "symmetric_boundary_distance_px": 4.3896989822387695,
+        "reference_pixels": 10978,
+        "rendered_pixels": 10871
+      }
+    },
+    "selected_candidate": "selected/scene_candidate.json",
+    "selected_geometry": "selected_geometry/scene_candidate.json",
+    "selected_source_candidate_sha256": "c9b62e17db81c28aa2bde2cee3da4228d682d4bfd909cea90898a9010742b998"
+  }
+}
