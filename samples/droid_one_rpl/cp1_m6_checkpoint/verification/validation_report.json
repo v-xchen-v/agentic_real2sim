@@ -1,0 +1,82 @@
+{
+  "schema_version": "ar2s.astra63.checkpoint_validation.v1",
+  "module": "CP1-M6",
+  "success": true,
+  "model_calls": 0,
+  "package_manifest_sha256": "b70897ea074b660c41a2ae4547629a018d75a0aba5a23686b7ace80e80fb5752",
+  "thresholds": {
+    "mesh_dimension_tolerance_m": 1e-06,
+    "support_contact_tolerance_m": 1e-06,
+    "camera_conversion_max_error_px": 0.01
+  },
+  "limitations": [
+    "Technical checks test internal consistency; they are not independent real-world geometry measurements.",
+    "The two initial fitting cameras are reused; no held-out view is available.",
+    "Support is a finite assumed patch, not reconstructed full background.",
+    "No robot, collision decomposition, mass, inertia or friction has been validated for MuJoCo."
+  ],
+  "source_code_sha256": {
+    "checkpoint.py": "33b0bae3e796ff30ad02ebf8d7e134285ebd5178e149581518719ec69f6646c1",
+    "checkpoint_contract.py": "7e90f3c06ffa9287be77811fdc7984f10a2f2cbd5b7e8a3392055a9588d5579e",
+    "blender_checkpoint.py": "b702a25d13273d5b0f54a3faf12d978020a1417e97db2b635c53db04061a698e",
+    "blender_scene.py": "a32eab5636450bb14e722e0df2e6fcd7bee7f09b4b951b71c155b174d724c7c2"
+  },
+  "asset_count_verified": 32,
+  "source_assets_unchanged": true,
+  "inspection": "inspection.json",
+  "comparisons": [
+    {
+      "camera_role": "ext1",
+      "path": "renders/ext1_comparison.jpg",
+      "observation_id": "ext1_000000",
+      "sha256": "1b53101445a09f70966fcdbbbdbaec6de98b1045eac5cb85decad5364c1cfae9"
+    },
+    {
+      "camera_role": "ext2",
+      "path": "renders/ext2_comparison.jpg",
+      "observation_id": "ext2_000000",
+      "sha256": "c7af5fb824d8b05af9be43b3d292edb647111318c159f0a4af1ef13b138998f0"
+    }
+  ],
+  "acceptance": {
+    "technical": "passed",
+    "package_ready": true,
+    "checkpoint1": "not_accepted",
+    "independent_geometry_acceptance": "not_performed",
+    "independent_metric_accuracy": "not_verified",
+    "mujoco_physics_ready": false,
+    "upstream_M5_decision": "insufficient_evidence",
+    "unresolved": [
+      "需要更清晰的碗口左右极点、下部真实外轮廓及接触区域证据，以区分ext2中的位置偏差与形状偏差。",
+      "碗的总高度、内开口直径及内腔深度仍为建模假设，真实壁厚、内底曲率和支承底圈尚未确定。",
+      "饮料罐的细部卷边、底面凹陷、拉环及盖面结构不由当前外轮廓充分约束。",
+      "外观中的亮度、透射、投影纹理及环境反射差异应与几何问题分开处理。",
+      "两个视角均参与了输入拟合，轮廓重合度和像素残差只能用于本轮视觉诊断，不能提供独立的尺寸精度验证。"
+    ],
+    "assumed_dimensions": [
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "height",
+        "value_m": 0.098,
+        "source": "modeling_assumption",
+        "explanation": "M3未保留有效高度估计。依据宽口、明显的侧壁高度以及向下收窄的轮廓，初设总高为外径的约49.5%。该值用于产生可检验的碗形包络，不是测量结果；考虑半透明底部和透视影响，初步允许约0.02米量级的高度调整。"
+      },
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "inner_opening_diameter",
+        "value_m": 0.192,
+        "source": "modeling_assumption",
+        "explanation": "M3未测得内开口直径。可见口沿相对于整体直径较薄，初设内径为0.192米，使径向壁厚为(0.198-0.192)/2=0.003米。该厚度是便于构造有效开放内腔的几何假设，半透明边缘不足以确定实际壁厚，后续应允许毫米量级调整。"
+      },
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "cavity_depth",
+        "value_m": 0.09,
+        "source": "modeling_assumption",
+        "explanation": "M3未测得内腔深度。初设口沿至内底的深度为0.09米，在假设总高0.098米下保留0.008米底部材料高度，使内底高于外底且保有明显容纳空间。隐藏底部可能存在弧形过渡或底圈，因此该值并非实测，需与总高联合复核。"
+      }
+    ],
+    "next_evidence_needed": "Independent review/measurement of real object shape and layout; M5 fitting views are not held-out validation."
+  },
+  "elapsed_seconds": 35.756
+}

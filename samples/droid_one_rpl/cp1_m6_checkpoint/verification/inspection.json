@@ -1,0 +1,182 @@
+{
+  "blender_version": "4.5.3 LTS",
+  "scenes": {
+    "appearance": {
+      "objects": {
+        "beverage_can": {
+          "vertices": 80354,
+          "faces": 160704,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.00026081837944032596,
+          "local_extent_m": [
+            0.05700000002980232,
+            0.05700000002980232,
+            0.10400000214576721
+          ],
+          "finite_closed_material_volume": true,
+          "obj_matches_blend": true,
+          "pose_matches_manifest": true,
+          "support_contact": {
+            "minimum_support_local_z_m": 0.0,
+            "inside_patch": true
+          },
+          "materials": [
+            "beverage_can"
+          ],
+          "vertex_colors_present": true
+        },
+        "receiving_bowl": {
+          "vertices": 167810,
+          "faces": 335616,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.000233717428871359,
+          "local_extent_m": [
+            0.1979999989271164,
+            0.1979999989271164,
+            0.09799999743700027
+          ],
+          "finite_closed_material_volume": true,
+          "cavity_axis_test": {
+            "hit": true,
+            "hit_z_m": 0.008000016212463379,
+            "expected_floor_z_m": 0.008000000000000007,
+            "open_to_floor": true
+          },
+          "obj_matches_blend": true,
+          "pose_matches_manifest": true,
+          "support_contact": {
+            "minimum_support_local_z_m": 0.0,
+            "inside_patch": true
+          },
+          "materials": [
+            "receiving_bowl.001"
+          ],
+          "assumed_transmission_material_preserved": true
+        }
+      },
+      "cameras": {
+        "ext1": {
+          "max_error_px": 7.497507926517231e-05,
+          "test_points": 27,
+          "scope": "Coordinate conversion consistency, not independent calibration accuracy"
+        },
+        "ext2": {
+          "max_error_px": 4.736243415120587e-05,
+          "test_points": 27,
+          "scope": "Coordinate conversion consistency, not independent calibration accuracy"
+        }
+      },
+      "external_dependencies": [],
+      "units": "metres",
+      "support": {
+        "vertices": 8,
+        "faces": 6,
+        "nonmanifold_edges": 0,
+        "signed_volume_m3": 0.00782000034064055,
+        "local_extent_m": [
+          0.46000000834465027,
+          0.6800000071525574,
+          0.02500000037252903
+        ],
+        "finite_closed_material_volume": true,
+        "obj_matches_blend": true,
+        "pose_matches_manifest": true
+      },
+      "object_separation": [
+        {
+          "objects": [
+            "beverage_can",
+            "receiving_bowl"
+          ],
+          "aabb_disjoint": true,
+          "interpretation": "Disjoint bounds prove separation; overlapping bounds would need a further collision test."
+        }
+      ]
+    },
+    "geometry": {
+      "objects": {
+        "beverage_can": {
+          "vertices": 962,
+          "faces": 1056,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.00026081837918982495,
+          "local_extent_m": [
+            0.05700000002980232,
+            0.05700000002980232,
+            0.10400000214576721
+          ],
+          "finite_closed_material_volume": true,
+          "obj_matches_blend": true,
+          "pose_matches_manifest": true,
+          "support_contact": {
+            "minimum_support_local_z_m": 0.0,
+            "inside_patch": true
+          }
+        },
+        "receiving_bowl": {
+          "vertices": 1634,
+          "faces": 1728,
+          "nonmanifold_edges": 0,
+          "signed_volume_m3": 0.00023371742914201764,
+          "local_extent_m": [
+            0.1979999989271164,
+            0.1979999989271164,
+            0.09799999743700027
+          ],
+          "finite_closed_material_volume": true,
+          "cavity_axis_test": {
+            "hit": true,
+            "hit_z_m": 0.008000016212463379,
+            "expected_floor_z_m": 0.008000000000000007,
+            "open_to_floor": true
+          },
+          "obj_matches_blend": true,
+          "pose_matches_manifest": true,
+          "support_contact": {
+            "minimum_support_local_z_m": 0.0,
+            "inside_patch": true
+          }
+        }
+      },
+      "cameras": {
+        "ext1": {
+          "max_error_px": 7.497507926517231e-05,
+          "test_points": 27,
+          "scope": "Coordinate conversion consistency, not independent calibration accuracy"
+        },
+        "ext2": {
+          "max_error_px": 4.736243415120587e-05,
+          "test_points": 27,
+          "scope": "Coordinate conversion consistency, not independent calibration accuracy"
+        }
+      },
+      "external_dependencies": [],
+      "units": "metres",
+      "support": {
+        "vertices": 8,
+        "faces": 6,
+        "nonmanifold_edges": 0,
+        "signed_volume_m3": 0.00782000034064055,
+        "local_extent_m": [
+          0.46000000834465027,
+          0.6800000071525574,
+          0.02500000037252903
+        ],
+        "finite_closed_material_volume": true,
+        "obj_matches_blend": true,
+        "pose_matches_manifest": true
+      },
+      "object_separation": [
+        {
+          "objects": [
+            "beverage_can",
+            "receiving_bowl"
+          ],
+          "aabb_disjoint": true,
+          "interpretation": "Disjoint bounds prove separation; overlapping bounds would need a further collision test."
+        }
+      ]
+    }
+  },
+  "success": true
+}

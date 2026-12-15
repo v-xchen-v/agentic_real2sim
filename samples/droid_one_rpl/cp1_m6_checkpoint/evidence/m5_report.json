@@ -1,0 +1,114 @@
+{
+  "schema_version": "ar2s.astra63.refinement_report.v1",
+  "module": "CP1-M5",
+  "success": true,
+  "rounds": [
+    {
+      "round": 0,
+      "review": "round_00/review.json",
+      "decision": "insufficient_evidence",
+      "reason": "饮料罐在两个输入视角的主要几何均可接受。碗在ext1基本吻合，但ext2仍有可见的右上偏差和下部包络差异，尚不足以判定两视角全部满意。按照所给碗的支承面雅可比，若仅为同时消除ext1约5像素的左偏和ext2约5像素的右偏，需要约[0.0135,-0.0048]米的平移，该移动还会使ext1、ext2分别向上约5.7和4.4像素，反而加重ext2现有的上偏并破坏ext1较好的底部对齐。单纯降低高度会影响两视角已经较接近的口沿，继续扩大下部半径也无法解释口沿的横向偏差。鉴于真实碗底边界含有透射和阴影歧义，且当前候选已包含下部轮廓修正，本轮不消耗编辑预算，不依据粗标注残差强行修改。现有证据也不足以认定必须改变锁定的M3尺寸或相机标定。",
+      "mean_iou": 0.8989084607174179
+    }
+  ],
+  "model_calls": 1,
+  "checkpoint1": "not_reached",
+  "independent_metric_accuracy": "not_verified",
+  "source_code_sha256": {
+    "refinement.py": "c3ac48a2faabb3dfe3ae2b29bef97927f16580ededecb18b0feeb815497958fc",
+    "refinement_contract.py": "beef953adf45ac760131dc167f294aec30f2807ebc367fa15049c49a6ca3e5a5",
+    "refinement_evidence.py": "9608269ad458afa72ab9dbbe1edb44a6fb1d8f965fa33a498e1e96efd1aa5ae8",
+    "scene_edits.py": "f1b6bbb63d3c0253b59028b9233fcbd6d2d9ac5779fd7b02be08e0c5c277d8b4",
+    "blender_scene_edit.py": "4ae1e1c85c04ecaa7ae4d484a039b0d4063ce68abb4e667e9f791d4e8a665074",
+    "neutral_review.py": "60c2cef8157dea3cea2ffa73ebf61cdae4768435990e358ba3060a3fc9c83c82",
+    "blender_neutral_review.py": "4f1a7c1ccfc30dde5939f5b8c2b6151881778bab0bdd5dbd215b9be5ef28799b"
+  },
+  "initial_metrics": {
+    "ext1/beverage_can": {
+      "iou": 0.9188337273443656,
+      "centroid_delta_px": [
+        -1.4085117034741756,
+        1.7426925817272831
+      ],
+      "symmetric_boundary_distance_px": 1.3733713626861572,
+      "reference_pixels": 4816,
+      "rendered_pixels": 4924
+    },
+    "ext1/receiving_bowl": {
+      "iou": 0.9182186791285822,
+      "centroid_delta_px": [
+        -4.8938944244087,
+        -0.2625475525304637
+      ],
+      "symmetric_boundary_distance_px": 2.5417909622192383,
+      "reference_pixels": 13699,
+      "rendered_pixels": 14213
+    },
+    "ext2/beverage_can": {
+      "iou": 0.9101042790363179,
+      "centroid_delta_px": [
+        1.9653524690468203,
+        -0.641158220056468
+      ],
+      "symmetric_boundary_distance_px": 1.6089293956756592,
+      "reference_pixels": 5206,
+      "rendered_pixels": 5418
+    },
+    "ext2/receiving_bowl": {
+      "iou": 0.8484771573604061,
+      "centroid_delta_px": [
+        4.992957951594576,
+        -4.590159244907909
+      ],
+      "symmetric_boundary_distance_px": 4.3896989822387695,
+      "reference_pixels": 10978,
+      "rendered_pixels": 10871
+    }
+  },
+  "stop_reason": "insufficient_evidence",
+  "selected_metrics": {
+    "ext1/beverage_can": {
+      "iou": 0.9188337273443656,
+      "centroid_delta_px": [
+        -1.4085117034741756,
+        1.7426925817272831
+      ],
+      "symmetric_boundary_distance_px": 1.3733713626861572,
+      "reference_pixels": 4816,
+      "rendered_pixels": 4924
+    },
+    "ext1/receiving_bowl": {
+      "iou": 0.9182186791285822,
+      "centroid_delta_px": [
+        -4.8938944244087,
+        -0.2625475525304637
+      ],
+      "symmetric_boundary_distance_px": 2.5417909622192383,
+      "reference_pixels": 13699,
+      "rendered_pixels": 14213
+    },
+    "ext2/beverage_can": {
+      "iou": 0.9101042790363179,
+      "centroid_delta_px": [
+        1.9653524690468203,
+        -0.641158220056468
+      ],
+      "symmetric_boundary_distance_px": 1.6089293956756592,
+      "reference_pixels": 5206,
+      "rendered_pixels": 5418
+    },
+    "ext2/receiving_bowl": {
+      "iou": 0.8484771573604061,
+      "centroid_delta_px": [
+        4.992957951594576,
+        -4.590159244907909
+      ],
+      "symmetric_boundary_distance_px": 4.3896989822387695,
+      "reference_pixels": 10978,
+      "rendered_pixels": 10871
+    }
+  },
+  "selected_candidate": "selected/scene_candidate.json",
+  "selected_geometry": "selected_geometry/scene_candidate.json",
+  "selected_source_candidate_sha256": "09245f2311d4afda1d341d1dce1175188b5b542f950b62056361ca9b6c216c2a"
+}

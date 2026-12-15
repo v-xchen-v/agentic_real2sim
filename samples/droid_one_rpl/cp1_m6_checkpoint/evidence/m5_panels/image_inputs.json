@@ -1,0 +1,218 @@
+[
+  {
+    "path": "ext1_real.jpg",
+    "kind": "real",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "5043d2afb6a9fa43fb82316923e8de3a1cfcc63b15bf6005eeb818c9b233a8f5",
+    "source_sha256": "acc912619664400f7819764dbd5019a19eb5b8f32d385b93239e8358697387f1"
+  },
+  {
+    "path": "ext1_neutral_geometry_scene.jpg",
+    "kind": "neutral_geometry_scene",
+    "observation_id": "ext1_000000",
+    "camera_role": "ext1",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "06f739ef2e9eb803fc9e5b294400ca5bec80087473513ec80cd0fe5025d413de",
+    "source_sha256": "b92b09aa711c7442ce27621b7d5bd938d9b2ca4e95dbac6564a1862bd2e98d54"
+  },
+  {
+    "path": "ext1_beverage_can_detail.jpg",
+    "kind": "neutral_geometry_comparison",
+    "camera_role": "ext1",
+    "object_id": "beverage_can",
+    "observation_id": "ext1_000000",
+    "source_crop_xyxy": [
+      263,
+      486,
+      367,
+      624
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "neutral_isolated",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "d985696d00252b4b63ba2265a6975925781b6571eba536e7abc7f888d1694bb3"
+  },
+  {
+    "path": "ext1_beverage_can_appearance.jpg",
+    "kind": "appearance_comparison",
+    "camera_role": "ext1",
+    "object_id": "beverage_can",
+    "observation_id": "ext1_000000",
+    "source_crop_xyxy": [
+      263,
+      486,
+      367,
+      624
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "appearance_only"
+    ],
+    "source_render_sha256": "7af74106886bd20a66b619e358e9ea9a4ea8c911b7b85d3e8b9cc23ce604b03a",
+    "sha256": "06b01579bf57c0f4cb4e814c7fe6991cf9a37f85fdeb5d222b9aeee2daa9d697"
+  },
+  {
+    "path": "ext1_receiving_bowl_detail.jpg",
+    "kind": "neutral_geometry_comparison",
+    "camera_role": "ext1",
+    "object_id": "receiving_bowl",
+    "observation_id": "ext1_000000",
+    "source_crop_xyxy": [
+      506,
+      453,
+      697,
+      617
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "neutral_isolated",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "5521607606ac6006530da4ebc5bff5840d458234ba7765d256b3a551f6784954"
+  },
+  {
+    "path": "ext1_receiving_bowl_appearance.jpg",
+    "kind": "appearance_comparison",
+    "camera_role": "ext1",
+    "object_id": "receiving_bowl",
+    "observation_id": "ext1_000000",
+    "source_crop_xyxy": [
+      506,
+      453,
+      697,
+      617
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "appearance_only"
+    ],
+    "source_render_sha256": "7af74106886bd20a66b619e358e9ea9a4ea8c911b7b85d3e8b9cc23ce604b03a",
+    "sha256": "3bc59ed742e947d92916d7bb7f440ac8cf508bb6b84fb9aa1faf1780b32cace1"
+  },
+  {
+    "path": "ext2_real.jpg",
+    "kind": "real",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "0a650fdff12ac9e269dd891ec4f68ec10ebc39ff9b38a405c40d706cb30f3beb",
+    "source_sha256": "0417870fcce4e70c94518dfe515875c0cda8298e8f082dfe97e7eb75d9fd3d52"
+  },
+  {
+    "path": "ext2_neutral_geometry_scene.jpg",
+    "kind": "neutral_geometry_scene",
+    "observation_id": "ext2_000000",
+    "camera_role": "ext2",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "6a0ebdbdb3c9705ca8931eae8897284f96dcf54d3d3f61a3936464810a980696",
+    "source_sha256": "f8e555a5eabfcc83ac0f933bece80f8982282a1507280956a8b6c9e4fe1093b1"
+  },
+  {
+    "path": "ext2_beverage_can_detail.jpg",
+    "kind": "neutral_geometry_comparison",
+    "camera_role": "ext2",
+    "object_id": "beverage_can",
+    "observation_id": "ext2_000000",
+    "source_crop_xyxy": [
+      691,
+      457,
+      788,
+      607
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "neutral_isolated",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "d7efb5d0d196cde50f23ba3e53e706ec88564a37c28cb581abf4a2e1bf2839aa"
+  },
+  {
+    "path": "ext2_beverage_can_appearance.jpg",
+    "kind": "appearance_comparison",
+    "camera_role": "ext2",
+    "object_id": "beverage_can",
+    "observation_id": "ext2_000000",
+    "source_crop_xyxy": [
+      691,
+      457,
+      788,
+      607
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "appearance_only"
+    ],
+    "source_render_sha256": "2f07462d189443352153508ec97ed457fae53d585ae490e84659b1816d8ad655",
+    "sha256": "56d04bd96cfbd4c58067c312e2acfcd56185177799aa389edd2ba555bc5b215b"
+  },
+  {
+    "path": "ext2_receiving_bowl_detail.jpg",
+    "kind": "neutral_geometry_comparison",
+    "camera_role": "ext2",
+    "object_id": "receiving_bowl",
+    "observation_id": "ext2_000000",
+    "source_crop_xyxy": [
+      794,
+      363,
+      979,
+      508
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "neutral_isolated",
+      "reference_green_geometry_magenta"
+    ],
+    "sha256": "a97c230587dfbb6637b2443454b375a32a9efbe2112b167fc40e4bf9ad09e71c"
+  },
+  {
+    "path": "ext2_receiving_bowl_appearance.jpg",
+    "kind": "appearance_comparison",
+    "camera_role": "ext2",
+    "object_id": "receiving_bowl",
+    "observation_id": "ext2_000000",
+    "source_crop_xyxy": [
+      794,
+      363,
+      979,
+      508
+    ],
+    "scale": 3,
+    "header_height": 30,
+    "panels": [
+      "real",
+      "appearance_only"
+    ],
+    "source_render_sha256": "2f07462d189443352153508ec97ed457fae53d585ae490e84659b1816d8ad655",
+    "sha256": "c5dc6b8b3d3e001837b5376d0636ba2e872f06c0cbda7880b126fa94d13dc773"
+  }
+]

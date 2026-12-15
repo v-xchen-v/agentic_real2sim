@@ -1,0 +1,14 @@
+# Complete scene cache remains local; manifests/reports/evidence JSON are tracked.
+*.blend*
+*.obj
+*.png
+*.jpg
+*.jpeg
+*.pyc
+__pycache__/
+blender_checkpoint.py
+blender_scene.py
+blender_command.json
+blender.log
+# Standalone HTML embeds regenerable images; rebuild with checkpoint_viewer.
+viewer/

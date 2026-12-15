@@ -1,0 +1,74 @@
+# CP1-M6：已导出局部场景，技术验证通过，独立验收待完成
+
+从 M5 的 `neutral_geometry/selected` 继续，完成零模型调用的场景导出、实际资产检查和双视角重渲染。**完整本地场景包可独立加载；CP1 状态为 `not_accepted`**，因为真实几何和尺度仍未独立验收。
+
+## 从哪里开始看？
+
+- **[打开 Real / Sim 交互对比网页](viewer/index.html)**：切换两个机位，全景/任务区域/单物体局部，以及并排/透明叠加模式。可下载当前对照；HTML 内嵌全部图片，可直接本地打开或单文件分享，无需网络。另有 [两机位静态总览](viewer/overview.jpg)。
+- [scene_package.json](scene_package.json)：下游入口，包含 episode/初始时刻、对象参数及来源、位姿、相机、材质和资产清单。
+- [validation_report.json](validation_report.json)：技术验证结果、未知尺寸及 M5 未解决问题。
+- [ext1 实拍与重渲染](verification/renders/ext1_comparison.jpg)、[ext2 实拍与重渲染](verification/renders/ext2_comparison.jpg)：左侧实拍、右侧重新加载外观 Blend 后的渲染。
+- [碗 ext2 中性几何对照](evidence/m5_panels/ext2_receiving_bowl_detail.jpg)：保留的 M5 审阅证据，帮助区分形状和材质问题。
+- 本机可直接打开 [外观场景](assets/appearance/scene.blend) 或 [几何伴随场景](assets/geometry/scene.blend)。
+
+本包只包含罐、碗和假设的局部台面支撑片，原来的相机与坐标保持不变。没有完整静态背景、水槽或机器人。OBJ 为物体局部米制坐标，应用 manifest 中的位姿一次；Blend 中已经摆放好。透射材质保存在 Blend，OBJ RGB 不包含这种光学材质。
+
+## 本次验证了什么？
+
+| 检查 | 实测结果 | 能说明什么 |
+| --- | --- | --- |
+| 包内引用与哈希 | 32 个资产全部通过 | 当前完整本地包无缺失/损坏 |
+| OBJ / Blend | 两种场景的目标及支撑网格顶点、拓扑一致 | 文件表达一致；不说明形状与真物准确吻合 |
+| 网格与碗口 | 正材料体积、流形边、开放碗口，轴向射线命中内底约 0.008 m | 导出几何的程序结构有效 |
+| 摆放 | 两对象最低点在支撑上表面，均位于支撑片内，包围盒彼此分离 | 符合设定的初始支撑与分离关系 |
+| 相机转换 | ext1 最大误差约 0.000075 px，ext2 约 0.000047 px；每机位 27 点 | Blender / OpenCV 投影实现一致，不是原始标定精度 |
+| 外观保存 | 罐的颜色属性、碗的色调和实际透射材质存在 | 已有外观没有在导出时丢失 |
+| 搬移后加载 | 独立临时目录验证通过，四张重渲染像素一致 | 不依赖原 M4/M5 场景目录 |
+
+尺寸与 M3 保持一致：罐高 0.104 m、外径 0.057 m，碗外径 0.198 m。这些仍是 Astra 的估计值。碗高 **0.098 m**、内开口直径 **0.192 m**、内腔深度 **0.090 m** 仍明确标为建模假设。M6 没有新增测量，也没有调整物体。
+
+M5 留下的 ext2 碗下缘歧义继续存在：真实外壁、透射背景和阴影难以区分。技术验证成功不能消除这项歧义，当前没有人工视觉或独立尺度验收，也没有 MuJoCo 动态验证。
+
+## 实跑与测试
+
+最终导出源运行：`outputs/astra63_droid_checkpoint1/astra/cp1_m6_run02`。Blender 4.5.3 LTS，验证阶段约 35.756 秒，额外模型调用 **0 次**。先前 `run01` 保留为首次实跑记录；之后增加双视角覆盖及外观契约检查，再执行最终运行。
+
+63 项 Astra 测试通过。另做真实搬移验证以及两项负例：修改网格被哈希检查拒绝；同步更新哈希后，重新打开 Blend 仍检测到 OBJ 顶点不一致并拒绝。记录见 [portability_validation.json](portability_validation.json)，实际网格/相机检查见 [inspection.json](verification/inspection.json)。
+
+## 如何使用与恢复？
+
+完整本地包约 65 MB。JSON 交付、证据与检查结果由 Git 跟踪；Blend、OBJ、参考/渲染图片和执行缓存本地完整保存、Git 忽略。`SHA256SUMS` 覆盖可跟踪文件，`scene_package.json` 的资产清单则覆盖加载/审阅需要的完整缓存。Git clone 得到清单并不意味着重数据已经下载或恢复。
+
+验证本机完整包，不调用 Astra：
+
+```bash
+python -m ar2s.astra63.checkpoint \
+  --verify-package samples/droid_one_rpl/cp1_m6_checkpoint/scene_package.json \
+  --blender /path/to/blender \
+  --output outputs/astra63_droid_checkpoint1/astra/cp1_m6_verified
+```
+
+只有 Git 文件时，先按 [M5 恢复说明](../cp1_m5_refinement/README.md)恢复配套场景缓存，再执行中性审阅的零调用重放，最后重新导出到新目录：
+
+```bash
+python -m ar2s.astra63.checkpoint \
+  --m5-run /path/to/restored-m5-neutral-run \
+  --blender /path/to/blender \
+  --output outputs/astra63_droid_checkpoint1/astra/cp1_m6_restored
+```
+
+如果原本已有完整 M5 sample 缓存，可省略 `--m5-run` 使用默认输入。新环境重建可能改变 Blend 元数据与文件哈希，生成的新 manifest 应如实保存；不要把新资产填入旧清单后声称字节一致。来源快照里的历史路径不作为运行依赖。
+
+完整输入输出、流程图、检查边界与状态定义见 [M6 模块文档](../../../ar2s/astra63/checkpoint.md)。下一步是独立核查真实形状/布局或补充测量，再形成有证据的 CP1 验收结论。
+
+## 重新生成结果网页
+
+网页直接使用已有 M6 重渲染和初始实拍，两侧同坐标裁剪；不调用模型，不重渲染，不做额外对齐、形变或调色。局部框复用 M5 对照区域，任务区域为两个对象框的并集加边距。页面明确显示 Blender 静态渲染和本次重建范围，不将缺失机器人/背景伪装成完整仿真。
+
+```bash
+python -m ar2s.astra63.checkpoint_viewer \
+  --package samples/droid_one_rpl/cp1_m6_checkpoint/scene_package.json \
+  --output samples/droid_one_rpl/cp1_m6_checkpoint/viewer
+```
+
+输出 `index.html`、`overview.jpg`、`viewer_manifest.json`（源图哈希、裁剪坐标、展示规则）。已有目录不覆盖，重做时指定新的输出目录。`viewer/` 整体作为可恢复缓存忽略，生成器和页面模板跟踪。

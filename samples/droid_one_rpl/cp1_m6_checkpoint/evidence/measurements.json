@@ -1,0 +1,596 @@
+{
+  "schema_version": "ar2s.astra63.measurements.v1",
+  "module": "CP1-M3",
+  "method": "astra_direct_consensus",
+  "status": "estimated_pending_validation",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "units": "metres",
+  "coordinates": {
+    "length_unit": "metre",
+    "time_basis": {
+      "matching": "H5 estimated_capture_ms; same epoch, nearest timestamp, earlier on ties",
+      "relative_origin_camera": "ext1",
+      "estimated_capture_origin_ms": 1701398967154,
+      "svo_origin_ns": "1701398967195839102",
+      "ns_encoding": "decimal strings to avoid JSON consumer integer precision loss",
+      "exposure_time_accuracy": "estimated; exact exposure synchronization not established"
+    },
+    "world": "Source calibration world; no recentering or axis change",
+    "extrinsics": "T_left_camera_from_world maps world to OpenCV left camera",
+    "camera_axes": "x right, y down, z forward",
+    "blender_conversion": "not performed; requires explicit tested conversion in CP1-M4",
+    "object_dimensions_and_poses": "unmeasured; CP1-M3/M4"
+  },
+  "target": {
+    "pair_id": "pair_000",
+    "t_init_estimated_capture_ms": 1701398967154,
+    "reference_observation_id": "ext1_000000"
+  },
+  "observation_scope": {
+    "time_groups": 8,
+    "images_per_group": 4,
+    "initial_pose_and_depth_time_unchanged": true
+  },
+  "objects": [
+    {
+      "object_id": "beverage_can",
+      "source": "astra_per_time_filtered_median",
+      "status": "estimated",
+      "dimensions_m": {
+        "height_m": 0.104,
+        "outer_diameter_m": 0.057,
+        "inner_opening_diameter_m": null,
+        "cavity_depth_m": null
+      },
+      "dimension_evidence": {
+        "height_m": {
+          "status": "consensus_estimate",
+          "retained_count": 4,
+          "eligible_count": 4,
+          "retained_range_m": [
+            0.099,
+            0.105
+          ],
+          "rule": "reference_filter_then_median"
+        },
+        "outer_diameter_m": {
+          "status": "consensus_estimate",
+          "retained_count": 7,
+          "eligible_count": 7,
+          "retained_range_m": [
+            0.055,
+            0.064
+          ],
+          "rule": "reference_filter_then_median"
+        },
+        "inner_opening_diameter_m": {
+          "status": "unknown",
+          "retained_count": 0,
+          "eligible_count": 0,
+          "retained_range_m": null,
+          "rule": "eligible_median_without_reference_filter"
+        },
+        "cavity_depth_m": {
+          "status": "unknown",
+          "retained_count": 0,
+          "eligible_count": 0,
+          "retained_range_m": null,
+          "rule": "eligible_median_without_reference_filter"
+        }
+      },
+      "initial_center_world_m": [
+        0.455,
+        0.085,
+        -0.036
+      ],
+      "orientation_world": null,
+      "mesh_scale": null,
+      "shape_observations": [
+        {
+          "pair_id": "pair_000",
+          "description": "近似直立的短圆柱，罐身两端略收缩，顶部和底部有金属卷边，顶面带拉环。"
+        },
+        {
+          "pair_id": "pair_001",
+          "description": "直立于台面上的近圆柱形红褐色金属饮料罐，上下端略微收口，顶部为带拉环的圆形金属盖，底部有环形支承边。"
+        },
+        {
+          "pair_id": "pair_002",
+          "description": "红褐色近圆柱形金属饮料罐，主体侧壁近似平行，上下端略收，具有圆形金属顶盖、拉环及底部卷边。当前直立，夹爪接近顶盖但未明显抬起罐体。"
+        },
+        {
+          "pair_id": "pair_003",
+          "description": "红褐色金属饮料罐，主体近似直圆柱，两端略收径，顶部具有银色盖面，底部具有圆形卷边。夹爪夹持上部，罐轴接近竖直。"
+        },
+        {
+          "pair_id": "pair_004",
+          "description": "红褐色近圆柱形金属饮料罐，主体侧壁近似平行，上下端略收窄并带卷边，顶部有银色盖面。当前由夹爪夹持且罐轴倾斜，与半透明接收碗保持独立身份。"
+        },
+        {
+          "pair_id": "pair_005",
+          "description": "红褐色近圆柱形金属饮料罐，主体侧壁近似平行，上下端有轻微收缩及卷边。当前由夹爪夹持，罐轴倾斜，底端位于接收碗上方，与碗是独立物体。"
+        },
+        {
+          "pair_id": "pair_006",
+          "description": "红褐色近圆柱形饮料罐，金属顶盖，上端略收肩。当前由机械夹爪夹持，罐轴略倾斜，下部进入接收碗，仍是独立于碗的物体。"
+        },
+        {
+          "pair_id": "pair_007",
+          "description": "红褐色近圆柱形金属饮料罐，顶部有略收缩的肩部和银色拉环端盖。当前已置于白色接收碗内，罐身下部被碗壁遮挡，仍作为独立物体重建。"
+        }
+      ],
+      "initial_geometry_uncertainty": "高度约有0.008米的不确定性，外径约有0.004米的不确定性；中心各坐标可能偏差约0.01至0.02米。顶底卷边、圆柱前表面与轴心的深度差及人工读图均影响结果。"
+    },
+    {
+      "object_id": "receiving_bowl",
+      "source": "astra_per_time_filtered_median",
+      "status": "estimated",
+      "dimensions_m": {
+        "height_m": null,
+        "outer_diameter_m": 0.198,
+        "inner_opening_diameter_m": null,
+        "cavity_depth_m": null
+      },
+      "dimension_evidence": {
+        "height_m": {
+          "status": "unknown",
+          "retained_count": 0,
+          "eligible_count": 0,
+          "retained_range_m": null,
+          "rule": "eligible_median_without_reference_filter"
+        },
+        "outer_diameter_m": {
+          "status": "consensus_estimate",
+          "retained_count": 8,
+          "eligible_count": 8,
+          "retained_range_m": [
+            0.194,
+            0.201
+          ],
+          "rule": "reference_filter_then_median"
+        },
+        "inner_opening_diameter_m": {
+          "status": "unknown",
+          "retained_count": 0,
+          "eligible_count": 0,
+          "retained_range_m": null,
+          "rule": "eligible_median_without_reference_filter"
+        },
+        "cavity_depth_m": {
+          "status": "unknown",
+          "retained_count": 0,
+          "eligible_count": 0,
+          "retained_range_m": null,
+          "rule": "eligible_median_without_reference_filter"
+        }
+      },
+      "initial_center_world_m": [
+        0.573,
+        -0.264,
+        -0.037
+      ],
+      "orientation_world": null,
+      "mesh_scale": null,
+      "shape_observations": [
+        {
+          "pair_id": "pair_000",
+          "description": "轴线近似垂直台面的半透明敞口圆碗，上缘近圆形，下部逐渐收窄，侧壁圆弧过渡至较小的底部；内外壁厚度未知。"
+        },
+        {
+          "pair_id": "pair_001",
+          "description": "半透明白色敞口圆碗，口沿近似水平圆形，外壁由较宽的口部向下弧形收缩，底部较窄，整体近似轴对称的浅碗；内外壁厚度及底部结构尚不明确。"
+        },
+        {
+          "pair_id": "pair_002",
+          "description": "半透明白色敞口碗，近似绕竖直轴旋转对称，圆形宽口，侧壁呈弧面并向较小的底座收拢。口沿较薄，内外壁和底部边界存在透射重叠。"
+        },
+        {
+          "pair_id": "pair_003",
+          "description": "半透明白色敞口碗，近似绕竖直轴旋转对称，圆形宽口，侧壁呈弧形向较窄的底部收拢，底部具有较小的支承区域。"
+        },
+        {
+          "pair_id": "pair_004",
+          "description": "半透明白色宽口圆碗，近似绕竖直轴旋转对称，口沿为圆形，侧壁呈向下收缩的圆弧或截锥形，底部具有较小的支承区域，正放于操作台上。"
+        },
+        {
+          "pair_id": "pair_005",
+          "description": "半透明白色敞口碗，近似竖直轴旋转对称，圆形宽口、向下逐渐收窄的弧形侧壁和较小的底部，放置在白色台面上。"
+        },
+        {
+          "pair_id": "pair_006",
+          "description": "半透明白色、近似旋转对称的敞口圆碗，口沿较宽，弧形侧壁向底部收拢，较窄的底部支承在台面上，碗轴近似竖直。"
+        },
+        {
+          "pair_id": "pair_007",
+          "description": "半透明白色敞口碗，近似旋转对称，圆形宽口、向下逐渐收拢的弧形侧壁及较窄的底部，开口朝上置于台面。碗内的红褐色饮料罐不属于碗体轮廓。"
+        }
+      ],
+      "initial_geometry_uncertainty": "外径可能偏差约0.01至0.02米，高度可能偏差约0.015至0.025米。中心是近似包络体积中心，不是材料质心；半透明底部使竖直位置尤其不确定。"
+    }
+  ],
+  "support_plane": {
+    "normal_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "offset_m": 0.086,
+    "source": "astra_initial_time_prediction"
+  },
+  "sparse_depth_predictions": [
+    {
+      "probe_id": "ext1_can_01",
+      "z_camera_m": 0.651,
+      "plausible_range_m": [
+        0.63,
+        0.675
+      ],
+      "estimated_disparity_px": 97.0,
+      "right_correspondence_xy_px": [
+        213.0,
+        516.0
+      ],
+      "basis": "stereo_correspondence_estimate",
+      "explanation": "罐顶拉环附近的金属暗亮交界，在右图同一行可辨认近似对应，按约97像素视差估计。",
+      "observation_id": "ext1_000000",
+      "object_id": "beverage_can",
+      "left_xy_px": [
+        310.0,
+        516.0
+      ]
+    },
+    {
+      "probe_id": "ext1_can_02",
+      "z_camera_m": 0.631,
+      "plausible_range_m": [
+        0.61,
+        0.655
+      ],
+      "estimated_disparity_px": 100.0,
+      "right_correspondence_xy_px": [
+        211.0,
+        553.0
+      ],
+      "basis": "stereo_correspondence_estimate",
+      "explanation": "罐身正面白色商标笔画区域，右图有相似字形位置。圆柱曲面使人工对应存在数像素误差，深度描述印刷外表面。",
+      "observation_id": "ext1_000000",
+      "object_id": "beverage_can",
+      "left_xy_px": [
+        311.0,
+        553.0
+      ]
+    },
+    {
+      "probe_id": "ext1_can_03",
+      "z_camera_m": 0.647,
+      "plausible_range_m": [
+        0.625,
+        0.675
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "罐身下部红色区域，依据圆柱前表面、底面接触及相邻标识的深度尺度估计，未确定独立右图对应。",
+      "observation_id": "ext1_000000",
+      "object_id": "beverage_can",
+      "left_xy_px": [
+        322.0,
+        582.0
+      ]
+    },
+    {
+      "probe_id": "ext1_bowl_01",
+      "z_camera_m": 0.8,
+      "plausible_range_m": [
+        0.75,
+        0.85
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "靠近碗口后缘的内壁区域，按圆口远侧几何估计碗壁深度；其灰白颜色可能混有背景。",
+      "observation_id": "ext1_000000",
+      "object_id": "receiving_bowl",
+      "left_xy_px": [
+        608.0,
+        487.0
+      ]
+    },
+    {
+      "probe_id": "ext1_bowl_02",
+      "z_camera_m": 0.659,
+      "plausible_range_m": [
+        0.62,
+        0.7
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "靠近碗口前侧的半透明壁面，按圆口中心深度及半径沿视线方向的分量估计最近侧表面，不将高光当作匹配特征。",
+      "observation_id": "ext1_000000",
+      "object_id": "receiving_bowl",
+      "left_xy_px": [
+        610.0,
+        552.0
+      ]
+    },
+    {
+      "probe_id": "ext1_bowl_03",
+      "z_camera_m": 0.7,
+      "plausible_range_m": [
+        0.65,
+        0.76
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "碗的前下方外壁，按向底部收窄的外形近似估计；透射的操作台或内底可能位于更远处。",
+      "observation_id": "ext1_000000",
+      "object_id": "receiving_bowl",
+      "left_xy_px": [
+        593.0,
+        574.0
+      ]
+    },
+    {
+      "probe_id": "ext1_table_01",
+      "z_camera_m": 0.83,
+      "plausible_range_m": [
+        0.79,
+        0.88
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "罐左后方无遮挡的白色台面，以标定射线与估计水平支撑平面求交，缺乏唯一纹理对应。",
+      "observation_id": "ext1_000000",
+      "object_id": "countertop",
+      "left_xy_px": [
+        205.0,
+        510.0
+      ]
+    },
+    {
+      "probe_id": "ext1_table_02",
+      "z_camera_m": 0.699,
+      "plausible_range_m": [
+        0.67,
+        0.74
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "饮料罐与海绵之间的台面，按共享平面和相机外参估计光轴深度。",
+      "observation_id": "ext1_000000",
+      "object_id": "countertop",
+      "left_xy_px": [
+        390.0,
+        582.0
+      ]
+    },
+    {
+      "probe_id": "ext1_table_03",
+      "z_camera_m": 0.661,
+      "plausible_range_m": [
+        0.63,
+        0.7
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "碗前方、操作台前缘以内的白色表面，采用平面交点估计，排除碗壁与水槽区域。",
+      "observation_id": "ext1_000000",
+      "object_id": "countertop",
+      "left_xy_px": [
+        570.0,
+        615.0
+      ]
+    },
+    {
+      "probe_id": "ext2_can_01",
+      "z_camera_m": 0.566,
+      "plausible_range_m": [
+        0.55,
+        0.585
+      ],
+      "estimated_disparity_px": 111.0,
+      "right_correspondence_xy_px": [
+        627.0,
+        493.0
+      ],
+      "basis": "stereo_correspondence_estimate",
+      "explanation": "金属顶盖拉环中部，右图可辨认相应拉环结构，约111像素视差对应0.566米光轴深度。",
+      "observation_id": "ext2_000000",
+      "object_id": "beverage_can",
+      "left_xy_px": [
+        738.0,
+        493.0
+      ]
+    },
+    {
+      "probe_id": "ext2_can_02",
+      "z_camera_m": 0.551,
+      "plausible_range_m": [
+        0.53,
+        0.57
+      ],
+      "estimated_disparity_px": 114.0,
+      "right_correspondence_xy_px": [
+        614.0,
+        537.0
+      ],
+      "basis": "stereo_correspondence_estimate",
+      "explanation": "罐身浅色纵向印刷区域的深浅交界，右图同一行可辨认近似对应。该点处于圆柱朝向相机的一侧。",
+      "observation_id": "ext2_000000",
+      "object_id": "beverage_can",
+      "left_xy_px": [
+        728.0,
+        537.0
+      ]
+    },
+    {
+      "probe_id": "ext2_can_03",
+      "z_camera_m": 0.562,
+      "plausible_range_m": [
+        0.54,
+        0.585
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "罐身下段红色区域，按顶盖深度、罐身半径和轴线方向估计外表面深度，没有可靠的独立纹理匹配。",
+      "observation_id": "ext2_000000",
+      "object_id": "beverage_can",
+      "left_xy_px": [
+        741.0,
+        568.0
+      ]
+    },
+    {
+      "probe_id": "ext2_bowl_01",
+      "z_camera_m": 0.872,
+      "plausible_range_m": [
+        0.81,
+        0.94
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "碗口后部内壁，按水平圆口的远侧位置及相机斜视角估计，透射背景不能作为碗壁的直接对应。",
+      "observation_id": "ext2_000000",
+      "object_id": "receiving_bowl",
+      "left_xy_px": [
+        869.0,
+        397.0
+      ]
+    },
+    {
+      "probe_id": "ext2_bowl_02",
+      "z_camera_m": 0.738,
+      "plausible_range_m": [
+        0.69,
+        0.79
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "碗口前侧附近的半透明表面，依据碗口中心和近侧半径估计，深度指向外壁而非其后的水槽。",
+      "observation_id": "ext2_000000",
+      "object_id": "receiving_bowl",
+      "left_xy_px": [
+        882.0,
+        437.0
+      ]
+    },
+    {
+      "probe_id": "ext2_bowl_03",
+      "z_camera_m": 0.772,
+      "plausible_range_m": [
+        0.71,
+        0.84
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "碗前下方外壁，根据外形收缩和台面接触假设估计。该处半透明，不能据此定位内底。",
+      "observation_id": "ext2_000000",
+      "object_id": "receiving_bowl",
+      "left_xy_px": [
+        880.0,
+        465.0
+      ]
+    },
+    {
+      "probe_id": "ext2_table_01",
+      "z_camera_m": 0.823,
+      "plausible_range_m": [
+        0.78,
+        0.87
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "绿色杯左后方的空白操作台面，按标定射线与共享台面求交，未辨认唯一右图纹理。",
+      "observation_id": "ext2_000000",
+      "object_id": "countertop",
+      "left_xy_px": [
+        550.0,
+        466.0
+      ]
+    },
+    {
+      "probe_id": "ext2_table_02",
+      "z_camera_m": 0.656,
+      "plausible_range_m": [
+        0.62,
+        0.69
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "饮料罐左侧无遮挡台面，深度由相机外参和估计台面高度确定。",
+      "observation_id": "ext2_000000",
+      "object_id": "countertop",
+      "left_xy_px": [
+        624.0,
+        535.0
+      ]
+    },
+    {
+      "probe_id": "ext2_table_03",
+      "z_camera_m": 0.546,
+      "plausible_range_m": [
+        0.52,
+        0.58
+      ],
+      "estimated_disparity_px": null,
+      "right_correspondence_xy_px": null,
+      "basis": "calibrated_image_geometry_estimate",
+      "explanation": "饮料罐左前方、仍位于台面前缘以内的白色区域，以共享水平平面估计；没有直接双目对应。",
+      "observation_id": "ext2_000000",
+      "object_id": "countertop",
+      "left_xy_px": [
+        596.0,
+        604.0
+      ]
+    }
+  ],
+  "assumptions": [
+    "世界坐标正Z方向近似为台面向上的法向，白色操作台在两个物体附近近似为同一水平平面，即z约为-0.086米。",
+    "操作台高度由罐底接触轮廓、罐体双目深度及两组外参粗略约束，并非独立的稠密平面拟合结果。",
+    "饮料罐和接收碗在该初始时刻均直立并接触操作台，夹爪尚未接触它们；两相机约5毫秒的时间差对静置物体的影响假定较小。",
+    "罐身近似轴对称圆柱，碗口近似水平圆形，碗壁朝底部收窄。尺寸根据图像标定尺度估计，没有采用标准商品规格。",
+    "双目图像各自已经校正，左右主点相同；ext1和ext2的焦距与基线乘积分别约为63.14和62.80米像素。所有像素深度均为相机光轴方向的Z值。"
+  ],
+  "limitations": [
+    "人工辨认图像轮廓和少量对应位置，未执行分割、立体匹配算法、点云计算或点数验证。所列近似对应不具有亚像素精度。",
+    "台面缺少明显纹理，台面探针主要是共享平面模型的预测，不是多个独立立体测量；平面高度可能存在约0.01至0.02米的系统误差。",
+    "半透明碗的内外壁、反射、透射背景和阴影相互叠加，碗壁探针是条件几何估计，不代表可靠匹配到透明材料表面。",
+    "碗底接触位置以及内底最低点未被清楚分离，所以外高度仅为暂估，内开口和内腔深度保留为空。",
+    "各深度范围为主观合理区间，不是统计置信区间。世界坐标中心为近似几何中心，没有网格或独立尺度验证。",
+    "Evidence eligibility is a model assessment, not measured mask/depth validity",
+    "Separate requests do not make model errors statistically independent",
+    "An incorrect initial reference can reject correct later estimates; review rejection records",
+    "Median dimensions are not independently validated; few retained times remain limited_evidence"
+  ],
+  "validation": {
+    "schema_and_references": "passed",
+    "independent_metric_accuracy": "not_verified",
+    "M2_semantic_review": "pending",
+    "checkpoint1": "not_reached",
+    "dense_depth_generated": false
+  },
+  "provenance": {
+    "aggregation": "dimension_aggregation.json",
+    "per_time_calls": [
+      "pair_000",
+      "pair_001",
+      "pair_002",
+      "pair_003",
+      "pair_004",
+      "pair_005",
+      "pair_006",
+      "pair_007"
+    ]
+  }
+}
