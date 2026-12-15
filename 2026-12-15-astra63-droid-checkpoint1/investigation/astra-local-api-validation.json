@@ -1,0 +1,110 @@
+{
+  "success": true,
+  "error_type": null,
+  "requested_model": "gpt-6.3-astra",
+  "transport": "Responses API, non-streaming",
+  "image_check": true,
+  "image_marker_verified": true,
+  "checks": [
+    {
+      "name": "text",
+      "http_status": 200,
+      "elapsed_seconds": 2.004,
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 14,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 8,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 22
+      },
+      "text": "ASTRA_CONNECTION_OK"
+    },
+    {
+      "name": "structured",
+      "http_status": 200,
+      "elapsed_seconds": 1.853,
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 52,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 17,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 69
+      },
+      "text": "{\"connection\":\"ok\",\"value\":17}"
+    },
+    {
+      "name": "images",
+      "http_status": 200,
+      "elapsed_seconds": 7.915,
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 2524,
+        "input_tokens_details": {
+          "cache_write_tokens": 2521,
+          "cached_tokens": 0
+        },
+        "output_tokens": 320,
+        "output_tokens_details": {
+          "reasoning_tokens": 15
+        },
+        "total_tokens": 2844
+      },
+      "text": "**Image 1 — vision-probe.png**\n- White background with a solid blue square on the left and a solid red circle on the right.\n- Clear black text above the shapes: `CHECK-722DF7C0`\n\n**Image 2 — 24013089-frame000000-left.png**\n- Kitchen counter with blue upper cabinets, white tiled backsplash, white countertop, and brown lower cabinets.\n- Black coffee maker with a silver carafe, red soda can, green cup, yellow sponge with a dark underside, and translucent white bowl.\n- Stainless-steel double sink, chrome faucet, wall-mounted dispenser, and clear pump bottle.\n- Black robotic gripper visible near the top left.\n- Clear text: `Dr Pepper` on the soda can and `ROBOTIQ` on the gripper.\n\n**Image 3 — 25047636-frame000000-left.png**\n- Similar kitchen scene viewed from a different angle, with blue upper cabinets, white tiled backsplash, white countertop, and brown lower cabinets.\n- Black coffee maker with a silver carafe, green cup, red soda can, yellow sponge, and translucent white bowl.\n- Stainless-steel double sink, curved chrome faucet, wall-mounted dispenser, clear bottle, and another silver-and-black appliance at the far right.\n- Black robotic gripper near the top right, with a blue bin and black equipment visible at the bottom right.\n- No fully legible text; partial branding is visible on the soda can."
+    },
+    {
+      "name": "tool_call",
+      "http_status": 200,
+      "elapsed_seconds": 1.508,
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 57,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 72
+      },
+      "text": ""
+    },
+    {
+      "name": "tool_result",
+      "http_status": 200,
+      "elapsed_seconds": 1.632,
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 98,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 13,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 111
+      },
+      "text": "0a24135ee8521f60"
+    }
+  ]
+}

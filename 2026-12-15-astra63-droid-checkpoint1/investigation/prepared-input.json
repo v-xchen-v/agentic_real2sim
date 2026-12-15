@@ -1,0 +1,56 @@
+{
+  "uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "camera_source": "droid_data/pointworld_cam_extrinsics/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+  "camera_source_sha256": "6d22a94ec892fecc885e2eae9c1dc7ba4e892c30dc8863b53e914fadf449a88e",
+  "adaptation": "Copy optimized_extrinsics to refined_extrinsics; preserve both fields and w2c direction.",
+  "exporter": "Unmodified scripts.extract_stereo_from_svo at 880389b",
+  "sdk": "4.2.5 / CUDA 12.1 build; local extracted runtime, depth disabled",
+  "files": [
+    {
+      "name": "24013089-stereo.K.txt",
+      "bytes": 78,
+      "sha256": "8f18ac8521b5b9ddae4165556d5f13f93452d46aa9fc8ff44670e7d2e39e74e5"
+    },
+    {
+      "name": "24013089-stereo.mp4",
+      "bytes": 4878827,
+      "sha256": "fb573fae4e53cc4a9a25474eb40ce56b1e624d8e30cea3f19ecf27e58e0d145e"
+    },
+    {
+      "name": "24013089-timestamps.csv",
+      "bytes": 25894,
+      "sha256": "9224c5cf2170595d3a328f13c9e4fb488fd1a11d6aead5c1b928cbdf0aa48496"
+    },
+    {
+      "name": "25047636-stereo.K.txt",
+      "bytes": 78,
+      "sha256": "a9b54d687a5fe958b55a952ab13ac172bbb3a77ae37dfb446fa8760aee2d2259"
+    },
+    {
+      "name": "25047636-stereo.mp4",
+      "bytes": 5668568,
+      "sha256": "cd92508c241965a2ccd744cb618c769f87645b958641763324da668d96784c09"
+    },
+    {
+      "name": "25047636-timestamps.csv",
+      "bytes": 25845,
+      "sha256": "351247a7fd1602ddf36b93916eda61b7f0ca1c1493fd970065e99effa362d222"
+    },
+    {
+      "name": "RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+      "bytes": 3131,
+      "sha256": "0b385555ee55cb2abc53bd27a527e4a08434744605666e13505b58a72a59020d"
+    },
+    {
+      "name": "metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json",
+      "bytes": 1735,
+      "sha256": "3ec8c517eba49b3053a52b75f1d20d168eb93756026e57a48f05c1fb3a94eb02"
+    },
+    {
+      "name": "trajectory.h5",
+      "bytes": 1895026,
+      "sha256": "eafbe9cac224eede804fb82b081ca18164276de5986644c98ff7e7ba6cd25321"
+    }
+  ],
+  "audit_report": "outputs/data_preparation/audit/validation.json"
+}

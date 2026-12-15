@@ -1,0 +1,153 @@
+{
+  "created_at": "2026-12-15T06:59:18.034532+00:00",
+  "status": "completed",
+  "deleted_files": [
+    {
+      "deleted_path": "outputs/data_preparation/exported/RPL_success_2023-11-30-20-49-27/24013089-stereo.K.txt",
+      "bytes": 78,
+      "sha256": "8f18ac8521b5b9ddae4165556d5f13f93452d46aa9fc8ff44670e7d2e39e74e5",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/24013089-stereo.K.txt"
+    },
+    {
+      "deleted_path": "outputs/data_preparation/exported/RPL_success_2023-11-30-20-49-27/24013089-stereo.mp4",
+      "bytes": 4878827,
+      "sha256": "fb573fae4e53cc4a9a25474eb40ce56b1e624d8e30cea3f19ecf27e58e0d145e",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/24013089-stereo.mp4"
+    },
+    {
+      "deleted_path": "outputs/data_preparation/exported/RPL_success_2023-11-30-20-49-27/25047636-stereo.K.txt",
+      "bytes": 78,
+      "sha256": "a9b54d687a5fe958b55a952ab13ac172bbb3a77ae37dfb446fa8760aee2d2259",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/25047636-stereo.K.txt"
+    },
+    {
+      "deleted_path": "outputs/data_preparation/exported/RPL_success_2023-11-30-20-49-27/25047636-stereo.mp4",
+      "bytes": 5668568,
+      "sha256": "cd92508c241965a2ccd744cb618c769f87645b958641763324da668d96784c09",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/25047636-stereo.mp4"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/24013089-stereo.K.txt",
+      "bytes": 78,
+      "sha256": "8f18ac8521b5b9ddae4165556d5f13f93452d46aa9fc8ff44670e7d2e39e74e5",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/24013089-stereo.K.txt"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/24013089-stereo.mp4",
+      "bytes": 4878827,
+      "sha256": "fb573fae4e53cc4a9a25474eb40ce56b1e624d8e30cea3f19ecf27e58e0d145e",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/24013089-stereo.mp4"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/24013089-timestamps.csv",
+      "bytes": 25894,
+      "sha256": "9224c5cf2170595d3a328f13c9e4fb488fd1a11d6aead5c1b928cbdf0aa48496",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/24013089-timestamps.csv"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/25047636-stereo.K.txt",
+      "bytes": 78,
+      "sha256": "a9b54d687a5fe958b55a952ab13ac172bbb3a77ae37dfb446fa8760aee2d2259",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/25047636-stereo.K.txt"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/25047636-stereo.mp4",
+      "bytes": 5668568,
+      "sha256": "cd92508c241965a2ccd744cb618c769f87645b958641763324da668d96784c09",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/25047636-stereo.mp4"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/25047636-timestamps.csv",
+      "bytes": 25845,
+      "sha256": "351247a7fd1602ddf36b93916eda61b7f0ca1c1493fd970065e99effa362d222",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/25047636-timestamps.csv"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+      "bytes": 3131,
+      "sha256": "0b385555ee55cb2abc53bd27a527e4a08434744605666e13505b58a72a59020d",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json",
+      "bytes": 1735,
+      "sha256": "3ec8c517eba49b3053a52b75f1d20d168eb93756026e57a48f05c1fb3a94eb02",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/preparation_provenance.json",
+      "bytes": 2053,
+      "sha256": "4fd1ec5ce9625eb4fc56e500aa141e73f5c236a241f37ed6243465bf423072b0",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "notes/2026-12-15-astra63-droid-checkpoint1/investigation/prepared-input.json"
+    },
+    {
+      "deleted_path": "droid_data/prepared/droid_one_rpl/raw_data/trajectory.h5",
+      "bytes": 1895026,
+      "sha256": "eafbe9cac224eede804fb82b081ca18164276de5986644c98ff7e7ba6cd25321",
+      "reason": "duplicate bytes already retained",
+      "retained_path": "samples/droid_one_rpl/prepared_episode/trajectory.h5"
+    },
+    {
+      "deleted_path": "droid_data/pointworld_download/cameras.tar.zst",
+      "bytes": 19472217,
+      "sha256": "2640e62bf700e92312b5e328daf0e2e8a2f0cfa4b8aa3662b029d949b2893d7c",
+      "reason": "download archive; selected episode member retained, other episode members not required for this sample",
+      "retained_member_path": "samples/droid_one_rpl/source_data/calibration/pointworld/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+      "retained_member_sha256": "6d22a94ec892fecc885e2eae9c1dc7ba4e892c30dc8863b53e914fadf449a88e",
+      "archive_member": "droid/cameras/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+      "redownload_url": "https://huggingface.co/datasets/nvidia/PointWorld-DROID/resolve/main/droid/cameras/package.tar.zst.part-0000"
+    }
+  ],
+  "total_bytes": 42521003,
+  "updated_links": [
+    {
+      "path": "outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext2-stereo.K.txt",
+      "new_target": "samples/droid_one_rpl/prepared_episode/25047636-stereo.K.txt"
+    },
+    {
+      "path": "outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext1-stereo.mp4",
+      "new_target": "samples/droid_one_rpl/prepared_episode/24013089-stereo.mp4"
+    },
+    {
+      "path": "outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext2-stereo.mp4",
+      "new_target": "samples/droid_one_rpl/prepared_episode/25047636-stereo.mp4"
+    },
+    {
+      "path": "outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext1-stereo.K.txt",
+      "new_target": "samples/droid_one_rpl/prepared_episode/24013089-stereo.K.txt"
+    },
+    {
+      "path": "outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/source/trajectory_raw.h5",
+      "new_target": "samples/droid_one_rpl/prepared_episode/trajectory.h5"
+    }
+  ],
+  "preserved": [
+    "samples/droid_one_rpl/source_data",
+    "samples/droid_one_rpl/prepared_episode",
+    "samples/droid_one_rpl/cp1_m1_observations/full",
+    "outputs/data_preparation/audit",
+    "outputs/data_preparation/input_check",
+    "outputs/astra63_droid_checkpoint1/connectivity",
+    "isolated decoding environment and SDK runtime",
+    "original downloaded episode copies and calibration files"
+  ],
+  "removed_empty_directories": [
+    "outputs/data_preparation/exported",
+    "droid_data/prepared/droid_one_rpl",
+    "droid_data/prepared",
+    "droid_data/pointworld_download"
+  ]
+}

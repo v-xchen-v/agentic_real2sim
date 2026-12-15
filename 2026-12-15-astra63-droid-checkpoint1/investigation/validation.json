@@ -1,0 +1,197 @@
+{
+  "uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "raw_id": "RPL_success_2023-11-30-20-49-27",
+  "task": "pnp-table-to-bowl-cans",
+  "action_frames": 286,
+  "action_joint_shape": [
+    286,
+    7
+  ],
+  "action_gripper_range": [
+    0.0,
+    0.6288546126149548
+  ],
+  "sdk_version": "4.2.5",
+  "cameras": {
+    "24013089": {
+      "role": "ext1",
+      "video": "outputs/data_preparation/exported/RPL_success_2023-11-30-20-49-27/24013089-stereo.mp4",
+      "video_probe": {
+        "width": 2560,
+        "height": 720,
+        "r_frame_rate": "60/1",
+        "duration": "4.733333",
+        "nb_frames": "284"
+      },
+      "decoded_frames": 284,
+      "sdk_declared_frames": 285,
+      "K": [
+        [
+          525.4359,
+          0.0,
+          648.12085
+        ],
+        [
+          0.0,
+          525.4359,
+          374.60468
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "baseline_m": 0.12015763092041015,
+      "T_cam_from_world": [
+        [
+          0.08535481244325638,
+          -0.9946595430374146,
+          0.05802593752741814,
+          -0.3720126450061798
+        ],
+        [
+          -0.28952130675315857,
+          -0.08048593997955322,
+          -0.9537816643714905,
+          0.3333929479122162
+        ],
+        [
+          0.9533582925796509,
+          0.06461010873317719,
+          -0.29484498500823975,
+          0.20806248486042023
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "timestamps_csv": "outputs/data_preparation/audit/24013089-timestamps.csv",
+      "svo_first_timestamp_ns": 1701398967195839102,
+      "svo_last_timestamp_ns": 1701398987396813102,
+      "capture_span_seconds": 20.200974,
+      "svo_minus_h5_capture_ms": {
+        "min": 41.004150390625,
+        "max": 41.999267578125,
+        "median": 41.5135498046875
+      },
+      "svo_minus_h5_received_ms": {
+        "min": 0.004150390625,
+        "max": 0.999267578125,
+        "median": 0.5135498046875
+      },
+      "h5_rows_without_exported_frames": [
+        284,
+        285
+      ],
+      "frame_index_equals_h5_row": true,
+      "inter_frame_ms": {
+        "min": 49.849,
+        "max": 99.987,
+        "median": 66.746
+      }
+    },
+    "25047636": {
+      "role": "ext2",
+      "video": "outputs/data_preparation/exported/RPL_success_2023-11-30-20-49-27/25047636-stereo.mp4",
+      "video_probe": {
+        "width": 2560,
+        "height": 720,
+        "r_frame_rate": "60/1",
+        "duration": "4.733333",
+        "nb_frames": "284"
+      },
+      "decoded_frames": 284,
+      "sdk_declared_frames": 285,
+      "K": [
+        [
+          523.1531,
+          0.0,
+          648.82477
+        ],
+        [
+          0.0,
+          523.1531,
+          354.74423
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "baseline_m": 0.12003207397460937,
+      "T_cam_from_world": [
+        [
+          -0.45985764265060425,
+          -0.8879824876785278,
+          -0.004267069976776838,
+          0.3843610882759094
+        ],
+        [
+          -0.2626447379589081,
+          0.14060242474079132,
+          -0.9545935392379761,
+          0.27158868312835693
+        ],
+        [
+          0.8482621908187866,
+          -0.43785637617111206,
+          -0.29788094758987427,
+          0.21743148565292358
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "timestamps_csv": "outputs/data_preparation/audit/25047636-timestamps.csv",
+      "svo_first_timestamp_ns": 1701398967200476461,
+      "svo_last_timestamp_ns": 1701398987401552461,
+      "capture_span_seconds": 20.201076,
+      "svo_minus_h5_capture_ms": {
+        "min": 41.00537109375,
+        "max": 41.999267578125,
+        "median": 41.5059814453125
+      },
+      "svo_minus_h5_received_ms": {
+        "min": 0.00537109375,
+        "max": 0.999267578125,
+        "median": 0.5059814453125
+      },
+      "h5_rows_without_exported_frames": [
+        284,
+        285
+      ],
+      "frame_index_equals_h5_row": true,
+      "inter_frame_ms": {
+        "min": 49.958,
+        "max": 83.552,
+        "median": 66.745
+      }
+    }
+  },
+  "initial_reference": {
+    "frame_index": 0,
+    "status": "candidate_pending_visual_review"
+  },
+  "warnings": [
+    "24013089: SDK reports 285 frames, but only 284 grabs return SUCCESS; preserve unmodified exporter behavior and record EOF discrepancy.",
+    "24013089: 284 exported frames versus 286 action rows; preserve full actions and explicit frame-to-row mapping, without padding or trimming.",
+    "24013089: exported MP4 uses SDK nominal 60/1 fps; use timestamp sidecar rather than playback seconds for capture/control timing.",
+    "25047636: SDK reports 285 frames, but only 284 grabs return SUCCESS; preserve unmodified exporter behavior and record EOF discrepancy.",
+    "25047636: 284 exported frames versus 286 action rows; preserve full actions and explicit frame-to-row mapping, without padding or trimming.",
+    "25047636: exported MP4 uses SDK nominal 60/1 fps; use timestamp sidecar rather than playback seconds for capture/control timing."
+  ],
+  "same_index_ext2_minus_ext1_ms": {
+    "min": -12.357641,
+    "max": 38.000359,
+    "median": 4.628859,
+    "frame0": 4.637359
+  }
+}

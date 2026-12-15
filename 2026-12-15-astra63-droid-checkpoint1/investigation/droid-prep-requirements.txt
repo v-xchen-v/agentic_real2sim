@@ -1,0 +1,17 @@
+annotated-types==0.8.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+h5py==3.16.0
+idna==3.22
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pillow==12.3.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+PyYAML==6.0.5
+pyzed @ file:///Data/agentic_real2sim_xichen6/setup/pyzed-4.2-cp310-cp310-linux_x86_64.whl
+requests==2.34.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.0
+zstandard==0.25.0

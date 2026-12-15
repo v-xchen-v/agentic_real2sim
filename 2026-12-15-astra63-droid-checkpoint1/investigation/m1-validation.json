@@ -1,0 +1,117 @@
+{
+  "schema_version": "ar2s.astra63.observations.v1",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "source_checksums_passed": true,
+  "output_image_hashes_passed": true,
+  "source_pixel_comparisons_passed": true,
+  "source_pixel_comparisons": 16,
+  "stereo_observations": 568,
+  "full_resolution_eye_images": 1136,
+  "preview_image_entries": 16,
+  "selected_reference_frames": [
+    0,
+    40,
+    81,
+    121,
+    162,
+    202,
+    242,
+    283
+  ],
+  "selected_pairs": [
+    {
+      "id": "pair_000",
+      "reference_observation_id": "ext1_000000",
+      "observation_ids": [
+        "ext1_000000",
+        "ext2_000000"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 5,
+      "ext2_minus_ext1_svo_ms": 4.637359
+    },
+    {
+      "id": "pair_001",
+      "reference_observation_id": "ext1_000040",
+      "observation_ids": [
+        "ext1_000040",
+        "ext2_000040"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 5,
+      "ext2_minus_ext1_svo_ms": 4.622359
+    },
+    {
+      "id": "pair_002",
+      "reference_observation_id": "ext1_000081",
+      "observation_ids": [
+        "ext1_000081",
+        "ext2_000081"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 5,
+      "ext2_minus_ext1_svo_ms": 4.505359
+    },
+    {
+      "id": "pair_003",
+      "reference_observation_id": "ext1_000121",
+      "observation_ids": [
+        "ext1_000121",
+        "ext2_000121"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 4,
+      "ext2_minus_ext1_svo_ms": 4.740359
+    },
+    {
+      "id": "pair_004",
+      "reference_observation_id": "ext1_000162",
+      "observation_ids": [
+        "ext1_000162",
+        "ext2_000162"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 4,
+      "ext2_minus_ext1_svo_ms": 4.607359
+    },
+    {
+      "id": "pair_005",
+      "reference_observation_id": "ext1_000202",
+      "observation_ids": [
+        "ext1_000202",
+        "ext2_000202"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 5,
+      "ext2_minus_ext1_svo_ms": 4.749359
+    },
+    {
+      "id": "pair_006",
+      "reference_observation_id": "ext1_000242",
+      "observation_ids": [
+        "ext1_000242",
+        "ext2_000242"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 5,
+      "ext2_minus_ext1_svo_ms": 4.898359
+    },
+    {
+      "id": "pair_007",
+      "reference_observation_id": "ext1_000283",
+      "observation_ids": [
+        "ext1_000283",
+        "ext2_000283"
+      ],
+      "ext2_minus_ext1_estimated_capture_ms": 5,
+      "ext2_minus_ext1_svo_ms": 4.739359
+    }
+  ],
+  "action_rows_without_images": {
+    "ext1": [
+      284,
+      285
+    ],
+    "ext2": [
+      284,
+      285
+    ]
+  },
+  "total_bytes": 1080794541,
+  "model_called": false,
+  "semantic_review": "pending",
+  "calibration_projection_review": "pending"
+}

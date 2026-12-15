@@ -1,0 +1,35 @@
+[raw_episode] wrist mp4 not present at 17225336-stereo.mp4, skipping
+[raw_episode] raw_data: /Data/agentic_real2sim_xichen6/droid_data/prepared/droid_one_rpl/raw_data
+[raw_episode] metadata: metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json
+[raw_episode] cameras json: RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json
+[raw_episode] trajectory: trajectory.h5
+[raw_episode] wrist serial (excluded): 17225336
+[raw_episode] ext serials declared: ['24013089', '25047636']
+[raw_episode] robot: franka_panda + robotiq_2f85 (arm_dof=7)
+[raw_episode] externals usable (mp4 + K.txt + optimized extrinsics): ['24013089', '25047636']
+[raw_episode] camera forced -> 24013089 (ext1)
+[raw_episode] secondary (runner-up): 25047636
+[raw_episode] raw_data is persistent: not under any known job-scoped scratch root -> linking inputs
+[raw_episode] linking 24013089-stereo.mp4 -> /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext1-stereo.mp4 (ext1, primary)
+[raw_episode] linking 24013089-stereo.K.txt -> /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext1-stereo.K.txt (ext1, primary)
+[raw_episode] linking 25047636-stereo.mp4 -> /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext2-stereo.mp4 (ext2, secondary)
+[raw_episode] linking 25047636-stereo.K.txt -> /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/ext2-stereo.K.txt (ext2, secondary)
+[raw_episode] wrote cameras_extrinsics.npz cam_mat_24013089 (translation: [-0.37201265  0.33339295  0.20806248])
+[raw_episode] wrote cameras_extrinsics.npz cam_mat_25047636 (translation: [0.38436109 0.27158868 0.21743149])
+[raw_episode] wrote robot_traj.h5 with 286 steps
+[raw_episode] linking trajectory.h5 -> /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/source/trajectory_raw.h5 (source backup)
+[raw_episode] backed up source files -> /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes/source
+[raw_episode] wrote /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/visual_droid_one_rpl.py
+
+[raw_episode] DONE: /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes ready, camera = 24013089 (ext1)
+
+[build_raw_episode] ok.
+  raw_episode dir : /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/raw_episodes
+  visual input    : /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/visual_droid_one_rpl.py
+  run dir         : /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl
+  chosen camera   : 24013089 (ext1)
+  task            : 'pnp-table-to-bowl-cans'
+  trajectory len  : 286
+
+Run the full DROID pipeline with:
+  python -m ar2s.run_pipeline --input /Data/agentic_real2sim_xichen6/outputs/data_preparation/input_check/droid_one_rpl/visual_droid_one_rpl.py
