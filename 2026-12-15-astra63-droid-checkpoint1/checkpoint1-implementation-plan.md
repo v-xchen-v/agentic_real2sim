@@ -1,6 +1,6 @@
 # 检查点 1：Astra 可选路径实现规划（8 个步骤、6 个模块）
 
-更新：2026-12-15。本文记录**重建方案及已实现部分**。sample 已准备并通过原输入 builder 检查；后续[本地接口实测](investigation/astra-local-api.md)已验证请求/返回模型名 `gpt-6.3-astra`、文本、多图、JSON Schema 和工具往返；[M1 观测准备](investigation/m1-observations.md)已实现并在本条 sample 上运行。[CP1-M2 场景理解与目标定义](investigation/cp1-m2-scene-spec.md)也已实现并实测，产出待独立复核的 SceneSpec。[CP1-M3](investigation/cp1-m3-measurements.md)已实现并运行几何候选和 Astra 直接预测；用户选择后者作为当前默认，并增加多时刻形状/尺寸参考。M4～M6 尚未实现，未生成重建场景；尺寸准确性、原生视频输入与 Blender 执行仍待验证。
+更新：2026-12-15。本文记录**重建方案及已实现部分**。sample 已准备并通过原输入 builder 检查；后续[本地接口实测](investigation/astra-local-api.md)已验证请求/返回模型名 `gpt-6.3-astra`、文本、多图、JSON Schema 和工具往返；[M1 观测准备](investigation/m1-observations.md)已实现并在本条 sample 上运行。[CP1-M2 场景理解与目标定义](investigation/cp1-m2-scene-spec.md)也已实现并实测，产出待独立复核的 SceneSpec。[CP1-M3](investigation/cp1-m3-measurements.md)已实现并运行几何候选和 Astra 直接预测；用户选择后者作为当前默认，并增加多时刻形状/尺寸参考。[CP1-M4](investigation/cp1-m4-scene-builder.md)已用 Astra + Blender 生成几何候选，并完成可选投影颜色实验及 M3 mask 复用；[CP1-M5](investigation/cp1-m5-refinement.md)已实现并完成两次审阅、一次碗形局部修改，随后因证据不足停止；[CP1-M6](investigation/cp1-m6-checkpoint.md)已导出场景包并通过技术验证，独立几何验收尚未完成。尺寸准确性、原生视频输入与视觉一致性仍待验证。
 
 **范围与编号：本文仅覆盖输入准备到检查点 1（包含该检查点的导出和验收）。** 8 个步骤和 6 个模块是这段流程的局部划分，不是整个 real2sim 项目的完整实现规划。后文的模块规范名为 `CP1-M1`～`CP1-M6`，`CP1` 表示 Checkpoint 1；既有对话和运行记录中的 M1～M6 是同一组模块的简称。当前代码入口名称保持不变。
 
@@ -97,7 +97,7 @@ flowchart TD
 
 两段视频各自是左右眼并排，拆分后共四路图像。通常先让 Astra 看两个机位的左眼观测以理解场景，右眼保留作双目计算；必要时也可提供右眼辅助观察。这是输入组织建议，不是模型只接受左眼的限制。
 
-原始 SVO 不需要直接发给 Astra；它已导出为视频。相机参数和 H5 也无需全文塞进上下文，工具可以解析后返回相关数值。B 所需的米制尺寸/深度目前尚未生成，不能把已有标定误写成已有物体尺寸。
+原始 SVO 不需要直接发给 Astra；它已导出为视频。相机参数和 H5 也无需全文塞进上下文，工具可以解析后返回相关数值。B 所需的尺寸候选已由 M3 直接预测并聚合，仍不是独立测量真值；已有标定本身不等于已知物体尺寸。
 
 当前接口已实测接受三张 PNG 图的同次输入及一次工具往返。模型是否可直接收视频、单次最多可容纳多少观测、复杂工具循环是否可靠，仍需确认。可以先使用带原始帧号和实际时间的抽帧序列；保存实际送入模型的内容，两种形式不能无记录地替换。
 
@@ -105,7 +105,7 @@ flowchart TD
 
 ## 3. 到检查点 1 的 8 个步骤（B 路线）
 
-以下编号对应流程图。步骤 1 的 M1 已实现并生成 `observations.json` 和预览；其余文件名仍为建议产物。产物放入独立 `outputs/astra63_droid_checkpoint1/astra/<run_id>/`，不改动共享 sample 数据。
+以下编号对应流程图。CP1-M1～M6 已实现并实跑；M5 完成受限迭代，M6 已完成导出、技术验证及独立审阅材料，尚无真实几何验收通过结论。实际文件契约见各模块说明。产物放入独立 `outputs/astra63_droid_checkpoint1/astra/<run_id>/`，不改动共享 sample 数据。
 
 ### 步骤 1：整理观测，让模型知道自己在看什么
 
@@ -225,7 +225,7 @@ Astra 根据形状选择建模方法，通过可保存的 Blender 脚本/工具�
 
 ## 5. 下一步从哪里开始？
 
-步骤 1 / CP1-M1、步骤 2+3 / CP1-M2 和 Astra 基础接口验证已实现并实际运行。M2 的对象解释、初始组和测量需求已形成可审阅的 `SceneSpec`，仍待独立看图复核。CP1-M3 已有直接 Astra 米制估计输出；当前以多时刻形状/尺寸估计、固定初始位置为路线，下一步是 **CP1-M4 建模与装配**。M2 的语义和 M3 的数值仍需后续投影/测量核对，不等于检查点 1 通过。
+步骤 1 / CP1-M1、步骤 2+3 / CP1-M2 和 Astra 基础接口验证已实现并实际运行。M2 的对象解释、初始组和测量需求已形成可审阅的 `SceneSpec`，仍待独立看图复核。CP1-M3 已有直接 Astra 米制估计输出；当前以多时刻形状/尺寸估计、固定初始位置为路线，M4 已生成米制网格、初始场景和双视角渲染，M5 已执行审阅和一次局部修正，随后中性几何审阅仍证据不足且未追加修改，M6 已完成场景导出和技术验证；下一步是 **核查剩余碗轮廓歧义并补充独立验收证据**。M2 的语义和 M3 的数值仍需后续投影/测量核对，不等于检查点 1 通过。
 
 之后根据实际物体进入测量和 Blender 建模；如果某个物体只能用 A 的工具解决，记录逐物体混合路径。整个过程保持原默认入口和依赖不变，输入共用、输出隔离。实现约束见[本文兼容要求](#implementation-compatibility)，对比条件及运行待办见[实验计划](experiment-plan.md)。
 
@@ -233,7 +233,7 @@ Astra 根据形状选择建模方法，通过可保存的 Blender 脚本/工具�
 
 ## 6. 检查点 1 内的 6 个模块怎样分组？
 
-按职责和可保存的输入输出分成六个模块，合并步骤 2+3、5+6。它们是代码模块，不是六个 agent，也不意味着固定六次模型调用。CP1-M1、CP1-M2、CP1-M3 已有独立实现；M4～M6 仍为设计建议，另有可运行的 Astra 接口验证脚本。
+按职责和可保存的输入输出分成六个模块，合并步骤 2+3、5+6。它们是代码模块，不是六个 agent，也不意味着固定六次模型调用。CP1-M1～CP1-M6 已有独立实现；M6 首版交付技术验证与独立审阅材料，另有可运行的 Astra 接口验证脚本。
 
 | 模块 | 对应步骤 | 职责与内部处理 | 输入 → 输出 | 主要执行者 |
 | --- | --- | --- | --- | --- |
@@ -244,7 +244,7 @@ Astra 根据形状选择建模方法，通过可保存的 Blender 脚本/工具�
 | CP1-M5 `refinement`：对照修正循环 | 7 | 渲染、比较实拍、定位误差、请求局部修改、记录候选与停止原因 | 当前候选 + 观测/规格/测量 → 选定候选 + `RefinementReport` | 程序控制循环，Astra 判断，渲染工具执行 |
 | CP1-M6 `checkpoint`：导出与验收 | 8 | 导出场景包，检查文件/单位/坐标/对象覆盖，生成独立可复查的验收材料 | 候选 + 全部证据 → 场景包 + `ValidationReport` | 确定性检查与独立人工/测量核对 |
 
-这些名称表示逻辑边界，首版无需各自变成大型包。`ObservationBundle` 已落实为 M1 的版本化 JSON manifest（`ar2s.astra63.observations.v1`），不是同名 Python 类；CP1-M2 已落实为 `ar2s.astra63.scene_spec.v1`（[契约与用法](../../ar2s/astra63/scene_spec.md)）；CP1-M3 使用 `ar2s.astra63.measurements.v1`，通过 `method` 区分 `astra_direct_consensus` 逐时刻尺寸聚合、`astra_direct` 历史联合估计与 `opencv_sgbm` 几何候选；M4～M6 仍为拟议数据契约。重数据保存为文件，manifest 记录路径和哈希。
+这些名称表示逻辑边界，首版无需各自变成大型包。`ObservationBundle` 已落实为 M1 的版本化 JSON manifest（`ar2s.astra63.observations.v1`），不是同名 Python 类；CP1-M2 已落实为 `ar2s.astra63.scene_spec.v1`（[契约与用法](../../ar2s/astra63/scene_spec.md)）；CP1-M3 使用 `ar2s.astra63.measurements.v1`，通过 `method` 区分 `astra_direct_consensus` 逐时刻尺寸聚合、`astra_direct` 历史联合估计与 `opencv_sgbm` 几何候选；M4 已落实为 `ar2s.astra63.scene_candidate.v1`（[实现说明](../../ar2s/astra63/scene_builder.md)）；M5 已落实为 `ar2s.astra63.refinement_report.v1`（[实现说明](../../ar2s/astra63/refinement.md)）；M6 已落实为 `ar2s.astra63.checkpoint_scene.v1` 与 `ar2s.astra63.checkpoint_validation.v1`（[输入输出与运行](../../ar2s/astra63/checkpoint.md)）。重数据保存为文件，manifest 记录路径和哈希。
 
 ```mermaid
 flowchart TD

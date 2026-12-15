@@ -1,10 +1,10 @@
 # 实验计划：同一条 DROID 数据，尝试 Astra 重建到检查点 1
 
-状态：数据已下载并导出，原输入构建检查通过；[本机 Astra 接口验证](investigation/astra-local-api.md)已通过文本、多图、JSON Schema 与工具调用往返，场景重建实验尚未启动。目标与依据见 [intent.md](intent.md)，数据证据见[数据准备记录](investigation/data-preparation.md)。后续根据真实输入和执行结果更新，不预设 Astra 已能替代全部几何工具。
+状态：数据已下载并导出，原输入构建检查通过；[本机 Astra 接口验证](investigation/astra-local-api.md)已通过文本、多图、JSON Schema 与工具调用往返，M4 已生成场景候选，M5 已完成首轮审阅与局部修正，M6 已完成导出和技术验证，独立几何验收待完成。目标与依据见 [intent.md](intent.md)，数据证据见[数据准备记录](investigation/data-preparation.md)。后续根据真实输入和执行结果更新，不预设 Astra 已能替代全部几何工具。
 
 [M1 观测准备](investigation/m1-observations.md)已实现并实际运行，输出全量四路眼图、带时间/标定的 manifest 和 8 组双机位预览；[CP1-M2](investigation/cp1-m2-scene-spec.md)也已实现并实测，生成待独立复核的场景规格候选，[CP1-M3](investigation/cp1-m3-measurements.md)也已实现，当前默认采用 Astra 直接米制估计，并增加多时刻形状参考。
 
-2026-12-15 补充：[到检查点 1 的 A/B、8 个步骤与 6 个模块规划](checkpoint1-implementation-plan.md)已整理，包含各步输入、操作、输出、检查条件及迭代方式。当前以先尝试 B 为起点，已实现并运行 CP1-M1/M2/M3，尚未运行几何场景重建；需要专用重建工具时显式记录混合路线。固定共享输入已复制并暂存到主仓库的 [samples/droid_one_rpl](../../samples/droid_one_rpl/prepared_episode/README.md)，无需依赖本机数据盘链接。
+2026-12-15 补充：[到检查点 1 的 A/B、8 个步骤与 6 个模块规划](checkpoint1-implementation-plan.md)已整理，包含各步输入、操作、输出、检查条件及迭代方式。当前以先尝试 B 为起点，已实现并运行 CP1-M1～M4，已有几何场景及可选颜色候选；需要专用重建工具时显式记录混合路线。固定共享输入已复制并暂存到主仓库的 [samples/droid_one_rpl](../../samples/droid_one_rpl/prepared_episode/README.md)，无需依赖本机数据盘链接。
 
 ## 1. 候选与数据准备
 
@@ -31,7 +31,7 @@
 
 ## 2. 实现方案入口
 
-到检查点 1 的 Astra A/B 路线、8 个执行步骤和 6 个代码模块（CP1-M1～CP1-M6）统一维护在[实现规划](checkpoint1-implementation-plan.md)。当前先尝试 B；CP1-M1/M2/M3 已实现并实测；M3 按用户选择采用直接 Astra 米制估计，多时刻帮助形状，初始状态固定；下一步 M4 建模，数值准确性仍待验证。
+到检查点 1 的 Astra A/B 路线、8 个执行步骤和 6 个代码模块（CP1-M1～CP1-M6）统一维护在[实现规划](checkpoint1-implementation-plan.md)。当前先尝试 B；CP1-M1～M6 已实现并实测；M3 按用户选择采用直接 Astra 米制估计，多时刻帮助形状，初始状态固定；M5 已做一次局部修正并因剩余证据不足停止；M6 已交付场景包；下一步核查歧义并补充独立验收证据，数值准确性仍待验证。
 
 - [路线和输入要求](checkpoint1-implementation-plan.md#routes)
 - [8 个步骤](checkpoint1-implementation-plan.md#steps)及[6 个模块](checkpoint1-implementation-plan.md#modules)
