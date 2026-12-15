@@ -1,0 +1,474 @@
+{
+  "module": "CP1-M3",
+  "selected_run": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_astra_multitime_run02",
+  "method": "astra_direct",
+  "status": "estimated_pending_validation",
+  "runs": [
+    {
+      "path": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_run01",
+      "artifacts": {
+        "run.json": {
+          "sha256": "b95892a97272ca03bd57821e6ad8c329d7d187f6188351eab8b05de41185eb24"
+        },
+        "measurements.json": {
+          "sha256": "11ffcf4a11cc8df3234ac274a225aff5245c052307c399d8f02c87eed8185456"
+        },
+        "validation.json": {
+          "sha256": "74eb54a7a0d427d3475bc6a259e187a2461005a8fe442e57a55affdc2c1f7f85"
+        },
+        "summary.md": {
+          "sha256": "a43a78c7ca814a088ef214111feb3b3d5f400fb3f57b10fab60b0fb87ef8a4ca"
+        },
+        "SHA256SUMS": {
+          "sha256": "e978787334761033418752fa4ac3c51bd9743685af4948938db6acdd15ab88d4"
+        }
+      },
+      "run": {
+        "module": "CP1-M3",
+        "success": true,
+        "created_at": "2026-12-15T08:05:31.929159+00:00",
+        "requested_model": "gpt-6.3-astra",
+        "model_calls_budget": 1,
+        "max_output_tokens": 128000,
+        "read_timeout_seconds": 240,
+        "geometry_backend": "OpenCV StereoSGBM + SIFT diagnostic + numpy RANSAC/SVD",
+        "geometry_config": {
+          "num_disparities": 256,
+          "block_size": 7,
+          "lr_tolerance_px": 1.0,
+          "min_texture_std": 2.0,
+          "min_depth_m": 0.25,
+          "max_depth_m": 4.0,
+          "boundary_erosion_px": 3,
+          "plane_inlier_distance_m": 0.008,
+          "min_plane_points": 100,
+          "plane_min_inlier_fraction": 0.55,
+          "plane_trials": 512,
+          "cross_view_plane_angle_deg": 5.0,
+          "cross_view_plane_distance_m": 0.02,
+          "random_seed": 0
+        },
+        "software": {
+          "python": "3.10.18",
+          "opencv": "4.11.0",
+          "numpy": "1.26.4"
+        },
+        "code_sha256": {
+          "measurements.py": "e24b2051c958cd7752c4957af8f6940dc63175595f67f1a77bcd0b141952e070",
+          "measurement_geometry.py": "253ac4c4ed8135296edb27c88af2189c4a5e988a6fbb750d378867ba30a64fbd",
+          "astra_client.py": "6339a79421fa010d7de051675180887e1270b701869698d5c1fc93a1dec4ddd0"
+        },
+        "source_inputs": [
+          {
+            "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+            "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+          },
+          {
+            "path": "../cp1_m3_calibration/rectified_stereo.json",
+            "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+          }
+        ],
+        "status": "partial_candidates_pending_review"
+      }
+    },
+    {
+      "path": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_run02",
+      "artifacts": {
+        "run.json": {
+          "sha256": "82f8101999f38160cc3047355631dc5b3d122a3df65171f9e3dcc80c4409395e"
+        },
+        "measurements.json": {
+          "sha256": "ca2e78af8064269f9417e8bc133608ed16b91b8c531b0c0e87cfb2867b5887e5"
+        },
+        "validation.json": {
+          "sha256": "74eb54a7a0d427d3475bc6a259e187a2461005a8fe442e57a55affdc2c1f7f85"
+        },
+        "summary.md": {
+          "sha256": "4803664357649c79127cd00d02df249e2980a63b2ea1663e507408cb19a493a1"
+        },
+        "SHA256SUMS": {
+          "sha256": "655a1c73b53b080baa817e85e1e01383edac680502a1b512dfb7f488c2ae6cf4"
+        }
+      },
+      "run": {
+        "module": "CP1-M3",
+        "success": true,
+        "created_at": "2026-12-15T08:06:55.068257+00:00",
+        "requested_model": "gpt-6.3-astra",
+        "model_calls_budget": 0,
+        "max_output_tokens": 128000,
+        "read_timeout_seconds": 240,
+        "geometry_backend": "OpenCV StereoSGBM + SIFT diagnostic + numpy RANSAC/SVD",
+        "geometry_config": {
+          "num_disparities": 256,
+          "block_size": 7,
+          "lr_tolerance_px": 1.0,
+          "min_texture_std": 2.0,
+          "min_depth_m": 0.25,
+          "max_depth_m": 4.0,
+          "boundary_erosion_px": 3,
+          "plane_inlier_distance_m": 0.008,
+          "min_plane_points": 100,
+          "plane_min_inlier_fraction": 0.55,
+          "plane_trials": 512,
+          "cross_view_plane_angle_deg": 5.0,
+          "cross_view_plane_distance_m": 0.02,
+          "random_seed": 0
+        },
+        "software": {
+          "python": "3.10.18",
+          "opencv": "4.11.0",
+          "numpy": "1.26.4"
+        },
+        "code_sha256": {
+          "measurements.py": "e24b2051c958cd7752c4957af8f6940dc63175595f67f1a77bcd0b141952e070",
+          "measurement_geometry.py": "9e3b6508e852f22727fead8e089921dd9637f9d173fb7c607eae4c9a678eee96",
+          "astra_client.py": "6339a79421fa010d7de051675180887e1270b701869698d5c1fc93a1dec4ddd0"
+        },
+        "source_inputs": [
+          {
+            "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+            "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+          },
+          {
+            "path": "../cp1_m3_calibration/rectified_stereo.json",
+            "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+          }
+        ],
+        "status": "partial_candidates_pending_review"
+      }
+    },
+    {
+      "path": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_direct_astra_run01",
+      "artifacts": {
+        "run.json": {
+          "sha256": "8ebc586854e4686474371f1d00d59f4c1e3cd1ebd60868d879b2f5ae90eeae04"
+        },
+        "prediction.json": {
+          "sha256": "f6dab011c68382109c73905eea7de59f5af20548a590bbc0e12a21230b05994e"
+        },
+        "summary.md": {
+          "sha256": "968b11d5f5d9bbf8f8671cedc829de897bb855758a2e7d1c8475b82f21fa858f"
+        },
+        "response.json": {
+          "sha256": "293b6f9b4467ae4d7091ad347727384bb4ae97157d4b03cbf488ef156fa53052"
+        },
+        "SHA256SUMS": {
+          "sha256": "2b258a0cef0988e7ed4492bbd220ab97dba7bfed3ad8b758a846ac5434dc8234"
+        }
+      },
+      "run": {
+        "experiment": "Astra direct metric prediction",
+        "success": true,
+        "model": "gpt-6.3-astra",
+        "max_output_tokens": 128000,
+        "reasoning_effort_requested": null,
+        "solver_called_during_prediction": false,
+        "depth_values_sent_to_model": false,
+        "code_sha256": "7da76b36df7b2a4d3019d099a25c694873db3bf85667d569a57811f496cfc9b1",
+        "source_inputs": [
+          {
+            "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+            "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+          },
+          {
+            "path": "../cp1_m3_calibration/rectified_stereo.json",
+            "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+          },
+          {
+            "path": "../cp1_m3_run02/image_inputs.json",
+            "sha256": "83a6360b3f08a8e370910fc3622f808de34d3eea86a17ef6da33ae5697771042"
+          },
+          {
+            "path": "../cp1_m3_run02/regions.json",
+            "sha256": "308586231ded9f33e0fc59ac2bd0009fbd71e28d9d4c632f4e66bf6169934621"
+          }
+        ]
+      },
+      "api": {
+        "requested_model": "gpt-6.3-astra",
+        "endpoint": "http://127.0.0.1:4142/v1/responses",
+        "automatic_retries": 0,
+        "success": true,
+        "http_status": 200,
+        "model": "gpt-6.3-astra",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 9184,
+          "input_tokens_details": {
+            "cache_write_tokens": 9181,
+            "cached_tokens": 0
+          },
+          "output_tokens": 3913,
+          "output_tokens_details": {
+            "reasoning_tokens": 612
+          },
+          "total_tokens": 13097
+        },
+        "elapsed_seconds": 69.25
+      }
+    },
+    {
+      "path": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_astra_direct_run01",
+      "artifacts": {
+        "run.json": {
+          "sha256": "1b5e68af468033ba0ab3a9d54f817e7833491dd0625787edcd1f359dfcee2e9a"
+        },
+        "prediction.json": {
+          "sha256": "acb0c2d8f9bc23908dc3fcc6e1e029b390a9b7660edb939dbefdb771ca120a6e"
+        },
+        "measurements.json": {
+          "sha256": "bb634e4e16ea65c99eaec3e4f7795b509f9aa72649fb8a1410d482ed36282896"
+        },
+        "validation.json": {
+          "sha256": "580a12275243d9f7b46bcef2583e90583737eb7fa316e170e31532f4de8e5599"
+        },
+        "summary.md": {
+          "sha256": "2c88ad8f4e4fa0eaebf11ad46c6c319000c38c8500dc695d02bf2bec72663858"
+        },
+        "model_call/response.json": {
+          "sha256": "293b6f9b4467ae4d7091ad347727384bb4ae97157d4b03cbf488ef156fa53052"
+        },
+        "SHA256SUMS": {
+          "sha256": "2298a0b5569e769d0de8828ee26613a0e7c92c288718e9434f4af03ab131e7c5"
+        }
+      },
+      "run": {
+        "module": "CP1-M3",
+        "method": "astra_direct",
+        "success": true,
+        "created_at": "2026-12-15T08:16:39.887160+00:00",
+        "model": "gpt-6.3-astra",
+        "api_calls_this_run": 0,
+        "max_output_tokens": 128000,
+        "reasoning_effort_requested": null,
+        "geometry_solver_called": false,
+        "code_sha256": "2051eb06c15849a619022b0f7ffe520420ddc7641d9e16b9c442e454e701c005",
+        "source_inputs": [
+          {
+            "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+            "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+          },
+          {
+            "path": "../cp1_m3_calibration/rectified_stereo.json",
+            "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+          }
+        ]
+      },
+      "api": {
+        "requested_model": "gpt-6.3-astra",
+        "endpoint": "http://127.0.0.1:4142/v1/responses",
+        "automatic_retries": 0,
+        "success": true,
+        "http_status": 200,
+        "model": "gpt-6.3-astra",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 9184,
+          "input_tokens_details": {
+            "cache_write_tokens": 9181,
+            "cached_tokens": 0
+          },
+          "output_tokens": 3913,
+          "output_tokens_details": {
+            "reasoning_tokens": 612
+          },
+          "total_tokens": 13097
+        },
+        "elapsed_seconds": 69.25
+      }
+    },
+    {
+      "path": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_astra_multitime_run01",
+      "artifacts": {
+        "run.json": {
+          "sha256": "dd93944320009f744e5c98cbc7dd85095d5f31249b038784ce8e1814191be155"
+        },
+        "prediction.json": {
+          "sha256": "70eb7e7ddda0b533095a8af886df44131723af86453b6cc3876718ebc14cdf4e"
+        },
+        "model_call/response.json": {
+          "sha256": "6d98d978d358789bd2827fe6e32789c87631c0e3070d7932f5af7d0284bd77c3"
+        },
+        "SHA256SUMS": {
+          "sha256": "cc98b51b611b174c70d1bbec29cce823fbf15da71d65279565e67d72ac1d2f5c"
+        }
+      },
+      "run": {
+        "module": "CP1-M3",
+        "method": "astra_direct",
+        "success": false,
+        "created_at": "2026-12-15T08:19:56.962273+00:00",
+        "model": "gpt-6.3-astra",
+        "api_calls_this_run": 1,
+        "max_output_tokens": 128000,
+        "reasoning_effort_requested": null,
+        "geometry_solver_called": false,
+        "code_sha256": "2bd56d415ce5bd68c1b45e320c558ec029ca989bc03a15ca8dcf6f9ca9d856b5",
+        "source_inputs": [
+          {
+            "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+            "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+          },
+          {
+            "path": "../cp1_m3_calibration/rectified_stereo.json",
+            "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+          }
+        ],
+        "error_type": "ValueError"
+      },
+      "api": {
+        "requested_model": "gpt-6.3-astra",
+        "endpoint": "http://127.0.0.1:4142/v1/responses",
+        "automatic_retries": 0,
+        "success": true,
+        "http_status": 200,
+        "model": "gpt-6.3-astra",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 10366,
+          "input_tokens_details": {
+            "cache_write_tokens": 10363,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1652,
+          "output_tokens_details": {
+            "reasoning_tokens": 240
+          },
+          "total_tokens": 12018
+        },
+        "elapsed_seconds": 37.763
+      }
+    },
+    {
+      "path": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_astra_multitime_run02",
+      "artifacts": {
+        "run.json": {
+          "sha256": "4af458ea9d6041e2b6bfbd5e6d8c9669152a454f4c9febe4fc4da6250f926784"
+        },
+        "prediction.json": {
+          "sha256": "2cd444e8fe144e163cfea16d745df7fd21ea1ac1899a6c93be66adad1d9cf26c"
+        },
+        "measurements.json": {
+          "sha256": "d893dee747e736a5591faf6e6326b019120f7c1837af217bddff283ed3bce21a"
+        },
+        "validation.json": {
+          "sha256": "580a12275243d9f7b46bcef2583e90583737eb7fa316e170e31532f4de8e5599"
+        },
+        "summary.md": {
+          "sha256": "3e218b91f434d96b054b89a8d973598af13cdb74cd04c5829f2bbaf918eb6ae3"
+        },
+        "model_call/response.json": {
+          "sha256": "3f631a62d5772f0ca1ebd1f7d50cf2abb8df68f79006d5933a93e7209a541623"
+        },
+        "model_call/request_transport.json": {
+          "sha256": "57d5921e00a65c5482496dc54caa9b33e385f4beeaa9aef1e9562b1b901f101a"
+        },
+        "SHA256SUMS": {
+          "sha256": "98ea9f63e85dba59d22542d72c255d57a043a0a7165563162ccf148852524685"
+        }
+      },
+      "run": {
+        "module": "CP1-M3",
+        "method": "astra_direct",
+        "success": true,
+        "created_at": "2026-12-15T08:21:45.358392+00:00",
+        "model": "gpt-6.3-astra",
+        "api_calls_this_run": 1,
+        "max_output_tokens": 128000,
+        "reasoning_effort_requested": null,
+        "geometry_solver_called": false,
+        "code_sha256": "f1cc0218975a8e8d456cb2ea3305af6d15aed612158a444f01a0386b4c9b255e",
+        "source_inputs": [
+          {
+            "path": "../../../../../../home/xichen6/Documents/repos/agentic_real2sim/samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json",
+            "sha256": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc"
+          },
+          {
+            "path": "../cp1_m3_calibration/rectified_stereo.json",
+            "sha256": "216594aa096f463e11cdef77aed103b448cb30638dacbf5f17f1f083544e080d"
+          }
+        ],
+        "observation_scope": {
+          "initial_images": 4,
+          "additional_shape_images": 14,
+          "shape_reference_observation_ids": [
+            "ext1_000040",
+            "ext2_000040",
+            "ext1_000081",
+            "ext2_000081",
+            "ext1_000121",
+            "ext2_000121",
+            "ext1_000162",
+            "ext2_000162",
+            "ext1_000202",
+            "ext2_000202",
+            "ext1_000242",
+            "ext2_000242",
+            "ext1_000283",
+            "ext2_000283"
+          ],
+          "initial_pose_and_depth_time_unchanged": true
+        }
+      },
+      "api": {
+        "requested_model": "gpt-6.3-astra",
+        "endpoint": "http://127.0.0.1:4142/v1/responses",
+        "automatic_retries": 0,
+        "success": true,
+        "request_bytes": 3011994,
+        "http_status": 200,
+        "model": "gpt-6.3-astra",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 28295,
+          "input_tokens_details": {
+            "cache_write_tokens": 28292,
+            "cached_tokens": 0
+          },
+          "output_tokens": 4751,
+          "output_tokens_details": {
+            "reasoning_tokens": 426
+          },
+          "total_tokens": 33046
+        },
+        "elapsed_seconds": 74.672
+      }
+    }
+  ],
+  "image_checks": {
+    "image_inputs.json": {
+      "count": 4,
+      "sha256_matches": true
+    },
+    "shape_inputs.json": {
+      "count": 14,
+      "sha256_matches": true
+    },
+    "sent_images.json": {
+      "count": 18,
+      "sha256_matches": true
+    }
+  },
+  "transport": {
+    "bytes": 3011994,
+    "max_request_bytes": 4800000,
+    "image_count": 18,
+    "payload_sha256": "91036f1737a351d2620e7ee479ba32ae94001b3e36b014985c137fe727247a51",
+    "under_limit": true
+  },
+  "response_reports_removed_images": false,
+  "tracked_sample_inputs_changed": false,
+  "tests": {
+    "command": "python -m unittest discover -s tests -p test_astra_*.py -v",
+    "passed": 27
+  },
+  "independent_metric_accuracy": "not_verified",
+  "checkpoint1": "not_reached",
+  "limitations": [
+    "No ground-truth dimensions",
+    "No dense depth or mesh",
+    "Initial can center differs by about 4.2 cm from single-time prediction",
+    "Single-time versus multitime runs also differ in encoding, prompt and probe selection"
+  ]
+}

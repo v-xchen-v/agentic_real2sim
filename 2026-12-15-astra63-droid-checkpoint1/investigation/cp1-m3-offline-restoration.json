@@ -1,0 +1,21 @@
+{
+  "command": "python -m ar2s.astra63.restore_measurements",
+  "model_calls": 0,
+  "verified_historical_artifacts": 76,
+  "tracked_sample_files_including_checksum": 49,
+  "tracked_bytes": 346966,
+  "downstream_measurements_sha256": "885c8306749d6bdf4661b37199ebcfecb128ad1a403912dcb46abf00632de38c",
+  "downstream_fixture_unchanged": true,
+  "tests": {
+    "command": "python -m unittest discover -s tests -p 'test_astra_*.py' -v",
+    "passed": 35,
+    "fresh_checkout_without_caches_and_network": "passed",
+    "idempotent_restore": "passed",
+    "altered_evidence_rejected": "passed",
+    "different_jpeg_encoding_rejected": "passed"
+  },
+  "code_sha256": {
+    "ar2s/astra63/restore_measurements.py": "087afa72b5551ebe948aa8be03aae891d54acafce259e8553330a3e5f4355061",
+    "ar2s/astra63/dimension_consensus.py": "f0626fb07c0bb6b65215db75e0fe094b43f42da6a40f4f4c17b98c04b9f322d6"
+  }
+}

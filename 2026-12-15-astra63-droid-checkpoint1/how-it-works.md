@@ -9,7 +9,8 @@
 | 本机 Astra 接口验证 | 文本、多图、JSON Schema、工具调用与返回结果均已实测；视频和 Blender 执行仍待验证 | [独立脚本](../../scripts/astra_local_smoke.py) · [验证记录](investigation/astra-local-api.md) |
 | M1 观测准备 | 已生成完整眼图、时间/标定索引和供 M2 使用的预览；6 项测试与真实输入验证通过 | [M1 代码](../../ar2s/astra63/observations.py) · [使用说明](../../ar2s/astra63/README.md) · [运行记录](investigation/m1-observations.md) |
 | CP1-M2 场景理解与目标定义 | 已用本地 Astra 读取 16 张预览并生成 SceneSpec 候选；待独立视觉复核 | [契约与用法](../../ar2s/astra63/scene_spec.md) · [运行记录](investigation/cp1-m2-scene-spec.md) |
-| CP1-M3～M6 | 尚未实现；没有深度或重建场景结果 | [实现规划](checkpoint1-implementation-plan.md#modules) |
+| CP1-M3 米制估计 | 默认 Astra 直接预测；多时刻帮助形状/尺寸，初始状态固定。几何工具为可选检查；数值待验证 | [使用说明](../../ar2s/astra63/measurements.md) · [运行记录](investigation/cp1-m3-measurements.md) |
+| CP1-M4～M6 | 尚未实现；没有重建场景 | [实现规划](checkpoint1-implementation-plan.md#modules) |
 
 ## M1 读什么、输出什么？
 
@@ -51,7 +52,7 @@ flowchart LR
   U --> C[程序检查引用与初始证据范围]
   C --> S[scene_spec.json\n加入真实时间与相机信息]
   S --> R[独立看图复核及补图需求]
-  R --> M3[CP1-M3 米制测量：待实现]
+  R --> M3[CP1-M3 米制估计：已实现]
 ```
 
 模型只从 M1 中已有的帧组选择初始时刻。程序读取该组的真实时间，保留两个机位的时间差；形状参考可以用后续帧，初始状态/支撑关系证据只能用目标组。标定和米制基线是已有输入；对象的米制尺寸和初始位姿仍没有测量。
@@ -62,6 +63,24 @@ flowchart LR
 
 第三轮输出的可移植副本位于 [samples/droid_one_rpl/cp1_m2_scene_spec](../../samples/droid_one_rpl/cp1_m2_scene_spec/README.md)。样例只调整输入文件引用，保留原始回答、历史预算和验证状态；原 `outputs/` 运行记录保持原样。
 
+## CP1-M3 现在采用哪条路径？
+
+按用户选择，默认 `python -m ar2s.astra63.measurements` 走 `astra-direct`：直接向 Astra 提供原图、相机标定和 M2 目标定义，让它预测米制尺寸、初始中心、支撑平面和稀疏像素深度。新增多个时刻仅帮助形状/尺寸，初始位置和深度仍固定第 0 帧。未知项保持 null，每项数值带估计来源和不确定性；可以作为 M4 的初始化参数，但还不是独立测得的真值。
+
+当前默认按 8 个时间组分别调用 Astra，每组两机位左右眼共 4 张，共 32 张。各请求不共享其他时刻的估计。逐对象、逐尺寸先排除模型判断证据不足/仅先验的值；初始参考合格时再保留相对差异 <15% 的值，最后取中位数。参考不合格时取其余合格值的中位数；不足 3 个保留时刻标记证据有限，无值则 null。位置、平面和深度只取初始时刻。证据是否合格仍是模型判断，不等价于原方法的有效深度点检查。
+
+`dimension_aggregation.json` 记录原值、保留数和拒绝理由。各组发送原分辨率 JPEG quality 90，源 PNG、编码、时间和哈希另存；单请求限制 4.8 MB。`--initial-only` 为单时刻对照；`--dimension-mode joint` 保留旧的 18 图一次联合估计方案。详见[逐时刻聚合记录](investigation/cp1-m3-consensus.md)。
+
+`--method opencv-sgbm` 是显式可选的几何诊断路径，保留 Astra 区域选择、左右一致性检查、点云及平面拟合。它不是直接预测路径的前置步骤。原方法 FoundationStereo 和尺度恢复代码没有改动；当前尚未生成参考网格，因此 M3 没有原算法含义的 mesh_scale。
+
+运行命令和输入输出见 [M3 使用说明](../../ar2s/astra63/measurements.md)，单时刻、多时刻及几何对照的实际证据见 [M3 执行记录](investigation/cp1-m3-measurements.md)。
+
+## M3 样例如何保存与恢复？
+
+`samples/droid_one_rpl/cp1_m3_measurements/measurements.json` 作为下游 M4 的固定交付直接跟踪；原始请求、响应、输入/图片索引和标定也跟踪。图片、重复解析的回答、聚合明细和摘要则忽略，避免重复保存可生成数据。样例跟踪范围约 347 KB。
+
+运行 `python -m ar2s.astra63.restore_measurements`，从已有视频和响应离线补齐缓存，不调用模型；恢复结果与历史哈希及已跟踪的 measurements 校验，不覆盖不同的已有文件。详见样例 README 和[聚合记录](investigation/cp1-m3-consensus.md)。
+
 ## 当前还没确认什么？
 
-M1 的矩阵检查不代表标定投影准确，预览生成不代表物体清单或初始时刻已确定。CP1-M2 已给出对象、遮挡与初始状态的模型解释，但仍需独立核查。先审阅 [M2 运行记录](investigation/cp1-m2-scene-spec.md)与候选，再按规划进入 CP1-M3 米制测量。
+M1 的矩阵检查不代表标定投影准确，预览生成不代表物体清单或初始时刻已确定。CP1-M2 已给出对象、遮挡与初始状态的模型解释，但仍需独立核查。先审阅 [M2 运行记录](investigation/cp1-m2-scene-spec.md)与候选，CP1-M3 已输出模型估计，几何/尺寸仍需验证；下一步为 M4 建模与装配。

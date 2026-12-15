@@ -1,0 +1,300 @@
+{
+  "schema_version": "ar2s.astra63.consensus_validation.v1",
+  "run": "outputs/astra63_droid_checkpoint1/astra/cp1_m3_astra_consensus_run01",
+  "status": "estimated_pending_validation",
+  "calls": [
+    {
+      "pair_id": "pair_000",
+      "elapsed_seconds": 66.079,
+      "usage": {
+        "input_tokens": 8850,
+        "input_tokens_details": {
+          "cache_write_tokens": 8847,
+          "cached_tokens": 0
+        },
+        "output_tokens": 4664,
+        "output_tokens_details": {
+          "reasoning_tokens": 326
+        },
+        "total_tokens": 13514
+      },
+      "request_transport": {
+        "bytes": 628196,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "4e4645ba21b053437013682bbfe803d9878e51961e5e39b2df0b93263872014d",
+        "under_limit": true
+      }
+    },
+    {
+      "pair_id": "pair_001",
+      "elapsed_seconds": 26.251,
+      "usage": {
+        "input_tokens": 8436,
+        "input_tokens_details": {
+          "cache_write_tokens": 8433,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1481,
+        "output_tokens_details": {
+          "reasoning_tokens": 151
+        },
+        "total_tokens": 9917
+      },
+      "request_transport": {
+        "bytes": 685481,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "9131e2750f4078e508be49eca744e3b5f7a83a2dbb8d432e0cef8e074fb712ed",
+        "under_limit": true
+      }
+    },
+    {
+      "pair_id": "pair_002",
+      "elapsed_seconds": 26.197,
+      "usage": {
+        "input_tokens": 8422,
+        "input_tokens_details": {
+          "cache_write_tokens": 8419,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1421,
+        "output_tokens_details": {
+          "reasoning_tokens": 104
+        },
+        "total_tokens": 9843
+      },
+      "request_transport": {
+        "bytes": 709677,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "68721e130b70c99ea9c5afcf5a48d48e67239b2d4904791e11525fa4430db760",
+        "under_limit": true
+      }
+    },
+    {
+      "pair_id": "pair_003",
+      "elapsed_seconds": 28.431,
+      "usage": {
+        "input_tokens": 8420,
+        "input_tokens_details": {
+          "cache_write_tokens": 8417,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1538,
+        "output_tokens_details": {
+          "reasoning_tokens": 171
+        },
+        "total_tokens": 9958
+      },
+      "request_transport": {
+        "bytes": 717799,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "7683b42239b03fa428985b82295da5cb446fea84a2bb6dfc93d9b58b26e9412e",
+        "under_limit": true
+      }
+    },
+    {
+      "pair_id": "pair_004",
+      "elapsed_seconds": 29.34,
+      "usage": {
+        "input_tokens": 8401,
+        "input_tokens_details": {
+          "cache_write_tokens": 8398,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1473,
+        "output_tokens_details": {
+          "reasoning_tokens": 147
+        },
+        "total_tokens": 9874
+      },
+      "request_transport": {
+        "bytes": 698333,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "969e365647598256ec2e3d928f3f6f12d3e8f2ca7d3c34e1f7020bc42b8f9ef3",
+        "under_limit": true
+      }
+    },
+    {
+      "pair_id": "pair_005",
+      "elapsed_seconds": 24.587,
+      "usage": {
+        "input_tokens": 8423,
+        "input_tokens_details": {
+          "cache_write_tokens": 8420,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1486,
+        "output_tokens_details": {
+          "reasoning_tokens": 134
+        },
+        "total_tokens": 9909
+      },
+      "request_transport": {
+        "bytes": 696237,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "6dd8e266375211d3e563ca5c21c32a1c4228bf177ebcf70a89778105a7576d82",
+        "under_limit": true
+      }
+    },
+    {
+      "pair_id": "pair_006",
+      "elapsed_seconds": 21.843,
+      "usage": {
+        "input_tokens": 8422,
+        "input_tokens_details": {
+          "cache_write_tokens": 8419,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1299,
+        "output_tokens_details": {
+          "reasoning_tokens": 83
+        },
+        "total_tokens": 9721
+      },
+      "request_transport": {
+        "bytes": 707677,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "044978aa432d58ebc1c1e5dcc4db411f07f227b3935c5be6d25dde13293cc7d0",
+        "under_limit": true
+      }
+    },
+    {
+      "pair_id": "pair_007",
+      "elapsed_seconds": 21.457,
+      "usage": {
+        "input_tokens": 8419,
+        "input_tokens_details": {
+          "cache_write_tokens": 8416,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1343,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 9762
+      },
+      "request_transport": {
+        "bytes": 686693,
+        "max_request_bytes": 4800000,
+        "image_count": 4,
+        "payload_sha256": "cbd72c32ec73c76d684d2a4c8fb8b216a8574854acc8020ada1f1619476f5395",
+        "under_limit": true
+      }
+    }
+  ],
+  "total_usage": {
+    "input_tokens": 67793,
+    "output_tokens": 14705,
+    "total_tokens": 82498
+  },
+  "summed_api_seconds": 244.185,
+  "png_and_jpeg_hashes_verified": true,
+  "all_artifact_checksums_verified": true,
+  "raw_answers_match_predictions": true,
+  "aggregation_recomputed_and_equal": true,
+  "initial_geometry_preserved": true,
+  "tracked_sample_inputs_unchanged": true,
+  "tests_passed": 32,
+  "dimension_results": {
+    "beverage_can": {
+      "height_m": {
+        "value_m": 0.104,
+        "status": "consensus_estimate",
+        "reference_value_m": 0.099,
+        "rule": "reference_filter_then_median",
+        "eligible_count": 4,
+        "retained_count": 4,
+        "retained_range_m": [
+          0.099,
+          0.105
+        ]
+      },
+      "outer_diameter_m": {
+        "value_m": 0.057,
+        "status": "consensus_estimate",
+        "reference_value_m": 0.056,
+        "rule": "reference_filter_then_median",
+        "eligible_count": 7,
+        "retained_count": 7,
+        "retained_range_m": [
+          0.055,
+          0.064
+        ]
+      },
+      "inner_opening_diameter_m": {
+        "value_m": null,
+        "status": "unknown",
+        "reference_value_m": null,
+        "rule": "eligible_median_without_reference_filter",
+        "eligible_count": 0,
+        "retained_count": 0,
+        "retained_range_m": null
+      },
+      "cavity_depth_m": {
+        "value_m": null,
+        "status": "unknown",
+        "reference_value_m": null,
+        "rule": "eligible_median_without_reference_filter",
+        "eligible_count": 0,
+        "retained_count": 0,
+        "retained_range_m": null
+      }
+    },
+    "receiving_bowl": {
+      "height_m": {
+        "value_m": null,
+        "status": "unknown",
+        "reference_value_m": null,
+        "rule": "eligible_median_without_reference_filter",
+        "eligible_count": 0,
+        "retained_count": 0,
+        "retained_range_m": null
+      },
+      "outer_diameter_m": {
+        "value_m": 0.198,
+        "status": "consensus_estimate",
+        "reference_value_m": 0.201,
+        "rule": "reference_filter_then_median",
+        "eligible_count": 8,
+        "retained_count": 8,
+        "retained_range_m": [
+          0.194,
+          0.201
+        ]
+      },
+      "inner_opening_diameter_m": {
+        "value_m": null,
+        "status": "unknown",
+        "reference_value_m": null,
+        "rule": "eligible_median_without_reference_filter",
+        "eligible_count": 0,
+        "retained_count": 0,
+        "retained_range_m": null
+      },
+      "cavity_depth_m": {
+        "value_m": null,
+        "status": "unknown",
+        "reference_value_m": null,
+        "rule": "eligible_median_without_reference_filter",
+        "eligible_count": 0,
+        "retained_count": 0,
+        "retained_range_m": null
+      }
+    }
+  },
+  "relative_threshold_rejections": 0,
+  "independent_metric_accuracy": "not_verified",
+  "artifacts": {
+    "run.json": "84e056e476caddf066fc53a4fa833c3e43fced3fe5c2b052ed011f5cfa51e654",
+    "measurements.json": "885c8306749d6bdf4661b37199ebcfecb128ad1a403912dcb46abf00632de38c",
+    "dimension_aggregation.json": "e2f0089238c1ba53c3bcf3d7127134f51e5fdba4eb05246fc045bb501daef16f",
+    "summary.md": "a8f3f5168762fed53e0e2f5a3d9874c1b9aba468db6aa560f6c02710e81d30f5",
+    "SHA256SUMS": "29b4edb2da02a30fca66ad213da0a9d3c0c1e3cdec23d6870163b5e419fc6996"
+  }
+}
