@@ -1,0 +1,5 @@
+# Deterministic caches; restore with physics_assets --restore-cache.
+collision/
+*.xml
+*.npz
+collision_review.html

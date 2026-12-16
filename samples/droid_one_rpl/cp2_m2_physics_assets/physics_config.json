@@ -1,0 +1,98 @@
+{
+  "schema_version": "ar2s.astra63.physics_config.v1",
+  "collision_method": "profile_convex_cells",
+  "angular_segments": 48,
+  "max_radial_chord_error_m": 0.00025,
+  "objects": {
+    "beverage_can": {
+      "mass": {
+        "value": 0.05,
+        "unit": "kg",
+        "source": "modeling_assumption",
+        "uncertainty": "Unmeasured; empty/filled state and contents unknown. 0.01–0.35 kg is an illustrative sensitivity range, not a confidence interval.",
+        "rationale": "Explicit light-can baseline for a first replay; not inferred from task success or metal density."
+      },
+      "friction": {
+        "value": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "unit": [
+          "dimensionless",
+          "m",
+          "m"
+        ],
+        "source": "repo_default",
+        "uncertainty": "Not measured for this can or contact pair.",
+        "rationale": "Reuse SceneObject friction defaults from ar2s/droid_sim/scene/config.py; condim=6 enables sliding, torsional and rolling components."
+      }
+    },
+    "receiving_bowl": {
+      "mass": {
+        "value": 0.25,
+        "unit": "kg",
+        "source": "modeling_assumption",
+        "uncertainty": "Unmeasured; material and wall thickness unknown. 0.05–1 kg is an illustrative sensitivity range, not a confidence interval.",
+        "rationale": "Explicit lightweight bowl baseline. Keep dynamic in the delivered scene; not fixed to make replay succeed."
+      },
+      "friction": {
+        "value": [
+          1.0,
+          0.005,
+          0.0001
+        ],
+        "unit": [
+          "dimensionless",
+          "m",
+          "m"
+        ],
+        "source": "repo_default",
+        "uncertainty": "Not measured for the bowl or contact pair.",
+        "rationale": "Reuse SceneObject friction defaults from ar2s/droid_sim/scene/config.py."
+      }
+    }
+  },
+  "support": {
+    "friction": {
+      "value": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "unit": [
+        "dimensionless",
+        "m",
+        "m"
+      ],
+      "source": "repo_default",
+      "uncertainty": "Actual countertop material/contact friction unmeasured; support extent is an inherited local modeling assumption.",
+      "rationale": "Use the same explicit baseline as objects. Pair friction may change when M3 combines robot geoms; record those effective values there."
+    }
+  },
+  "probe": {
+    "sphere_radius_m": 0.002,
+    "timestep_s": 0.0005,
+    "drop_duration_s": 1.5,
+    "drop_start_gap_m": 0.015,
+    "rest_height_tolerance_m": 0.003,
+    "rest_speed_tolerance_m_s": 0.02
+  },
+  "interpretation": "Frozen M2 baseline assumptions, not identified real physical properties. No grasp/trajectory optimization. Sensitivity ranges are documentation only, not searched.",
+  "contact_solver": {
+    "solref": [
+      0.002,
+      1.0
+    ],
+    "solimp": [
+      0.9,
+      0.95,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "multiccd": true,
+    "source": "numerical_modeling_assumption",
+    "rationale": "Resolve millimetre-scale collision cells under the isolated 0.105 m drop: 2 ms contact time constant, 0.5 ms step, multi-point convex contacts. Default 20 ms soft contact penetrated internal cell faces. These are numerical fixture settings, not measured compliance or grasp tuning; M3/M4 must preserve or explicitly revalidate them."
+  }
+}

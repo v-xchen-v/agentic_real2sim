@@ -1,0 +1,6 @@
+# Additional physics runtime; install into an environment that can load CP2-M1.
+# Full measured runtime versions are saved in sample run.json.
+numpy==1.26.4
+scipy==1.15.3
+trimesh==4.12.2
+mujoco==3.5.0

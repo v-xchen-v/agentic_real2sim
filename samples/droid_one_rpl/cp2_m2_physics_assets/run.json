@@ -1,0 +1,45 @@
+{
+  "module": "CP2-M2",
+  "success": true,
+  "model_calls": 0,
+  "mujoco_fixture_simulation_executed": true,
+  "task_replay_executed": false,
+  "collision_method": "profile_convex_cells",
+  "coacd_executed": false,
+  "environment": {
+    "python": "3.10.18",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "trimesh": "4.12.2",
+    "mujoco": "3.5.0"
+  },
+  "source_code_sha256": {
+    "physics_assets.py": "ae98b6a8f3a764d7f9220d9de4df517d34e692b102f4993e691470af2cb169ac",
+    "physics_geometry.py": "c5362537a113b0ab8e58bc04e2198590d0c8d3f4a6d8a9670a73b7785377879d",
+    "physics_xml.py": "65f749fdf125a1c3d8571ad45048a204d591043ebf6da6e665762f39dec8cbf9",
+    "physics_probes.py": "decb8731daedcc1b78c35ace935140ca734ba0a4a0dda7580247afdb529d0c56",
+    "physics_review.py": "fe9c8fd4e190114e01ff17e3f679199b60ebb92c0b471c4043025779f1279b39"
+  },
+  "default_friction_reference": {
+    "path": "../../../ar2s/droid_sim/scene/config.py",
+    "sha256": "a63e9db12ffd36682ebacb251754744dc74c133fc5bd67438063fc02e59b9f03",
+    "bytes": 4151
+  },
+  "mass_policy": "Use explicit frozen configuration. Default sample assumes unmeasured mass/friction as confirmed by user.",
+  "solver_policy": {
+    "solref": [
+      0.002,
+      1.0
+    ],
+    "solimp": [
+      0.9,
+      0.95,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "multiccd": true,
+    "source": "numerical_modeling_assumption",
+    "rationale": "Resolve millimetre-scale collision cells under the isolated 0.105 m drop: 2 ms contact time constant, 0.5 ms step, multi-point convex contacts. Default 20 ms soft contact penetrated internal cell faces. These are numerical fixture settings, not measured compliance or grasp tuning; M3/M4 must preserve or explicitly revalidate them."
+  }
+}
