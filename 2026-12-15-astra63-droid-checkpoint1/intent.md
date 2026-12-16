@@ -1,5 +1,7 @@
 # 单条 DROID episode：GPT-6.3-Astra 到检查点 1 的实验
 
+后续检查点单独设计于 [CP2 feature](../2026-12-15-astra63-droid-checkpoint2/intent.md)：首次 MuJoCo 动态回放与结果诊断，不包含抓取优化。继续 CP2 不改变本文的 CP1 独立验收状态。
+
 创建日期：2026-12-15。当前代码分支：`repro/droid-one-episode-checkpoint1`，父分支：`repro/droid-one-episode`，起始代码：`880389bda289d2e78154c73ae1b6d23b7a650557`。
 
 ## 为什么做
