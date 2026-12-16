@@ -1,0 +1,217 @@
+{
+  "frozen_source_and_code_hashes_passed": true,
+  "M8_assets_unchanged": 243,
+  "zero_states_exact_M8_match": true,
+  "candidate_checks": [
+    {
+      "id": "c000",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": false
+    },
+    {
+      "id": "c001",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": true
+    },
+    {
+      "id": "c002",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": false
+    },
+    {
+      "id": "c003",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": true
+    },
+    {
+      "id": "c004",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": true
+    },
+    {
+      "id": "c005",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": true
+    },
+    {
+      "id": "c006",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": false
+    },
+    {
+      "id": "c007",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": true
+    },
+    {
+      "id": "c008",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": true
+    },
+    {
+      "id": "c009",
+      "complete": true,
+      "same_commands_and_clock": true,
+      "saved_model_and_pose_checks": true,
+      "eligible": true,
+      "placement_success": false
+    }
+  ],
+  "call_checks": [
+    {
+      "call": "000",
+      "candidates_in_memory": [
+        "c000"
+      ],
+      "request_bytes": 894354,
+      "response_elapsed_s": 13.985,
+      "fit_only": true
+    },
+    {
+      "call": "001",
+      "candidates_in_memory": [
+        "c000",
+        "c001"
+      ],
+      "request_bytes": 1334417,
+      "response_elapsed_s": 10.189,
+      "fit_only": true
+    },
+    {
+      "call": "002",
+      "candidates_in_memory": [
+        "c000",
+        "c001",
+        "c002"
+      ],
+      "request_bytes": 1774821,
+      "response_elapsed_s": 14.312,
+      "fit_only": true
+    },
+    {
+      "call": "003",
+      "candidates_in_memory": [
+        "c000",
+        "c001",
+        "c002",
+        "c003"
+      ],
+      "request_bytes": 1393858,
+      "response_elapsed_s": 13.676,
+      "fit_only": true
+    },
+    {
+      "call": "004",
+      "candidates_in_memory": [
+        "c000",
+        "c001",
+        "c002",
+        "c003",
+        "c004"
+      ],
+      "request_bytes": 1835149,
+      "response_elapsed_s": 13.329,
+      "fit_only": true
+    },
+    {
+      "call": "005",
+      "candidates_in_memory": [
+        "c000",
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "request_bytes": 1453516,
+      "response_elapsed_s": 13.027,
+      "fit_only": true
+    },
+    {
+      "call": "006",
+      "candidates_in_memory": [
+        "c000",
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006"
+      ],
+      "request_bytes": 1895736,
+      "response_elapsed_s": 13.777,
+      "fit_only": true
+    },
+    {
+      "call": "007",
+      "candidates_in_memory": [
+        "c000",
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007"
+      ],
+      "request_bytes": 1513618,
+      "response_elapsed_s": 12.995,
+      "fit_only": true
+    },
+    {
+      "call": "008",
+      "candidates_in_memory": [
+        "c000",
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007",
+        "c008"
+      ],
+      "request_bytes": 1543773,
+      "response_elapsed_s": 12.219,
+      "fit_only": true
+    }
+  ],
+  "selection_fit_only_recomputed": true,
+  "M9_contract_tests_passed": 4,
+  "upstream_related_tests_passed": 30,
+  "physics_rollouts_during_verification": 0,
+  "visual_acceptance": "Browser functionality checked separately; no independent visual or real-robot validation claimed.",
+  "restoration_tested": false,
+  "notes": [
+    "All replay controls and clocks are byte-identical arrays, cameras/mass/inertia unchanged.",
+    "M8 validation reused; no holdout values appear in model history or images.",
+    "Local development memory-construction error made zero model calls and zero physics runs; retained in development.json."
+  ]
+}

@@ -1,0 +1,895 @@
+{
+  "summary": {
+    "fit": {
+      "count": 28,
+      "loss": 2.1717884124003617,
+      "median_residual_px": 6.331782574787214
+    },
+    "precontact_can_median_px": 7.409090946148439,
+    "static_bowl_median_px": 7.30566417010662
+  },
+  "points": [
+    {
+      "camera": "ext1",
+      "time_index": 0,
+      "frame_index": 0,
+      "capture_time_s": 0.0,
+      "state_index": 0,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        310.5,
+        518.5
+      ],
+      "predicted_xy": [
+        310.10219210005323,
+        520.6799599660698
+      ],
+      "residual_px": 2.2159595165361043,
+      "sigma_px": 4,
+      "loss": 0.1534523930914664
+    },
+    {
+      "camera": "ext1",
+      "time_index": 0,
+      "frame_index": 0,
+      "capture_time_s": 0.0,
+      "state_index": 0,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        321,
+        588
+      ],
+      "predicted_xy": [
+        320.89305383019433,
+        592.1386127664055
+      ],
+      "residual_px": 4.139994337374188,
+      "sigma_px": 4.5,
+      "loss": 0.4231988423084035
+    },
+    {
+      "camera": "ext1",
+      "time_index": 0,
+      "frame_index": 0,
+      "capture_time_s": 0.0,
+      "state_index": 0,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        606,
+        512
+      ],
+      "predicted_xy": [
+        604.7534958435339,
+        508.6959457627112
+      ],
+      "residual_px": 3.5313661683594315,
+      "sigma_px": 4,
+      "loss": 0.38970459421979914
+    },
+    {
+      "camera": "ext1",
+      "time_index": 3,
+      "frame_index": 95,
+      "capture_time_s": 6.801,
+      "state_index": 13602,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        310.5,
+        518.5
+      ],
+      "predicted_xy": [
+        310.1021941533844,
+        520.6799725788392
+      ],
+      "residual_px": 2.2159715557949413,
+      "sigma_px": 4,
+      "loss": 0.1534540605028829
+    },
+    {
+      "camera": "ext1",
+      "time_index": 3,
+      "frame_index": 95,
+      "capture_time_s": 6.801,
+      "state_index": 13602,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        321,
+        588
+      ],
+      "predicted_xy": [
+        320.89305556051767,
+        592.1386242229319
+      ],
+      "residual_px": 4.140005745379418,
+      "sigma_px": 4.5,
+      "loss": 0.42320117461171824
+    },
+    {
+      "camera": "ext1",
+      "time_index": 3,
+      "frame_index": 95,
+      "capture_time_s": 6.801,
+      "state_index": 13602,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        606,
+        512
+      ],
+      "predicted_xy": [
+        604.7434279121687,
+        508.7023318291768
+      ],
+      "residual_px": 3.5289642640266528,
+      "sigma_px": 4,
+      "loss": 0.38917464927428674
+    },
+    {
+      "camera": "ext1",
+      "time_index": 5,
+      "frame_index": 106,
+      "capture_time_s": 7.584,
+      "state_index": 15168,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        310,
+        518
+      ],
+      "predicted_xy": [
+        310.1021941533844,
+        520.6799725788392
+      ],
+      "residual_px": 2.681920332208961,
+      "sigma_px": 4,
+      "loss": 0.2247717708848695
+    },
+    {
+      "camera": "ext1",
+      "time_index": 5,
+      "frame_index": 106,
+      "capture_time_s": 7.584,
+      "state_index": 15168,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        320,
+        588
+      ],
+      "predicted_xy": [
+        320.89305556051767,
+        592.1386242229319
+      ],
+      "residual_px": 4.2338822247211745,
+      "sigma_px": 4,
+      "loss": 0.56017995915031
+    },
+    {
+      "camera": "ext1",
+      "time_index": 5,
+      "frame_index": 106,
+      "capture_time_s": 7.584,
+      "state_index": 15168,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        606,
+        512
+      ],
+      "predicted_xy": [
+        604.7422365400452,
+        508.70312788181053
+      ],
+      "residual_px": 3.528644879396721,
+      "sigma_px": 4,
+      "loss": 0.3891042089028969
+    },
+    {
+      "camera": "ext1",
+      "time_index": 7,
+      "frame_index": 112,
+      "capture_time_s": 8.001,
+      "state_index": 16002,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        315,
+        517
+      ],
+      "predicted_xy": [
+        308.5151469665428,
+        517.7420928595225
+      ],
+      "residual_px": 6.527175551315717,
+      "sigma_px": 4,
+      "loss": 1.3313756461779263
+    },
+    {
+      "camera": "ext1",
+      "time_index": 7,
+      "frame_index": 112,
+      "capture_time_s": 8.001,
+      "state_index": 16002,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        325,
+        587
+      ],
+      "predicted_xy": [
+        328.03933770271897,
+        588.8907367869134
+      ],
+      "residual_px": 3.5794495761997607,
+      "sigma_px": 4,
+      "loss": 0.4003893521423952
+    },
+    {
+      "camera": "ext1",
+      "time_index": 7,
+      "frame_index": 112,
+      "capture_time_s": 8.001,
+      "state_index": 16002,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        606,
+        512
+      ],
+      "predicted_xy": [
+        604.7415992173931,
+        508.7035599698443
+      ],
+      "residual_px": 3.5284684215787645,
+      "sigma_px": 4,
+      "loss": 0.3890652938149543
+    },
+    {
+      "camera": "ext1",
+      "time_index": 9,
+      "frame_index": 120,
+      "capture_time_s": 8.567,
+      "state_index": 17134,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        311,
+        519
+      ],
+      "predicted_xy": [
+        306.0115745711135,
+        515.2378120884827
+      ],
+      "residual_px": 6.248075394961932,
+      "sigma_px": 4,
+      "loss": 1.2199514419102717
+    },
+    {
+      "camera": "ext1",
+      "time_index": 9,
+      "frame_index": 120,
+      "capture_time_s": 8.567,
+      "state_index": 17134,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        326,
+        588
+      ],
+      "predicted_xy": [
+        328.6975696764426,
+        585.8605650741451
+      ],
+      "residual_px": 3.4429731281597484,
+      "sigma_px": 4.5,
+      "loss": 0.29269293731432405
+    },
+    {
+      "camera": "ext1",
+      "time_index": 9,
+      "frame_index": 120,
+      "capture_time_s": 8.567,
+      "state_index": 17134,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        607,
+        512
+      ],
+      "predicted_xy": [
+        604.7407310124939,
+        508.70415551417005
+      ],
+      "residual_px": 3.9958587603520628,
+      "sigma_px": 4,
+      "loss": 0.4989652260213226
+    },
+    {
+      "camera": "ext1",
+      "time_index": 11,
+      "frame_index": 140,
+      "capture_time_s": 10.001,
+      "state_index": 20002,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        328,
+        454
+      ],
+      "predicted_xy": [
+        317.43495070832114,
+        448.77573912627577
+      ],
+      "residual_px": 11.786143059217036,
+      "sigma_px": 4,
+      "loss": 3.893071529608518
+    },
+    {
+      "camera": "ext1",
+      "time_index": 11,
+      "frame_index": 140,
+      "capture_time_s": 10.001,
+      "state_index": 20002,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        350,
+        524
+      ],
+      "predicted_xy": [
+        343.7894949955322,
+        523.3407575508145
+      ],
+      "residual_px": 6.245396145748289,
+      "sigma_px": 4.5,
+      "loss": 0.9630857535142616
+    },
+    {
+      "camera": "ext1",
+      "time_index": 11,
+      "frame_index": 140,
+      "capture_time_s": 10.001,
+      "state_index": 20002,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        607,
+        512
+      ],
+      "predicted_xy": [
+        604.7385150539133,
+        508.7057112247111
+      ],
+      "residual_px": 3.995829412821762,
+      "sigma_px": 4,
+      "loss": 0.4989578967616097
+    },
+    {
+      "camera": "ext1",
+      "time_index": 13,
+      "frame_index": 210,
+      "capture_time_s": 15.018,
+      "state_index": 30036,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        575,
+        428
+      ],
+      "predicted_xy": [
+        575.241724618015,
+        423.5822496908708
+      ],
+      "residual_px": 4.424358550656306,
+      "sigma_px": 4,
+      "loss": 0.611717143273924
+    },
+    {
+      "camera": "ext1",
+      "time_index": 13,
+      "frame_index": 210,
+      "capture_time_s": 15.018,
+      "state_index": 30036,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        565,
+        493
+      ],
+      "predicted_xy": [
+        559.4651639130548,
+        493.0089434000029
+      ],
+      "residual_px": 5.53484331248454,
+      "sigma_px": 5,
+      "loss": 0.6126898098750967
+    },
+    {
+      "camera": "ext1",
+      "time_index": 13,
+      "frame_index": 210,
+      "capture_time_s": 15.018,
+      "state_index": 30036,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        606,
+        512
+      ],
+      "predicted_xy": [
+        604.7333089966385,
+        508.7089580341644
+      ],
+      "residual_px": 3.526395230102253,
+      "sigma_px": 4,
+      "loss": 0.3886082287152476
+    },
+    {
+      "camera": "ext2",
+      "time_index": 0,
+      "frame_index": 0,
+      "capture_time_s": 0.005,
+      "state_index": 10,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        738.5,
+        492.5
+      ],
+      "predicted_xy": [
+        750.5210937686103,
+        489.6097145167806
+      ],
+      "residual_px": 12.363674436357083,
+      "sigma_px": 4,
+      "loss": 4.181837218178542
+    },
+    {
+      "camera": "ext2",
+      "time_index": 0,
+      "frame_index": 0,
+      "capture_time_s": 0.005,
+      "state_index": 10,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        735,
+        572
+      ],
+      "predicted_xy": [
+        745.5764609989005,
+        570.52957074402
+      ],
+      "residual_px": 10.67818755492269,
+      "sigma_px": 4,
+      "loss": 3.339093777461345
+    },
+    {
+      "camera": "ext2",
+      "time_index": 0,
+      "frame_index": 0,
+      "capture_time_s": 0.005,
+      "state_index": 10,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        882,
+        410
+      ],
+      "predicted_xy": [
+        890.898865325573,
+        404.2122206055972
+      ],
+      "residual_px": 10.615469579861177,
+      "sigma_px": 4,
+      "loss": 3.3077347899305884
+    },
+    {
+      "camera": "ext2",
+      "time_index": 3,
+      "frame_index": 95,
+      "capture_time_s": 6.789,
+      "state_index": 13578,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        738.5,
+        492
+      ],
+      "predicted_xy": [
+        750.5210934998013,
+        489.60971798710466
+      ],
+      "residual_px": 12.25643247573027,
+      "sigma_px": 4,
+      "loss": 4.128216237865135
+    },
+    {
+      "camera": "ext2",
+      "time_index": 3,
+      "frame_index": 95,
+      "capture_time_s": 6.789,
+      "state_index": 13578,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        735,
+        572
+      ],
+      "predicted_xy": [
+        745.5764608019506,
+        570.5295739668959
+      ],
+      "residual_px": 10.678186916046542,
+      "sigma_px": 4,
+      "loss": 3.339093458023271
+    },
+    {
+      "camera": "ext2",
+      "time_index": 3,
+      "frame_index": 95,
+      "capture_time_s": 6.789,
+      "state_index": 13578,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        882,
+        410
+      ],
+      "predicted_xy": [
+        890.954784225021,
+        404.2046662599081
+      ],
+      "residual_px": 10.666492097954771,
+      "sigma_px": 4,
+      "loss": 3.3332460489773856
+    },
+    {
+      "camera": "ext2",
+      "time_index": 5,
+      "frame_index": 106,
+      "capture_time_s": 7.589,
+      "state_index": 15178,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        739,
+        492
+      ],
+      "predicted_xy": [
+        750.5210934998013,
+        489.60971798710466
+      ],
+      "residual_px": 11.766437163913906,
+      "sigma_px": 4,
+      "loss": 3.883218581956953
+    },
+    {
+      "camera": "ext2",
+      "time_index": 5,
+      "frame_index": 106,
+      "capture_time_s": 7.589,
+      "state_index": 15178,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        736,
+        574
+      ],
+      "predicted_xy": [
+        745.5764608019506,
+        570.5295739668959
+      ],
+      "residual_px": 10.185895068306113,
+      "sigma_px": 4.5,
+      "loss": 2.5270644748027173
+    },
+    {
+      "camera": "ext2",
+      "time_index": 5,
+      "frame_index": 106,
+      "capture_time_s": 7.589,
+      "state_index": 15178,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        882,
+        410
+      ],
+      "predicted_xy": [
+        890.9615804492431,
+        404.20380678738843
+      ],
+      "residual_px": 10.67266507982804,
+      "sigma_px": 4,
+      "loss": 3.33633253991402
+    },
+    {
+      "camera": "ext2",
+      "time_index": 7,
+      "frame_index": 112,
+      "capture_time_s": 8.005,
+      "state_index": 16010,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        741,
+        490
+      ],
+      "predicted_xy": [
+        746.2568311985505,
+        487.6651140995584
+      ],
+      "residual_px": 5.752040196150781,
+      "sigma_px": 4,
+      "loss": 1.0339364505666973
+    },
+    {
+      "camera": "ext2",
+      "time_index": 7,
+      "frame_index": 112,
+      "capture_time_s": 8.005,
+      "state_index": 16010,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        738,
+        571
+      ],
+      "predicted_xy": [
+        748.4621479410029,
+        564.4900850218048
+      ],
+      "residual_px": 12.322156165329195,
+      "sigma_px": 5,
+      "loss": 2.9288624661316778
+    },
+    {
+      "camera": "ext2",
+      "time_index": 7,
+      "frame_index": 112,
+      "capture_time_s": 8.005,
+      "state_index": 16010,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        882,
+        410
+      ],
+      "predicted_xy": [
+        890.9651313629305,
+        404.2033632907464
+      ],
+      "residual_px": 10.675887667714877,
+      "sigma_px": 4,
+      "loss": 3.3379438338574383
+    },
+    {
+      "camera": "ext2",
+      "time_index": 9,
+      "frame_index": 120,
+      "capture_time_s": 8.572,
+      "state_index": 17144,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        740,
+        491
+      ],
+      "predicted_xy": [
+        749.0295821201437,
+        484.211769287286
+      ],
+      "residual_px": 11.296611415528638,
+      "sigma_px": 4,
+      "loss": 3.648305707764319
+    },
+    {
+      "camera": "ext2",
+      "time_index": 9,
+      "frame_index": 120,
+      "capture_time_s": 8.572,
+      "state_index": 17144,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        737,
+        570
+      ],
+      "predicted_xy": [
+        751.4149356222214,
+        559.8282286142274
+      ],
+      "residual_px": 17.64242903109456,
+      "sigma_px": 4,
+      "loss": 6.821214515547281
+    },
+    {
+      "camera": "ext2",
+      "time_index": 9,
+      "frame_index": 120,
+      "capture_time_s": 8.572,
+      "state_index": 17144,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        882,
+        410
+      ],
+      "predicted_xy": [
+        890.9699898217153,
+        404.202762599318
+      ],
+      "residual_px": 10.680293951083115,
+      "sigma_px": 4,
+      "loss": 3.3401469755415576
+    },
+    {
+      "camera": "ext2",
+      "time_index": 11,
+      "frame_index": 140,
+      "capture_time_s": 10.006,
+      "state_index": 20012,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        804,
+        399
+      ],
+      "predicted_xy": [
+        817.325064269706,
+        390.41453971006314
+      ],
+      "residual_px": 15.85141842807381,
+      "sigma_px": 4,
+      "loss": 5.925709214036905
+    },
+    {
+      "camera": "ext2",
+      "time_index": 11,
+      "frame_index": 140,
+      "capture_time_s": 10.006,
+      "state_index": 20012,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        787,
+        478
+      ],
+      "predicted_xy": [
+        801.8471919365414,
+        472.9731552234398
+      ],
+      "residual_px": 15.675084586953005,
+      "sigma_px": 4,
+      "loss": 5.837542293476503
+    },
+    {
+      "camera": "ext2",
+      "time_index": 11,
+      "frame_index": 140,
+      "capture_time_s": 10.006,
+      "state_index": 20012,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        882,
+        410
+      ],
+      "predicted_xy": [
+        890.9823735267465,
+        404.20126293573173
+      ],
+      "residual_px": 10.691509982903042,
+      "sigma_px": 4,
+      "loss": 3.345754991451521
+    },
+    {
+      "camera": "ext2",
+      "time_index": 13,
+      "frame_index": 210,
+      "capture_time_s": 15.006,
+      "state_index": 30012,
+      "split": "fit",
+      "feature": "can_top",
+      "usable": true,
+      "observed_xy": [
+        884,
+        335
+      ],
+      "predicted_xy": [
+        887.3133802571317,
+        329.506365496032
+      ],
+      "residual_px": 6.415489754612496,
+      "sigma_px": 4.5,
+      "loss": 1.0162594763342694
+    },
+    {
+      "camera": "ext2",
+      "time_index": 13,
+      "frame_index": 210,
+      "capture_time_s": 15.006,
+      "state_index": 30012,
+      "split": "fit",
+      "feature": "can_bottom",
+      "usable": true,
+      "observed_xy": [
+        863,
+        398
+      ],
+      "predicted_xy": [
+        868.2878457289802,
+        399.4164614674769
+      ],
+      "residual_px": 5.474273973993337,
+      "sigma_px": 4,
+      "loss": 0.93648986069815
+    },
+    {
+      "camera": "ext2",
+      "time_index": 13,
+      "frame_index": 210,
+      "capture_time_s": 15.006,
+      "state_index": 30012,
+      "split": "fit",
+      "feature": "bowl_opening",
+      "usable": true,
+      "observed_xy": [
+        882,
+        410
+      ],
+      "predicted_xy": [
+        890.9965136419999,
+        404.2011117081002
+      ],
+      "residual_px": 10.703474348669317,
+      "sigma_px": 4,
+      "loss": 3.3517371743346587
+    }
+  ]
+}

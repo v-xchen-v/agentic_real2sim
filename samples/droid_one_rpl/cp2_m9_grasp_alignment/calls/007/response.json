@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 1513618,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 94508,
+    "input_tokens_details": {
+      "cache_write_tokens": 94505,
+      "cached_tokens": 0
+    },
+    "output_tokens": 606,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 95114
+  },
+  "text": "{\"decision\":\"propose\",\"parent_candidate_id\":\"c007\",\"hypothesis\":\"Another 0.5 mm positive world X translation at fixed Y and Z can further improve keypoint alignment while retaining sustained lift.\",\"expected_observable_change\":\"At 7.6 s, expect TCP-frame can COM near [-4.97,-13.05,6.93] mm, precontact can residual near 7.15 px, sustained lift through 15 s without shell contact, and FIT loss below 2.1718 if the grasp remains stable.\",\"trial_purpose\":\"Test cumulative world translation [-7,-7,3] mm, extending the successful X-only refinement and isolating the world Y difference from c006.\",\"reasoning\":\"c000 failed to lift despite excellent initial alignment. Horizontal centering in c001 reduced FIT loss from 21.6543 to 2.7437. The reversal in c002 improved initial alignment but introduced shell contact and failed sustained lift. Height compensation in c003 improved loss to 2.4853, whereas additional elevation in c004 worsened it to 2.5028. Restoring the 3 mm elevation in c005 reduced loss to 2.3314. The combined positive X/Y step in c006 improved precontact alignment but caused late shell contact and worsened loss to 3.9914. In contrast, the smaller X-only step in c007 matched its predicted precontact COM, reduced precontact residual from 7.67 to 7.41 px and achieved the best FIT loss of 2.1718, with an 8.73 s sustained lift and 0.84 mm maximum TCP-frame COM drift. Repeating that measured X-only increment tests whether further alignment gains are possible without adopting c006's world Y coordinate. Both 20 px eligibility gates and FIT-only selection remain applicable.\",\"uncertainties\":\"The proposed TCP-frame Y offset approaches the unstable c006 region. The c005-to-c007 increment changed pad contact timing and held pose nonlinearly, so further X translation could introduce rotation or shell contact despite improved precontact alignment. Sustained lift and placement must be verified independently of bilateral contact and FIT improvement.\",\"delta_world_mm\":[0.5,0,0],\"comparison_candidate_ids\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\",\"c006\",\"c007\"],\"evidence_refs\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\",\"c006\",\"c007\",\"ext1 7.584s\",\"ext2 7.589s\",\"ext1 8.001s\",\"ext2 8.005s\",\"ext1 8.567s\",\"ext2 8.572s\",\"ext1 10.001s\",\"ext2 10.006s\",\"ext1 15.018s\",\"ext2 15.006s\"]}",
+  "elapsed_seconds": 12.995
+}

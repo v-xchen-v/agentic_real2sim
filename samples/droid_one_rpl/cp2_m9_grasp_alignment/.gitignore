@@ -1,0 +1,5 @@
+# Reproducible bulky assets; hashes in alignment_package.json.
+candidates/*/cache/
+videos/
+real_fit.jpg
+index.html

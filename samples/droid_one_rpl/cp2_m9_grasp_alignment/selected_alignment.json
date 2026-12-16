@@ -1,0 +1,14 @@
+{
+  "candidate_id": "c008",
+  "translation_world_m": [
+    -0.006999999999999999,
+    -0.007,
+    0.003
+  ],
+  "selection_revision": 2,
+  "selection_rule": "task_acceptance_then_fit_v2",
+  "status": "accepted_task_result",
+  "posthoc_selection": true,
+  "locked_before_validation": false,
+  "previous_selection": "selection_v1/selected_alignment.json"
+}

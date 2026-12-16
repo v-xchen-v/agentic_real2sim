@@ -1,0 +1,74 @@
+{
+  "translation_world_m": [
+    -0.007,
+    -0.006,
+    0.0
+  ],
+  "friction": {
+    "multiplier": 0.75,
+    "overrides": [
+      {
+        "geom": "robot_gripper_left_pad1",
+        "before": [
+          0.7,
+          0.005,
+          0.0001
+        ],
+        "after": [
+          0.5249999999999999,
+          0.005,
+          0.0001
+        ],
+        "priority": 1,
+        "condim": 3
+      },
+      {
+        "geom": "robot_gripper_left_pad2",
+        "before": [
+          0.6,
+          0.005,
+          0.0001
+        ],
+        "after": [
+          0.44999999999999996,
+          0.005,
+          0.0001
+        ],
+        "priority": 1,
+        "condim": 3
+      },
+      {
+        "geom": "robot_gripper_right_pad1",
+        "before": [
+          0.7,
+          0.005,
+          0.0001
+        ],
+        "after": [
+          0.5249999999999999,
+          0.005,
+          0.0001
+        ],
+        "priority": 1,
+        "condim": 3
+      },
+      {
+        "geom": "robot_gripper_right_pad2",
+        "before": [
+          0.6,
+          0.005,
+          0.0001
+        ],
+        "after": [
+          0.44999999999999996,
+          0.005,
+          0.0001
+        ],
+        "priority": 1,
+        "condim": 3
+      }
+    ],
+    "checked_array_count": 454,
+    "scope": "Sliding friction material of four pads, including any other existing contacts. No contact pair added, no priority/condim/geometry/control changes."
+  }
+}

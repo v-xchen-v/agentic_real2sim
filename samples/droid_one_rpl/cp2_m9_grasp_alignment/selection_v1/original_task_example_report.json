@@ -1,0 +1,60 @@
+{
+  "candidate_id": "c008",
+  "role": "post_search_task_success_example_not_locked_fit_winner",
+  "locked_fit_winner": "c009",
+  "display_rule": "minimum fit loss among already executed eligible candidates passing frozen task criteria; presentation only",
+  "uses_holdout_to_choose": false,
+  "holdout_evaluated_for_example": false,
+  "physics_rollouts": 0,
+  "model_calls": 0,
+  "task": {
+    "lift_and_hold": true,
+    "lift_intervals": [
+      {
+        "start_s": 8.565,
+        "end_s": 17.285,
+        "duration_s": 8.72,
+        "max_COM_drift_in_TCP_m": 0.0012248311797185539
+      }
+    ],
+    "max_mesh_bottom_clearance_mm": 191.91929553882045,
+    "final_relation": {
+      "status": "undetermined",
+      "target_aabb_in_container_xy_m": [
+        [
+          -0.05146551777366368,
+          0.0016802502280139238
+        ],
+        [
+          0.00643983752169504,
+          0.0598620813385779
+        ]
+      ],
+      "radial_lower_bound_m": 0.0016802502280139238,
+      "container_outer_radius_m": 0.099,
+      "method": "Distance from container axis to the target mesh XY AABB in container coordinates. Disjoint from outer-radius cylinder proves outside assumed bowl geometry. Overlap does not prove containment; no positive success inferred."
+    },
+    "outcome": "lifted_and_placed_in_bowl",
+    "placement_success": true,
+    "containment": {
+      "final_settled_in_assumed_bowl": true,
+      "contained_all_tail_samples": true,
+      "rest_all_tail_samples": true,
+      "bowl_contact_all_tail_samples": true,
+      "gripper_released": true,
+      "tail_duration_s": 0.5,
+      "geometry_tolerance_m": 0.001,
+      "task_success": true,
+      "meaning": "Conservative profile/convex-hull check with collision-polygon inradius; can may protrude above rim. Requires preceding sustained lift/hold, final rest, bowl support and no positive gripper force. Simulation evidence only."
+    },
+    "placement_status": "supported_by_simulation_evidence",
+    "container_contact_samples": 6228
+  },
+  "translation_world_m": [
+    -0.006999999999999999,
+    -0.007,
+    0.003
+  ],
+  "source_history_sha256": "ba2cb7b04e04b9176437e3e0bf6f17da340f3c1d0791db9855b2e5c4d76415b7",
+  "source_code_sha256": "832673689b9f3c6a6cbf27012302fc766424676e48962d3775bd9db60b0ea53f"
+}

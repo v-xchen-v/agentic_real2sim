@@ -1,0 +1,21 @@
+{
+  "selected_candidate": "c008",
+  "historical_candidate": "c009",
+  "video_shapes": [
+    [
+      1920,
+      424,
+      20.533333
+    ],
+    [
+      1920,
+      424,
+      20.533333
+    ]
+  ],
+  "release_slow_motion": true,
+  "legacy_link_redirect": true,
+  "validation_candidate_binding": true,
+  "errors": [],
+  "missing": []
+}

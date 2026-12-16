@@ -1,0 +1,11 @@
+{
+  "candidate_id": "c009",
+  "translation_world_m": [
+    -0.006749999999999999,
+    -0.007,
+    0.003
+  ],
+  "locked_before_validation": true,
+  "selection_rule": "M8 can keypoint Huber loss; fit only",
+  "stop_reason": "budget_exhausted"
+}

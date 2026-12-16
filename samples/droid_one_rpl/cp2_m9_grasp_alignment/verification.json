@@ -1,0 +1,32 @@
+{
+  "selection_revision": 2,
+  "selected_candidate": "c008",
+  "task_first_selection_recomputed": true,
+  "canonical_json_video_scene_consistent": true,
+  "canonical_video_hash_matches_saved_c008": true,
+  "selected_MJB_initial_state_matches": true,
+  "historical_source_snapshots_match_original_experiment": true,
+  "unchanged_historical_candidate_call_and_search_assets": 265,
+  "historical_execution_verification": "selection_v1/verification.json",
+  "original_holdout_bound_to_c009": true,
+  "c008_holdout_status": "not_evaluated",
+  "new_unit_tests_passed": 6,
+  "browser_verification": "browser_verification.json",
+  "new_physics_rollouts": 0,
+  "new_model_calls": 0,
+  "new_holdout_evaluations": 0,
+  "current_source_code": {
+    "ar2s/astra63/grasp_alignment/review.py": "4b6f60ece15be5fe5f7ebd731e13af10afcbaaccc30fc74d174ea5dae65b68d0",
+    "ar2s/astra63/grasp_alignment/experiment.py": "4eaef39a573594a7bd676bc10ac43bf45eee396dc232f73842caad08c7fc434b",
+    "ar2s/astra63/grasp_alignment/__main__.py": "279bf821bd58c64ce33eef3525ffd8a81c0c99cf5a915bcda2fa893a371a634e",
+    "ar2s/astra63/grasp_alignment/__init__.py": "86e1f0c55b4fcf485668db2030a6c83f1df470eb88a020493bf2f68fbb7e8dec",
+    "ar2s/astra63/grasp_alignment/search.py": "ffe89c9e24039577ce52c23a91de820754ddf37fdbf612da92170d4c546fc886",
+    "ar2s/astra63/grasp_alignment/proposer.py": "e8d2e3b407c0bf157c29f7e02d883918b7c10e526fe897c2862695bc81f35724",
+    "ar2s/astra63/grasp_alignment/executor.py": "05f99b1a213ac6f1e83eed3d12eb67e8a4226c9870e30974ae3802e96de6177b",
+    "ar2s/astra63/grasp_alignment/evaluator.py": "c1efff5dda18f5bff4e9a2f3c441429960e9e0460fcf86909764f0a614aba42d",
+    "ar2s/astra63/grasp_alignment_review/publish.py": "e749c8ea85dcb151ce0180d7fc280b6535aaa8df42f7fcdbae3f63e1f913af3d",
+    "ar2s/astra63/grasp_alignment_review/__main__.py": "858be52cbee75a95e617f26109a340aa1a027e1201511bdd73deda562963539c",
+    "ar2s/astra63/grasp_alignment_review/selection.py": "7f1ec417ed5320ae33e7874afbe51c64d0516da7bb73c8b78b36a8f8b7ac7884",
+    "ar2s/astra63/grasp_alignment_review/__init__.py": "8eaa60e34bd95a8b51697305c02ed186a19212eefeeabeab07484ae1468ae38f"
+  }
+}

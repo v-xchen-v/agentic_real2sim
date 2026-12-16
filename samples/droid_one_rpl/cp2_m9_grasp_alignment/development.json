@@ -1,0 +1,7 @@
+{
+  "local_preflight_failure": "None proposal on zero baseline while constructing history; corrected before model invocation",
+  "retained_output": "outputs/astra63_droid_checkpoint2/cp2_m9_development_local_memory_error",
+  "physics_rollouts": 0,
+  "actual_model_calls": 0,
+  "zero_reused": true
+}

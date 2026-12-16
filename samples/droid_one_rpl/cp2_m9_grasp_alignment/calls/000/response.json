@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 894354,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 18500,
+    "input_tokens_details": {
+      "cache_write_tokens": 18497,
+      "cached_tokens": 0
+    },
+    "output_tokens": 515,
+    "output_tokens_details": {
+      "reasoning_tokens": 39
+    },
+    "total_tokens": 19015
+  },
+  "text": "{\"decision\":\"propose\",\"parent_candidate_id\":\"c000\",\"hypothesis\":\"Moving the can toward the pad centers in both transverse TCP directions will reduce asymmetric closure and prevent the can from being pushed out of the grasp.\",\"expected_observable_change\":\"Smaller negative TCP-frame can COM offsets at 7.6 s, less displacement during closure, bilateral pad contact lasting longer than 0.36 s, and reduced late-frame keypoint error if the can lifts.\",\"trial_purpose\":\"Test horizontal grasp centering while preserving the baseline support height and checking both alignment gates.\",\"reasoning\":\"The sole evaluated candidate, c000, aligns well before contact (1.88 px can and 6.16 px bowl median residuals) but fails to lift. At 7.6 s its can COM is approximately [-10.1,-22.0,6.0] mm in TCP coordinates. The left pad contacts first at 7.645 s, followed by the right pad at 7.675 s at a substantially different can height. During closure the TCP-frame Y offset grows to -35.7 mm by 8.0 s. The proposed negative world X and Y translation targets both transverse offsets using the supplied world and TCP contact geometry. The baseline's 2.10 mm maximum bottom clearance and absence of sustained lift contrast with the real airborne can at 10 and 15 s. Improvement must be measured against the baseline FIT loss of 21.6543, not contact duration alone.\",\"uncertainties\":\"The inferred horizontal centering direction is approximate, and contact dynamics may remain unfavorable because translation cannot change gripper orientation or closure commands. The translation may worsen the initially excellent precontact alignment. Bilateral contact does not establish a stable grasp or lift.\",\"delta_world_mm\":[-10,-8,0],\"comparison_candidate_ids\":[\"c000\"],\"evidence_refs\":[\"c000\",\"ext1 7.584s\",\"ext2 7.589s\",\"ext1 8.001s\",\"ext2 8.005s\",\"ext1 8.567s\",\"ext2 8.572s\",\"ext1 10.001s\",\"ext2 10.006s\",\"ext1 15.018s\",\"ext2 15.006s\"]}",
+  "elapsed_seconds": 13.985
+}

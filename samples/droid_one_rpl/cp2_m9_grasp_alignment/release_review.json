@@ -1,0 +1,12 @@
+{
+  "selected_candidate": "c008",
+  "window_s": [
+    16.0,
+    20.475
+  ],
+  "source": "user_video_review",
+  "selected_visual_acceptance": true,
+  "user_observation": "c008 was preferred; c009 bowl-entry collision appeared less aligned.",
+  "automatic_impact_threshold_calibrated": false,
+  "new_physics_polish_performed": false
+}

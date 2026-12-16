@@ -1,0 +1,38 @@
+{
+  "videos": {
+    "ext1": {
+      "path": "videos/ext1.mp4",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      }
+    },
+    "ext2": {
+      "path": "videos/ext2.mp4",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      }
+    }
+  },
+  "physics_steps": 0,
+  "source_M8_display_candidate": "mu_0p75",
+  "support_outline": "cyan; moved physical support, background/cameras fixed",
+  "selected_candidate": "c008",
+  "selection_revision": 2,
+  "copied_existing_video_only": true,
+  "video_sha256": {
+    "ext1": "1f05ce73ed42eec97a64dfa92ba8f9bb5ee9609f676d6634bbdfad3cd6d3ad3b",
+    "ext2": "c207e415489c14803a95461ca7c148e31fac0338f1eb2182aae5ccbcaeb4386b"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "lift_bilateral_intervals": {
+    "c002": [
+      {
+        "start_s": 8.57,
+        "end_s": 17.27,
+        "duration_s": 8.7,
+        "max_COM_drift_in_TCP_mm": 47.870180500418435,
+        "within_20mm_drift_limit": false
+      }
+    ],
+    "c006": [
+      {
+        "start_s": 8.565,
+        "end_s": 17.27,
+        "duration_s": 8.705,
+        "max_COM_drift_in_TCP_mm": 43.267279542004836,
+        "within_20mm_drift_limit": false
+      }
+    ],
+    "c008": [
+      {
+        "start_s": 8.565,
+        "end_s": 17.285,
+        "duration_s": 8.72,
+        "max_COM_drift_in_TCP_mm": 1.2248311797185538,
+        "within_20mm_drift_limit": true
+      }
+    ],
+    "c009": [
+      {
+        "start_s": 8.565,
+        "end_s": 17.27,
+        "duration_s": 8.705,
+        "max_COM_drift_in_TCP_mm": 43.37528762850132,
+        "within_20mm_drift_limit": false
+      }
+    ]
+  },
+  "rule": "The frozen rule requires <=20mm COM drift relative to TCP over each complete contiguous lift+bilateral-force interval. A shorter stable subinterval is not searched; conservative failure is not proof of no lifting or no final placement.",
+  "physics_rollouts": 0,
+  "model_calls": 0
+}

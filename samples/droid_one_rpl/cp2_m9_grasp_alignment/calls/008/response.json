@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 1543773,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 105237,
+    "input_tokens_details": {
+      "cache_write_tokens": 105234,
+      "cached_tokens": 0
+    },
+    "output_tokens": 651,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 105888
+  },
+  "text": "{\"decision\":\"propose\",\"parent_candidate_id\":\"c008\",\"hypothesis\":\"A smaller positive world X adjustment at fixed Y and Z can extend the observed FIT improvement while retaining sustained lift.\",\"expected_observable_change\":\"At 7.6 s, expect TCP-frame can COM near [-4.91,-13.28,6.85] mm, precontact can residual near 7.04 px, and FIT loss below 2.0478 if the airborne pose remains stable through 15 s.\",\"trial_purpose\":\"Use the final configuration to test cumulative world translation [-6.75,-7,3] mm, halving the successful X-only increment near the apparent grasp stability boundary.\",\"reasoning\":\"c000 failed to lift despite excellent initial alignment. Horizontal centering in c001 reduced FIT loss from 21.6543 to 2.7437. The reversal in c002 improved precontact alignment but produced shell contact and no qualifying sustained lift. Height compensation in c003 improved loss to 2.4853; further elevation in c004 worsened it to 2.5028. Restoring the 3 mm elevation in c005 reduced loss to 2.3314. The combined positive X/Y correction in c006 produced late shell contact and worsened loss to 3.9914 despite improved precontact alignment. By contrast, successive 0.5 mm X-only corrections in c007 and c008 reduced loss to 2.1718 and 2.0478 respectively. c008 matched its predicted precontact COM and residual, retained an 8.72 s sustained lift, and demonstrated simulated placement. However, maximum TCP-frame COM drift increased from 0.84 mm in c007 to 1.22 mm in c008, and the improvement in FIT loss diminished. A 0.25 mm X-only refinement tests the remaining favorable trend without changing the Y coordinate that distinguished c008 from c006. Retain c008 unless the new configuration is numerically valid, satisfies both 20 px gates and achieves lower FIT loss.\",\"uncertainties\":\"The predicted transverse TCP-frame Y offset approaches that of c006, although the TCP-frame X offset remains substantially different. Submillimetre changes may trigger nonlinear rotation, outward displacement or subsequent shell contact. Improved precontact alignment does not guarantee lower overall FIT loss, and bilateral contact alone does not demonstrate sustained lift.\",\"delta_world_mm\":[0.25,0,0],\"comparison_candidate_ids\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\",\"c006\",\"c007\",\"c008\"],\"evidence_refs\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\",\"c006\",\"c007\",\"c008\",\"ext1 7.584s\",\"ext2 7.589s\",\"ext1 8.001s\",\"ext2 8.005s\",\"ext1 8.567s\",\"ext2 8.572s\",\"ext1 10.001s\",\"ext2 10.006s\",\"ext1 15.018s\",\"ext2 15.006s\"]}",
+  "elapsed_seconds": 12.219
+}

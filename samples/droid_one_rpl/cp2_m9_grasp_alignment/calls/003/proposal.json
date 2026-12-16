@@ -1,0 +1,38 @@
+{
+  "decision": "propose",
+  "parent_candidate_id": "c003",
+  "hypothesis": "A further height-compensated horizontal correction toward the baseline can improve precontact alignment while retaining the transverse grasp position of c003.",
+  "expected_observable_change": "At 7.6 s, expect TCP-frame can COM near [-4.9,-11.1,4.5] mm, precontact residual below 8.59 px, sustained lift through 10 and 15 s, and FIT loss below 2.4853 if alignment improves.",
+  "trial_purpose": "Test cumulative world translation [-8,-7,6] mm to refine image alignment while maintaining the successful grasp geometry.",
+  "reasoning": "c000 aligned well initially but failed to lift, with FIT loss 21.6543. Horizontal centering in c001 established sustained lift and reduced loss to 2.7437. The larger horizontal reversal in c002 improved precontact alignment but produced increasing TCP-frame displacement, subsequent shell contact and no qualifying sustained lift, worsening loss to 6.7609. The height-compensated correction in c003 matched its predicted 7.6 s COM position, retained the 8.72 s lift and simulated placement, and improved precontact residual from 10.11 to 8.59 px and FIT loss to 2.4853. The proposed smaller horizontal reversal with another 3 mm height increase should keep transverse offsets close to c003 while testing whether its alignment improvement continues. Both 20 px gates and the FIT-only selection criterion remain applicable.",
+  "uncertainties": "The improvement from c001 to c003 does not isolate height sensitivity. Further elevation changes pad contact heights and may increase airborne orientation error or induce shell contact. The static bowl residual already increased from 6.49 to 7.38 px, so further improvement in can alignment may come at a cost to bowl alignment. Similar precontact transverse offsets do not guarantee stable lift.",
+  "delta_world_mm": [
+    1,
+    1,
+    3
+  ],
+  "comparison_candidate_ids": [
+    "c000",
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "evidence_refs": [
+    "c000",
+    "c001",
+    "c002",
+    "c003",
+    "ext1 0.000s",
+    "ext2 0.005s",
+    "ext1 7.584s",
+    "ext2 7.589s",
+    "ext1 8.001s",
+    "ext2 8.005s",
+    "ext1 8.567s",
+    "ext2 8.572s",
+    "ext1 10.001s",
+    "ext2 10.006s",
+    "ext1 15.018s",
+    "ext2 15.006s"
+  ]
+}

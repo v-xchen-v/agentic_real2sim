@@ -1,0 +1,7 @@
+{
+  "reuse_zero": false,
+  "physics_rollouts": 1,
+  "states_sha256": "1a2d6156efcdc13eef02b5c64e40a6af52fff1ab978cf247ce42a1469ec10003",
+  "contacts_sha256": "0386dca9d9d073bf1117393d9f7f00a35fff2362e9ff06d42ddbc218f0a5cae2",
+  "model_sha256": "e5236c4b0672b1ca4a228e5961c19dba4f3ee025a17c45657ee4964cd51ad97c"
+}

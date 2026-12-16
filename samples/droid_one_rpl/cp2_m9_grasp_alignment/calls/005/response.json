@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 1453516,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 72911,
+    "input_tokens_details": {
+      "cache_write_tokens": 72908,
+      "cached_tokens": 0
+    },
+    "output_tokens": 647,
+    "output_tokens_details": {
+      "reasoning_tokens": 24
+    },
+    "total_tokens": 73558
+  },
+  "text": "{\"decision\":\"propose\",\"parent_candidate_id\":\"c005\",\"hypothesis\":\"A further 1 mm correction in both positive world X and Y at the successful 3 mm elevation can improve keypoint alignment while retaining sustained lift.\",\"expected_observable_change\":\"At 7.6 s, expect TCP-frame can COM near [-5.93,-13.27,6.71] mm, precontact median residual below 7.67 px, and FIT loss below 2.3314 if airborne pose remains stable.\",\"trial_purpose\":\"Test cumulative world translation [-7,-6,3] mm, extending the successful horizontal refinement and directly comparing against c002 at identical horizontal coordinates.\",\"reasoning\":\"c000 aligned well initially but failed to lift (loss 21.6543). Horizontal centering in c001 established sustained lift and reduced loss to 2.7437. The reversal in c002 improved precontact alignment but produced outward displacement, shell contact at 9.725 s and no qualifying sustained lift (loss 6.7609). Height compensation in c003 retained lift and improved loss to 2.4853. Further elevation in c004 improved precontact alignment but worsened loss to 2.5028. At the same horizontal coordinates as c004, c005 restored the 3 mm elevation and achieved the best loss of 2.3314, with an 8.725 s sustained lift, 0.81 mm maximum TCP-frame COM drift and simulated placement. Its measured precontact COM matched the prediction, and its TCP-frame Y offset improved from -12.14 mm at 7.6 s to -9.91 mm at 9.1 s. The proposed step repeats the beneficial c003-to-c005 horizontal increment without increasing elevation. Relative to c002, the 3 mm elevation should reduce the initial negative TCP-frame Y offset by approximately 1.06 mm. Selection still requires numerical validity, both 20 px alignment gates and lower FIT loss.\",\"uncertainties\":\"The proposed position approaches the unstable grasp observed in c002. The 3 mm elevation may not prevent outward displacement, rotation or subsequent shell contact. Improved precontact alignment and bilateral pad contact alone would not demonstrate either sustained lift or better overall FIT alignment.\",\"delta_world_mm\":[1,1,0],\"comparison_candidate_ids\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\"],\"evidence_refs\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\",\"ext1 0.000s\",\"ext2 0.005s\",\"ext1 7.584s\",\"ext2 7.589s\",\"ext1 8.001s\",\"ext2 8.005s\",\"ext1 8.567s\",\"ext2 8.572s\",\"ext1 10.001s\",\"ext2 10.006s\",\"ext1 15.018s\",\"ext2 15.006s\"]}",
+  "elapsed_seconds": 13.027
+}

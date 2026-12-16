@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 1895736,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 85373,
+    "input_tokens_details": {
+      "cache_write_tokens": 85370,
+      "cached_tokens": 0
+    },
+    "output_tokens": 664,
+    "output_tokens_details": {
+      "reasoning_tokens": 31
+    },
+    "total_tokens": 86037
+  },
+  "text": "{\"decision\":\"propose\",\"parent_candidate_id\":\"c005\",\"hypothesis\":\"A 0.5 mm positive world X correction alone can improve precontact alignment while retaining the stable grasp of c005.\",\"expected_observable_change\":\"At 7.6 s, expect TCP-frame can COM near [-5.11,-12.60,7.08] mm, precontact can residual below 7.67 px, sustained lift through 15 s without shell contact, and FIT loss below 2.3314 if held-pose alignment is preserved.\",\"trial_purpose\":\"Test cumulative world translation [-7.5,-7,3] mm, shrinking the unsuccessful c006 step and isolating world X sensitivity.\",\"reasoning\":\"c000 aligned well initially but failed to lift (loss 21.6543). Horizontal centering in c001 achieved sustained lift and reduced loss to 2.7437. The reversal in c002 improved precontact alignment but introduced shell contact and failed the sustained-lift criterion (loss 6.7609). Height compensation in c003 improved loss to 2.4853; further elevation in c004 improved precontact alignment but worsened overall loss to 2.5028. Restoring the 3 mm elevation in c005 achieved the best loss of 2.3314, an 8.725 s sustained lift and 0.81 mm maximum TCP-frame COM drift. c006 matched its predicted precontact COM and reduced precontact residual to 6.76 px, but the left-to-right pad contact delay increased from 50 to 125 ms, shell contact occurred at 14.825 s, and the can rotated substantially by 15 s. Despite 9.44 s of bilateral positive contact, c006 failed the sustained-lift criterion and worsened loss to 3.9914. The proposed smaller X-only step retains c005's world Y and Z coordinates while testing a modest alignment improvement without reproducing the full transverse displacement of c006. Selection remains based on eligible FIT loss, not simulated placement alone.\",\"uncertainties\":\"The independent world X response has not been measured. Submillimetre changes may alter pad engagement nonlinearly, and improved precontact alignment may still be offset by airborne rotation or later shell contact. Both 20 px alignment gates and numerical validity must be verified.\",\"delta_world_mm\":[0.5,0,0],\"comparison_candidate_ids\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\",\"c006\"],\"evidence_refs\":[\"c000\",\"c001\",\"c002\",\"c003\",\"c004\",\"c005\",\"c006\",\"ext1 7.584s\",\"ext2 7.589s\",\"ext1 8.001s\",\"ext2 8.005s\",\"ext1 8.567s\",\"ext2 8.572s\",\"ext1 10.001s\",\"ext2 10.006s\",\"ext1 15.018s\",\"ext2 15.006s\"]}",
+  "elapsed_seconds": 13.777
+}

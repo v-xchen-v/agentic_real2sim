@@ -1,0 +1,40 @@
+{
+  "decision": "propose",
+  "parent_candidate_id": "c003",
+  "hypothesis": "A small horizontal correction toward the baseline at c003's unchanged height can reduce precontact keypoint error without introducing the additional held-pose displacement observed in c004.",
+  "expected_observable_change": "At 7.6 s, expect TCP-frame can COM near [-5.25,-12.14,7.23] mm, precontact median residual below 8.59 px, sustained lift through 10 and 15 s, and FIT loss below 2.4853 if the alignment gains outweigh changes in grasp pose.",
+  "trial_purpose": "Test cumulative world translation [-8,-7,3] mm, isolating the effect of c004's additional 3 mm elevation while retaining its horizontal correction.",
+  "reasoning": "c000 aligned well initially but failed to lift, with loss 21.6543. Horizontal centering in c001 established an 8.72 s sustained lift and reduced loss to 2.7437. The larger reversal in c002 improved precontact alignment but produced increasing TCP-frame displacement, shell contact at 9.725 s and no qualifying sustained lift, raising loss to 6.7609. The height-compensated correction in c003 retained stable lift and improved loss to 2.4853. c004 matched its predicted precontact COM and improved precontact residual from 8.59 to 7.02 px, but overall loss worsened to 2.5028 despite successful simulated placement. Its TCP-frame can COM Z at 9.1 s changed from 2.79 to 0.04 mm, and the can-axis Y component increased from 0.3724 to 0.3949. Retaining c003's height while adopting c004's horizontal coordinates tests whether the initial alignment gain can be retained with less change in airborne pose. Both 20 px eligibility gates and FIT-only selection remain applicable.",
+  "uncertainties": "The horizontal correction and elevation interact through contact dynamics. The proposed transverse offset is intermediate between c003 and c002, so outward drift or rotation remains possible. The small loss difference between c003 and c004 does not establish that elevation alone caused the regression, and successful placement would not establish improved FIT alignment.",
+  "delta_world_mm": [
+    1,
+    1,
+    0
+  ],
+  "comparison_candidate_ids": [
+    "c000",
+    "c001",
+    "c002",
+    "c003",
+    "c004"
+  ],
+  "evidence_refs": [
+    "c000",
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "ext1 0.000s",
+    "ext2 0.005s",
+    "ext1 7.584s",
+    "ext2 7.589s",
+    "ext1 8.001s",
+    "ext2 8.005s",
+    "ext1 8.567s",
+    "ext2 8.572s",
+    "ext1 10.001s",
+    "ext2 10.006s",
+    "ext1 15.018s",
+    "ext2 15.006s"
+  ]
+}

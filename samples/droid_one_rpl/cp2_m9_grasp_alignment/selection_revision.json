@@ -1,0 +1,127 @@
+{
+  "policy": {
+    "id": "task_acceptance_then_fit_v2",
+    "order": [
+      "complete_numerically_valid_and_real_alignment_eligible",
+      "sustained_lift_and_hold",
+      "released_settled_inside_bowl",
+      "minimum_fit_loss",
+      "minimum_translation_norm",
+      "stable_candidate_id"
+    ],
+    "thresholds_inherited_from_evaluator": {
+      "minimum_lift_clearance_m": 0.005,
+      "minimum_bilateral_force_N": 0.1,
+      "minimum_hold_duration_s": 0.2,
+      "maximum_COM_drift_in_TCP_m": 0.02,
+      "final_rest_window_s": 0.5
+    },
+    "release_window_review_s": [
+      16.0,
+      20.475
+    ],
+    "impact_policy": "Inspect release/entry/rebound/settling separately; ordinary bowl contact is necessary. No uncalibrated impact-force cutoff or new impact penalty is invented.",
+    "ranking_uses_holdout": false,
+    "no_success_policy": "Return best real-aligned diagnostic candidate for continued search/display, explicitly not an accepted task result."
+  },
+  "selected_candidate": "c008",
+  "status": "accepted_task_result",
+  "candidates": [
+    {
+      "id": "c000",
+      "accepted": false,
+      "rejection_reasons": [
+        "stable_lift_and_hold_failed",
+        "final_settled_in_assumed_bowl_failed",
+        "contained_all_tail_samples_failed",
+        "bowl_contact_all_tail_samples_failed",
+        "complete_task_evidence_failed"
+      ],
+      "fit_loss": 21.654344017119815
+    },
+    {
+      "id": "c001",
+      "accepted": true,
+      "rejection_reasons": [],
+      "fit_loss": 2.7436628717860527
+    },
+    {
+      "id": "c002",
+      "accepted": false,
+      "rejection_reasons": [
+        "stable_lift_and_hold_failed",
+        "complete_task_evidence_failed"
+      ],
+      "fit_loss": 6.760946933740093
+    },
+    {
+      "id": "c003",
+      "accepted": true,
+      "rejection_reasons": [],
+      "fit_loss": 2.4852906620339135
+    },
+    {
+      "id": "c004",
+      "accepted": true,
+      "rejection_reasons": [],
+      "fit_loss": 2.502844182069634
+    },
+    {
+      "id": "c005",
+      "accepted": true,
+      "rejection_reasons": [],
+      "fit_loss": 2.331395445136621
+    },
+    {
+      "id": "c006",
+      "accepted": false,
+      "rejection_reasons": [
+        "stable_lift_and_hold_failed",
+        "complete_task_evidence_failed"
+      ],
+      "fit_loss": 3.9913716852349723
+    },
+    {
+      "id": "c007",
+      "accepted": true,
+      "rejection_reasons": [],
+      "fit_loss": 2.1717884124003617
+    },
+    {
+      "id": "c008",
+      "accepted": true,
+      "rejection_reasons": [],
+      "fit_loss": 2.0478072801240588
+    },
+    {
+      "id": "c009",
+      "accepted": false,
+      "rejection_reasons": [
+        "stable_lift_and_hold_failed",
+        "complete_task_evidence_failed"
+      ],
+      "fit_loss": 2.0361723539523546
+    }
+  ],
+  "revision": 2,
+  "previous_selected_candidate": "c009",
+  "reason": "User reviewed c009 bowl-entry collision/misalignment and preferred c008; task acceptance must gate image-fit ranking.",
+  "posthoc_after_user_video_review": true,
+  "previous_holdout_already_seen": true,
+  "new_model_calls": 0,
+  "new_physics_rollouts": 0,
+  "new_holdout_evaluations": 0,
+  "historical_search_and_observations_rewritten": false,
+  "fit_observation_coverage": "Last fit images near 15s; release/entry occurs after 17s, outside the old fit-time coverage.",
+  "impact_causality": "User reports entry collision/misalignment. Whole-hold COM drift supports task rejection but does not by itself prove a specific collision caused it.",
+  "inputs": {
+    "search_history_sha256": "ba2cb7b04e04b9176437e3e0bf6f17da340f3c1d0791db9855b2e5c4d76415b7",
+    "original_selected_sha256": "7a7b0c7e0b6c476f8eca229c7567e2443cee8ce141fef2bd3fc23fc2b1fc34de"
+  },
+  "source_code": {
+    "publish.py": "e749c8ea85dcb151ce0180d7fc280b6535aaa8df42f7fcdbae3f63e1f913af3d",
+    "__main__.py": "858be52cbee75a95e617f26109a340aa1a027e1201511bdd73deda562963539c",
+    "selection.py": "7f1ec417ed5320ae33e7874afbe51c64d0516da7bb73c8b78b36a8f8b7ac7884",
+    "__init__.py": "8eaa60e34bd95a8b51697305c02ed186a19212eefeeabeab07484ae1468ae38f"
+  }
+}

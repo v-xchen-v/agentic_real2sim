@@ -1,0 +1,74 @@
+{
+  "selected_candidate": "c008",
+  "selected_translation_mm": [
+    -6.999999999999999,
+    -7.0,
+    3.0
+  ],
+  "fit_loss_before": 21.654344017119815,
+  "fit_loss_after": 2.0478072801240588,
+  "selected_task": {
+    "lift_and_hold": true,
+    "lift_intervals": [
+      {
+        "start_s": 8.565,
+        "end_s": 17.285,
+        "duration_s": 8.72,
+        "max_COM_drift_in_TCP_m": 0.0012248311797185539
+      }
+    ],
+    "max_mesh_bottom_clearance_mm": 191.91929553882045,
+    "final_relation": {
+      "status": "undetermined",
+      "target_aabb_in_container_xy_m": [
+        [
+          -0.05146551777366368,
+          0.0016802502280139238
+        ],
+        [
+          0.00643983752169504,
+          0.0598620813385779
+        ]
+      ],
+      "radial_lower_bound_m": 0.0016802502280139238,
+      "container_outer_radius_m": 0.099,
+      "method": "Distance from container axis to the target mesh XY AABB in container coordinates. Disjoint from outer-radius cylinder proves outside assumed bowl geometry. Overlap does not prove containment; no positive success inferred."
+    },
+    "outcome": "lifted_and_placed_in_bowl",
+    "placement_success": true,
+    "containment": {
+      "final_settled_in_assumed_bowl": true,
+      "contained_all_tail_samples": true,
+      "rest_all_tail_samples": true,
+      "bowl_contact_all_tail_samples": true,
+      "gripper_released": true,
+      "tail_duration_s": 0.5,
+      "geometry_tolerance_m": 0.001,
+      "task_success": true,
+      "meaning": "Conservative profile/convex-hull check with collision-polygon inradius; can may protrude above rim. Requires preceding sustained lift/hold, final rest, bowl support and no positive gripper force. Simulation evidence only."
+    },
+    "placement_status": "supported_by_simulation_evidence",
+    "container_contact_samples": 6228
+  },
+  "physics_attempts": 9,
+  "zero_reused": true,
+  "proposal_attempts": 9,
+  "model_calls": 9,
+  "stop_reason": "budget_exhausted",
+  "configurations": 10,
+  "history_adaptation_used": true,
+  "history_benefit_comparatively_validated": false,
+  "task_success_demonstrated": true,
+  "limitations": [
+    "Only whole-scene translation under fixed .75 friction; no hardware/control correction.",
+    "Real annotations and same-episode validation reused from M8; not independent truth.",
+    "Surface sweep and extra-view actions deferred."
+  ],
+  "selection_revision": 2,
+  "selection_policy": "task_acceptance_then_fit_v2",
+  "previous_selected_candidate": "c009",
+  "selection_status": "accepted_task_result",
+  "selection_revision_record": "selection_revision.json",
+  "posthoc_user_review": true,
+  "selected_candidate_holdout_status": "not_evaluated"
+}

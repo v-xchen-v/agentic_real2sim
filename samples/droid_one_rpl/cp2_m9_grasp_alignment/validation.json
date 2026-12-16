@@ -1,0 +1,13 @@
+{
+  "selected_candidate": "c008",
+  "selection_revision": 2,
+  "status": "not_evaluated",
+  "summary": null,
+  "reason": "Selection standard changed after user video review; c009 historical validation cannot be attributed to c008.",
+  "historical_validation": {
+    "candidate_id": "c009",
+    "path": "selection_v1/validation.json"
+  },
+  "new_holdout_evaluations": 0,
+  "independent_validation_claimed": false
+}

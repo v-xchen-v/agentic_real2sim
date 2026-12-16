@@ -1,0 +1,34 @@
+{
+  "decision": "propose",
+  "parent_candidate_id": "c001",
+  "hypothesis": "A small positive world X correction combined with a modest support-height increase can improve image alignment while preserving the successful transverse grasp position.",
+  "expected_observable_change": "At 7.6 s, TCP-frame can COM should be approximately [-4.6,-11.0,7.7] mm. Expect less precontact error than c001, stable can orientation through 10 and 15 s, and FIT loss below 2.7437 if alignment improves.",
+  "trial_purpose": "Test a height-compensated, smaller horizontal correction near the best evaluated grasp rather than repeat the unsuccessful horizontal interpolation.",
+  "reasoning": "c000 had excellent precontact alignment but no sustained lift and FIT loss 21.6543. The horizontal centering in c001 produced an 8.72 s sustained lift, simulated placement and the best loss of 2.7437. The c002 reversal improved precontact residual from 10.11 to 7.62 px as expected, but its TCP-frame Y offset grew from -14.33 mm at 7.6 s to -17.52 mm at 9.1 s, followed by shell contact at 9.725 s and severe rotation inconsistent with the real airborne can. Despite 9.445 s of bilateral contact, it failed the sustained-lift criterion and worsened FIT loss to 6.7609. The proposed cumulative translation [-9,-8,3] mm retains c001's world Y correction and uses the measured can-axis direction in TCP coordinates to approximately compensate the transverse effect of the smaller X reversal. Selection remains conditional on both alignment gates and lower FIT loss.",
+  "uncertainties": "World Z sensitivity has not been evaluated. Raising the support changes contact height and may alter closure dynamics or worsen one camera's alignment. Preserving the approximate transverse COM position does not guarantee a stable grasp, correct airborne orientation or improved FIT loss.",
+  "delta_world_mm": [
+    1,
+    0,
+    3
+  ],
+  "comparison_candidate_ids": [
+    "c000",
+    "c001",
+    "c002"
+  ],
+  "evidence_refs": [
+    "c000",
+    "c001",
+    "c002",
+    "ext1 0.000s",
+    "ext2 0.005s",
+    "ext1 7.584s",
+    "ext2 7.589s",
+    "ext1 8.567s",
+    "ext2 8.572s",
+    "ext1 10.001s",
+    "ext2 10.006s",
+    "ext1 15.018s",
+    "ext2 15.006s"
+  ]
+}

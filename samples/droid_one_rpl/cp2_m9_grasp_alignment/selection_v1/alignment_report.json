@@ -1,0 +1,60 @@
+{
+  "selected_candidate": "c009",
+  "selected_translation_mm": [
+    -6.749999999999999,
+    -7.0,
+    3.0
+  ],
+  "fit_loss_before": 21.654344017119815,
+  "fit_loss_after": 2.0361723539523546,
+  "selected_task": {
+    "lift_and_hold": false,
+    "lift_intervals": [],
+    "max_mesh_bottom_clearance_mm": 192.0688695175738,
+    "final_relation": {
+      "status": "undetermined",
+      "target_aabb_in_container_xy_m": [
+        [
+          -0.07789625782958096,
+          -0.03485256082432369
+        ],
+        [
+          0.037889014417986595,
+          0.04934810034882826
+        ]
+      ],
+      "radial_lower_bound_m": 0.0,
+      "container_outer_radius_m": 0.099,
+      "method": "Distance from container axis to the target mesh XY AABB in container coordinates. Disjoint from outer-radius cylinder proves outside assumed bowl geometry. Overlap does not prove containment; no positive success inferred."
+    },
+    "outcome": "uncertain",
+    "placement_success": false,
+    "containment": {
+      "final_settled_in_assumed_bowl": true,
+      "contained_all_tail_samples": true,
+      "rest_all_tail_samples": true,
+      "bowl_contact_all_tail_samples": true,
+      "gripper_released": true,
+      "tail_duration_s": 0.5,
+      "geometry_tolerance_m": 0.001,
+      "task_success": false,
+      "meaning": "Conservative profile/convex-hull check with collision-polygon inradius; can may protrude above rim. Requires preceding sustained lift/hold, final rest, bowl support and no positive gripper force. Simulation evidence only."
+    },
+    "placement_status": "requires_containment_review",
+    "container_contact_samples": 6161
+  },
+  "physics_attempts": 9,
+  "zero_reused": true,
+  "proposal_attempts": 9,
+  "model_calls": 9,
+  "stop_reason": "budget_exhausted",
+  "configurations": 10,
+  "history_adaptation_used": true,
+  "history_benefit_comparatively_validated": false,
+  "task_success_demonstrated": false,
+  "limitations": [
+    "Only whole-scene translation under fixed .75 friction; no hardware/control correction.",
+    "Real annotations and same-episode validation reused from M8; not independent truth.",
+    "Surface sweep and extra-view actions deferred."
+  ]
+}

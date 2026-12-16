@@ -1,0 +1,18 @@
+[
+  {
+    "path": "real_fit.jpg",
+    "sha256": "21de61c69f47940e4f54333591b5f2f58fd4ef88b98b91b6ce3013e88fc20432"
+  },
+  {
+    "path": "candidates/c000/cache/evidence.jpg",
+    "sha256": "d6e8835bf929d813ea1072da3b6649fc80ce7a14c0f6d0861de48f0f9dafbf29"
+  },
+  {
+    "path": "candidates/c005/cache/evidence.jpg",
+    "sha256": "9589b037e6d56adc3490f00db441eeac8159ea09c06c37bb34e9a2170acce175"
+  },
+  {
+    "path": "candidates/c006/cache/evidence.jpg",
+    "sha256": "359122956080ca60118a9220afe9a9f28b078331f9c8e63f115e21ab044f5fe2"
+  }
+]

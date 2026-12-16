@@ -1,0 +1,34 @@
+{
+  "decision": "propose",
+  "parent_candidate_id": "c001",
+  "hypothesis": "A partial reversal of the successful horizontal translation will improve precontact keypoint alignment while retaining sufficient pad engagement for sustained lift.",
+  "expected_observable_change": "Precontact can median residual below 10.11 px, sustained lift through the 10 s and 15 s observations, and FIT loss below 2.7437 if grasp stability is retained.",
+  "trial_purpose": "Find a better alignment within the successful grasp region by testing an intermediate horizontal translation at unchanged support height.",
+  "reasoning": "The centering hypothesis was supported by c001: relative to c000, the 7.6 s TCP-frame COM offsets improved from [-10.11,-21.99] to [-5.24,-11.17] mm, bilateral positive contact increased from 0.36 to 9.475 s, and an 8.72 s sustained lift and simulated bowl placement were demonstrated. FIT loss fell from 21.6543 to 2.7437, but precontact can residual increased from 1.88 to 10.11 px. The proposed cumulative translation [-7,-6,0] mm retains most of the successful correction while moving toward the better initial alignment of c000. The interpolated 7.6 s transverse COM offsets should be approximately [-6.3,-14.3] mm. Both alignment gates must remain satisfied, and selection remains based on FIT loss rather than placement alone.",
+  "uncertainties": "The grasp stability boundary is unknown and may be nonlinear. Partial reversal could restore outward displacement during closure or change the held can orientation, worsening late-frame alignment despite improved precontact residuals. The two evaluated translations do not establish independent X and Y sensitivities.",
+  "delta_world_mm": [
+    3,
+    2,
+    0
+  ],
+  "comparison_candidate_ids": [
+    "c000",
+    "c001"
+  ],
+  "evidence_refs": [
+    "c000",
+    "c001",
+    "ext1 0.000s",
+    "ext2 0.005s",
+    "ext1 7.584s",
+    "ext2 7.589s",
+    "ext1 8.001s",
+    "ext2 8.005s",
+    "ext1 8.567s",
+    "ext2 8.572s",
+    "ext1 10.001s",
+    "ext2 10.006s",
+    "ext1 15.018s",
+    "ext2 15.006s"
+  ]
+}

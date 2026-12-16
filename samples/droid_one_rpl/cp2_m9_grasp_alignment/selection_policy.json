@@ -1,0 +1,25 @@
+{
+  "id": "task_acceptance_then_fit_v2",
+  "order": [
+    "complete_numerically_valid_and_real_alignment_eligible",
+    "sustained_lift_and_hold",
+    "released_settled_inside_bowl",
+    "minimum_fit_loss",
+    "minimum_translation_norm",
+    "stable_candidate_id"
+  ],
+  "thresholds_inherited_from_evaluator": {
+    "minimum_lift_clearance_m": 0.005,
+    "minimum_bilateral_force_N": 0.1,
+    "minimum_hold_duration_s": 0.2,
+    "maximum_COM_drift_in_TCP_m": 0.02,
+    "final_rest_window_s": 0.5
+  },
+  "release_window_review_s": [
+    16.0,
+    20.475
+  ],
+  "impact_policy": "Inspect release/entry/rebound/settling separately; ordinary bowl contact is necessary. No uncalibrated impact-force cutoff or new impact penalty is invented.",
+  "ranking_uses_holdout": false,
+  "no_success_policy": "Return best real-aligned diagnostic candidate for continued search/display, explicitly not an accepted task result."
+}
