@@ -1,0 +1,234 @@
+{
+  "schema_version": "ar2s.astra63.replay_inputs.v1",
+  "module": "CP2-M1",
+  "status": "inputs_prepared_pending_physics_and_preflight",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "target": {
+    "pair_id": "pair_000",
+    "t_init_estimated_capture_ms": 1701398967154,
+    "reference_observation_id": "ext1_000000"
+  },
+  "time_policy": "recorded_dispatch_clock_v1",
+  "sources": {
+    "cp1_package": {
+      "path": "../cp1_m6_checkpoint/scene_package.json",
+      "sha256": "b70897ea074b660c41a2ae4547629a018d75a0aba5a23686b7ace80e80fb5752",
+      "bytes": 35973
+    },
+    "cp1_validation": {
+      "path": "../cp1_m6_checkpoint/validation_report.json",
+      "sha256": "30a910d427761017affe832f47fa32fb0cc82656dafdb7fd875099ee61807993",
+      "bytes": 4407
+    },
+    "prepared": {
+      ".gitattributes": {
+        "path": "../prepared_episode/.gitattributes",
+        "sha256": "f4bf3af06ab4bf05e9dc15736385817e9d0aa1a35a1b707993e5500aab5fdd1c",
+        "bytes": 151
+      },
+      "24013089-stereo.K.txt": {
+        "path": "../prepared_episode/24013089-stereo.K.txt",
+        "sha256": "8f18ac8521b5b9ddae4165556d5f13f93452d46aa9fc8ff44670e7d2e39e74e5",
+        "bytes": 78
+      },
+      "24013089-stereo.mp4": {
+        "path": "../prepared_episode/24013089-stereo.mp4",
+        "sha256": "fb573fae4e53cc4a9a25474eb40ce56b1e624d8e30cea3f19ecf27e58e0d145e",
+        "bytes": 4878827
+      },
+      "24013089-timestamps.csv": {
+        "path": "../prepared_episode/24013089-timestamps.csv",
+        "sha256": "9224c5cf2170595d3a328f13c9e4fb488fd1a11d6aead5c1b928cbdf0aa48496",
+        "bytes": 25894
+      },
+      "25047636-stereo.K.txt": {
+        "path": "../prepared_episode/25047636-stereo.K.txt",
+        "sha256": "a9b54d687a5fe958b55a952ab13ac172bbb3a77ae37dfb446fa8760aee2d2259",
+        "bytes": 78
+      },
+      "25047636-stereo.mp4": {
+        "path": "../prepared_episode/25047636-stereo.mp4",
+        "sha256": "cd92508c241965a2ccd744cb618c769f87645b958641763324da668d96784c09",
+        "bytes": 5668568
+      },
+      "25047636-timestamps.csv": {
+        "path": "../prepared_episode/25047636-timestamps.csv",
+        "sha256": "351247a7fd1602ddf36b93916eda61b7f0ca1c1493fd970065e99effa362d222",
+        "bytes": 25845
+      },
+      "README.md": {
+        "path": "../prepared_episode/README.md",
+        "sha256": "58b4512a2c6eb17f0448d9e2b475750c22d692457ccd8f8b7e0f9751cc2afe3b",
+        "bytes": 8700
+      },
+      "RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json": {
+        "path": "../prepared_episode/RPL+32cba90c+2023-11-30-20h-49m-27s_cameras.json",
+        "sha256": "0b385555ee55cb2abc53bd27a527e4a08434744605666e13505b58a72a59020d",
+        "bytes": 3131
+      },
+      "metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json": {
+        "path": "../prepared_episode/metadata_RPL+32cba90c+2023-11-30-20h-49m-27s.json",
+        "sha256": "3ec8c517eba49b3053a52b75f1d20d168eb93756026e57a48f05c1fb3a94eb02",
+        "bytes": 1735
+      },
+      "preparation_provenance.json": {
+        "path": "../prepared_episode/preparation_provenance.json",
+        "sha256": "eb516d9449123a3f5b8784be89e1eb34735b8136d33de28f632f2e58c8744676",
+        "bytes": 1991
+      },
+      "provenance/PointWorld-DROID-LICENSE.pdf": {
+        "path": "../prepared_episode/provenance/PointWorld-DROID-LICENSE.pdf",
+        "sha256": "4ff203c3f7997c7fed287a463d733f794934a79cfabb2936008fca0bcc8ad3d6",
+        "bytes": 82469
+      },
+      "provenance/PointWorld-DROID-dataset-card.md": {
+        "path": "../prepared_episode/provenance/PointWorld-DROID-dataset-card.md",
+        "sha256": "81da43d39401632233ebad2859cb5ce3953d49c18d1ecb66b746c5d985346a9c",
+        "bytes": 9407
+      },
+      "provenance/PointWorld-code-LICENSE.txt": {
+        "path": "../prepared_episode/provenance/PointWorld-code-LICENSE.txt",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "bytes": 11357
+      },
+      "provenance/SN24013089.conf": {
+        "path": "../prepared_episode/provenance/SN24013089.conf",
+        "sha256": "e58bdb4a69817b2894ac001152b6872fe4e58ef5857a94b8432578143b80f7a8",
+        "bytes": 1560
+      },
+      "provenance/SN25047636.conf": {
+        "path": "../prepared_episode/provenance/SN25047636.conf",
+        "sha256": "34f60f2b445fc1adb749d97cac4c909e2b58560d0c68d4d2344efc95c10e6d9f",
+        "bytes": 1569
+      },
+      "provenance/downloads.json": {
+        "path": "../prepared_episode/provenance/downloads.json",
+        "sha256": "8c0b587e7ee838f721ec22dd4312529029e71e63a0b17a410c2f3ccca77c4484",
+        "bytes": 4485
+      },
+      "provenance/pointworld-original-cameras.json": {
+        "path": "../prepared_episode/provenance/pointworld-original-cameras.json",
+        "sha256": "6d22a94ec892fecc885e2eae9c1dc7ba4e892c30dc8863b53e914fadf449a88e",
+        "bytes": 2130
+      },
+      "provenance/validation.json": {
+        "path": "../prepared_episode/provenance/validation.json",
+        "sha256": "6bb096637e6f32055af0d8297468a6dca484b01c21dc94cd2e9a1a254ea79be0",
+        "bytes": 5117
+      },
+      "trajectory.h5": {
+        "path": "../prepared_episode/trajectory.h5",
+        "sha256": "eafbe9cac224eede804fb82b081ca18164276de5986644c98ff7e7ba6cd25321",
+        "bytes": 1895026
+      },
+      "SHA256SUMS": {
+        "path": "../prepared_episode/SHA256SUMS",
+        "sha256": "83c186650f4b58a2a32b2eef8faba8ecb972416fdfae79e7485ba87f98262d95",
+        "bytes": 1892
+      }
+    }
+  },
+  "payloads": {
+    "control_schedule.json": {
+      "path": "control_schedule.json",
+      "sha256": "6dda42c9780c6a5d19ce8ebfbb709873f7b045d43b6ecea5445babeb21025e51",
+      "bytes": 117870,
+      "required": true
+    },
+    "time_alignment.json": {
+      "path": "time_alignment.json",
+      "sha256": "f54bb052aa4a08ec879148591e15c77734033a9f5754b874a258211a4b9581df",
+      "bytes": 335932,
+      "required": true
+    },
+    "robot_manifest.json": {
+      "path": "robot_manifest.json",
+      "sha256": "b91444648dcfb56513787d1801cf16f260bb3f46cbe1be32b8f68f70ebb5627c",
+      "bytes": 22148,
+      "required": true
+    },
+    "collector_semantics.json": {
+      "path": "collector_semantics.json",
+      "sha256": "63bcb383fc2969f943adcbd3b11fb02a28923ae263c8ce953ebc030b97a8cbdd",
+      "bytes": 1101,
+      "required": true
+    },
+    "recorded_streams.npz": {
+      "path": "recorded_streams.npz",
+      "sha256": "9b17d93bebf0da83b61c244d24df262c861c21757b6c47d4c7f11d46f4f5a23b",
+      "bytes": 22896,
+      "required": false
+    }
+  },
+  "h5_dataset_map": {
+    "action_joint_rad": "action/joint_position",
+    "action_gripper_norm": "action/gripper_position",
+    "observed_joint_rad": "observation/robot_state/joint_positions",
+    "observed_gripper_norm": "observation/robot_state/gripper_position",
+    "step_start_ms": "observation/timestamp/control/step_start",
+    "dispatch_start_ms": "observation/timestamp/control/control_start",
+    "step_end_ms": "observation/timestamp/control/step_end",
+    "state_read_start_ms": "observation/timestamp/robot_state/read_start",
+    "state_read_end_ms": "observation/timestamp/robot_state/read_end",
+    "skip_action": "observation/timestamp/skip_action"
+  },
+  "object_state_policy": "CP1 initial poses only; no fabricated object tracking or kinematic replay",
+  "coordinate_policy": "CP1 world and metre units retained; object mesh scale is already applied",
+  "robot_profile": "franka_panda",
+  "inherited_CP1_acceptance": {
+    "technical": "passed",
+    "package_ready": true,
+    "checkpoint1": "not_accepted",
+    "independent_geometry_acceptance": "not_performed",
+    "independent_metric_accuracy": "not_verified",
+    "mujoco_physics_ready": false,
+    "upstream_M5_decision": "insufficient_evidence",
+    "unresolved": [
+      "需要更清晰的碗口左右极点、下部真实外轮廓及接触区域证据，以区分ext2中的位置偏差与形状偏差。",
+      "碗的总高度、内开口直径及内腔深度仍为建模假设，真实壁厚、内底曲率和支承底圈尚未确定。",
+      "饮料罐的细部卷边、底面凹陷、拉环及盖面结构不由当前外轮廓充分约束。",
+      "外观中的亮度、透射、投影纹理及环境反射差异应与几何问题分开处理。",
+      "两个视角均参与了输入拟合，轮廓重合度和像素残差只能用于本轮视觉诊断，不能提供独立的尺寸精度验证。"
+    ],
+    "assumed_dimensions": [
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "height",
+        "value_m": 0.098,
+        "source": "modeling_assumption",
+        "explanation": "M3未保留有效高度估计。依据宽口、明显的侧壁高度以及向下收窄的轮廓，初设总高为外径的约49.5%。该值用于产生可检验的碗形包络，不是测量结果；考虑半透明底部和透视影响，初步允许约0.02米量级的高度调整。"
+      },
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "inner_opening_diameter",
+        "value_m": 0.192,
+        "source": "modeling_assumption",
+        "explanation": "M3未测得内开口直径。可见口沿相对于整体直径较薄，初设内径为0.192米，使径向壁厚为(0.198-0.192)/2=0.003米。该厚度是便于构造有效开放内腔的几何假设，半透明边缘不足以确定实际壁厚，后续应允许毫米量级调整。"
+      },
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "cavity_depth",
+        "value_m": 0.09,
+        "source": "modeling_assumption",
+        "explanation": "M3未测得内腔深度。初设口沿至内底的深度为0.09米，在假设总高0.098米下保留0.008米底部材料高度，使内底高于外底且保有明显容纳空间。隐藏底部可能存在弧形过渡或底圈，因此该值并非实测，需与总高联合复核。"
+      }
+    ],
+    "next_evidence_needed": "Independent review/measurement of real object shape and layout; M5 fitting views are not held-out validation."
+  },
+  "readiness": {
+    "M1_input_integrity_passed": true,
+    "dynamic_replay_ready": false,
+    "robot_alignment_verified": false,
+    "physics_assets_ready": false,
+    "CP2_completed": false
+  },
+  "remaining": [
+    "CP1 geometry/metric accuracy still lacks independent acceptance.",
+    "Robot/gripper asset identity, FK, base pose and initial qvel require M3/M4 validation.",
+    "Mass, inertia, friction and collision assets belong to M2; they are not invented here.",
+    "Initial measured state is near t_init, not an exact synchronized state; read interval and offset are retained.",
+    "Native dispatch/hold policy differs from original 15 Hz interpolation and five-point gripper smoothing.",
+    "Legacy RobotSceneSim does not consume this schedule directly; M3/M5 must preserve timing and apply profile conversion only once.",
+    "Control-start is not a measured hardware actuation timestamp; dataset collector Git commit is unknown."
+  ]
+}

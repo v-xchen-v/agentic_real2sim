@@ -1,0 +1,91 @@
+{
+  "module": "CP2-M1",
+  "success": true,
+  "model_calls": 0,
+  "simulation_executed": false,
+  "recorded_rows": 286,
+  "dispatched_commands": 270,
+  "skipped_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    281,
+    282,
+    283,
+    284,
+    285
+  ],
+  "controller_movement_flag_crosscheck": true,
+  "replay_duration_s": 20.475,
+  "first_command_time_s": 0.906,
+  "last_command_time_s": 20.117,
+  "initial_observation_offset_ms": 66.5,
+  "robot_asset_files": 71,
+  "video_checks": {
+    "ext1": {
+      "decoded_frame_count": 284,
+      "container_fps": 60.0,
+      "sbs_size": [
+        2560,
+        720
+      ],
+      "first_left_pixels_equal_CP1": true,
+      "serial": "24013089",
+      "video_source_key": "24013089-stereo.mp4",
+      "timestamp_source_key": "24013089-timestamps.csv",
+      "capture_coverage_s": [
+        0.0,
+        20.201
+      ],
+      "h5_rows_without_video": [
+        284,
+        285
+      ]
+    },
+    "ext2": {
+      "decoded_frame_count": 284,
+      "container_fps": 60.0,
+      "sbs_size": [
+        2560,
+        720
+      ],
+      "first_left_pixels_equal_CP1": true,
+      "serial": "25047636",
+      "video_source_key": "25047636-stereo.mp4",
+      "timestamp_source_key": "25047636-timestamps.csv",
+      "capture_coverage_s": [
+        0.005,
+        20.206
+      ],
+      "h5_rows_without_video": [
+        284,
+        285
+      ]
+    }
+  },
+  "software": {
+    "python": "3.10.18",
+    "numpy": "1.26.4",
+    "opencv": "4.11.0",
+    "h5py": "3.16.0",
+    "optional_packages_present": {
+      "mujoco": false,
+      "coacd": false,
+      "trimesh": false
+    }
+  },
+  "source_code_sha256": {
+    "replay_inputs.py": "d0638016474f7ffbeb9fcd8587d6442a3fbd0e12eff0021ce720543082224bac",
+    "replay_timing.py": "df76ded45837959c4b18b73633a816b618a69a24a445cf63b43de40010dfc95c",
+    "replay_semantics.json": "63bcb383fc2969f943adcbd3b11fb02a28923ae263c8ce953ebc030b97a8cbdd"
+  },
+  "robot_profile_source_sha256": "f9c198aefe7b4e47a412dcf71f4a98b53e63b9cc63563937bc22ade5c7daeba0"
+}

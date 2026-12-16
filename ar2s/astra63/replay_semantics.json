@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/droid-dataset/droid",
+  "commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+  "url": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/droid/trajectory_utils/misc.py#L67",
+  "source_file_sha256": "1b59ac8a2e143cce4560d5f24d21fe24d3a9062ecc0f6b0a3715bdf43db64650",
+  "function": "collect_trajectory",
+  "evidence_lines": {
+    "71": "skip_action = wait_for_controller and (not controller_info[\"movement_enabled\"])",
+    "103": "control_timestamps[\"control_start\"] = time_ms()",
+    "104-107": "if skip_action: action_info = env.create_action_dict(np.zeros_like(action)); else: action_info = env.step(action)"
+  },
+  "interpretation": "Skipped rows record a constructed action dictionary without calling env.step. Use control_start as a dispatch-start proxy for non-skipped rows.",
+  "historical_collection_commit_verified": false,
+  "limitation": "The episode records collector version 1.3, not a Git commit. This pinned source supports field semantics but does not prove exact historical hardware/controller behavior."
+}

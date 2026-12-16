@@ -1,0 +1,2 @@
+# Raw arrays are recoverable from the tracked prepared trajectory.h5.
+recorded_streams.npz
