@@ -1,0 +1,23 @@
+{
+  "local_features_m": {
+    "can_top": [
+      0.0,
+      0.0,
+      0.104
+    ],
+    "can_bottom": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bowl_opening": [
+      0.0,
+      0.0,
+      0.098
+    ]
+  },
+  "method": "Can cap/bottom and bowl opening centers from fixed source mesh extents. Image correspondences may be biased by occlusion/model annotations.",
+  "clearance_vertex_count": 576,
+  "original_vertex_count": 962,
+  "extrema_equivalence_checked": true
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "time_index": 8,
+    "kind": "full",
+    "path": "images/08_full.jpg",
+    "sha256": "a208c87b79fe64dbc2075ac6f424f837c238867e1214440894d3d24f0c4651e2"
+  },
+  {
+    "time_index": 8,
+    "kind": "crop",
+    "path": "images/08_crop.jpg",
+    "sha256": "a8700ff41d2eb9d293ca90189f12a527bdbe99d87adb96e8962cf566ba23b1d3"
+  },
+  {
+    "time_index": 9,
+    "kind": "full",
+    "path": "images/09_full.jpg",
+    "sha256": "792618a26f709688361159adcae9bf11560cdee286a855bc3e4d7f7b231eedc5"
+  },
+  {
+    "time_index": 9,
+    "kind": "crop",
+    "path": "images/09_crop.jpg",
+    "sha256": "75dc5c86e364952d9ca19f9ab341cf2ad204ec4b43d6f86cce150863562f2573"
+  },
+  {
+    "time_index": 10,
+    "kind": "full",
+    "path": "images/10_full.jpg",
+    "sha256": "01b3a3c63b737f0d972899db1388023e1c2a184a2cf35b01f0c4fcba86ef627e"
+  },
+  {
+    "time_index": 10,
+    "kind": "crop",
+    "path": "images/10_crop.jpg",
+    "sha256": "f7f72aa13658b70830467be9b45a76d91a4a7ca74d09be865ee4200873c8c732"
+  },
+  {
+    "time_index": 11,
+    "kind": "full",
+    "path": "images/11_full.jpg",
+    "sha256": "8adb58f01c60cd585e8bf526828d854e9ee4d64966647e784d0b3e642c3d71b1"
+  },
+  {
+    "time_index": 11,
+    "kind": "crop",
+    "path": "images/11_crop.jpg",
+    "sha256": "7ea00535bb873bdb5c13d163313d911f335465a717d253a20231e61fa7f6abe2"
+  }
+]

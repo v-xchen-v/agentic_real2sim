@@ -1,0 +1,54 @@
+[
+  {
+    "time_index": 12,
+    "requested_time_s": 12,
+    "frame_index": 168,
+    "capture_time_s": 12.001,
+    "split": "holdout",
+    "crop_xywh": [
+      314,
+      298,
+      364,
+      321
+    ]
+  },
+  {
+    "time_index": 13,
+    "requested_time_s": 15,
+    "frame_index": 210,
+    "capture_time_s": 15.018,
+    "split": "fit",
+    "crop_xywh": [
+      435,
+      298,
+      272,
+      349
+    ]
+  },
+  {
+    "time_index": 14,
+    "requested_time_s": 18,
+    "frame_index": 252,
+    "capture_time_s": 18.001,
+    "split": "holdout",
+    "crop_xywh": [
+      463,
+      386,
+      258,
+      262
+    ]
+  },
+  {
+    "time_index": 15,
+    "requested_time_s": 20.3,
+    "frame_index": 283,
+    "capture_time_s": 20.201,
+    "split": "holdout",
+    "crop_xywh": [
+      463,
+      386,
+      258,
+      262
+    ]
+  }
+]

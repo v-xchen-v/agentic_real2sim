@@ -1,0 +1,122 @@
+{
+  "videos": {
+    "ext1": {
+      "path": "videos/ext1_real_baseline_candidate.mp4",
+      "poster": "stills/ext1_000000.png",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      }
+    },
+    "ext2": {
+      "path": "videos/ext2_real_baseline_candidate.mp4",
+      "poster": "stills/ext2_000000.png",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      }
+    }
+  },
+  "stills": [
+    {
+      "camera": "ext1",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext1_000000.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 234,
+      "review_time_s": 7.8,
+      "path": "stills/ext1_000234.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 252,
+      "review_time_s": 8.4,
+      "path": "stills/ext1_000252.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 270,
+      "review_time_s": 9.0,
+      "path": "stills/ext1_000270.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 300,
+      "review_time_s": 10.0,
+      "path": "stills/ext1_000300.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 450,
+      "review_time_s": 15.0,
+      "path": "stills/ext1_000450.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext1_000615.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext2_000000.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 234,
+      "review_time_s": 7.8,
+      "path": "stills/ext2_000234.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 252,
+      "review_time_s": 8.4,
+      "path": "stills/ext2_000252.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 270,
+      "review_time_s": 9.0,
+      "path": "stills/ext2_000270.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 300,
+      "review_time_s": 10.0,
+      "path": "stills/ext2_000300.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 450,
+      "review_time_s": 15.0,
+      "path": "stills/ext2_000450.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext2_000615.png"
+    }
+  ],
+  "display_candidate": "mu_0p75",
+  "physics_steps": 0,
+  "rendered_candidate_frames": 1232,
+  "baseline_panel": "Copied and decoded frozen M7 fine-mask composite at the same frame; includes its H264 compression.",
+  "candidate_panel": "Fresh MuJoCo render of separately simulated saved states, same visual geometry/cameras/background.",
+  "state_validation": "Recorded object/TCP poses checked; no mj_step during rendering."
+}

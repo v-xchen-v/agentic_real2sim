@@ -1,0 +1,24 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "endpoint": "http://127.0.0.1:4142/v1/responses",
+  "automatic_retries": 0,
+  "success": true,
+  "request_bytes": 1018817,
+  "http_status": 200,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 5683,
+    "input_tokens_details": {
+      "cache_write_tokens": 5680,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1185,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6868
+  },
+  "text": "{\"frames\":[{\"time_index\":0,\"can_top\":{\"xy\":[738.5,492.5],\"sigma_px\":1.5,\"visibility\":\"visible\",\"notes\":\"银色顶盖外缘椭圆基本完整，以外缘几何中心定位，不以拉环定位。\"},\"can_bottom\":{\"xy\":[735,572],\"sigma_px\":3.5,\"visibility\":\"partly_visible\",\"notes\":\"底面本身不可见，但底部前侧弧形边缘及两侧收口轮廓可见，据此估计底面椭圆中心；纵向不确定性较大。\"},\"bowl_opening\":{\"xy\":[882,410],\"sigma_px\":3,\"visibility\":\"visible\",\"notes\":\"根据全图中透明碗口的前后弧线及左右端点估计开口椭圆中心，作为静态参考。\"},\"can_state\":\"resting_on_table\",\"interaction_notes\":\"红罐直立于台面，底缘与台面相接，未见离台间隙。夹爪位于画面右上方，与罐明显分离。\"},{\"time_index\":1,\"can_top\":{\"xy\":[738.5,492],\"sigma_px\":1.5,\"visibility\":\"visible\",\"notes\":\"顶盖外缘椭圆清晰，几何中心与初始帧基本一致。\"},\"can_bottom\":{\"xy\":[735,571.5],\"sigma_px\":3.5,\"visibility\":\"partly_visible\",\"notes\":\"可见底部前侧弧线及两侧轮廓，后侧底缘被罐身遮挡，依据可见轮廓估计中心。\"},\"bowl_opening\":{\"xy\":[882,410],\"sigma_px\":3,\"visibility\":\"visible\",\"notes\":\"全图中碗口椭圆轮廓可辨，位置与初始帧一致。\"},\"can_state\":\"resting_on_table\",\"interaction_notes\":\"罐仍直立于台面，未见明显位移。张开的夹爪已下降至罐的右上方，仍有明显图像间隔。\"},{\"time_index\":2,\"can_top\":{\"xy\":[738.5,492],\"sigma_px\":2,\"visibility\":\"partly_visible\",\"notes\":\"夹爪遮挡顶盖左侧小部分边缘，其余上、右、下侧椭圆轮廓仍足以约束几何中心。\"},\"can_bottom\":{\"xy\":[735,572],\"sigma_px\":3.5,\"visibility\":\"partly_visible\",\"notes\":\"底部前缘弧线和左右下侧轮廓仍可辨，底面后半部分不可见。\"},\"bowl_opening\":{\"xy\":[882,410],\"sigma_px\":3,\"visibility\":\"visible\",\"notes\":\"全图中碗口轮廓未见明显变化，采用开口椭圆中心作为静态参考。\"},\"can_state\":\"resting_on_table\",\"interaction_notes\":\"夹爪下降至罐顶附近，左侧指端与罐顶左缘在图像中重叠，右侧指端仍位于罐顶右上方。罐底仍与台面相接，未见抬升。\"},{\"time_index\":3,\"can_top\":{\"xy\":[738.5,492],\"sigma_px\":2,\"visibility\":\"partly_visible\",\"notes\":\"左侧夹指遮挡部分顶盖左缘，顶盖其余外轮廓仍可辨，可估计椭圆几何中心。\"},\"can_bottom\":{\"xy\":[735,572],\"sigma_px\":3.5,\"visibility\":\"partly_visible\",\"notes\":\"底部前侧弧形轮廓及两侧收口可见，底面中心由这些轮廓约束，非最低可见像素位置。\"},\"bowl_opening\":{\"xy\":[882,410],\"sigma_px\":3,\"visibility\":\"visible\",\"notes\":\"碗口前后弧线及左右端点可辨，与此前各帧位置一致。\"},\"can_state\":\"resting_on_table\",\"interaction_notes\":\"夹爪进一步下降，左侧夹指与罐身左上部投影重叠，右侧夹指靠近罐顶右侧。罐仍直立，未见明确离台间隙或明显位移；不能仅据投影重叠确认夹持。\"}],\"limitations\":[\"所有坐标均为1280×720左眼原始全帧像素坐标，原点为左上角，横轴向右、纵轴向下。\",\"以上为所给真实视频帧的模型目视估计，不是独立测量真值；sigma_px为粗略的一倍标准差量级，并非统计标定结果。\",\"罐底圆面没有直接显露，底面中心依据可见的前侧底缘弧线及两侧收口轮廓估计；其纵向误差可能大于横向误差。\",\"透明碗口存在反光、透射及低对比度边缘，中心估计存在一定系统误差。碗口仅作为静态二维对齐参考。\",\"四帧中红罐均位于碗口投影之外，未观察到明确离台。单目画面不能可靠确定三维接触关系、夹持力、摩擦力或实际任务成功与否。\"]}",
+  "elapsed_seconds": 19.375
+}

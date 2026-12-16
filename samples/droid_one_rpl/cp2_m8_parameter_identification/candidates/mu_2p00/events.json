@@ -1,0 +1,680 @@
+{
+  "schema_version": "ar2s.astra63.replay_review_events.v1",
+  "task_outcome": "not_in_bowl",
+  "baseline_complete": true,
+  "method_status": "Descriptive review rules declared after the fixed M5 baseline, not a preregistered success benchmark or physical-parameter tuning. Mesh clearance, support separation and sustained bilateral force are required for a lift-and-hold candidate. Positive containment is left uncertain; a disjoint object AABB versus the bowl outer-radius cylinder can prove outside within the assumed geometry.",
+  "events": [
+    {
+      "id": "initial",
+      "label": "开始：原 M3 初态",
+      "time_s": 0.0,
+      "source": "M5 state log",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "left_contact",
+      "label": "左夹爪首次接触约束",
+      "time_s": 7.6425,
+      "source": "M5 active contact constraint, not a grasp claim",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "right_contact",
+      "label": "右夹爪首次接触约束",
+      "time_s": 7.7705,
+      "source": "M5 active contact constraint, not a grasp claim",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "close_command",
+      "label": "夹爪闭合指令达到阈值",
+      "time_s": 7.9110000000000005,
+      "source": "Recorded commanded gripper normalization, not measured aperture",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "contact_end",
+      "label": "最后一次夹爪接触后",
+      "time_s": 8.56,
+      "source": "M5 contact log; no claim that an object was released from a stable grasp",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "open_command",
+      "label": "夹爪张开指令（释放是否发生另判）",
+      "time_s": 17.411,
+      "source": "Recorded command; not a physical release event",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "final",
+      "label": "末态：检查姿态、支撑与碗的位置关系",
+      "time_s": 20.475,
+      "source": "M5 terminal valid state",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    }
+  ],
+  "target_object": "beverage_can",
+  "container_object": "receiving_bowl",
+  "simulated_evidence": {
+    "max_mesh_bottom_clearance_m": 0.009470271290816484,
+    "minimum_mesh_clearance_m": -0.00023062741310503343,
+    "max_body_origin_elevation_m": 0.011242942144929352,
+    "max_COM_elevation_m": 0.011106535486047273,
+    "max_tilt_deg": 8.14830022738012,
+    "final_tilt_deg": 0.0,
+    "sustained_tip_intervals": [],
+    "unsupported_intervals": [
+      {
+        "start_s": 7.643,
+        "end_s": 7.6435,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.6450000000000005,
+        "end_s": 7.646,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 7.6465000000000005,
+        "end_s": 7.6505,
+        "duration_s": 0.0039999999999995595
+      },
+      {
+        "start_s": 7.6530000000000005,
+        "end_s": 7.6545000000000005,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.6555,
+        "end_s": 7.6575,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.658,
+        "end_s": 7.659,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 7.6595,
+        "end_s": 7.6610000000000005,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.6615,
+        "end_s": 7.6625000000000005,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.663,
+        "end_s": 7.6645,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.6655,
+        "end_s": 7.6665,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.667,
+        "end_s": 7.6675,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.6685,
+        "end_s": 7.6690000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.6705000000000005,
+        "end_s": 7.671,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.6795,
+        "end_s": 7.68,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.682,
+        "end_s": 7.6825,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.6835,
+        "end_s": 7.684,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.686,
+        "end_s": 7.6865000000000006,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.689,
+        "end_s": 7.6895,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.6930000000000005,
+        "end_s": 7.6935,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.6965,
+        "end_s": 7.697,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.6985,
+        "end_s": 7.6995000000000005,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.7005,
+        "end_s": 7.702500000000001,
+        "duration_s": 0.002000000000000668
+      },
+      {
+        "start_s": 7.703,
+        "end_s": 7.704,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 7.7045,
+        "end_s": 7.706,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.7065,
+        "end_s": 7.7085,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.71,
+        "end_s": 7.7115,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.7125,
+        "end_s": 7.7135,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 7.715,
+        "end_s": 7.7155000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.716,
+        "end_s": 7.7165,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.718,
+        "end_s": 7.718500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7195,
+        "end_s": 7.72,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.721,
+        "end_s": 7.722,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.724,
+        "end_s": 7.7250000000000005,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.727,
+        "end_s": 7.7275,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7285,
+        "end_s": 7.729,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7305,
+        "end_s": 7.731,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.732,
+        "end_s": 7.7325,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.734,
+        "end_s": 7.734500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7355,
+        "end_s": 7.736,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7375,
+        "end_s": 7.738,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.739,
+        "end_s": 7.7395000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7405,
+        "end_s": 7.7410000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.742,
+        "end_s": 7.742500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.744,
+        "end_s": 7.7445,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7455,
+        "end_s": 7.746,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.748,
+        "end_s": 7.7485,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.75,
+        "end_s": 7.7505,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.752,
+        "end_s": 7.7525,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7545,
+        "end_s": 7.755,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.757000000000001,
+        "end_s": 7.7575,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7595,
+        "end_s": 7.76,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7620000000000005,
+        "end_s": 7.7625,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.765000000000001,
+        "end_s": 7.7655,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.768,
+        "end_s": 7.7685,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7695,
+        "end_s": 7.771,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.777,
+        "end_s": 7.793,
+        "duration_s": 0.016000000000000014
+      },
+      {
+        "start_s": 7.795,
+        "end_s": 7.798,
+        "duration_s": 0.0030000000000001137
+      },
+      {
+        "start_s": 7.7995,
+        "end_s": 7.8015,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.8025,
+        "end_s": 7.804,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.805000000000001,
+        "end_s": 7.8065,
+        "duration_s": 0.0014999999999991687
+      },
+      {
+        "start_s": 7.8075,
+        "end_s": 7.8085,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.809,
+        "end_s": 7.8100000000000005,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.811,
+        "end_s": 7.8125,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.8135,
+        "end_s": 7.815,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.8165000000000004,
+        "end_s": 7.8180000000000005,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.819,
+        "end_s": 7.82,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.8215,
+        "end_s": 7.823,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.8245000000000005,
+        "end_s": 7.8260000000000005,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.828,
+        "end_s": 7.83,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.832,
+        "end_s": 7.8325000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.8335,
+        "end_s": 7.8340000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.836,
+        "end_s": 7.8365,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.838,
+        "end_s": 7.8385,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.84,
+        "end_s": 7.8405000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.0075,
+        "end_s": 8.0345,
+        "duration_s": 0.026999999999999247
+      },
+      {
+        "start_s": 8.0755,
+        "end_s": 8.266,
+        "duration_s": 0.1905000000000001
+      },
+      {
+        "start_s": 8.2895,
+        "end_s": 8.290000000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.295,
+        "end_s": 8.2955,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.2975,
+        "end_s": 8.298,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.3895,
+        "end_s": 8.39,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.397,
+        "end_s": 8.3975,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.451,
+        "end_s": 8.4515,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.461,
+        "end_s": 8.461500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.464,
+        "end_s": 8.464500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.489,
+        "end_s": 8.4895,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.496,
+        "end_s": 8.496500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.499,
+        "end_s": 8.5005,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 8.5025,
+        "end_s": 8.5035,
+        "duration_s": 0.0010000000000012221
+      },
+      {
+        "start_s": 8.5055,
+        "end_s": 8.5065,
+        "duration_s": 0.0010000000000012221
+      },
+      {
+        "start_s": 8.508000000000001,
+        "end_s": 8.5085,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.509,
+        "end_s": 8.509500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.511000000000001,
+        "end_s": 8.5115,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.513,
+        "end_s": 8.5135,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5145,
+        "end_s": 8.515,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.516,
+        "end_s": 8.5165,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5195,
+        "end_s": 8.52,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.522,
+        "end_s": 8.5225,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.526,
+        "end_s": 8.5265,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5295,
+        "end_s": 8.53,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.5325,
+        "end_s": 8.533,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.5355,
+        "end_s": 8.536,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.544,
+        "end_s": 8.5445,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.5475,
+        "end_s": 8.548,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.553,
+        "end_s": 8.5535,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.562,
+        "end_s": 8.5625,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5775,
+        "end_s": 8.578,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.586,
+        "end_s": 8.586500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.587,
+        "end_s": 8.5885,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 8.611,
+        "end_s": 8.6115,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.6165,
+        "end_s": 8.619,
+        "duration_s": 0.0024999999999995026
+      }
+    ],
+    "lift_and_hold_candidates": [],
+    "final_rest_on_support": true,
+    "final_relation_to_container": {
+      "status": "outside_outer_envelope",
+      "target_aabb_in_container_xy_m": [
+        [
+          -0.09633357988708555,
+          0.31766344950948766
+        ],
+        [
+          -0.039196888339766485,
+          0.3746702681885039
+        ]
+      ],
+      "radial_lower_bound_m": 0.32007259053187753,
+      "container_outer_radius_m": 0.099,
+      "method": "Distance from container axis to the target mesh XY AABB in container coordinates. Disjoint from outer-radius cylinder proves outside assumed bowl geometry. Overlap does not prove containment; no positive success inferred."
+    },
+    "container_active_contact_samples": 0,
+    "max_force_sampling_gap_s": 0.005000000000002558
+  },
+  "real_events": {
+    "status": "unannotated",
+    "events": [],
+    "reason": "No independent manual or model real-event annotation/3D tracking is claimed. Timestamped real video is supplied for review."
+  },
+  "robot_observation_error": {
+    "paired_rows": 286,
+    "max_absolute_arm_error_rad": [
+      0.03138223819715397,
+      0.07768171890232982,
+      0.027816036362123764,
+      0.10625812391670308,
+      0.03160650192634698,
+      0.05766852300176817,
+      0.043037520495567305
+    ],
+    "rms_arm_error_rad": [
+      0.017118866547386823,
+      0.03584714731643301,
+      0.014441049301211468,
+      0.04268490325850987,
+      0.018765753463855395,
+      0.03390151678396583,
+      0.027409643326093153
+    ],
+    "meaning": "Simulated joints versus recorded observed joints, not action targets. Nearest tick to read-interval midpoint; timestamp is a host proxy. Both use the same one-time joint7 convention. Gripper observed/commanded normalization is reported separately, not used as a driver-angle ground truth."
+  },
+  "limitations": [
+    "Criteria are descriptive and declared after M5, not a pre-registered success-rate benchmark.",
+    "Lift-and-hold candidates require mesh clearance, finite-support overlap, no support constraint, sustained bilateral positive sampled force and bounded relative COM drift. This is supporting evidence, not proof of force closure.",
+    "Container classification can prove outside a conservative outer envelope; overlapping geometry remains uncertain.",
+    "Contact forces and geometry are simulated under unmeasured assumptions. No physical calibration, causal failure attribution or real success rate is established."
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "schema_version": "ar2s.astra63.working_friction_handoff.v1",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "status": "provisional_working_candidate",
+  "next_module": "cp2_m9_grasp_alignment",
+  "next_module_execution_status": "planned_not_run",
+  "sources": {
+    "identification": {
+      "path": "identification.json",
+      "sha256": "0986113eefac500fa51822ffa137c797e3727be41b106a6f04701326a26694b2"
+    },
+    "report": {
+      "path": "identification_report.json",
+      "sha256": "24d192bd84a2ad0b242fad4c47fd0b7ea289ab795d5c11b6de5409fac2fc711e"
+    },
+    "frozen_search_config": {
+      "path": "config.json",
+      "sha256": "52443272e37a67f7bc96567535fdae1f63a1e9667a8ef2f4548ec23e70b1b8d7"
+    }
+  },
+  "selected_candidate_id": "mu_0p75",
+  "selected_multiplier": 0.75,
+  "selection_rule": "Use the existing minimum-fit-loss candidate for subsequent diagnosis. No new search or holdout-based reselection.",
+  "pad_sliding_friction": [
+    {
+      "geom": "robot_gripper_left_pad1",
+      "value": 0.5249999999999999,
+      "units": "dimensionless"
+    },
+    {
+      "geom": "robot_gripper_left_pad2",
+      "value": 0.44999999999999996,
+      "units": "dimensionless"
+    },
+    {
+      "geom": "robot_gripper_right_pad1",
+      "value": 0.5249999999999999,
+      "units": "dimensionless"
+    },
+    {
+      "geom": "robot_gripper_right_pad2",
+      "value": 0.44999999999999996,
+      "units": "dimensionless"
+    }
+  ],
+  "original_identification_status": "range_only",
+  "near_equivalent_grid_multipliers": [
+    0.5,
+    0.75,
+    2
+  ],
+  "real_material_coefficient_identified": false,
+  "candidate_task_success_demonstrated": false,
+  "interpretation": "A working configuration under current mass, geometry and control assumptions. The near-equivalent grid is discrete, not a continuous interval or confidence interval.",
+  "fixed_assumptions": [
+    "original CP1/M3 geometry and camera calibration",
+    "original controller and command clock",
+    "unmeasured 50g can mass/inertia",
+    "original friction cone, condim, solver and timestep"
+  ],
+  "candidate_inputs": [
+    {
+      "id": "mu_1p00",
+      "multiplier": 1,
+      "role": "original_baseline",
+      "override": {
+        "path": "candidates/mu_1p00/override.json",
+        "sha256": "25c3adecbd1252045e8b77ab40a8cd2d29978df92f9fd408499f9c064b6d5944"
+      },
+      "states": {
+        "path": "candidates/mu_1p00/cache/states.npz",
+        "sha256": "2006e986b66b172e670af28415dc203a20e9e0b1dd1695f3eff0169131cf19fd"
+      },
+      "contacts": {
+        "path": "candidates/mu_1p00/cache/contacts.npz",
+        "sha256": "cade38a04a2751dd3b583fe329748e97549395cf5a058df9575703ceab2bd276"
+      },
+      "catalogue": {
+        "path": "candidates/mu_1p00/catalogue.json",
+        "sha256": "ff741149d85bcaf052b675699e939876dbf0e9d1cd185b890b72e4f07d2af534"
+      },
+      "score": {
+        "path": "candidates/mu_1p00/score.json",
+        "sha256": "469496807adef95e3d6530c934f320ddb28896b36be9de7c87790e536809c4c7"
+      }
+    },
+    {
+      "id": "mu_0p50",
+      "multiplier": 0.5,
+      "role": "friction_sensitivity_comparison",
+      "override": {
+        "path": "candidates/mu_0p50/override.json",
+        "sha256": "459b3e26d9a8500752e5b560b9534135dc66ee3ca3a7f39a6ced94f98cbe164e"
+      },
+      "states": {
+        "path": "candidates/mu_0p50/cache/states.npz",
+        "sha256": "76aaceb0090b9398ce32d9c7966805af70803fe1b5420acc2b11712238ae3aca"
+      },
+      "contacts": {
+        "path": "candidates/mu_0p50/cache/contacts.npz",
+        "sha256": "914d9d9c34be8c4159435fd56df18022d5b19a7932f5e149b130d7fde5448066"
+      },
+      "catalogue": {
+        "path": "candidates/mu_0p50/catalogue.json",
+        "sha256": "ff741149d85bcaf052b675699e939876dbf0e9d1cd185b890b72e4f07d2af534"
+      },
+      "score": {
+        "path": "candidates/mu_0p50/score.json",
+        "sha256": "d4f6acb5a64fd6156fbd18e593f2902fda0d15c704fab6e789884b50c7d56da6"
+      }
+    },
+    {
+      "id": "mu_0p75",
+      "multiplier": 0.75,
+      "role": "working_candidate",
+      "override": {
+        "path": "candidates/mu_0p75/override.json",
+        "sha256": "6f27e1eab065e439bd7697dc2d5c0d79d54eef1dbfdbeef48d338da422a9ce1d"
+      },
+      "states": {
+        "path": "candidates/mu_0p75/cache/states.npz",
+        "sha256": "ab711f8fa4a735dd52cac6faaa5d154dfb2acd42d5136b18bd5248a29b19f1d2"
+      },
+      "contacts": {
+        "path": "candidates/mu_0p75/cache/contacts.npz",
+        "sha256": "9971ff3d442a4bc41e2944e058490425907856cb2f9962cff3783f1c64f01b18"
+      },
+      "catalogue": {
+        "path": "candidates/mu_0p75/catalogue.json",
+        "sha256": "ff741149d85bcaf052b675699e939876dbf0e9d1cd185b890b72e4f07d2af534"
+      },
+      "score": {
+        "path": "candidates/mu_0p75/score.json",
+        "sha256": "110157157317c2f678d85828b253cce42a553164bccde5b45fef2610d310e899"
+      }
+    },
+    {
+      "id": "mu_2p00",
+      "multiplier": 2,
+      "role": "friction_sensitivity_comparison",
+      "override": {
+        "path": "candidates/mu_2p00/override.json",
+        "sha256": "0eb963e0501adc0763bb85a774027651a846aa5071ef8ebdc199b9056206dfa2"
+      },
+      "states": {
+        "path": "candidates/mu_2p00/cache/states.npz",
+        "sha256": "a5ac722c5377d5b726758da714aba937a5d9868759ce6f5e9c5f4e4135e87027"
+      },
+      "contacts": {
+        "path": "candidates/mu_2p00/cache/contacts.npz",
+        "sha256": "f697f066dff3669a743dca7fa2a44296ed8db54474f19126885dc8f4dffee2f2"
+      },
+      "catalogue": {
+        "path": "candidates/mu_2p00/catalogue.json",
+        "sha256": "ff741149d85bcaf052b675699e939876dbf0e9d1cd185b890b72e4f07d2af534"
+      },
+      "score": {
+        "path": "candidates/mu_2p00/score.json",
+        "sha256": "64c8f5b8a1c1557a738c57fc698f661713db22f30d8bb0534676f0ff67166614"
+      }
+    }
+  ],
+  "reuse_policy": {
+    "primary_multiplier": 0.75,
+    "historical_baseline_multiplier": 1,
+    "sensitivity_multipliers": [
+      0.5,
+      2
+    ],
+    "use_existing_candidate_states": true,
+    "apply_override_only_in_independent_diagnostic_model": true,
+    "modify_original_M2_M3_or_M8": false,
+    "physics_rollouts_to_prepare_this_handoff": 0,
+    "model_calls_to_prepare_this_handoff": 0,
+    "scope": "Reuse stored states only for zero-translation diagnostics and friction sensitivity. Translated candidates require their own full dynamics."
+  },
+  "planned_diagnostic_focus": [
+    "contact location, pad versus shell and bilateral contact sequence",
+    "can pose and motion relative to a declared gripper reference frame",
+    "command, real observed response, and simulated actual jaw closure separately"
+  ],
+  "revisit_friction_after": [
+    "validated geometry or initial-pose correction",
+    "validated gripper hardware/mapping correction",
+    "validated controller or closure-response correction",
+    "changed mass/inertia assumptions"
+  ],
+  "validation_note": "M8 fit/holdout evidence has already been inspected. If reused for later corrections, it is not untouched validation for the revised model.",
+  "planned_alignment": {
+    "status": "planned_not_run",
+    "strategies": [
+      "astra_loop",
+      "surface_sweep"
+    ],
+    "recommended_first_strategy": "astra_loop",
+    "loop_proposal_backend": "local_gpt-6.3-astra",
+    "sweep_proposal_backend": "deterministic_area_weighted_surface_sampling",
+    "sweep_default_samples": 40,
+    "sweep_baseline_in_sample_count": false,
+    "loop_max_evaluated_configurations_including_zero_shift": 10,
+    "zero_shift_baseline_may_reuse_verified_M8_states": true,
+    "translation_group_roles": [
+      "target_can",
+      "receiving_bowl",
+      "finite_physical_support"
+    ],
+    "coordinate_convention": "absolute world translation in meters relative to original initial scene; Astra incremental proposals in explicitly labelled world millimeters",
+    "fixed": [
+      "robot_base_and_recorded_commands",
+      "controller_and_command_clock",
+      "camera_calibration",
+      "working_friction_multiplier_0.75",
+      "mass_inertia_and_collision_geometry"
+    ],
+    "independent_model_copies_only": true,
+    "full_replay_from_each_translated_initial_state": true,
+    "move_recorded_state_arrays_instead_of_running_dynamics": false,
+    "selection_requires_recorded_real_alignment_and_physical_evidence": true,
+    "new_physics_rollouts_executed": 0,
+    "new_model_calls_executed": 0,
+    "strategy_aliases": {
+      "loop": "astra_loop",
+      "sweep": "surface_sweep"
+    },
+    "loop_first_proposal": "astra; deterministic_contact_seed is an explicit optional configuration",
+    "loop_budget_includes_failed_execution_attempts": true,
+    "loop_max_shift_decision_calls": 12,
+    "loop_max_additional_sim_view_requests": 3,
+    "loop_no_fit_improvement_patience": 3,
+    "translation_abs_limit_per_axis_mm": 50,
+    "loop_delta_limit_per_axis_mm": 10,
+    "proposal_out_of_bounds_policy": "reject_and_record; no silent clipping",
+    "candidate_selection": "fit_only among completed valid candidates, including zero translation; prefer smaller shift on equal fit, then stable candidate ID",
+    "holdout_policy": "once_after_selection_locked; never fed to proposer or used to resume the same search",
+    "selected_result_includes_loadable_scene_and_full_replay": true,
+    "history_adaptation": {
+      "status": "planned_not_run",
+      "enabled_by_default": true,
+      "memory_contract": "SearchMemory",
+      "context": "all fit-only attempt facts including failures, baseline/parent/best/nearby comparisons, brief hypotheses versus actual outcomes, and remaining budgets",
+      "program_computed_best_candidate": true,
+      "permitted_adjustments": [
+        "translation_direction",
+        "step_size_within_existing_bounds",
+        "parent_from_evaluated_valid_candidates",
+        "local_trial_purpose",
+        "bounded_simulated_diagnostic_views"
+      ],
+      "proposal_fields": [
+        "comparison_candidate_ids",
+        "hypothesis",
+        "expected_observable_change",
+        "trial_purpose"
+      ],
+      "rebuild_memory_from_persisted_history": true,
+      "requires_model_training_or_server_conversation_memory": false,
+      "holdout_visible_to_memory": false,
+      "can_change_frozen_physics_scoring_or_budget": false,
+      "benefit_empirically_validated": false
+    }
+  },
+  "next_module_design": {
+    "revision": 3,
+    "name": "grasp_alignment",
+    "plan": "../../../notes/2026-12-15-astra63-droid-checkpoint2/checkpoint2-m9-grasp-alignment-plan.md",
+    "status": "redesigned_not_implemented",
+    "modules": [
+      "experiment",
+      "evaluator",
+      "proposer",
+      "executor",
+      "search",
+      "package"
+    ],
+    "diagnostics_recomputed_for_each_candidate": true,
+    "shared_executor_and_evaluator_for_all_strategies": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "motor_torques_measured": {
+    "shape": [
+      286,
+      7
+    ],
+    "finite": true,
+    "used_in_fit": false,
+    "reason": "Units/compensation and relation to fingertip normal force are not independently calibrated."
+  },
+  "joint_torques_computed": {
+    "shape": [
+      286,
+      7
+    ],
+    "finite": true,
+    "used_in_fit": false,
+    "reason": "Units/compensation and relation to fingertip normal force are not independently calibrated."
+  }
+}

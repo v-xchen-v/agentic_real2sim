@@ -1,0 +1,15 @@
+# Regenerable assets; complete hashes in identification.json.
+candidates/*/cache/
+candidates/*/contacts.json
+candidates/*/evidence_traces.json
+candidates/*/observed_robot.json
+candidates/*/command_dispatch.json
+candidates/*/catalogue.json
+real_observations/*/batch_*/images/
+observation_overlays/
+videos/
+stills/
+index.html
+observations.html
+timeline.json
+evidence_traces.json

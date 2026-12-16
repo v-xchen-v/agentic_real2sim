@@ -1,0 +1,84 @@
+{
+  "schema_version": "ar2s.astra63.parameter_identification_verification.v1",
+  "unit_and_regression_tests": {
+    "passed": true,
+    "count": 142,
+    "log": "development/tests.txt",
+    "physics_tests_before_final_presentation_only_label_revision": true
+  },
+  "browser": {
+    "checks": [
+      {
+        "role": "ext1",
+        "width": 1920,
+        "height": 424,
+        "time": 8.341666,
+        "paused": true
+      },
+      {
+        "role": "ext2",
+        "width": 1920,
+        "height": 424,
+        "time": 8.341666,
+        "paused": true
+      }
+    ],
+    "observation_images": 32,
+    "errors": [],
+    "failures": [],
+    "test": "tests/check_cp2_identification_browser.cjs",
+    "checks_exercised": [
+      "three_panel_decode",
+      "same_frame_camera_switch",
+      "step_forward_backward",
+      "zoom",
+      "speed_play_pause",
+      "baseline_event_navigation",
+      "missing_real_start_and_tail",
+      "candidate_table",
+      "M8_title_and_uncertainty",
+      "native_resolution_measurement_gallery",
+      "evidence_links"
+    ]
+  },
+  "manifest_validation": {
+    "passed": true,
+    "assets": 243,
+    "sources_checked": true,
+    "final_package_source_hashes_match": true
+  },
+  "baseline_sources": {
+    "cp2_m5_dynamic_replay": {
+      "unchanged_source_files": 51
+    },
+    "cp2_m7_static_background": {
+      "unchanged_source_files": 9
+    },
+    "cp2_m7_static_background_fine_masks": {
+      "unchanged_source_files": 17
+    }
+  },
+  "core_cache_restore": {
+    "restored_files": 1,
+    "asset_count": 188,
+    "physics_verification_rollouts": 5,
+    "new_parameter_candidates": 0,
+    "new_model_calls": 0,
+    "scope": "complete core experiment bundle; rendered viewer excluded",
+    "passed": true,
+    "all_asset_hashes_matched": true,
+    "presentation_only_revision_after_restore": "development/record.json",
+    "final_page_generated_from_integrated_code_matches_browser_checked_page": true
+  },
+  "full_sample_restore_including_video_rerender_tested": false,
+  "rollout_accounting": {
+    "formal_experiment": 5,
+    "extra_completed_development_baseline_before_postprocess_failure": 1,
+    "core_restore_verification": 5,
+    "total_completed_physics_rollouts": 11,
+    "new_parameter_settings_explored": 4
+  },
+  "retained_real_observation_model_calls": 8,
+  "new_model_calls_during_fit_publication_and_restore": 0,
+  "independent_physical_or_visual_acceptance": false
+}

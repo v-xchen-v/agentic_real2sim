@@ -1,0 +1,496 @@
+{
+  "observations_frozen_sha256": "31976fc79c753f18e56fb1c6198f14ebfdc294cb23385dd52ed0a384b0ca2c9c",
+  "config_sha256": "52443272e37a67f7bc96567535fdae1f63a1e9667a8ef2f4548ec23e70b1b8d7",
+  "baseline_max_precontact_joint_rms_rad": 0.03108447443006889,
+  "simulation_only_contact_diagnosis": {
+    "sampled_target_gripper_contact_rows": 551,
+    "positive_force_rows": 509,
+    "first_contact_s": 7.6450000000000005,
+    "last_contact_s": 8.075,
+    "cone": "pyramidal",
+    "positive_sliding_row_fraction": 0.9449901768172888,
+    "positive_friction_limit_row_fraction": 0.2475442043222004,
+    "longest_bilateral_positive_contact_s": 0.27000000000000046,
+    "longest_bilateral_with_sliding_s": 0.23500000000000032,
+    "max_single_normal_force_N": 144.48250125509713,
+    "max_tangent_speed_m_s": 0.653174958741041,
+    "actual_contact_parameters": {
+      "robot_gripper_left_pad1 / beverage_can_160": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad1 / beverage_can_161": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_230": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_231": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_278": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_279": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_421": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_422": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_423": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_181": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_182": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_229": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_277": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_373": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_374": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_375": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad1 / beverage_can_159": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_180": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_228": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_276": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad1 / beverage_can_158": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad1 / beverage_can_180": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad1 / beverage_can_181": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad1 / beverage_can_179": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad2 / beverage_can_158": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad2 / beverage_can_157": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad1 / beverage_can_178": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad2 / beverage_can_159": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_179": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad1 / beverage_can_177": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad2 / beverage_can_160": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_178": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad1 / beverage_can_176": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad1 / beverage_can_162": {
+        "condim": 3,
+        "effective_friction": [
+          0.7,
+          0.7,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_left_pad2 / beverage_can_161": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "robot_gripper_right_pad2 / beverage_can_177": {
+        "condim": 3,
+        "effective_friction": [
+          0.6,
+          0.6,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": true
+      },
+      "beverage_can_396 / robot_gripper_gripper_geom_021": {
+        "condim": 6,
+        "effective_friction": [
+          1.0,
+          1.0,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": false
+      },
+      "beverage_can_397 / robot_gripper_gripper_geom_021": {
+        "condim": 6,
+        "effective_friction": [
+          1.0,
+          1.0,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": false
+      },
+      "beverage_can_348 / robot_gripper_gripper_geom_021": {
+        "condim": 6,
+        "effective_friction": [
+          1.0,
+          1.0,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": false
+      },
+      "beverage_can_349 / robot_gripper_gripper_geom_021": {
+        "condim": 6,
+        "effective_friction": [
+          1.0,
+          1.0,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": false
+      },
+      "beverage_can_398 / robot_gripper_gripper_geom_021": {
+        "condim": 6,
+        "effective_friction": [
+          1.0,
+          1.0,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": false
+      },
+      "beverage_can_421 / robot_gripper_gripper_geom_009": {
+        "condim": 6,
+        "effective_friction": [
+          1.0,
+          1.0,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": false
+      },
+      "beverage_can_422 / robot_gripper_gripper_geom_009": {
+        "condim": 6,
+        "effective_friction": [
+          1.0,
+          1.0,
+          0.005,
+          0.0001,
+          0.0001
+        ],
+        "pad": false
+      }
+    },
+    "pad_contacts_with_other_roles": {},
+    "meaning": "Saved simulated contact forces; velocities use both body Jacobians at the identical saved contact point. Not measured real friction/force; sliding does not establish a stable grasp followed by slip."
+  },
+  "parameter_scope": "four pad sliding-friction material multipliers; mass remains 50g baseline assumption; all controllers and geometry frozen"
+}

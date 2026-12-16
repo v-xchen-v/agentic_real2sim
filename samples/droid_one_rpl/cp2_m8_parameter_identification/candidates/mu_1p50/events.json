@@ -1,0 +1,749 @@
+{
+  "schema_version": "ar2s.astra63.replay_review_events.v1",
+  "task_outcome": "can_tipped_and_not_in_bowl",
+  "baseline_complete": true,
+  "method_status": "Descriptive review rules declared after the fixed M5 baseline, not a preregistered success benchmark or physical-parameter tuning. Mesh clearance, support separation and sustained bilateral force are required for a lift-and-hold candidate. Positive containment is left uncertain; a disjoint object AABB versus the bowl outer-radius cylinder can prove outside within the assumed geometry.",
+  "events": [
+    {
+      "id": "initial",
+      "label": "开始：原 M3 初态",
+      "time_s": 0.0,
+      "source": "M5 state log",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "left_contact",
+      "label": "左夹爪首次接触约束",
+      "time_s": 7.6425,
+      "source": "M5 active contact constraint, not a grasp claim",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "right_contact",
+      "label": "右夹爪首次接触约束",
+      "time_s": 7.6885,
+      "source": "M5 active contact constraint, not a grasp claim",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "close_command",
+      "label": "夹爪闭合指令达到阈值",
+      "time_s": 7.9110000000000005,
+      "source": "Recorded commanded gripper normalization, not measured aperture",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "contact_end",
+      "label": "最后一次夹爪接触后",
+      "time_s": 8.103,
+      "source": "M5 contact log; no claim that an object was released from a stable grasp",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "tip",
+      "label": "持续侧倾达到阈值",
+      "time_s": 8.4915,
+      "source": "Declared post-run review criteria",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "open_command",
+      "label": "夹爪张开指令（释放是否发生另判）",
+      "time_s": 17.411,
+      "source": "Recorded command; not a physical release event",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    },
+    {
+      "id": "final",
+      "label": "末态：检查姿态、支撑与碗的位置关系",
+      "time_s": 20.475,
+      "source": "M5 terminal valid state",
+      "resolution_s": 0.0005,
+      "domain": "simulation"
+    }
+  ],
+  "target_object": "beverage_can",
+  "container_object": "receiving_bowl",
+  "simulated_evidence": {
+    "max_mesh_bottom_clearance_m": 0.00659644815160558,
+    "minimum_mesh_clearance_m": -0.0004221490894728841,
+    "max_body_origin_elevation_m": 0.028614801398097932,
+    "max_COM_elevation_m": 0.009580455218124291,
+    "max_tilt_deg": 90.30659911852355,
+    "final_tilt_deg": 90.0000153891063,
+    "sustained_tip_intervals": [
+      {
+        "start_s": 8.4915,
+        "end_s": 20.475,
+        "duration_s": 11.983500000000001
+      }
+    ],
+    "unsupported_intervals": [
+      {
+        "start_s": 7.643,
+        "end_s": 7.6435,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.644,
+        "end_s": 7.6450000000000005,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.6455,
+        "end_s": 7.649,
+        "duration_s": 0.0034999999999998366
+      },
+      {
+        "start_s": 7.6495,
+        "end_s": 7.656000000000001,
+        "duration_s": 0.0065000000000008384
+      },
+      {
+        "start_s": 7.657,
+        "end_s": 7.659,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.6605,
+        "end_s": 7.6610000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.6625000000000005,
+        "end_s": 7.663,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.682,
+        "end_s": 7.6825,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.6885,
+        "end_s": 7.689,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7075000000000005,
+        "end_s": 7.708,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.718500000000001,
+        "end_s": 7.719,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7235000000000005,
+        "end_s": 7.7255,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.726,
+        "end_s": 7.7305,
+        "duration_s": 0.0045000000000001705
+      },
+      {
+        "start_s": 7.731,
+        "end_s": 7.734500000000001,
+        "duration_s": 0.0035000000000007248
+      },
+      {
+        "start_s": 7.735,
+        "end_s": 7.738,
+        "duration_s": 0.0030000000000001137
+      },
+      {
+        "start_s": 7.74,
+        "end_s": 7.742,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.7435,
+        "end_s": 7.7445,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.745,
+        "end_s": 7.7455,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7465,
+        "end_s": 7.7475000000000005,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.7485,
+        "end_s": 7.7490000000000006,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7495,
+        "end_s": 7.75,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.751,
+        "end_s": 7.752,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 7.7535,
+        "end_s": 7.7545,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.7565,
+        "end_s": 7.7575,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.7595,
+        "end_s": 7.76,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.761,
+        "end_s": 7.7615,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7645,
+        "end_s": 7.7655,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.7665,
+        "end_s": 7.767,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7675,
+        "end_s": 7.768,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.7695,
+        "end_s": 7.7700000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.7705,
+        "end_s": 7.7715000000000005,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.772,
+        "end_s": 7.777,
+        "duration_s": 0.004999999999999893
+      },
+      {
+        "start_s": 7.78,
+        "end_s": 7.782,
+        "duration_s": 0.0019999999999997797
+      },
+      {
+        "start_s": 7.7835,
+        "end_s": 7.7845,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.7855,
+        "end_s": 7.7865,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.7885,
+        "end_s": 7.789000000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.805000000000001,
+        "end_s": 7.8055,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.8065,
+        "end_s": 7.807,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.808,
+        "end_s": 7.8085,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.809,
+        "end_s": 7.8095,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.8105,
+        "end_s": 7.8115000000000006,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.813,
+        "end_s": 7.814,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.815,
+        "end_s": 7.8155,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.816,
+        "end_s": 7.8165000000000004,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.8175,
+        "end_s": 7.8185,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.82,
+        "end_s": 7.8205,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.821,
+        "end_s": 7.8215,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.823,
+        "end_s": 7.8235,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.8245000000000005,
+        "end_s": 7.825,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.827,
+        "end_s": 7.827500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.83,
+        "end_s": 7.8305,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.8335,
+        "end_s": 7.8340000000000005,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 7.835500000000001,
+        "end_s": 7.8365,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 7.843500000000001,
+        "end_s": 7.844,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.846,
+        "end_s": 7.8465,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.847,
+        "end_s": 7.8475,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.8485000000000005,
+        "end_s": 7.8495,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 7.8500000000000005,
+        "end_s": 7.8505,
+        "duration_s": 0.0004999999999997229
+      },
+      {
+        "start_s": 7.851,
+        "end_s": 7.8525,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 7.853,
+        "end_s": 7.854,
+        "duration_s": 0.001000000000000334
+      },
+      {
+        "start_s": 7.8545,
+        "end_s": 7.8565000000000005,
+        "duration_s": 0.002000000000000668
+      },
+      {
+        "start_s": 7.8575,
+        "end_s": 7.8615,
+        "duration_s": 0.004000000000000448
+      },
+      {
+        "start_s": 7.8625,
+        "end_s": 7.8935,
+        "duration_s": 0.031000000000000583
+      },
+      {
+        "start_s": 7.9205000000000005,
+        "end_s": 7.923,
+        "duration_s": 0.0024999999999995026
+      },
+      {
+        "start_s": 8.01,
+        "end_s": 8.1285,
+        "duration_s": 0.11850000000000094
+      },
+      {
+        "start_s": 8.1485,
+        "end_s": 8.149000000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.1685,
+        "end_s": 8.169,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.1775,
+        "end_s": 8.178,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.182500000000001,
+        "end_s": 8.183,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.214500000000001,
+        "end_s": 8.215,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.225,
+        "end_s": 8.2255,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.25,
+        "end_s": 8.2505,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.336,
+        "end_s": 8.336500000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.411,
+        "end_s": 8.4115,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.4235,
+        "end_s": 8.424,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.4335,
+        "end_s": 8.434000000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.442,
+        "end_s": 8.4425,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.4495,
+        "end_s": 8.45,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.4565,
+        "end_s": 8.457,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.4625,
+        "end_s": 8.463000000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.468,
+        "end_s": 8.4685,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.473,
+        "end_s": 8.4735,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.477500000000001,
+        "end_s": 8.478,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.4815,
+        "end_s": 8.482,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.4915,
+        "end_s": 8.492,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.494,
+        "end_s": 8.4945,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.496500000000001,
+        "end_s": 8.497,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.499,
+        "end_s": 8.4995,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.5015,
+        "end_s": 8.502,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5035,
+        "end_s": 8.504,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.5055,
+        "end_s": 8.506,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5075,
+        "end_s": 8.508000000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5145,
+        "end_s": 8.5155,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 8.5175,
+        "end_s": 8.5185,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 8.5205,
+        "end_s": 8.521,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5215,
+        "end_s": 8.522,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5235,
+        "end_s": 8.5245,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 8.5265,
+        "end_s": 8.5275,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 8.529,
+        "end_s": 8.53,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 8.5315,
+        "end_s": 8.5325,
+        "duration_s": 0.0010000000000012221
+      },
+      {
+        "start_s": 8.5335,
+        "end_s": 8.534,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5345,
+        "end_s": 8.535,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5355,
+        "end_s": 8.536,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.5365,
+        "end_s": 8.537,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5375,
+        "end_s": 8.538,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5385,
+        "end_s": 8.5395,
+        "duration_s": 0.0009999999999994458
+      },
+      {
+        "start_s": 8.5405,
+        "end_s": 8.542,
+        "duration_s": 0.0015000000000000568
+      },
+      {
+        "start_s": 8.5425,
+        "end_s": 8.543000000000001,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 8.5435,
+        "end_s": 8.5455,
+        "duration_s": 0.002000000000000668
+      },
+      {
+        "start_s": 8.556000000000001,
+        "end_s": 8.559000000000001,
+        "duration_s": 0.0030000000000001137
+      },
+      {
+        "start_s": 8.675,
+        "end_s": 8.6755,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 8.88,
+        "end_s": 8.8805,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 9.044,
+        "end_s": 9.0445,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 9.181000000000001,
+        "end_s": 9.1815,
+        "duration_s": 0.0004999999999988347
+      },
+      {
+        "start_s": 9.296,
+        "end_s": 9.2965,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 9.3925,
+        "end_s": 9.393,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 9.471,
+        "end_s": 9.4715,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 9.474,
+        "end_s": 9.4745,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 9.5305,
+        "end_s": 9.531,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 9.5345,
+        "end_s": 9.535,
+        "duration_s": 0.0005000000000006111
+      },
+      {
+        "start_s": 9.567,
+        "end_s": 9.5675,
+        "duration_s": 0.0005000000000006111
+      }
+    ],
+    "lift_and_hold_candidates": [],
+    "final_rest_on_support": true,
+    "final_relation_to_container": {
+      "status": "outside_outer_envelope",
+      "target_aabb_in_container_xy_m": [
+        [
+          -0.03267417137528899,
+          0.2970874467925997
+        ],
+        [
+          0.07999458971315633,
+          0.3720701855800301
+        ]
+      ],
+      "radial_lower_bound_m": 0.2970874467925997,
+      "container_outer_radius_m": 0.099,
+      "method": "Distance from container axis to the target mesh XY AABB in container coordinates. Disjoint from outer-radius cylinder proves outside assumed bowl geometry. Overlap does not prove containment; no positive success inferred."
+    },
+    "container_active_contact_samples": 0,
+    "max_force_sampling_gap_s": 0.005000000000002558
+  },
+  "real_events": {
+    "status": "unannotated",
+    "events": [],
+    "reason": "No independent manual or model real-event annotation/3D tracking is claimed. Timestamped real video is supplied for review."
+  },
+  "robot_observation_error": {
+    "paired_rows": 286,
+    "max_absolute_arm_error_rad": [
+      0.03138223819715397,
+      0.07768171890232982,
+      0.027816036362123764,
+      0.10625812391670308,
+      0.03160650192634698,
+      0.05766852300176817,
+      0.043037520495797676
+    ],
+    "rms_arm_error_rad": [
+      0.017120856078607718,
+      0.03585210290389768,
+      0.014438299006376915,
+      0.04268306435324725,
+      0.0187638063479701,
+      0.03389354151925979,
+      0.0274101468631068
+    ],
+    "meaning": "Simulated joints versus recorded observed joints, not action targets. Nearest tick to read-interval midpoint; timestamp is a host proxy. Both use the same one-time joint7 convention. Gripper observed/commanded normalization is reported separately, not used as a driver-angle ground truth."
+  },
+  "limitations": [
+    "Criteria are descriptive and declared after M5, not a pre-registered success-rate benchmark.",
+    "Lift-and-hold candidates require mesh clearance, finite-support overlap, no support constraint, sustained bilateral positive sampled force and bounded relative COM drift. This is supporting evidence, not proof of force closure.",
+    "Container classification can prove outside a conservative outer envelope; overlapping geometry remains uncertain.",
+    "Contact forces and geometry are simulated under unmeasured assumptions. No physical calibration, causal failure attribution or real success rate is established."
+  ]
+}

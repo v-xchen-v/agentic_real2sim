@@ -1,0 +1,134 @@
+{
+  "frames": [
+    {
+      "time_index": 12,
+      "can_top": {
+        "xy": [
+          474,
+          427
+        ],
+        "sigma_px": 3.5,
+        "visibility": "partly_visible",
+        "notes": "银色顶盖的前缘及部分左右轮廓可见，后缘受黑色夹爪遮挡。根据可见椭圆轮廓估计几何中心。"
+      },
+      "can_bottom": {
+        "xy": [
+          478,
+          498
+        ],
+        "sigma_px": 5,
+        "visibility": "partly_visible",
+        "notes": "罐底前侧弧形边缘及两侧收口可见，底面本身不可见。根据底缘弧线估计圆面中心，纵向不确定性较大。"
+      },
+      "bowl_opening": {
+        "xy": [
+          606,
+          512
+        ],
+        "sigma_px": 3,
+        "visibility": "visible",
+        "notes": "透明碗口的左右极点及前后边缘基本可辨，按外缘椭圆估计中心。"
+      },
+      "can_state": "visibly_clear_of_table",
+      "interaction_notes": "黑色夹爪分布在罐身上部两侧，局部遮挡顶盖和罐身。罐体悬在台面上方，位于碗口投影左侧。"
+    },
+    {
+      "time_index": 13,
+      "can_top": {
+        "xy": [
+          575,
+          428
+        ],
+        "sigma_px": 4,
+        "visibility": "partly_visible",
+        "notes": "顶盖前缘和部分侧缘可辨，后侧及右侧被夹爪遮挡。根据银色盖沿的可见弧线估计中心。"
+      },
+      "can_bottom": {
+        "xy": [
+          565,
+          493
+        ],
+        "sigma_px": 5,
+        "visibility": "partly_visible",
+        "notes": "罐底前侧弧线及两侧末端可见，底面背侧不可见。依据底缘轮廓估计中心，而非最低点。"
+      },
+      "bowl_opening": {
+        "xy": [
+          606,
+          512
+        ],
+        "sigma_px": 3.5,
+        "visibility": "partly_visible",
+        "notes": "罐体遮挡碗口左后方部分边缘，其余轮廓与静态参考位置一致。"
+      },
+      "can_state": "visibly_clear_of_table",
+      "interaction_notes": "夹爪仍位于罐身上部两侧，罐体在图像中略向左下倾斜。罐底与碗口左上区域的投影重叠，罐体明显离开台面，不能据此确定是否已进入碗内。"
+    },
+    {
+      "time_index": 14,
+      "can_top": {
+        "xy": [
+          601,
+          505
+        ],
+        "sigma_px": 2.5,
+        "visibility": "partly_visible",
+        "notes": "顶盖椭圆的大部分轮廓清晰，右侧局部被夹指遮挡，中心仍有较好约束。"
+      },
+      "can_bottom": {
+        "xy": null,
+        "sigma_px": 0,
+        "visibility": "unobservable",
+        "notes": "罐身下部被透明碗前壁遮蔽，未见足以约束底面中心的底缘弧线。可见红色区域下边界不能作为罐底。"
+      },
+      "bowl_opening": {
+        "xy": [
+          606,
+          512
+        ],
+        "sigma_px": 4,
+        "visibility": "partly_visible",
+        "notes": "夹爪和罐体遮挡部分碗口轮廓，依据可见左右边缘、前缘及静态参考估计中心。"
+      },
+      "can_state": "inside_bowl_projection",
+      "interaction_notes": "罐体位于碗口投影中央附近。夹爪已张开，左指与罐身之间有明显图像间隙，右指与罐身右侧投影仍有重叠。无法仅凭此帧确定接触或支撑状态。"
+    },
+    {
+      "time_index": 15,
+      "can_top": {
+        "xy": [
+          602,
+          505
+        ],
+        "sigma_px": 1.5,
+        "visibility": "visible",
+        "notes": "银色顶盖椭圆边缘完整且较清晰，按外沿估计几何中心，未采用拉环或高光位置。"
+      },
+      "can_bottom": {
+        "xy": null,
+        "sigma_px": 0,
+        "visibility": "unobservable",
+        "notes": "碗前壁遮蔽罐身下部，底面及底缘轮廓无法可靠辨认，不根据罐高外推。"
+      },
+      "bowl_opening": {
+        "xy": [
+          606,
+          512
+        ],
+        "sigma_px": 3,
+        "visibility": "visible",
+        "notes": "碗口左右端及前后弧线基本可辨，椭圆中心与此前静态参考一致。"
+      },
+      "can_state": "inside_bowl_projection",
+      "interaction_notes": "张开的夹爪已移至罐体左侧，与罐体之间有明显图像间隙。罐体近直立地出现在碗口投影中央附近，顶盖位置与上一帧接近；不能据此证明三维容纳或任务成功。"
+    }
+  ],
+  "limitations": [
+    "所有坐标均为1280×720原始左眼全帧像素坐标，原点位于左上角，横向向右、纵向向下。裁剪图仅用于辅助辨认。",
+    "这些是基于所给真实图像的模型估计，并非独立测量真值。sigma_px为粗略的一倍标准差量级，未经过统计标定。",
+    "不可观测点的xy为null；其sigma_px填0仅为数值字段占位，不表示零误差或已知位置。",
+    "前两帧罐底仅有部分外缘可见，底面中心估计尤其受透视、遮挡和弧线辨认误差影响。后两帧未使用假定罐高或隐藏三维姿态补全罐底。",
+    "透明碗的边缘对比度较低，折射及反光影响轮廓辨认。碗口中心作为静态对齐参考，不代表罐体的三维位置。",
+    "单目离散帧中的投影重叠不能证明接触、受力、摩擦、实际支撑关系、三维容纳或操作成功。"
+  ]
+}

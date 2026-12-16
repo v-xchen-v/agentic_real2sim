@@ -1,0 +1,38 @@
+{
+  "formal_grid_rollouts": 5,
+  "new_parameter_candidates": 4,
+  "extra_completed_development_baseline_rollouts": 1,
+  "failed_development_stage": "Contact postprocessing: run_once in-memory result lacks sample_state_index and offsets; full data was on disk. Completed baseline states and contacts had matched original.",
+  "fix": "Read indexed contacts.npz, rerun frozen grid; no parameter range or scoring change.",
+  "other_rejections": [
+    {
+      "stage": "before physics",
+      "cause": "Matching NaN slots in derived mesh_polynormal failed equality; allow corresponding NaN only for this derived array."
+    },
+    {
+      "stage": "cached real observation validation",
+      "cause": "Initial validator rejected null/unobservable sigma=0; permit placeholder only for unobservable null coordinates. Raw replies unmodified, no new calls."
+    },
+    {
+      "stage": "empty-contact unit fixture",
+      "cause": "Explicit bool dtype needed for empty boolean arrays; real candidates had nonempty contacts."
+    }
+  ],
+  "restoration_rollouts": "Recorded separately in verification.json, never counted as new search candidates.",
+  "presentation_finalization": {
+    "changed_source": "parameter_identification/review.py",
+    "previous_sha256": "894d41ad4edc8bb43274a3184868012b5878fb01fe5b3d0a57f2f1a35ad2989d",
+    "final_sha256": "33555c1ddd94b87f07a088fc3497b98f64fc82c2a5a1bc5084b17da9b4a2772f",
+    "change": "Clarify inherited baseline labels, three-panel layout and M8 uncertainty. Same render/video and experiment results.",
+    "source_snapshot": "experimental_run_source_snapshot.json retains the actual first experiment package source snapshot; final run.json refreshes only the display-file hash.",
+    "core_cache_restore_before_this_label_only_change": {
+      "restored_files": 1,
+      "asset_count": 188,
+      "physics_verification_rollouts": 5,
+      "new_parameter_candidates": 0,
+      "new_model_calls": 0,
+      "scope": "complete core experiment bundle; rendered viewer excluded"
+    },
+    "physics_or_scoring_code_changed": false
+  }
+}

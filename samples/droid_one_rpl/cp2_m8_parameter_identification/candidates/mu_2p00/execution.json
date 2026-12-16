@@ -1,0 +1,22 @@
+{
+  "baseline_complete": true,
+  "requested_interval_s": [
+    0.0,
+    20.475
+  ],
+  "requested_steps": 40950,
+  "steps_executed": 40950,
+  "valid_state_samples": 40951,
+  "last_valid_time_s": 20.475,
+  "dt_s": 0.0005,
+  "failure": null,
+  "warnings": {},
+  "terminal_state_trusted": true,
+  "state_logging": "Every physics tick, after held ctrl and mj_forward, before integration. No prescribed object motion.",
+  "contact_detail_stride_steps": 10,
+  "contact_detail_samples": 4096,
+  "contact_detail_rows": 398680,
+  "body_velocity_convention": "object_free_qvel: free joint world linear velocity followed by local angular velocity; original qvel slices. Poses are body origins, not COM.",
+  "randomization": "none; supplied model, solver, initial state and schedule are unchanged",
+  "integration_policy": "One mj_step per integer physics tick; original integrator/solver/options. Extra mj_forward before each step supplies consistent current-state contact/force diagnostics."
+}

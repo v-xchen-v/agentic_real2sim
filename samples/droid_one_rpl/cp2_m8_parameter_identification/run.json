@@ -1,0 +1,20 @@
+{
+  "python": "3.10.18",
+  "mujoco": "3.5.0",
+  "numpy": "1.26.4",
+  "source_code": {
+    "__init__.py": "b7d9859d36eac9f476613398e1a3b92f050611fde13f14716603388916763863",
+    "__main__.py": "4da0634fb4c4a340b33a755edfc7bec9f242c742f93c2a094709ffd8c6dbe77d",
+    "artifacts.py": "10c4a1821736cc609bd703c48c82b7f545d92dec4335afc3fa04a2000553c437",
+    "bundle.py": "6e38a6b8da2bd64d7d322066bc50581571e463d62ccd86f9df17d14c4dbdad3b",
+    "contacts.py": "15a7ffc3a20b5585df1abf63dc13690cd01585bc4b05917366a09e16fec98067",
+    "observations.py": "51e4dea3e3a8406042d9bba84de43491304137b9e46530d03d9a7d0207f884e0",
+    "parameters.py": "063df5b4f2f700d3fac158accd03e61c393e90cdda98b557c396f8c1af878df5",
+    "review.py": "33555c1ddd94b87f07a088fc3497b98f64fc82c2a5a1bc5084b17da9b4a2772f",
+    "scoring.py": "a9b471a8c6874c510a393aa0ab5d08e65de744dadd968875ef9c4c21dd40e7ba",
+    "config.json": "3e0623853875aa4456a7efb9041ffd4c386da85c6da576a4c68506859572ac5f"
+  },
+  "new_model_calls_during_build": 0,
+  "retained_real_observation_calls": 8,
+  "physics_rollouts": 5
+}
