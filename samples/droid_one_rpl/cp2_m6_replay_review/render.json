@@ -1,0 +1,134 @@
+{
+  "videos": {
+    "ext1": {
+      "path": "videos/ext1_real_sim.mp4",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "poster": "stills/ext1_000000.png"
+    },
+    "ext2": {
+      "path": "videos/ext2_real_sim.mp4",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "poster": "stills/ext2_000000.png"
+    }
+  },
+  "stills": [
+    {
+      "camera": "ext1",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext1_000000.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 229,
+      "review_time_s": 7.633333333333334,
+      "path": "stills/ext1_000229.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 230,
+      "review_time_s": 7.666666666666667,
+      "path": "stills/ext1_000230.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 237,
+      "review_time_s": 7.9,
+      "path": "stills/ext1_000237.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 242,
+      "review_time_s": 8.066666666666666,
+      "path": "stills/ext1_000242.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 250,
+      "review_time_s": 8.333333333333334,
+      "path": "stills/ext1_000250.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 522,
+      "review_time_s": 17.4,
+      "path": "stills/ext1_000522.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext1_000615.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext2_000000.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 229,
+      "review_time_s": 7.633333333333334,
+      "path": "stills/ext2_000229.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 230,
+      "review_time_s": 7.666666666666667,
+      "path": "stills/ext2_000230.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 237,
+      "review_time_s": 7.9,
+      "path": "stills/ext2_000237.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 242,
+      "review_time_s": 8.066666666666666,
+      "path": "stills/ext2_000242.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 250,
+      "review_time_s": 8.333333333333334,
+      "path": "stills/ext2_000250.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 522,
+      "review_time_s": 17.4,
+      "path": "stills/ext2_000522.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext2_000615.png"
+    }
+  ],
+  "rendered_frames": 1232,
+  "physics_steps": 0,
+  "renderer": "MuJoCo original native camera at 1280x720, then equal real/sim panel resize; original M3 uniform object colors and robot materials, collision meshes hidden.",
+  "state_validation": "Every rendered object/TCP position checked against selected M5 state; wxyz orientation agreement checked. mj_fwdPosition only, no dynamics rollout.",
+  "codec": "libx264, yuv420p, single encoder thread, no audio, MP4 faststart",
+  "ffmpeg_version": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers"
+}

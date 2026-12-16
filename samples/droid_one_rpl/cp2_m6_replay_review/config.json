@@ -1,0 +1,23 @@
+{
+  "schema_version": "ar2s.astra63.replay_review_config.v1",
+  "fps": 30,
+  "panel_width": 640,
+  "header_height": 64,
+  "video_crf": 18,
+  "real_pair_tolerance_ms": 50.0,
+  "target_object": "beverage_can",
+  "container_object": "receiving_bowl",
+  "evidence_stride_steps": 10,
+  "normal_force_min_N": 0.1,
+  "lift_clearance_m": 0.005,
+  "sustained_duration_s": 0.2,
+  "relative_hold_drift_m": 0.02,
+  "tip_angle_deg": 60.0,
+  "final_rest_duration_s": 0.5,
+  "rest_linear_speed_m_s": 0.02,
+  "rest_angular_speed_rad_s": 0.2,
+  "gripper_closed_command_norm": 0.5,
+  "gripper_open_command_norm": 0.1,
+  "criteria_status": "Descriptive review rules declared after the fixed M5 baseline, not a preregistered success benchmark or physical-parameter tuning. Mesh clearance, support separation and sustained bilateral force are required for a lift-and-hold candidate. Positive containment is left uncertain; a disjoint object AABB versus the bowl outer-radius cylinder can prove outside within the assumed geometry.",
+  "real_event_policy": "No fabricated real-object 3D trajectory or automatic real-task-success label. Real events remain unannotated; viewers inspect the supplied timestamped video."
+}
