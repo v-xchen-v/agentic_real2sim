@@ -40,6 +40,10 @@ fine-tuning.
 
 [Installation](#installation) · [Data preparation](#data-preparation) · [Running the pipeline](#running-the-pipeline) · [Artifacts](#artifacts) · [Code structure](#code-structure) · [VLM backends](#vlm-backends)
 
+[Astra 样例图文演示](docs/astra-real2sim-demo/README.md)：以一条 DROID 罐子入碗记录，展示新增可选 Astra 路径的最终 real / sim 视频、六阶段流程图和反馈闭环。
+
+Astra checkpoint boundaries: [CP1 scene reconstruction → CP2 baseline replay and background → CP3 feedback-driven calibration](docs/astra-checkpoints.md).
+
 ## Installation
 
 The full pipeline is designed for a Linux machine with an NVIDIA GPU. You will

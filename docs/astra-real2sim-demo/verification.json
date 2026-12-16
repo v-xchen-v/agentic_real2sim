@@ -1,0 +1,66 @@
+{
+  "source_hashes_verified": 20,
+  "selected_candidate": "c008",
+  "media": {
+    "ext1": {
+      "file": "final_ext1.mp4",
+      "sha256": "03656f3799d8bc64b5dd2f496184f1cd7ef7c1170c4fabef89546b616184823b",
+      "probe": {
+        "width": 1280,
+        "height": 408,
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "source_sha256": "1f05ce73ed42eec97a64dfa92ba8f9bb5ee9609f676d6634bbdfad3cd6d3ad3b"
+    },
+    "ext2": {
+      "file": "final_ext2.mp4",
+      "sha256": "cfea17659fad6b8b40a547e65591b9190d8ef58219477cf0ddea54d037c2b377",
+      "probe": {
+        "width": 1280,
+        "height": 408,
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "source_sha256": "c207e415489c14803a95461ca7c148e31fac0338f1eb2182aae5ccbcaeb4386b"
+    }
+  },
+  "crop_content_check": {
+    "ext1": {
+      "frame": 360,
+      "mean_absolute_pixel_error_0_to_255": 1.0223763020833334
+    },
+    "ext2": {
+      "frame": 360,
+      "mean_absolute_pixel_error_0_to_255": 1.0616919849537036
+    }
+  },
+  "browser": {
+    "camera_switch_time_error_s": 0,
+    "video_shape": [
+      1280,
+      408,
+      20.533333
+    ],
+    "mobile_no_horizontal_overflow": true,
+    "offline_playback_and_camera_switch": true,
+    "six_stages": true,
+    "video_first": true,
+    "release_slow_motion": true,
+    "errors": [],
+    "missing": []
+  },
+  "figure": {
+    "text_elements": 33,
+    "within_canvas": true,
+    "width": 1920,
+    "height": 1320,
+    "sha256": "303c7fb20d511e43bc08d389a86bc683998d7c2b21ab6a4a9a60037c2a0671ba"
+  },
+  "new_model_calls": 0,
+  "new_physics_rollouts": 0,
+  "scope": "Presentation correctness: metadata, source hashes, crop correspondence, browser playback and layout. Not a new validation of physical fidelity.",
+  "checkpoint_layout": "CP1: stages 1–3; CP2: stages 4–5 through static background; CP3: stage 6 parameter identification and history-driven alignment"
+}

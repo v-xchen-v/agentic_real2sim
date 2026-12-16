@@ -1,0 +1,3 @@
+# Rebuild from the frozen sample with build.py; included in the local share ZIP.
+assets/*.mp4
+astra-real2sim-demo.zip

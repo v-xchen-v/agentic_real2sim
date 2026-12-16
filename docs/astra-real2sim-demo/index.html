@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra × Agentic Real2Sim · 从真实操作到物理回放</title>
+<style>
+:root{--ink:#142e3d;--muted:#586c75;--teal:#087f8c;--paper:#f5f4ef;--line:#dbe4df;--orange:#b96834}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"Noto Sans CJK SC",sans-serif}main{max-width:1180px;margin:auto;padding:45px 28px 60px}a{color:var(--teal);text-underline-offset:4px}h1{font-size:clamp(29px,4.2vw,48px);letter-spacing:-.03em;line-height:1.25;margin:14px 0 16px}h2{font-size:28px;line-height:1.4;margin:0 0 10px}h3{font-size:21px;line-height:1.5;margin:0 0 10px}p{margin:10px 0}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.13em;color:var(--teal)}.lead{color:var(--muted);max-width:970px;font-size:18px;margin:0 0 22px}.hero{background:#132b3a;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px #142e3d12}.hero video{width:100%;display:block;aspect-ratio:1280/408;background:#132b3a}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:15px 20px;color:white;font-size:14px}.toolbar select,.toolbar button{font:inherit;border:1px solid #ffffff55;border-radius:8px;padding:8px 12px;background:#ffffff0e;color:#fff;cursor:pointer}.toolbar select option{color:#142e3d;background:white}.toolbar button:hover{background:#ffffff24}.toolbar button:disabled{opacity:.5;cursor:wait}.toolbar .status{color:#cbdedb;font-size:13px;margin-left:auto}.hero-caption{font-size:14px;color:var(--muted);margin:12px 2px}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:25px 0 45px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat{padding:18px 22px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-size:29px;display:block;line-height:1.3}.stat span{font-size:14px;color:var(--muted)}section{margin-top:42px}.diagram{width:100%;display:block;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.section-note{color:var(--muted);margin-bottom:20px}.stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.stage{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.stage img{width:100%;aspect-ratio:1280/408;object-fit:contain;background:#eef2f2;display:block}.stage-body{padding:22px 24px}.number{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.07em;margin-bottom:8px}.stage p{font-size:15px}.io{padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px!important}.loop{padding:27px 30px;background:#e6eeea;border-radius:16px}.loop-track{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.loop-track div{padding:15px;background:#ffffffc9;border-radius:10px;font-size:14px}.loop-track b{display:block;color:var(--teal);margin-bottom:4px}.roles{width:100%;border-collapse:collapse;font-size:15px}.roles td,.roles th{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}.roles th{width:180px}.scope{border-left:4px solid var(--orange);padding:10px 23px;background:#fff}.downloads{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}.downloads a{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 14px;text-decoration:none}.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:22px;margin-top:35px}.print-only{display:none}@media(max-width:700px){main{padding:26px 16px}.stage-grid{grid-template-columns:1fr}.loop-track{grid-template-columns:1fr 1fr}.stat{padding:15px 10px}.stat strong{font-size:23px}.toolbar{padding:12px;gap:7px}.toolbar .status{width:100%;margin:0}.roles th{width:105px}.loop{padding:22px 18px}}@media print{body{background:white}main{padding:0;max-width:none}.toolbar,.downloads{display:none}.hero video{display:none}.print-only{display:block;width:100%}.stage,.loop,.scope{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">ASTRA × AGENTIC REAL2SIM · 一个样例，六个阶段</div>
+<h1>从一段机器人操作，<br>到可回放的物理场景</h1>
+<p class="lead">用 DROID 的“把罐子放进透明碗”样例，展示 Astra 如何读图、提出建模方案，并根据仿真反馈逐轮修正场景。先看最终结果。</p>
+<div class="hero">
+<video id="demo" controls playsinline preload="metadata" poster="assets/poster_ext1.jpg" aria-label="最终真实与仿真同步对照视频"></video>
+<img class="print-only" src="assets/poster_ext1.jpg" alt="真实与最终 c008 仿真的同步画面">
+<div class="toolbar"><label>机位 <select id="camera"><option value="ext1">视角 1</option><option value="ext2">视角 2</option></select></label><button data-time="0" data-speed="1">完整过程</button><button data-time="7" data-speed="1">看抓起</button><button data-time="16" data-speed="0.25">看入碗 · 慢放</button><span class="status" id="status" role="status">正在加载视频…</span></div>
+</div>
+<p class="hero-caption"><strong>左：真实记录　右：MuJoCo 仿真（最终选定 c008）。</strong>两栏沿用同一采集时间映射。仿真执行原机器人命令；罐、碗和支撑的最终整体偏移为 [−7, −7, +3] mm。</p>
+<div class="stats"><div class="stat"><strong>2 个外部机位</strong><span>每台都是双目相机</span></div><div class="stat"><strong>9 次新回放</strong><span>Astra 根据尝试历史提出位置调整</span></div><div class="stat"><strong>8.72 秒</strong><span>c008 持续稳定夹持，随后释放入碗</span></div></div>
+<section aria-labelledby="flow-title"><h2 id="flow-title">整个过程，一张图</h2><p class="section-note">CP1 建立初始三维场景；CP2 接入已有机器人，完成首次回放与静态背景合成；CP3 根据反馈校正物理参数与抓取对齐。</p><a href="assets/pipeline.png" download><img class="diagram" src="assets/pipeline.svg" alt="六阶段流程：整理观测、Astra 理解与估尺、Blender 建模、MuJoCo 装配回放、静态背景合成、参数辨识与历史驱动场景调整"></a></section>
+<section aria-labelledby="stages-title"><h2 id="stages-title">这条样例是怎样做出来的？</h2><p class="section-note">以下图片均来自该样例已保存的实际中间结果。模块编号用于对应代码，介绍按六组职责组织。</p>
+<div class="stage-grid">
+<article class="stage"><img loading="lazy" src="assets/01_observations.jpg" alt="两个真实外部机位的初始左眼画面"><div class="stage-body"><div class="number">01 · 数据准备 / CP1-M1</div><h3>把真实记录整理成可对照的观测</h3><p>取 DROID 的一条 episode，解码两路 SVO，拆出左右眼图片，把帧与机器人记录按时间对应。相机参数来自已有 ZED 标定和 PointWorld 外参。</p><p class="io">输入：双目视频、标定、状态与命令 → 输出：有机位、时间和来源的观测包。</p></div></article>
+<article class="stage"><img loading="lazy" src="assets/02_measurements.jpg" alt="Astra 根据多时刻图像给出的罐与碗尺寸候选"><div class="stage-body"><div class="number">02 · CP1-M2 / M3</div><h3>Astra 看懂对象、任务和尺度</h3><p>Astra 识别“抓罐子、放进透明碗”，区分可交互物体和台面。再看 8 个时刻的双目观测，提出尺寸候选，程序筛选并取中位数；看不清的尺寸继续标为未知或假设。</p><p class="io">观测包 → 对象/支撑关系、罐高 10.4 cm、罐径 5.7 cm、碗径 19.8 cm 等估计。</p></div></article>
+<article class="stage"><img loading="lazy" src="assets/03_modeling.jpg" alt="初始实拍与 Blender 重建场景对照"><div class="stage-body"><div class="number">03 · CP1-M4 / M5 / M6</div><h3>Astra 提方案，Blender 造出场景</h3><p>Astra 给出参数化建模方案，程序和 Blender 建立罐身、带内腔的碗及局部支撑，并从实拍投影取色。双机位渲染后再让 Astra 检查，本例还局部修正了碗的下半部形状。</p><p class="io">结构化参数 → 网格、颜色、初始位姿、相机与可导出的场景包。</p></div></article>
+<article class="stage"><img loading="lazy" src="assets/04_replay.jpg" alt="真实画面已经拿起罐子，而首次回放未稳定抓起"><div class="stage-body"><div class="number">04 · CP2-M1～M6</div><h3>装进 MuJoCo，让原动作跑起来</h3><p>为网格构造碰撞体、质量、惯量和接触参数，接入已有 Panda + Robotiq 2F-85 模型。经过预检查，按原记录命令执行完整 20.475 秒回放，保存实际状态和接触力。</p><p class="io">场景 + 已有机器人模型 + 原命令 → 可计算物理的场景与首次回放；本例最初未稳定抓起。</p></div></article>
+<article class="stage"><img loading="lazy" src="assets/05_background.jpg" alt="去除前景后的静态背景颜色与背景深度预览"><div class="stage-body"><div class="number">05 · CP2-M7</div><h3>补齐静态背景，交付首次基线</h3><p>Astra 标出需排除的前景区域，程序结合多帧、双目深度和图像修补生成背景，与同一首次回放状态合成。到这里交付 CP2 完整基线：抓空或侧倒也如实保留。</p><p class="io">标定观测 + 原回放状态 → 带背景的 real / sim。背景只负责显示，实体支撑另有碰撞体。</p></div></article>
+<article class="stage"><img loading="lazy" src="assets/06_feedback.jpg" alt="相同工作摩擦下，零偏移回放与 Astra 调整后的成功回放"><div class="stage-body"><div class="number">06 · CP3-M1 / M2</div><h3>先辨识参数，再让 Astra 迭代对齐</h3><p>先用真实图像标注比较 5 组摩擦配置，均未稳定抓起，暂取 0.75 倍作工作参数。再将画面、接触、相对姿态、实际闭合和全部历史交给 Astra，提议场景平移并独立回放；此时机器人命令和工作摩擦固定。</p><p class="io">历史证据 → 有理由的偏移提议 → 独立回放 → 新证据。通过完整任务验收后，再比较图像误差。</p></div></article>
+</div></section>
+<section class="loop"><h2>“Agentic”体现在反馈之后还会改方案</h2><p>Astra 不只判断画面像不像，还提出可执行的建模参数、选择局部修改，并利用失败和成功记录调整下一次实验。</p><div class="loop-track"><div><b>① 先找到成功区域</b>第一轮平移 [−10, −8, 0] mm，出现稳定抓起。</div><div><b>② 回调后变差</b>试 [−7, −6, 0] mm，搬运中相对夹爪漂移增大。</div><div><b>③ 回到较好的父候选</b>重新从先前成功位置探索高度，随后缩小步长。</div><div><b>④ 验收完整动作</b>最终选 c008；抓起、搬运、释放与入碗均看，而不只看稀疏图像误差。</div></div><p>程序负责执行、边界、记录和数值判据；Astra 负责提出下一项有依据的方案。历史保存在文件中，每轮显式提供给模型。</p></section>
+<section><h2>各部分负责什么？</h2><table class="roles"><tbody><tr><th>Astra</th><td>图像理解、尺寸/形状候选、轮廓标注、建模与修改方案、基于历史的下一轮提议。</td></tr><tr><th>Blender / 几何程序</th><td>创建网格与材质、投影取色、坐标转换、导出与渲染。</td></tr><tr><th>MuJoCo</th><td>实际执行碰撞、夹持、滑动、掉落和动力学回放。</td></tr><tr><th>已有数据与程序约束</th><td>提供标定、机器人模型和记录命令；校验时间、单位、范围、来源与任务证据。</td></tr></tbody></table></section>
+<section class="scope"><h3>这个结果说明什么？</h3><p>这条样例展示了：通过 Astra 与工具协作，可以得到能复现“罐子入碗”的物理回放。本例保留原机器人命令，通过修正场景与机器人的相对摆放改善抓取。</p><p>这是单条 episode 的仿真演示。尺寸、质量和摩擦仍含建模假设；静态背景不参与碰撞，部分区域经过修补；c008 尚无单独的保留验证或新 episode / 真机验证。最终选择标准是在用户观看完整视频后修正的。</p></section>
+<div class="downloads"><a href="assets/final_ext1.mp4" download>下载主视角视频</a><a href="assets/pipeline.png" download>下载流程图 PNG</a><a href="assets/pipeline.svg" download>下载流程图 SVG</a><a href="astra-real2sim-demo.zip" download>下载完整介绍包</a><a href="README.md">文字版文档</a></div>
+<footer class="foot"><p>本页介绍仓库新增的可选 Astra 路径（本地请求/返回模型名：gpt-6.3-astra）。原 Agentic Real2Sim 方法保留。本页复用已有结果，仅裁剪并编排展示内容，没有新模型调用或物理试验。</p><p>数据：<a href="https://droid-dataset.github.io/">DROID</a>，episode RPL+32cba90c+2023-11-30-20h-49m-27s；外参：<a href="https://huggingface.co/datasets/nvidia/PointWorld-DROID">PointWorld-DROID</a>；原项目：<a href="https://agentic-real2sim.github.io/">Agentic Real2Sim</a>。这是一条公开 raw episode 的本地样例，不代表已获得作者的 Droid-500 划分。</p><p>图片、视频与数字来源见 <a href="sources.json">来源清单</a>。分享包包含页面和展示媒体，解压后可直接打开 index.html；重建需要仓库中的对应缓存。</p></footer>
+</main>
+<script>
+const video=document.querySelector('#demo'), camera=document.querySelector('#camera'),status=document.querySelector('#status'),buttons=[...document.querySelectorAll('[data-time]')];
+const cache=new Map();let ticket=0;
+async function loadCamera(role,time=0,playing=false){
+ const current=++ticket;camera.disabled=true;buttons.forEach(b=>b.disabled=true);status.textContent='正在加载视频…';
+ try{
+  const path='assets/final_'+role+'.mp4';let url=path;
+  if(location.protocol!=='file:'){
+   if(!cache.has(role)){const r=await fetch(path);if(!r.ok)throw Error('HTTP '+r.status);cache.set(role,URL.createObjectURL(await r.blob()));}url=cache.get(role);
+  }
+  if(current!==ticket)return;
+  const speed=video.playbackRate;video.pause();video.poster='assets/poster_'+role+'.jpg';
+  await new Promise((resolve,reject)=>{video.addEventListener('loadedmetadata',resolve,{once:true});video.addEventListener('error',reject,{once:true});video.src=url;video.load();});
+  video.currentTime=Math.min(time,Math.max(0,video.duration-.01));video.playbackRate=speed;
+  if(playing)await video.play();status.textContent='真实 / 仿真同步对照 · '+(role==='ext1'?'视角 1':'视角 2');
+ }catch(e){status.textContent='视频加载失败，请检查 assets 中的视频文件。';console.error(e)}
+ finally{if(current===ticket){camera.disabled=false;buttons.forEach(b=>b.disabled=false)}}
+}
+camera.addEventListener('change',()=>loadCamera(camera.value,video.currentTime,!video.paused));
+buttons.forEach(b=>b.addEventListener('click',()=>{video.currentTime=Number(b.dataset.time);video.playbackRate=Number(b.dataset.speed);video.play().catch(()=>{});}));
+loadCamera('ext1');
+</script></body></html>

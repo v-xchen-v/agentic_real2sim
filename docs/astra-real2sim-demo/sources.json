@@ -1,0 +1,57 @@
+{
+  "selected_candidate": "c008",
+  "source_files": {
+    "samples/droid_one_rpl/cp2_m9_grasp_alignment/selected_alignment.json": "b4c1fc34702106bde8ed5fcc5e53009bbef1459a653d53fa6dc91fed025f4a04",
+    "samples/droid_one_rpl/cp2_m9_grasp_alignment/render.json": "25e9c43ffe4c6418f727c649a8bfbd8ce27d6f579dd5ea6765f3a04bb07f2521",
+    "samples/droid_one_rpl/cp2_m9_grasp_alignment/videos/ext1.mp4": "1f05ce73ed42eec97a64dfa92ba8f9bb5ee9609f676d6634bbdfad3cd6d3ad3b",
+    "samples/droid_one_rpl/cp2_m9_grasp_alignment/videos/ext2.mp4": "c207e415489c14803a95461ca7c148e31fac0338f1eb2182aae5ccbcaeb4386b",
+    "samples/droid_one_rpl/cp1_m1_observations/previews/ext1_000000_left.jpg": "3f50787ccffcca7eed7469bb0fa76ca550baebe3fb99039dc0fd4750d1a9059b",
+    "samples/droid_one_rpl/cp1_m1_observations/previews/ext2_000000_left.jpg": "054cc329bbb597a078026355949a2812456ce5036d2e694febb7d44923a4d481",
+    "samples/droid_one_rpl/cp1_m5_refinement/round_01/evidence/ext1_real.jpg": "5043d2afb6a9fa43fb82316923e8de3a1cfcc63b15bf6005eeb818c9b233a8f5",
+    "samples/droid_one_rpl/cp1_m5_refinement/round_01/evidence/ext1_render.jpg": "9a1bce32e790f83592578517954a21da320aa8e8fbad6f478c242dfe106634df",
+    "samples/droid_one_rpl/cp2_m6_textured_review/render.json": "08cce81976e772e85e3d9c92a81808692bb0aa1ad30fbf551466aff5279c10c2",
+    "samples/droid_one_rpl/cp2_m6_textured_review/videos/ext1_real_sim.mp4": "de2fc50542672f7a2012641be029ef3aa75d95a50ef2578803757fddfe3f42fd",
+    "samples/droid_one_rpl/cp2_m7_static_background_fine_masks/background/ext1_filled.png": "eec671cd7d802cc78ca77a776ce87cc498a87ced593f80d46c23204107410bae",
+    "samples/droid_one_rpl/cp2_m7_static_background_fine_masks/background/ext1_depth_preview.png": "5c26f3c7c1d4bd585fe662b5b61bb7eff1ed232c883c2fb1c38af04ce7fb2c7f",
+    "samples/droid_one_rpl/source_data/source_manifest.json": "1d62f500a6e9de426f37b253382473315bb4fc845ee518e2d5aeafda3e7a36b7",
+    "samples/droid_one_rpl/cp1_m2_scene_spec/scene_spec.json": "42d8a8fd23bf08c1acfb2281092bc3a0f537f3b70377fd890aad9e3b622330bc",
+    "samples/droid_one_rpl/cp1_m3_measurements/measurements.json": "885c8306749d6bdf4661b37199ebcfecb128ad1a403912dcb46abf00632de38c",
+    "samples/droid_one_rpl/cp1_m5_refinement/refinement_report.json": "4a620a5c8e852692ee9ea1b7e153e6bae4d011ba594c83f29b5f46370cfc7f4c",
+    "samples/droid_one_rpl/cp2_m8_parameter_identification/working_friction.json": "e2045a9b9fee8c4a7632fb548f82edded35a1e572e5afc5d511d16ca7d3d035e",
+    "samples/droid_one_rpl/cp2_m9_grasp_alignment/alignment_report.json": "e599f2d4aa2438bd9f265c469163aab96228a040d0322a9d9116cdb97b765821",
+    "samples/droid_one_rpl/cp2_m9_grasp_alignment/selection_revision.json": "a86e468252ed9552fb88a111c3b42325754152e6492a5919db4dc44e6e394a6e",
+    "samples/droid_one_rpl/cp2_m9_grasp_alignment/candidates/c008/evaluation.json": "6ee2ce6f8549960d891a8aa631cd93c8a7babc0cc2a1415e699386fe23667ae7"
+  },
+  "videos": {
+    "ext1": {
+      "file": "final_ext1.mp4",
+      "sha256": "03656f3799d8bc64b5dd2f496184f1cd7ef7c1170c4fabef89546b616184823b",
+      "probe": {
+        "width": 1280,
+        "height": 408,
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "source_sha256": "1f05ce73ed42eec97a64dfa92ba8f9bb5ee9609f676d6634bbdfad3cd6d3ad3b"
+    },
+    "ext2": {
+      "file": "final_ext2.mp4",
+      "sha256": "cfea17659fad6b8b40a547e65591b9190d8ef58219477cf0ddea54d037c2b377",
+      "probe": {
+        "width": 1280,
+        "height": 408,
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "source_sha256": "c207e415489c14803a95461ca7c148e31fac0338f1eb2182aae5ccbcaeb4386b"
+    }
+  },
+  "transformation": "Crop only the real and c008 panels from existing synchronized videos; remove the diagnostic baseline panel; replace headers. Preserve all 616 frames, original missing-real-frame displays and source timing; no interpolation, retiming or simulation.",
+  "sample_replay_duration_s": 20.475,
+  "video_duration_s": 20.533333333333335,
+  "new_model_calls": 0,
+  "new_physics_rollouts": 0,
+  "stage_images": "Derived from actual saved sample artifacts; labels are explanatory, not new annotations."
+}
