@@ -1,0 +1,3030 @@
+{
+  "groups": [
+    {
+      "role": "beverage_can",
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": 6,
+      "priority": 0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "solmix": 1.0,
+      "geom_names": [
+        "beverage_can_000",
+        "beverage_can_001",
+        "beverage_can_002",
+        "beverage_can_003",
+        "beverage_can_004",
+        "beverage_can_005",
+        "beverage_can_006",
+        "beverage_can_007",
+        "beverage_can_008",
+        "beverage_can_009",
+        "beverage_can_010",
+        "beverage_can_011",
+        "beverage_can_012",
+        "beverage_can_013",
+        "beverage_can_014",
+        "beverage_can_015",
+        "beverage_can_016",
+        "beverage_can_017",
+        "beverage_can_018",
+        "beverage_can_019",
+        "beverage_can_020",
+        "beverage_can_021",
+        "beverage_can_022",
+        "beverage_can_023",
+        "beverage_can_024",
+        "beverage_can_025",
+        "beverage_can_026",
+        "beverage_can_027",
+        "beverage_can_028",
+        "beverage_can_029",
+        "beverage_can_030",
+        "beverage_can_031",
+        "beverage_can_032",
+        "beverage_can_033",
+        "beverage_can_034",
+        "beverage_can_035",
+        "beverage_can_036",
+        "beverage_can_037",
+        "beverage_can_038",
+        "beverage_can_039",
+        "beverage_can_040",
+        "beverage_can_041",
+        "beverage_can_042",
+        "beverage_can_043",
+        "beverage_can_044",
+        "beverage_can_045",
+        "beverage_can_046",
+        "beverage_can_047",
+        "beverage_can_048",
+        "beverage_can_049",
+        "beverage_can_050",
+        "beverage_can_051",
+        "beverage_can_052",
+        "beverage_can_053",
+        "beverage_can_054",
+        "beverage_can_055",
+        "beverage_can_056",
+        "beverage_can_057",
+        "beverage_can_058",
+        "beverage_can_059",
+        "beverage_can_060",
+        "beverage_can_061",
+        "beverage_can_062",
+        "beverage_can_063",
+        "beverage_can_064",
+        "beverage_can_065",
+        "beverage_can_066",
+        "beverage_can_067",
+        "beverage_can_068",
+        "beverage_can_069",
+        "beverage_can_070",
+        "beverage_can_071",
+        "beverage_can_072",
+        "beverage_can_073",
+        "beverage_can_074",
+        "beverage_can_075",
+        "beverage_can_076",
+        "beverage_can_077",
+        "beverage_can_078",
+        "beverage_can_079",
+        "beverage_can_080",
+        "beverage_can_081",
+        "beverage_can_082",
+        "beverage_can_083",
+        "beverage_can_084",
+        "beverage_can_085",
+        "beverage_can_086",
+        "beverage_can_087",
+        "beverage_can_088",
+        "beverage_can_089",
+        "beverage_can_090",
+        "beverage_can_091",
+        "beverage_can_092",
+        "beverage_can_093",
+        "beverage_can_094",
+        "beverage_can_095",
+        "beverage_can_096",
+        "beverage_can_097",
+        "beverage_can_098",
+        "beverage_can_099",
+        "beverage_can_100",
+        "beverage_can_101",
+        "beverage_can_102",
+        "beverage_can_103",
+        "beverage_can_104",
+        "beverage_can_105",
+        "beverage_can_106",
+        "beverage_can_107",
+        "beverage_can_108",
+        "beverage_can_109",
+        "beverage_can_110",
+        "beverage_can_111",
+        "beverage_can_112",
+        "beverage_can_113",
+        "beverage_can_114",
+        "beverage_can_115",
+        "beverage_can_116",
+        "beverage_can_117",
+        "beverage_can_118",
+        "beverage_can_119",
+        "beverage_can_120",
+        "beverage_can_121",
+        "beverage_can_122",
+        "beverage_can_123",
+        "beverage_can_124",
+        "beverage_can_125",
+        "beverage_can_126",
+        "beverage_can_127",
+        "beverage_can_128",
+        "beverage_can_129",
+        "beverage_can_130",
+        "beverage_can_131",
+        "beverage_can_132",
+        "beverage_can_133",
+        "beverage_can_134",
+        "beverage_can_135",
+        "beverage_can_136",
+        "beverage_can_137",
+        "beverage_can_138",
+        "beverage_can_139",
+        "beverage_can_140",
+        "beverage_can_141",
+        "beverage_can_142",
+        "beverage_can_143",
+        "beverage_can_144",
+        "beverage_can_145",
+        "beverage_can_146",
+        "beverage_can_147",
+        "beverage_can_148",
+        "beverage_can_149",
+        "beverage_can_150",
+        "beverage_can_151",
+        "beverage_can_152",
+        "beverage_can_153",
+        "beverage_can_154",
+        "beverage_can_155",
+        "beverage_can_156",
+        "beverage_can_157",
+        "beverage_can_158",
+        "beverage_can_159",
+        "beverage_can_160",
+        "beverage_can_161",
+        "beverage_can_162",
+        "beverage_can_163",
+        "beverage_can_164",
+        "beverage_can_165",
+        "beverage_can_166",
+        "beverage_can_167",
+        "beverage_can_168",
+        "beverage_can_169",
+        "beverage_can_170",
+        "beverage_can_171",
+        "beverage_can_172",
+        "beverage_can_173",
+        "beverage_can_174",
+        "beverage_can_175",
+        "beverage_can_176",
+        "beverage_can_177",
+        "beverage_can_178",
+        "beverage_can_179",
+        "beverage_can_180",
+        "beverage_can_181",
+        "beverage_can_182",
+        "beverage_can_183",
+        "beverage_can_184",
+        "beverage_can_185",
+        "beverage_can_186",
+        "beverage_can_187",
+        "beverage_can_188",
+        "beverage_can_189",
+        "beverage_can_190",
+        "beverage_can_191",
+        "beverage_can_192",
+        "beverage_can_193",
+        "beverage_can_194",
+        "beverage_can_195",
+        "beverage_can_196",
+        "beverage_can_197",
+        "beverage_can_198",
+        "beverage_can_199",
+        "beverage_can_200",
+        "beverage_can_201",
+        "beverage_can_202",
+        "beverage_can_203",
+        "beverage_can_204",
+        "beverage_can_205",
+        "beverage_can_206",
+        "beverage_can_207",
+        "beverage_can_208",
+        "beverage_can_209",
+        "beverage_can_210",
+        "beverage_can_211",
+        "beverage_can_212",
+        "beverage_can_213",
+        "beverage_can_214",
+        "beverage_can_215",
+        "beverage_can_216",
+        "beverage_can_217",
+        "beverage_can_218",
+        "beverage_can_219",
+        "beverage_can_220",
+        "beverage_can_221",
+        "beverage_can_222",
+        "beverage_can_223",
+        "beverage_can_224",
+        "beverage_can_225",
+        "beverage_can_226",
+        "beverage_can_227",
+        "beverage_can_228",
+        "beverage_can_229",
+        "beverage_can_230",
+        "beverage_can_231",
+        "beverage_can_232",
+        "beverage_can_233",
+        "beverage_can_234",
+        "beverage_can_235",
+        "beverage_can_236",
+        "beverage_can_237",
+        "beverage_can_238",
+        "beverage_can_239",
+        "beverage_can_240",
+        "beverage_can_241",
+        "beverage_can_242",
+        "beverage_can_243",
+        "beverage_can_244",
+        "beverage_can_245",
+        "beverage_can_246",
+        "beverage_can_247",
+        "beverage_can_248",
+        "beverage_can_249",
+        "beverage_can_250",
+        "beverage_can_251",
+        "beverage_can_252",
+        "beverage_can_253",
+        "beverage_can_254",
+        "beverage_can_255",
+        "beverage_can_256",
+        "beverage_can_257",
+        "beverage_can_258",
+        "beverage_can_259",
+        "beverage_can_260",
+        "beverage_can_261",
+        "beverage_can_262",
+        "beverage_can_263",
+        "beverage_can_264",
+        "beverage_can_265",
+        "beverage_can_266",
+        "beverage_can_267",
+        "beverage_can_268",
+        "beverage_can_269",
+        "beverage_can_270",
+        "beverage_can_271",
+        "beverage_can_272",
+        "beverage_can_273",
+        "beverage_can_274",
+        "beverage_can_275",
+        "beverage_can_276",
+        "beverage_can_277",
+        "beverage_can_278",
+        "beverage_can_279",
+        "beverage_can_280",
+        "beverage_can_281",
+        "beverage_can_282",
+        "beverage_can_283",
+        "beverage_can_284",
+        "beverage_can_285",
+        "beverage_can_286",
+        "beverage_can_287",
+        "beverage_can_288",
+        "beverage_can_289",
+        "beverage_can_290",
+        "beverage_can_291",
+        "beverage_can_292",
+        "beverage_can_293",
+        "beverage_can_294",
+        "beverage_can_295",
+        "beverage_can_296",
+        "beverage_can_297",
+        "beverage_can_298",
+        "beverage_can_299",
+        "beverage_can_300",
+        "beverage_can_301",
+        "beverage_can_302",
+        "beverage_can_303",
+        "beverage_can_304",
+        "beverage_can_305",
+        "beverage_can_306",
+        "beverage_can_307",
+        "beverage_can_308",
+        "beverage_can_309",
+        "beverage_can_310",
+        "beverage_can_311",
+        "beverage_can_312",
+        "beverage_can_313",
+        "beverage_can_314",
+        "beverage_can_315",
+        "beverage_can_316",
+        "beverage_can_317",
+        "beverage_can_318",
+        "beverage_can_319",
+        "beverage_can_320",
+        "beverage_can_321",
+        "beverage_can_322",
+        "beverage_can_323",
+        "beverage_can_324",
+        "beverage_can_325",
+        "beverage_can_326",
+        "beverage_can_327",
+        "beverage_can_328",
+        "beverage_can_329",
+        "beverage_can_330",
+        "beverage_can_331",
+        "beverage_can_332",
+        "beverage_can_333",
+        "beverage_can_334",
+        "beverage_can_335",
+        "beverage_can_336",
+        "beverage_can_337",
+        "beverage_can_338",
+        "beverage_can_339",
+        "beverage_can_340",
+        "beverage_can_341",
+        "beverage_can_342",
+        "beverage_can_343",
+        "beverage_can_344",
+        "beverage_can_345",
+        "beverage_can_346",
+        "beverage_can_347",
+        "beverage_can_348",
+        "beverage_can_349",
+        "beverage_can_350",
+        "beverage_can_351",
+        "beverage_can_352",
+        "beverage_can_353",
+        "beverage_can_354",
+        "beverage_can_355",
+        "beverage_can_356",
+        "beverage_can_357",
+        "beverage_can_358",
+        "beverage_can_359",
+        "beverage_can_360",
+        "beverage_can_361",
+        "beverage_can_362",
+        "beverage_can_363",
+        "beverage_can_364",
+        "beverage_can_365",
+        "beverage_can_366",
+        "beverage_can_367",
+        "beverage_can_368",
+        "beverage_can_369",
+        "beverage_can_370",
+        "beverage_can_371",
+        "beverage_can_372",
+        "beverage_can_373",
+        "beverage_can_374",
+        "beverage_can_375",
+        "beverage_can_376",
+        "beverage_can_377",
+        "beverage_can_378",
+        "beverage_can_379",
+        "beverage_can_380",
+        "beverage_can_381",
+        "beverage_can_382",
+        "beverage_can_383",
+        "beverage_can_384",
+        "beverage_can_385",
+        "beverage_can_386",
+        "beverage_can_387",
+        "beverage_can_388",
+        "beverage_can_389",
+        "beverage_can_390",
+        "beverage_can_391",
+        "beverage_can_392",
+        "beverage_can_393",
+        "beverage_can_394",
+        "beverage_can_395",
+        "beverage_can_396",
+        "beverage_can_397",
+        "beverage_can_398",
+        "beverage_can_399",
+        "beverage_can_400",
+        "beverage_can_401",
+        "beverage_can_402",
+        "beverage_can_403",
+        "beverage_can_404",
+        "beverage_can_405",
+        "beverage_can_406",
+        "beverage_can_407",
+        "beverage_can_408",
+        "beverage_can_409",
+        "beverage_can_410",
+        "beverage_can_411",
+        "beverage_can_412",
+        "beverage_can_413",
+        "beverage_can_414",
+        "beverage_can_415",
+        "beverage_can_416",
+        "beverage_can_417",
+        "beverage_can_418",
+        "beverage_can_419",
+        "beverage_can_420",
+        "beverage_can_421",
+        "beverage_can_422",
+        "beverage_can_423",
+        "beverage_can_424",
+        "beverage_can_425",
+        "beverage_can_426",
+        "beverage_can_427",
+        "beverage_can_428",
+        "beverage_can_429",
+        "beverage_can_430",
+        "beverage_can_431",
+        "beverage_can_432"
+      ]
+    },
+    {
+      "role": "receiving_bowl",
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": 6,
+      "priority": 0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "solmix": 1.0,
+      "geom_names": [
+        "receiving_bowl_000",
+        "receiving_bowl_001",
+        "receiving_bowl_002",
+        "receiving_bowl_003",
+        "receiving_bowl_004",
+        "receiving_bowl_005",
+        "receiving_bowl_006",
+        "receiving_bowl_007",
+        "receiving_bowl_008",
+        "receiving_bowl_009",
+        "receiving_bowl_010",
+        "receiving_bowl_011",
+        "receiving_bowl_012",
+        "receiving_bowl_013",
+        "receiving_bowl_014",
+        "receiving_bowl_015",
+        "receiving_bowl_016",
+        "receiving_bowl_017",
+        "receiving_bowl_018",
+        "receiving_bowl_019",
+        "receiving_bowl_020",
+        "receiving_bowl_021",
+        "receiving_bowl_022",
+        "receiving_bowl_023",
+        "receiving_bowl_024",
+        "receiving_bowl_025",
+        "receiving_bowl_026",
+        "receiving_bowl_027",
+        "receiving_bowl_028",
+        "receiving_bowl_029",
+        "receiving_bowl_030",
+        "receiving_bowl_031",
+        "receiving_bowl_032",
+        "receiving_bowl_033",
+        "receiving_bowl_034",
+        "receiving_bowl_035",
+        "receiving_bowl_036",
+        "receiving_bowl_037",
+        "receiving_bowl_038",
+        "receiving_bowl_039",
+        "receiving_bowl_040",
+        "receiving_bowl_041",
+        "receiving_bowl_042",
+        "receiving_bowl_043",
+        "receiving_bowl_044",
+        "receiving_bowl_045",
+        "receiving_bowl_046",
+        "receiving_bowl_047",
+        "receiving_bowl_048",
+        "receiving_bowl_049",
+        "receiving_bowl_050",
+        "receiving_bowl_051",
+        "receiving_bowl_052",
+        "receiving_bowl_053",
+        "receiving_bowl_054",
+        "receiving_bowl_055",
+        "receiving_bowl_056",
+        "receiving_bowl_057",
+        "receiving_bowl_058",
+        "receiving_bowl_059",
+        "receiving_bowl_060",
+        "receiving_bowl_061",
+        "receiving_bowl_062",
+        "receiving_bowl_063",
+        "receiving_bowl_064",
+        "receiving_bowl_065",
+        "receiving_bowl_066",
+        "receiving_bowl_067",
+        "receiving_bowl_068",
+        "receiving_bowl_069",
+        "receiving_bowl_070",
+        "receiving_bowl_071",
+        "receiving_bowl_072",
+        "receiving_bowl_073",
+        "receiving_bowl_074",
+        "receiving_bowl_075",
+        "receiving_bowl_076",
+        "receiving_bowl_077",
+        "receiving_bowl_078",
+        "receiving_bowl_079",
+        "receiving_bowl_080",
+        "receiving_bowl_081",
+        "receiving_bowl_082",
+        "receiving_bowl_083",
+        "receiving_bowl_084",
+        "receiving_bowl_085",
+        "receiving_bowl_086",
+        "receiving_bowl_087",
+        "receiving_bowl_088",
+        "receiving_bowl_089",
+        "receiving_bowl_090",
+        "receiving_bowl_091",
+        "receiving_bowl_092",
+        "receiving_bowl_093",
+        "receiving_bowl_094",
+        "receiving_bowl_095",
+        "receiving_bowl_096",
+        "receiving_bowl_097",
+        "receiving_bowl_098",
+        "receiving_bowl_099",
+        "receiving_bowl_100",
+        "receiving_bowl_101",
+        "receiving_bowl_102",
+        "receiving_bowl_103",
+        "receiving_bowl_104",
+        "receiving_bowl_105",
+        "receiving_bowl_106",
+        "receiving_bowl_107",
+        "receiving_bowl_108",
+        "receiving_bowl_109",
+        "receiving_bowl_110",
+        "receiving_bowl_111",
+        "receiving_bowl_112",
+        "receiving_bowl_113",
+        "receiving_bowl_114",
+        "receiving_bowl_115",
+        "receiving_bowl_116",
+        "receiving_bowl_117",
+        "receiving_bowl_118",
+        "receiving_bowl_119",
+        "receiving_bowl_120",
+        "receiving_bowl_121",
+        "receiving_bowl_122",
+        "receiving_bowl_123",
+        "receiving_bowl_124",
+        "receiving_bowl_125",
+        "receiving_bowl_126",
+        "receiving_bowl_127",
+        "receiving_bowl_128",
+        "receiving_bowl_129",
+        "receiving_bowl_130",
+        "receiving_bowl_131",
+        "receiving_bowl_132",
+        "receiving_bowl_133",
+        "receiving_bowl_134",
+        "receiving_bowl_135",
+        "receiving_bowl_136",
+        "receiving_bowl_137",
+        "receiving_bowl_138",
+        "receiving_bowl_139",
+        "receiving_bowl_140",
+        "receiving_bowl_141",
+        "receiving_bowl_142",
+        "receiving_bowl_143",
+        "receiving_bowl_144",
+        "receiving_bowl_145",
+        "receiving_bowl_146",
+        "receiving_bowl_147",
+        "receiving_bowl_148",
+        "receiving_bowl_149",
+        "receiving_bowl_150",
+        "receiving_bowl_151",
+        "receiving_bowl_152",
+        "receiving_bowl_153",
+        "receiving_bowl_154",
+        "receiving_bowl_155",
+        "receiving_bowl_156",
+        "receiving_bowl_157",
+        "receiving_bowl_158",
+        "receiving_bowl_159",
+        "receiving_bowl_160",
+        "receiving_bowl_161",
+        "receiving_bowl_162",
+        "receiving_bowl_163",
+        "receiving_bowl_164",
+        "receiving_bowl_165",
+        "receiving_bowl_166",
+        "receiving_bowl_167",
+        "receiving_bowl_168",
+        "receiving_bowl_169",
+        "receiving_bowl_170",
+        "receiving_bowl_171",
+        "receiving_bowl_172",
+        "receiving_bowl_173",
+        "receiving_bowl_174",
+        "receiving_bowl_175",
+        "receiving_bowl_176",
+        "receiving_bowl_177",
+        "receiving_bowl_178",
+        "receiving_bowl_179",
+        "receiving_bowl_180",
+        "receiving_bowl_181",
+        "receiving_bowl_182",
+        "receiving_bowl_183",
+        "receiving_bowl_184",
+        "receiving_bowl_185",
+        "receiving_bowl_186",
+        "receiving_bowl_187",
+        "receiving_bowl_188",
+        "receiving_bowl_189",
+        "receiving_bowl_190",
+        "receiving_bowl_191",
+        "receiving_bowl_192",
+        "receiving_bowl_193",
+        "receiving_bowl_194",
+        "receiving_bowl_195",
+        "receiving_bowl_196",
+        "receiving_bowl_197",
+        "receiving_bowl_198",
+        "receiving_bowl_199",
+        "receiving_bowl_200",
+        "receiving_bowl_201",
+        "receiving_bowl_202",
+        "receiving_bowl_203",
+        "receiving_bowl_204",
+        "receiving_bowl_205",
+        "receiving_bowl_206",
+        "receiving_bowl_207",
+        "receiving_bowl_208",
+        "receiving_bowl_209",
+        "receiving_bowl_210",
+        "receiving_bowl_211",
+        "receiving_bowl_212",
+        "receiving_bowl_213",
+        "receiving_bowl_214",
+        "receiving_bowl_215",
+        "receiving_bowl_216",
+        "receiving_bowl_217",
+        "receiving_bowl_218",
+        "receiving_bowl_219",
+        "receiving_bowl_220",
+        "receiving_bowl_221",
+        "receiving_bowl_222",
+        "receiving_bowl_223",
+        "receiving_bowl_224",
+        "receiving_bowl_225",
+        "receiving_bowl_226",
+        "receiving_bowl_227",
+        "receiving_bowl_228",
+        "receiving_bowl_229",
+        "receiving_bowl_230",
+        "receiving_bowl_231",
+        "receiving_bowl_232",
+        "receiving_bowl_233",
+        "receiving_bowl_234",
+        "receiving_bowl_235",
+        "receiving_bowl_236",
+        "receiving_bowl_237",
+        "receiving_bowl_238",
+        "receiving_bowl_239",
+        "receiving_bowl_240",
+        "receiving_bowl_241",
+        "receiving_bowl_242",
+        "receiving_bowl_243",
+        "receiving_bowl_244",
+        "receiving_bowl_245",
+        "receiving_bowl_246",
+        "receiving_bowl_247",
+        "receiving_bowl_248",
+        "receiving_bowl_249",
+        "receiving_bowl_250",
+        "receiving_bowl_251",
+        "receiving_bowl_252",
+        "receiving_bowl_253",
+        "receiving_bowl_254",
+        "receiving_bowl_255",
+        "receiving_bowl_256",
+        "receiving_bowl_257",
+        "receiving_bowl_258",
+        "receiving_bowl_259",
+        "receiving_bowl_260",
+        "receiving_bowl_261",
+        "receiving_bowl_262",
+        "receiving_bowl_263",
+        "receiving_bowl_264",
+        "receiving_bowl_265",
+        "receiving_bowl_266",
+        "receiving_bowl_267",
+        "receiving_bowl_268",
+        "receiving_bowl_269",
+        "receiving_bowl_270",
+        "receiving_bowl_271",
+        "receiving_bowl_272",
+        "receiving_bowl_273",
+        "receiving_bowl_274",
+        "receiving_bowl_275",
+        "receiving_bowl_276",
+        "receiving_bowl_277",
+        "receiving_bowl_278",
+        "receiving_bowl_279",
+        "receiving_bowl_280",
+        "receiving_bowl_281",
+        "receiving_bowl_282",
+        "receiving_bowl_283",
+        "receiving_bowl_284",
+        "receiving_bowl_285",
+        "receiving_bowl_286",
+        "receiving_bowl_287",
+        "receiving_bowl_288",
+        "receiving_bowl_289",
+        "receiving_bowl_290",
+        "receiving_bowl_291",
+        "receiving_bowl_292",
+        "receiving_bowl_293",
+        "receiving_bowl_294",
+        "receiving_bowl_295",
+        "receiving_bowl_296",
+        "receiving_bowl_297",
+        "receiving_bowl_298",
+        "receiving_bowl_299",
+        "receiving_bowl_300",
+        "receiving_bowl_301",
+        "receiving_bowl_302",
+        "receiving_bowl_303",
+        "receiving_bowl_304",
+        "receiving_bowl_305",
+        "receiving_bowl_306",
+        "receiving_bowl_307",
+        "receiving_bowl_308",
+        "receiving_bowl_309",
+        "receiving_bowl_310",
+        "receiving_bowl_311",
+        "receiving_bowl_312",
+        "receiving_bowl_313",
+        "receiving_bowl_314",
+        "receiving_bowl_315",
+        "receiving_bowl_316",
+        "receiving_bowl_317",
+        "receiving_bowl_318",
+        "receiving_bowl_319",
+        "receiving_bowl_320",
+        "receiving_bowl_321",
+        "receiving_bowl_322",
+        "receiving_bowl_323",
+        "receiving_bowl_324",
+        "receiving_bowl_325",
+        "receiving_bowl_326",
+        "receiving_bowl_327",
+        "receiving_bowl_328",
+        "receiving_bowl_329",
+        "receiving_bowl_330",
+        "receiving_bowl_331",
+        "receiving_bowl_332",
+        "receiving_bowl_333",
+        "receiving_bowl_334",
+        "receiving_bowl_335",
+        "receiving_bowl_336"
+      ]
+    },
+    {
+      "role": "support",
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": 6,
+      "priority": 0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "solmix": 1.0,
+      "geom_names": [
+        "countertop"
+      ]
+    },
+    {
+      "role": "arm",
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": 3,
+      "priority": 0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "solmix": 1.0,
+      "geom_names": [
+        "robot_arm_geom_011",
+        "robot_arm_geom_013",
+        "robot_arm_geom_015",
+        "robot_arm_geom_020",
+        "robot_arm_geom_025",
+        "robot_arm_geom_029",
+        "robot_arm_geom_030",
+        "robot_arm_geom_031",
+        "robot_arm_geom_049",
+        "robot_arm_geom_058"
+      ]
+    },
+    {
+      "role": "gripper",
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": 3,
+      "priority": 0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "solmix": 1.0,
+      "geom_names": [
+        "robot_gripper_gripper_geom_001",
+        "robot_gripper_gripper_geom_003",
+        "robot_gripper_gripper_geom_005",
+        "robot_gripper_gripper_geom_007",
+        "robot_gripper_gripper_geom_009",
+        "robot_gripper_gripper_geom_011",
+        "robot_gripper_gripper_geom_017",
+        "robot_gripper_gripper_geom_019",
+        "robot_gripper_gripper_geom_021",
+        "robot_gripper_gripper_geom_023"
+      ]
+    },
+    {
+      "role": "gripper",
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": 3,
+      "priority": 1,
+      "friction": [
+        0.7,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.004,
+        1.0
+      ],
+      "solimp": [
+        0.95,
+        0.99,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "solmix": 1.0,
+      "geom_names": [
+        "robot_gripper_right_pad1",
+        "robot_gripper_left_pad1"
+      ]
+    },
+    {
+      "role": "gripper",
+      "contype": 1,
+      "conaffinity": 1,
+      "condim": 3,
+      "priority": 1,
+      "friction": [
+        0.6,
+        0.005,
+        0.0001
+      ],
+      "solref": [
+        0.004,
+        1.0
+      ],
+      "solimp": [
+        0.95,
+        0.99,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "solmix": 1.0,
+      "geom_names": [
+        "robot_gripper_right_pad2",
+        "robot_gripper_left_pad2"
+      ]
+    }
+  ],
+  "cross_role_pair_rules": [
+    {
+      "groups": [
+        0,
+        1
+      ],
+      "roles": [
+        "beverage_can",
+        "receiving_bowl"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        0,
+        2
+      ],
+      "roles": [
+        "beverage_can",
+        "support"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        0,
+        3
+      ],
+      "roles": [
+        "beverage_can",
+        "arm"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.011,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        0,
+        4
+      ],
+      "roles": [
+        "beverage_can",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.011,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        0,
+        5
+      ],
+      "roles": [
+        "beverage_can",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.7,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        0,
+        6
+      ],
+      "roles": [
+        "beverage_can",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.6,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        1,
+        2
+      ],
+      "roles": [
+        "receiving_bowl",
+        "support"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        1,
+        3
+      ],
+      "roles": [
+        "receiving_bowl",
+        "arm"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.011,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        1,
+        4
+      ],
+      "roles": [
+        "receiving_bowl",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.011,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        1,
+        5
+      ],
+      "roles": [
+        "receiving_bowl",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.7,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        1,
+        6
+      ],
+      "roles": [
+        "receiving_bowl",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.6,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        2,
+        3
+      ],
+      "roles": [
+        "support",
+        "arm"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.011,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        2,
+        4
+      ],
+      "roles": [
+        "support",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 6,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.011,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        2,
+        5
+      ],
+      "roles": [
+        "support",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.7,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        2,
+        6
+      ],
+      "roles": [
+        "support",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.6,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        3,
+        4
+      ],
+      "roles": [
+        "arm",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.02,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        3,
+        5
+      ],
+      "roles": [
+        "arm",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.7,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    },
+    {
+      "groups": [
+        3,
+        6
+      ],
+      "roles": [
+        "arm",
+        "gripper"
+      ],
+      "mask_enabled": true,
+      "effective_condim": 3,
+      "effective_friction_slide_spin_roll": [
+        0.6,
+        0.005,
+        0.0001
+      ],
+      "effective_solref": [
+        0.004,
+        1.0
+      ]
+    }
+  ],
+  "policy": "Original robot self-exclusions and parent filters retained; no new arm/object/support exclusions, no disabled contacts.",
+  "initial_contacts": [
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_001",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.482454587191222,
+        0.08420145375518799,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_001",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.4822424635736921,
+        0.08743785069188774,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_002",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484129e-12,
+      "position_world_m": [
+        0.4822424635716438,
+        0.08743785073389536,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_002",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484129e-12,
+      "position_world_m": [
+        0.48160971927460783,
+        0.09061887216163104,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_003",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593744e-12,
+      "position_world_m": [
+        0.48160971929551477,
+        0.09061887214513833,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_003",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593744e-12,
+      "position_world_m": [
+        0.48056718001258003,
+        0.09369008947717364,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_004",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.785140091303816e-11,
+      "position_world_m": [
+        0.4805671800224154,
+        0.09369008949341862,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_004",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.785140091303816e-11,
+      "position_world_m": [
+        0.4791326880460183,
+        0.09659895355197279,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_005",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.722376490904566e-11,
+      "position_world_m": [
+        0.4791326880684668,
+        0.09659895353943515,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_005",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.722376490904566e-11,
+      "position_world_m": [
+        0.4773307837775523,
+        0.09929569304913688,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_006",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640508e-11,
+      "position_world_m": [
+        0.47733078378712246,
+        0.09929569304792875,
+        -0.08600000000710994
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_006",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640508e-11,
+      "position_world_m": [
+        0.4751922995177419,
+        0.10173416557361105,
+        -0.08600000000710994
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_009",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.7851400913038162e-11,
+      "position_world_m": [
+        0.470057087491323,
+        0.10567455410666801,
+        -0.0860000000089257
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_009",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.7851400913038162e-11,
+      "position_world_m": [
+        0.46714822343276885,
+        0.10710904608306512,
+        -0.0860000000089257
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_012",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.460895984631238,
+        0.10878432963434187,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_012",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.45765958769453824,
+        0.10899645325187174,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_013",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.4576595876653848,
+        0.10899645325187172,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_013",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.45442319072868503,
+        0.10878432963434186,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_019",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640507e-11,
+      "position_world_m": [
+        0.43798839157280056,
+        0.09929569304792875,
+        -0.08600000000710996
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_019",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640507e-11,
+      "position_world_m": [
+        0.44012687584218113,
+        0.10173416557361105,
+        -0.08600000000710996
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_020",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.722376490904566e-11,
+      "position_world_m": [
+        0.4361864872914562,
+        0.09659895353943515,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_020",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.722376490904566e-11,
+      "position_world_m": [
+        0.43798839158237074,
+        0.09929569304913688,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_021",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.785140091303816e-11,
+      "position_world_m": [
+        0.43475199533750764,
+        0.09369008949341862,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_021",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.785140091303816e-11,
+      "position_world_m": [
+        0.43618648731390475,
+        0.09659895355197279,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_022",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593744e-12,
+      "position_world_m": [
+        0.43370945606440825,
+        0.09061887214513832,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_022",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593744e-12,
+      "position_world_m": [
+        0.434751995347343,
+        0.09369008947717362,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_023",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484129e-12,
+      "position_world_m": [
+        0.4330767117882793,
+        0.08743785073389536,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_023",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484129e-12,
+      "position_world_m": [
+        0.43370945608531525,
+        0.09061887216163104,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_024",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.244521483760422e-11,
+      "position_world_m": [
+        0.43286458816870105,
+        0.08420145375518799,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_024",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.244521483760422e-11,
+      "position_world_m": [
+        0.4330767117862309,
+        0.08743785069188774,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_025",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.4330767117862309,
+        0.08096505678933476,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_025",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.2445214837604226e-11,
+      "position_world_m": [
+        0.43286458816870105,
+        0.0842014537260345,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_026",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484127e-12,
+      "position_world_m": [
+        0.4337094560853152,
+        0.07778403531959145,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_026",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484127e-12,
+      "position_world_m": [
+        0.4330767117882792,
+        0.08096505674732714,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_027",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593743e-12,
+      "position_world_m": [
+        0.434751995347343,
+        0.07471281800404887,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_027",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593743e-12,
+      "position_world_m": [
+        0.43370945606440825,
+        0.07778403533608418,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_028",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.7851400913038162e-11,
+      "position_world_m": [
+        0.43618648731390475,
+        0.07180395392924971,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_028",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.7851400913038162e-11,
+      "position_world_m": [
+        0.43475199533750764,
+        0.07471281798780388,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_029",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.7223764909045656e-11,
+      "position_world_m": [
+        0.4361864872914562,
+        0.07180395394178735,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_029",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.7223764909045656e-11,
+      "position_world_m": [
+        0.43798839158237074,
+        0.06910721443208562,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_030",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640508e-11,
+      "position_world_m": [
+        0.43798839157280056,
+        0.06910721443329375,
+        -0.08600000000710994
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_030",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640508e-11,
+      "position_world_m": [
+        0.44012687584218113,
+        0.06666874190761145,
+        -0.08600000000710994
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_036",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.244521483760422e-11,
+      "position_world_m": [
+        0.4576595876653848,
+        0.05940645422935077,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_036",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.244521483760422e-11,
+      "position_world_m": [
+        0.45442319072868503,
+        0.05961857784688064,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_037",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.3096277374820033e-11,
+      "position_world_m": [
+        0.45765958769456355,
+        0.05940645422896486,
+        -0.08600000002654813
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_037",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.3096277374820033e-11,
+      "position_world_m": [
+        0.4608959846312633,
+        0.05961857784649473,
+        -0.08600000002654813
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_039",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.7426507165937445e-12,
+      "position_world_m": [
+        0.4640770060844886,
+        0.06025132212505799,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_039",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.7426507165937445e-12,
+      "position_world_m": [
+        0.4671482234165239,
+        0.06129386140799273,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_043",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640507e-11,
+      "position_world_m": [
+        0.47733078378712246,
+        0.06910721443329375,
+        -0.08600000000710994
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_043",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.4219916910640507e-11,
+      "position_world_m": [
+        0.4751922995177419,
+        0.06666874190761145,
+        -0.08600000000710994
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_044",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.7223764909045656e-11,
+      "position_world_m": [
+        0.4791326880684668,
+        0.07180395394178735,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_044",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -2.7223764909045656e-11,
+      "position_world_m": [
+        0.4773307837775523,
+        0.06910721443208562,
+        -0.08600000001361188
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_045",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.7851400913038162e-11,
+      "position_world_m": [
+        0.4805671800224154,
+        0.07471281798780388,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_045",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -1.7851400913038162e-11,
+      "position_world_m": [
+        0.4791326880460183,
+        0.07180395392924971,
+        -0.08600000000892569
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_046",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593744e-12,
+      "position_world_m": [
+        0.48160971929551477,
+        0.07778403533608418,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_046",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -4.742650716593744e-12,
+      "position_world_m": [
+        0.48056718001258003,
+        0.07471281800404887,
+        -0.08600000000237132
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_047",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484129e-12,
+      "position_world_m": [
+        0.48224246357164374,
+        0.08096505674732714,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_047",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -9.492476249484129e-12,
+      "position_world_m": [
+        0.4816097192746078,
+        0.07778403531959145,
+        -0.08600000000474622
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_048",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.244521483760423e-11,
+      "position_world_m": [
+        0.482454587191222,
+        0.0842014537260345,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "beverage_can_048",
+      "roles": [
+        "support",
+        "beverage_can"
+      ],
+      "distance_m": -5.244521483760423e-11,
+      "position_world_m": [
+        0.4822424635736921,
+        0.08096505678933476,
+        -0.0860000000262226
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "receiving_bowl_000",
+      "roles": [
+        "support",
+        "receiving_bowl"
+      ],
+      "distance_m": -1.243033453945941e-10,
+      "position_world_m": [
+        0.5574191965433649,
+        -0.3104647231111358,
+        -0.08600000006215167
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "receiving_bowl_000",
+      "roles": [
+        "support",
+        "receiving_bowl"
+      ],
+      "distance_m": -1.243033453945941e-10,
+      "position_world_m": [
+        0.5640094641815427,
+        -0.20991667181347093,
+        -0.08600000006215167
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "receiving_bowl_000",
+      "roles": [
+        "support",
+        "receiving_bowl"
+      ],
+      "distance_m": -1.243033453945941e-10,
+      "position_world_m": [
+        0.6074772484819894,
+        -0.26656499140058254,
+        -0.08600000006215167
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    },
+    {
+      "geom1": "countertop",
+      "geom2": "receiving_bowl_000",
+      "roles": [
+        "support",
+        "receiving_bowl"
+      ],
+      "distance_m": -1.243033453945941e-10,
+      "position_world_m": [
+        0.5073611445944312,
+        -0.2533844561139176,
+        -0.08600000006215167
+      ],
+      "dim": 6,
+      "friction_5d": [
+        1.0,
+        1.0,
+        0.005,
+        0.0001,
+        0.0001
+      ],
+      "solref": [
+        0.002,
+        1.0
+      ]
+    }
+  ],
+  "initial_min_distance_m": -1.243033453945941e-10,
+  "note": "Mixing rules are for these positive solref geoms without explicit contact pairs. New robot pair parameters differ from M2 object-only pairs and require M4 validation."
+}

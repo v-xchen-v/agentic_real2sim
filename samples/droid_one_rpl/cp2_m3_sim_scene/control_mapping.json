@@ -1,0 +1,375 @@
+{
+  "schema_version": "ar2s.astra63.sim_control_mapping.v1",
+  "arm": [
+    {
+      "source_joint": "joint1",
+      "joint_name": "robot_joint1",
+      "joint_id": 2,
+      "qpos_address": 14,
+      "qvel_address": 12,
+      "actuator_name": "robot_actuator1",
+      "actuator_id": 0
+    },
+    {
+      "source_joint": "joint2",
+      "joint_name": "robot_joint2",
+      "joint_id": 3,
+      "qpos_address": 15,
+      "qvel_address": 13,
+      "actuator_name": "robot_actuator2",
+      "actuator_id": 1
+    },
+    {
+      "source_joint": "joint3",
+      "joint_name": "robot_joint3",
+      "joint_id": 4,
+      "qpos_address": 16,
+      "qvel_address": 14,
+      "actuator_name": "robot_actuator3",
+      "actuator_id": 2
+    },
+    {
+      "source_joint": "joint4",
+      "joint_name": "robot_joint4",
+      "joint_id": 5,
+      "qpos_address": 17,
+      "qvel_address": 15,
+      "actuator_name": "robot_actuator4",
+      "actuator_id": 3
+    },
+    {
+      "source_joint": "joint5",
+      "joint_name": "robot_joint5",
+      "joint_id": 6,
+      "qpos_address": 18,
+      "qvel_address": 16,
+      "actuator_name": "robot_actuator5",
+      "actuator_id": 4
+    },
+    {
+      "source_joint": "joint6",
+      "joint_name": "robot_joint6",
+      "joint_id": 7,
+      "qpos_address": 19,
+      "qvel_address": 17,
+      "actuator_name": "robot_actuator6",
+      "actuator_id": 5
+    },
+    {
+      "source_joint": "joint7",
+      "joint_name": "robot_joint7",
+      "joint_id": 8,
+      "qpos_address": 20,
+      "qvel_address": 18,
+      "actuator_name": "robot_actuator7",
+      "actuator_id": 6
+    }
+  ],
+  "gripper": {
+    "actuator_name": "robot_gripper_fingers_actuator",
+    "actuator_id": 7,
+    "tendon_name": "robot_gripper_split",
+    "units": "M1 converted 0..255 target, capped upstream"
+  },
+  "ordered_actuator_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "conversion_policy": "M1 values already converted. No further joint offset, scaling, smoothing or resampling.",
+  "actuator_parameters": [
+    {
+      "name": "robot_actuator1",
+      "id": 0,
+      "ctrlrange": [
+        -2.8973,
+        2.8973
+      ],
+      "forcerange": [
+        -87.0,
+        87.0
+      ],
+      "gainprm": [
+        4500.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -4500.0,
+        -450.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot_actuator2",
+      "id": 1,
+      "ctrlrange": [
+        -1.7628,
+        1.7628
+      ],
+      "forcerange": [
+        -87.0,
+        87.0
+      ],
+      "gainprm": [
+        4500.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -4500.0,
+        -450.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot_actuator3",
+      "id": 2,
+      "ctrlrange": [
+        -2.8973,
+        2.8973
+      ],
+      "forcerange": [
+        -87.0,
+        87.0
+      ],
+      "gainprm": [
+        3500.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -3500.0,
+        -350.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot_actuator4",
+      "id": 3,
+      "ctrlrange": [
+        -3.0718,
+        -0.0698
+      ],
+      "forcerange": [
+        -87.0,
+        87.0
+      ],
+      "gainprm": [
+        3500.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -3500.0,
+        -350.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot_actuator5",
+      "id": 4,
+      "ctrlrange": [
+        -2.8973,
+        2.8973
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "gainprm": [
+        2000.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -2000.0,
+        -200.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot_actuator6",
+      "id": 5,
+      "ctrlrange": [
+        -0.0175,
+        3.7525
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "gainprm": [
+        2000.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -2000.0,
+        -200.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot_actuator7",
+      "id": 6,
+      "ctrlrange": [
+        -2.8973,
+        2.8973
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "gainprm": [
+        2000.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -2000.0,
+        -200.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "robot_gripper_fingers_actuator",
+      "id": 7,
+      "ctrlrange": [
+        0.0,
+        255.0
+      ],
+      "forcerange": [
+        -50.0,
+        50.0
+      ],
+      "gainprm": [
+        1.56863,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -500.0,
+        -10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

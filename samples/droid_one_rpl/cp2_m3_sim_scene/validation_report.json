@@ -1,0 +1,428 @@
+{
+  "schema_version": "ar2s.astra63.sim_scene_validation.v1",
+  "module": "CP2-M3",
+  "success": true,
+  "compiled": {
+    "nq": 29,
+    "nv": 27,
+    "nu": 8,
+    "nbody": 27,
+    "ngeom": 860,
+    "ncam": 2
+  },
+  "robot": {
+    "checked_elements": {
+      "body": 23,
+      "joint": 15,
+      "actuator": 8,
+      "geom": 87
+    },
+    "source_mechanics_actuation_contact_preserved": true,
+    "equality_constraints": 3,
+    "authored_robot_self_exclusions": 6
+  },
+  "objects": [
+    {
+      "object_id": "beverage_can",
+      "mass_kg": 0.05,
+      "inertia_kg_m2": [
+        5.3808188050082474e-05,
+        5.3808188050082474e-05,
+        1.999850202091344e-05
+      ],
+      "center_of_mass_local_m": [
+        0.0,
+        6.089244127575398e-19,
+        0.05192111042004613
+      ],
+      "free_joint": true
+    },
+    {
+      "object_id": "receiving_bowl",
+      "mass_kg": 0.25,
+      "inertia_kg_m2": [
+        0.0013728700082617947,
+        0.0009428835386887497,
+        0.0009428835386887497
+      ],
+      "center_of_mass_local_m": [
+        -7.248350065631709e-18,
+        2.416116688543903e-18,
+        0.03647279233571373
+      ],
+      "free_joint": true
+    }
+  ],
+  "M2_numerical_options": {
+    "timestep": 0.0005,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "integrator": 3,
+    "solver": 2,
+    "iterations": 100,
+    "tolerance": 1e-10,
+    "cone": 0,
+    "impratio": 1.0,
+    "enableflags": 16,
+    "disableflags": 0
+  },
+  "targets": {
+    "validated_entries": 271,
+    "all_within_actuator_limits": true,
+    "clipping_applied": false
+  },
+  "initialization": {
+    "source_h5_row": 0,
+    "observation_offset_ms": 66.5,
+    "qvel_policy": "All robot/object velocities set to zero; initialization assumption, not a velocity measurement.",
+    "passive_gripper_policy": "Reference configuration if closed; otherwise bounded equality solve with measured driver seeds fixed; no dynamics/settling.",
+    "passive_solve_used": false,
+    "equality_max_abs_before": 1.1102230246251565e-16,
+    "equality_max_abs_after": 1.1102230246251565e-16,
+    "passive_qpos": {
+      "robot_gripper_right_coupler_joint": 0.0,
+      "robot_gripper_right_spring_link_joint": 0.0,
+      "robot_gripper_right_follower_joint": 0.0,
+      "robot_gripper_left_coupler_joint": 0.0,
+      "robot_gripper_left_spring_link_joint": 0.0,
+      "robot_gripper_left_follower_joint": 0.0
+    }
+  },
+  "forward_kinematics": {
+    "tcp_world_m": [
+      0.3645010919063837,
+      -0.10802598711974523,
+      0.3850860695814923
+    ],
+    "tcp_world_rotation": [
+      [
+        0.07859815968134684,
+        -0.9671587639769138,
+        -0.24171523443372817
+      ],
+      [
+        -0.9812229917122116,
+        -0.11789250181707037,
+        0.1526525419069322
+      ],
+      [
+        -0.1761356574633346,
+        0.22517833660891698,
+        -0.9582645495331644
+      ]
+    ],
+    "robot_base_transform": {
+      "T_world_from_robot_base": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "original DROID identity-base convention",
+      "status": "initial_assumption_pending_CP2_M4_alignment_check"
+    },
+    "meaning": "FK from supplied model at initialized state; not validated against real robot alignment."
+  },
+  "camera_raster_checks": {
+    "ext1": {
+      "checks": [
+        {
+          "expected_px": [
+            256.0,
+            144.0
+          ],
+          "rendered_centroid_px": [
+            256.0,
+            144.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            256.0,
+            360.0
+          ],
+          "rendered_centroid_px": [
+            256.0,
+            360.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            256.0,
+            576.0
+          ],
+          "rendered_centroid_px": [
+            256.0,
+            576.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            640.0,
+            144.0
+          ],
+          "rendered_centroid_px": [
+            640.0,
+            144.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            640.0,
+            360.0
+          ],
+          "rendered_centroid_px": [
+            640.0,
+            360.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            640.0,
+            576.0
+          ],
+          "rendered_centroid_px": [
+            640.0,
+            576.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            1024.0,
+            144.0
+          ],
+          "rendered_centroid_px": [
+            1024.0,
+            144.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            1024.0,
+            360.0
+          ],
+          "rendered_centroid_px": [
+            1024.0,
+            360.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            1024.0,
+            576.0
+          ],
+          "rendered_centroid_px": [
+            1024.0,
+            576.0
+          ],
+          "error_px": 0.0
+        }
+      ],
+      "max_error_px": 0.0,
+      "passed": true,
+      "meaning": "Software projection convention test, not an independent calibration/robot alignment validation"
+    },
+    "ext2": {
+      "checks": [
+        {
+          "expected_px": [
+            256.0,
+            144.0
+          ],
+          "rendered_centroid_px": [
+            256.0,
+            144.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            256.0,
+            360.0
+          ],
+          "rendered_centroid_px": [
+            256.0,
+            360.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            256.0,
+            576.0
+          ],
+          "rendered_centroid_px": [
+            256.0,
+            576.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            640.0,
+            144.0
+          ],
+          "rendered_centroid_px": [
+            640.0,
+            144.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            640.0,
+            360.0
+          ],
+          "rendered_centroid_px": [
+            640.0,
+            360.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            640.0,
+            576.0
+          ],
+          "rendered_centroid_px": [
+            640.0,
+            576.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            1024.0,
+            144.0
+          ],
+          "rendered_centroid_px": [
+            1024.0,
+            144.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            1024.0,
+            360.0
+          ],
+          "rendered_centroid_px": [
+            1024.0,
+            360.0
+          ],
+          "error_px": 0.0
+        },
+        {
+          "expected_px": [
+            1024.0,
+            576.0
+          ],
+          "rendered_centroid_px": [
+            1024.0,
+            576.0
+          ],
+          "error_px": 0.0
+        }
+      ],
+      "max_error_px": 0.0,
+      "passed": true,
+      "meaning": "Software projection convention test, not an independent calibration/robot alignment validation"
+    }
+  },
+  "preview": {
+    "views": [
+      "ext1",
+      "ext2"
+    ],
+    "image_size": [
+      1280,
+      720
+    ],
+    "viewer": "preview/index.html",
+    "renderer": "MuJoCo native raster; uniform object colors; robot authored materials; collision geoms hidden",
+    "simulation_time_s": 0.0,
+    "task_replay_executed": false
+  },
+  "initial_contact_count": 64,
+  "initial_min_contact_distance_m": -1.243033453945941e-10,
+  "simulation_steps": 0,
+  "dynamic_replay_executed": false,
+  "M4_preflight_passed": false,
+  "inherited_CP1_acceptance": {
+    "technical": "passed",
+    "package_ready": true,
+    "checkpoint1": "not_accepted",
+    "independent_geometry_acceptance": "not_performed",
+    "independent_metric_accuracy": "not_verified",
+    "mujoco_physics_ready": false,
+    "upstream_M5_decision": "insufficient_evidence",
+    "unresolved": [
+      "需要更清晰的碗口左右极点、下部真实外轮廓及接触区域证据，以区分ext2中的位置偏差与形状偏差。",
+      "碗的总高度、内开口直径及内腔深度仍为建模假设，真实壁厚、内底曲率和支承底圈尚未确定。",
+      "饮料罐的细部卷边、底面凹陷、拉环及盖面结构不由当前外轮廓充分约束。",
+      "外观中的亮度、透射、投影纹理及环境反射差异应与几何问题分开处理。",
+      "两个视角均参与了输入拟合，轮廓重合度和像素残差只能用于本轮视觉诊断，不能提供独立的尺寸精度验证。"
+    ],
+    "assumed_dimensions": [
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "height",
+        "value_m": 0.098,
+        "source": "modeling_assumption",
+        "explanation": "M3未保留有效高度估计。依据宽口、明显的侧壁高度以及向下收窄的轮廓，初设总高为外径的约49.5%。该值用于产生可检验的碗形包络，不是测量结果；考虑半透明底部和透视影响，初步允许约0.02米量级的高度调整。"
+      },
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "inner_opening_diameter",
+        "value_m": 0.192,
+        "source": "modeling_assumption",
+        "explanation": "M3未测得内开口直径。可见口沿相对于整体直径较薄，初设内径为0.192米，使径向壁厚为(0.198-0.192)/2=0.003米。该厚度是便于构造有效开放内腔的几何假设，半透明边缘不足以确定实际壁厚，后续应允许毫米量级调整。"
+      },
+      {
+        "object_id": "receiving_bowl",
+        "parameter": "cavity_depth",
+        "value_m": 0.09,
+        "source": "modeling_assumption",
+        "explanation": "M3未测得内腔深度。初设口沿至内底的深度为0.09米，在假设总高0.098米下保留0.008米底部材料高度，使内底高于外底且保有明显容纳空间。隐藏底部可能存在弧形过渡或底圈，因此该值并非实测，需与总高联合复核。"
+      }
+    ],
+    "next_evidence_needed": "Independent review/measurement of real object shape and layout; M5 fitting views are not held-out validation."
+  },
+  "remaining": [
+    "Validate base/FK/real-image alignment and recorded gripper hardware identity in M4.",
+    "Check all initial contacts, rest drift and robot control in M4; assembly does not establish stability.",
+    "Robot authored friction/soft-contact priority retained; mixed pairs differ from object-only M2 fixtures.",
+    "Object masses/friction and CP1 geometry remain assumptions; uniform preview colors are not photometric reproduction."
+  ]
+}

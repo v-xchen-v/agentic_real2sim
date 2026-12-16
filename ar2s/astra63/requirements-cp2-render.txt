@@ -1,0 +1,3 @@
+# M3 headless native MuJoCo rendering (not pyrender).
+-r requirements-cp2.txt
+PyOpenGL==3.1.10

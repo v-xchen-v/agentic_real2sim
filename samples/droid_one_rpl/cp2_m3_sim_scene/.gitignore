@@ -1,0 +1,6 @@
+# Deterministic scene/render caches; hashes are recorded in sim_scene.json.
+scene.xml
+robot/
+collision/
+visual/
+preview/
