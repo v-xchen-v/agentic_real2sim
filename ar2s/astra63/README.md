@@ -1,4 +1,6 @@
-# Astra 可选路径：CP1 场景重建与 CP2 动态回放
+# Astra 可选路径：CP1 场景、CP2 首次回放与 CP3 反馈校正
+
+检查点边界：[CP1 / CP2 / CP3](../../docs/astra-checkpoints.md)。CP2 截止 M7 静态背景；原 CP2-M8/M9 现归 CP3-M1/M2，历史实验包仍保留原路径与编号。
 
 本文详细说明 **CP1-M1 观测准备**；[CP1-M2 场景理解与目标定义](scene_spec.md)读取这些观测，调用 Astra 并输出可审阅的 `SceneSpec`。编号只覆盖检查点 1 之前的流程，新增入口均不改动原 AR2S 默认流程。
 
@@ -108,3 +110,13 @@ python -m unittest discover -s tests -p test_astra_observations.py -v
 ### CP2-M6 彩色外观回放（可选）
 
 [彩色回放说明](textured_review/README.md)：把最终 CP1 的罐身/罐盖顶点色烘焙为 MuJoCo UV 纹理，碗使用显式有色透明显示近似；复用同一次 M5 状态与 M6 时间轴，生成独立 real / 原版 sim / 彩色 sim 对比材料。原碰撞、物理参数和基线结果保留。
+
+[CP2-M7 静态背景重建与合成](static_background/README.md)已运行：按机位恢复局部米制背景、观测/未知区域，合成同一 M5 状态；[样例](../../samples/droid_one_rpl/cp2_m7_static_background/README.md)提供背景/来源检查/原前景切换。补全有伪影，视觉验收待完成；不改变碰撞和基线结果。
+
+[CP2-M7 纯Astra精细mask](static_background/fine_masks/README.md)使用原分辨率和局部裁剪，单独保存对象/阴影/实际排除区域；[样例对照](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/README.md)保留原粗版，不改变原M5物理。
+
+### CP3：反馈驱动的物理与抓取校正
+
+[CP3-M1 参数辨识](parameter_identification/README.md)：冻结双机位真实测量，扫描五组垫片摩擦并独立回放。[样例](../../samples/droid_one_rpl/cp3_m1_parameter_identification/README.md)提供 real / 原基线 / 候选及测量点页面；结果 `range_only`，未复现抓取搬运，原基线保留。
+
+[CP3-M2 历史驱动抓取对齐](grasp_alignment/README.md)：已运行 9 次新回放，用户复查后按任务验收优先的 V2 标准正式选用 c008；c009 留作历史对照，默认入口与场景引用已同步更正。原方法和原基线保留。

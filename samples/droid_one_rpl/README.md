@@ -1,4 +1,6 @@
-# 单条 DROID 样例：输入、CP1 场景与 CP2 回放输入
+# 单条 DROID 样例：输入、CP1 场景、CP2 基线与 CP3 校正
+
+检查点边界：[CP1 / CP2 / CP3](../../docs/astra-checkpoints.md)。CP2 截止 M7 静态背景；原 CP2-M8/M9 现归 CP3-M1/M2，历史实验包仍保留原路径与编号。
 
 Episode：`RPL+32cba90c+2023-11-30-20h-49m-27s`。任务标注为 `pnp-table-to-bowl-cans`。
 
@@ -35,7 +37,10 @@ droid_one_rpl/
 ├── cp2_m4_preflight/      回放前检查、独立试验日志及双机位运动学叠加
 ├── cp2_m5_dynamic_replay/ 首次完整动态回放、状态/接触日志与数值诊断
 ├── cp2_m6_replay_review/  双机位 real / sim 视频、事件与基线结果诊断
-└── cp2_m6_textured_review/ 可选：CP1 彩色外观、同一 M5 状态与三方对比
+├── cp2_m6_textured_review/ 可选：CP1 彩色外观、同一 M5 状态与三方对比
+├── cp2_m7_static_background/ 局部米制背景、覆盖审计与同一状态合成
+├── cp2_m7_static_background_fine_masks/ 纯Astra原图＋裁剪的精细mask候选与对照
+└── cp2_m8_parameter_identification/ 冻结真实观测、五组垫片摩擦回放与三方对比
 ```
 
 - [source_data/](source_data/README.md)：约 28 MB，Git 跟踪；七个原始来源文件，含两路 SVO，未包含腕部视频。可用于重做数据准备，解码环境需另行安装。
@@ -80,3 +85,13 @@ python -m ar2s.astra63.observations \
 ```
 
 使用已安装对应依赖的 Python 环境。M1 默认输入现为 `samples/droid_one_rpl/prepared_episode`，拒绝覆盖已存在的 `full/`；新 checkout 可按上述命令生成，本机已有结果可直接使用。需要保留额外实验时，为 `--output` 选择 `outputs/` 下的新目录。
+
+[CP2-M7 样例](cp2_m7_static_background/README.md)：双机位静态背景、可靠深度与未知区域，保留原物理基线；补全/遮挡仍待视觉验收。
+
+[CP2-M7 精细mask候选](cp2_m7_static_background_fine_masks/README.md)：按用户选择的纯Astra路线细化轮廓，提供原图/旧mask/新mask及背景对照；保留原粗版与物理基线。
+
+### CP3：反馈驱动的物理与抓取校正
+
+[CP3-M1 参数辨识](cp3_m1_parameter_identification/README.md)：真实16时刻、五组垫片摩擦完整回放，0.75倍拟合/保留误差改善13.23%/15.92%，但0.5/0.75/2近似等价且均未完成抓取。保留所有候选与 `range_only` 结论，提供 real / 原基线 / 候选网页。
+
+[CP3-M2 历史驱动抓取对齐](cp3_m2_grasp_alignment/README.md)：已运行 9 次新回放，用户复查后按任务验收优先的 V2 标准正式选用 c008；c009 留作历史对照，默认入口与场景引用已同步更正。原方法和原基线保留。
