@@ -1,0 +1,222 @@
+{
+  "videos": {
+    "ext1": {
+      "path": "videos/ext1_filled.mp4",
+      "poster": "stills/ext1_filled_000000.png",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      }
+    },
+    "ext2": {
+      "path": "videos/ext2_filled.mp4",
+      "poster": "stills/ext2_filled_000000.png",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      }
+    }
+  },
+  "variants": {
+    "filled": {
+      "ext1": {
+        "path": "videos/ext1_filled.mp4",
+        "poster": "stills/ext1_filled_000000.png",
+        "probe": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 424,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "30/1",
+          "duration": "20.533333",
+          "nb_read_frames": "616"
+        }
+      },
+      "ext2": {
+        "path": "videos/ext2_filled.mp4",
+        "poster": "stills/ext2_filled_000000.png",
+        "probe": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 424,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "30/1",
+          "duration": "20.533333",
+          "nb_read_frames": "616"
+        }
+      }
+    },
+    "audit": {
+      "ext1": {
+        "path": "videos/ext1_audit.mp4",
+        "poster": "stills/ext1_audit_000000.png",
+        "probe": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 424,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "30/1",
+          "duration": "20.533333",
+          "nb_read_frames": "616"
+        }
+      },
+      "ext2": {
+        "path": "videos/ext2_audit.mp4",
+        "poster": "stills/ext2_audit_000000.png",
+        "probe": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 424,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "30/1",
+          "duration": "20.533333",
+          "nb_read_frames": "616"
+        }
+      }
+    },
+    "foreground": {
+      "ext1": {
+        "path": "videos/ext1_foreground.mp4",
+        "poster": "stills/ext1_foreground.png",
+        "probe": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 424,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "30/1",
+          "duration": "20.533333",
+          "nb_read_frames": "616"
+        }
+      },
+      "ext2": {
+        "path": "videos/ext2_foreground.mp4",
+        "poster": "stills/ext2_foreground.png",
+        "probe": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 424,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "30/1",
+          "duration": "20.533333",
+          "nb_read_frames": "616"
+        }
+      }
+    }
+  },
+  "stills": [
+    {
+      "camera": "ext1",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext1_filled_000000.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 229,
+      "review_time_s": 7.633333333333334,
+      "path": "stills/ext1_filled_000229.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 230,
+      "review_time_s": 7.666666666666667,
+      "path": "stills/ext1_filled_000230.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 237,
+      "review_time_s": 7.9,
+      "path": "stills/ext1_filled_000237.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 242,
+      "review_time_s": 8.066666666666666,
+      "path": "stills/ext1_filled_000242.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 250,
+      "review_time_s": 8.333333333333334,
+      "path": "stills/ext1_filled_000250.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 522,
+      "review_time_s": 17.4,
+      "path": "stills/ext1_filled_000522.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext1_filled_000615.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext2_filled_000000.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 229,
+      "review_time_s": 7.633333333333334,
+      "path": "stills/ext2_filled_000229.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 230,
+      "review_time_s": 7.666666666666667,
+      "path": "stills/ext2_filled_000230.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 237,
+      "review_time_s": 7.9,
+      "path": "stills/ext2_filled_000237.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 242,
+      "review_time_s": 8.066666666666666,
+      "path": "stills/ext2_filled_000242.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 250,
+      "review_time_s": 8.333333333333334,
+      "path": "stills/ext2_filled_000250.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 522,
+      "review_time_s": 17.4,
+      "path": "stills/ext2_filled_000522.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext2_filled_000615.png"
+    }
+  ],
+  "physics_steps": 0,
+  "rendered_frames": 2464,
+  "copied_foreground_frames": 1232,
+  "representation": "Per-view calibrated metric surface meshes; display-only far carrier where no reliable depth; no fused room or novel-view validation.",
+  "transparency": "Original tinted alpha bowl is freshly rendered over background, not cut from old RGB. No physical refraction.",
+  "support": "Original finite support collision stays in model; only its raster alpha is hidden in background modes. Foreground mode shows original support.",
+  "state_validation": "Every object/TCP pose checked against original M5; no mj_step.",
+  "antialiasing": "1280x720 to 640x360 INTER_AREA; MSAA disabled for reproducible transparent rendering."
+}

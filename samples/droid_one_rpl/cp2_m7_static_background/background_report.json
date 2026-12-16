@@ -1,0 +1,515 @@
+{
+  "cameras": {
+    "ext1": {
+      "observed_fraction": 0.9559114583333334,
+      "synthetic_fill_fraction": 0.04408854166666667,
+      "metric_depth_fraction": 0.21413194444444444,
+      "depth_range_m": [
+        0.38791269063949585,
+        4.5502800941467285
+      ],
+      "mesh": {
+        "vertices": 5509,
+        "triangles": 6320,
+        "world_roundtrip_max_px": 1.2710574864626038e-13,
+        "path": "background/ext1_surface.obj"
+      },
+      "backdrop": {
+        "path": "background/ext1_backdrop.obj",
+        "depth_m": 8.0,
+        "metric_evidence": false
+      },
+      "stability": {
+        "passed": true,
+        "method": "Masked SIFT + homography RANSAC rejects bad matches; RAW displacement tested, no image warping.",
+        "pairs": [
+          {
+            "index": 1,
+            "inliers": 139,
+            "median_raw_displacement_px": 0.2344697255450308,
+            "p90_raw_displacement_px": 0.5211173961003258,
+            "status": "stable"
+          },
+          {
+            "index": 2,
+            "inliers": 123,
+            "median_raw_displacement_px": 0.2407443615179085,
+            "p90_raw_displacement_px": 0.5369256602120827,
+            "status": "stable"
+          },
+          {
+            "index": 3,
+            "inliers": 119,
+            "median_raw_displacement_px": 0.2967487681703943,
+            "p90_raw_displacement_px": 0.6465992485980463,
+            "status": "stable"
+          },
+          {
+            "index": 4,
+            "inliers": 147,
+            "median_raw_displacement_px": 0.17859966235019614,
+            "p90_raw_displacement_px": 0.44497197479754463,
+            "status": "stable"
+          },
+          {
+            "index": 5,
+            "inliers": 139,
+            "median_raw_displacement_px": 0.2158036052917152,
+            "p90_raw_displacement_px": 0.6326497343466896,
+            "status": "stable"
+          },
+          {
+            "index": 6,
+            "inliers": 122,
+            "median_raw_displacement_px": 0.2954792831217499,
+            "p90_raw_displacement_px": 0.6159756399378835,
+            "status": "stable"
+          },
+          {
+            "index": 7,
+            "inliers": 135,
+            "median_raw_displacement_px": 0.16538111450450443,
+            "p90_raw_displacement_px": 0.5320504785477047,
+            "status": "stable"
+          }
+        ]
+      },
+      "stereo_frames": [
+        {
+          "frame_index": 0,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 124,
+            "geometry_inliers": 111,
+            "raw_p90_abs_vertical_px": 1.4467605590820314,
+            "median_abs_vertical_px": 0.1483917236328125,
+            "p90_abs_vertical_px": 0.927581787109375,
+            "positive_disparity_fraction": 0.963963963963964,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 69771,
+            "valid_fraction": 0.3028255208333333,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 40,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 133,
+            "geometry_inliers": 125,
+            "raw_p90_abs_vertical_px": 1.2110843658447266,
+            "median_abs_vertical_px": 0.2368011474609375,
+            "p90_abs_vertical_px": 0.87734375,
+            "positive_disparity_fraction": 0.984,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 72250,
+            "valid_fraction": 0.3135850694444444,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 80,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 142,
+            "geometry_inliers": 128,
+            "raw_p90_abs_vertical_px": 1.3088706970214845,
+            "median_abs_vertical_px": 0.22476959228515625,
+            "p90_abs_vertical_px": 0.7434249877929687,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 71257,
+            "valid_fraction": 0.3092751736111111,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 120,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 140,
+            "geometry_inliers": 128,
+            "raw_p90_abs_vertical_px": 1.3923233032226576,
+            "median_abs_vertical_px": 0.26447296142578125,
+            "p90_abs_vertical_px": 0.7908874511718749,
+            "positive_disparity_fraction": 0.984375,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 70899,
+            "valid_fraction": 0.3077213541666667,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 160,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 136,
+            "geometry_inliers": 120,
+            "raw_p90_abs_vertical_px": 1.841522216796875,
+            "median_abs_vertical_px": 0.28304290771484375,
+            "p90_abs_vertical_px": 0.861187744140625,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 72597,
+            "valid_fraction": 0.3150911458333333,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 200,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 130,
+            "geometry_inliers": 121,
+            "raw_p90_abs_vertical_px": 1.1560012817382814,
+            "median_abs_vertical_px": 0.285858154296875,
+            "p90_abs_vertical_px": 0.9260711669921875,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 70567,
+            "valid_fraction": 0.30628038194444446,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 240,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 127,
+            "geometry_inliers": 117,
+            "raw_p90_abs_vertical_px": 1.301666259765625,
+            "median_abs_vertical_px": 0.260009765625,
+            "p90_abs_vertical_px": 0.9904998779296876,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 69919,
+            "valid_fraction": 0.30346788194444446,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 283,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 116,
+            "geometry_inliers": 103,
+            "raw_p90_abs_vertical_px": 1.914581298828125,
+            "median_abs_vertical_px": 0.2655487060546875,
+            "p90_abs_vertical_px": 0.8474411010742187,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 72105,
+            "valid_fraction": 0.31295572916666664,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        }
+      ],
+      "support_alignment": {
+        "near_support_points": 8122,
+        "median_surface_minus_original_support_m": -0.005328345702437592,
+        "meaning": "Read-only alignment diagnostic; no support/body/camera motion correction. Multi-surface points may include other static geometry."
+      }
+    },
+    "ext2": {
+      "observed_fraction": 0.8974045138888889,
+      "synthetic_fill_fraction": 0.1025954861111111,
+      "metric_depth_fraction": 0.2349609375,
+      "depth_range_m": [
+        0.42973580956459045,
+        4.830842971801758
+      ],
+      "mesh": {
+        "vertices": 6021,
+        "triangles": 6885,
+        "world_roundtrip_max_px": 1.3043830727131805e-13,
+        "path": "background/ext2_surface.obj"
+      },
+      "backdrop": {
+        "path": "background/ext2_backdrop.obj",
+        "depth_m": 8.0,
+        "metric_evidence": false
+      },
+      "stability": {
+        "passed": true,
+        "method": "Masked SIFT + homography RANSAC rejects bad matches; RAW displacement tested, no image warping.",
+        "pairs": [
+          {
+            "index": 1,
+            "inliers": 175,
+            "median_raw_displacement_px": 0.1786271619382705,
+            "p90_raw_displacement_px": 0.6109042116955253,
+            "status": "stable"
+          },
+          {
+            "index": 2,
+            "inliers": 194,
+            "median_raw_displacement_px": 0.21534368574686985,
+            "p90_raw_displacement_px": 0.6962826653001638,
+            "status": "stable"
+          },
+          {
+            "index": 3,
+            "inliers": 187,
+            "median_raw_displacement_px": 0.27209256431452933,
+            "p90_raw_displacement_px": 0.8042570886282329,
+            "status": "stable"
+          },
+          {
+            "index": 4,
+            "inliers": 166,
+            "median_raw_displacement_px": 0.2040730170087193,
+            "p90_raw_displacement_px": 0.5336216930722706,
+            "status": "stable"
+          },
+          {
+            "index": 5,
+            "inliers": 150,
+            "median_raw_displacement_px": 0.1895597177585893,
+            "p90_raw_displacement_px": 0.5824683043254355,
+            "status": "stable"
+          },
+          {
+            "index": 6,
+            "inliers": 149,
+            "median_raw_displacement_px": 0.41530724808493374,
+            "p90_raw_displacement_px": 0.8960075515409455,
+            "status": "stable"
+          },
+          {
+            "index": 7,
+            "inliers": 151,
+            "median_raw_displacement_px": 0.17757641481507744,
+            "p90_raw_displacement_px": 0.6230790234959314,
+            "status": "stable"
+          }
+        ]
+      },
+      "stereo_frames": [
+        {
+          "frame_index": 0,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 124,
+            "geometry_inliers": 113,
+            "raw_p90_abs_vertical_px": 1.3239898681640625,
+            "median_abs_vertical_px": 0.16634368896484375,
+            "p90_abs_vertical_px": 0.627001953125,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 73640,
+            "valid_fraction": 0.31961805555555556,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 40,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 118,
+            "geometry_inliers": 108,
+            "raw_p90_abs_vertical_px": 1.265228271484375,
+            "median_abs_vertical_px": 0.16123199462890625,
+            "p90_abs_vertical_px": 0.8111892700195311,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 78239,
+            "valid_fraction": 0.33957899305555556,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 80,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 120,
+            "geometry_inliers": 106,
+            "raw_p90_abs_vertical_px": 2.0560241699218755,
+            "median_abs_vertical_px": 0.12703704833984375,
+            "p90_abs_vertical_px": 0.9421539306640625,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 78976,
+            "valid_fraction": 0.3427777777777778,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 120,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 125,
+            "geometry_inliers": 117,
+            "raw_p90_abs_vertical_px": 0.7883575439453125,
+            "median_abs_vertical_px": 0.1295013427734375,
+            "p90_abs_vertical_px": 0.5743103027343752,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 78930,
+            "valid_fraction": 0.342578125,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 160,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 125,
+            "geometry_inliers": 108,
+            "raw_p90_abs_vertical_px": 1.8553741455078125,
+            "median_abs_vertical_px": 0.14728546142578125,
+            "p90_abs_vertical_px": 0.7716239929199218,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 77853,
+            "valid_fraction": 0.3379036458333333,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 200,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 118,
+            "geometry_inliers": 113,
+            "raw_p90_abs_vertical_px": 0.9001373291015625,
+            "median_abs_vertical_px": 0.14739990234375,
+            "p90_abs_vertical_px": 0.6617767333984373,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 73379,
+            "valid_fraction": 0.31848524305555553,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 240,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 123,
+            "geometry_inliers": 110,
+            "raw_p90_abs_vertical_px": 1.4107269287109374,
+            "median_abs_vertical_px": 0.1450481414794922,
+            "p90_abs_vertical_px": 0.6788185119628909,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 72202,
+            "valid_fraction": 0.3133767361111111,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        },
+        {
+          "frame_index": 283,
+          "epipolar": {
+            "method": "Mutual SIFT ratio 0.7 + unconstrained fundamental-matrix MAGSAC (1px); no horizontal prefilter",
+            "matches": 91,
+            "geometry_inliers": 77,
+            "raw_p90_abs_vertical_px": 2.0522918701171875,
+            "median_abs_vertical_px": 0.1973419189453125,
+            "p90_abs_vertical_px": 0.964349365234375,
+            "positive_disparity_fraction": 1.0,
+            "passed": true
+          },
+          "stereo": {
+            "valid_pixels": 71788,
+            "valid_fraction": 0.31157986111111113,
+            "depth_formula": "fx * baseline / (disparity - (cx_left - cx_right))",
+            "depth_sensitivity_note": "First-order change for 1 px disparity error, NOT a calibrated confidence interval",
+            "filled_or_interpolated_depth": false
+          }
+        }
+      ],
+      "support_alignment": {
+        "near_support_points": 10722,
+        "median_surface_minus_original_support_m": -0.0030816713561236733,
+        "meaning": "Read-only alignment diagnostic; no support/body/camera motion correction. Multi-surface points may include other static geometry."
+      }
+    }
+  },
+  "cross_view": {
+    "ext1_to_ext2": {
+      "sampled_overlap_points": 3840,
+      "depth_agreement_fraction": 0.8229166666666666,
+      "median_abs_depth_difference_m": 0.013788575140498027,
+      "interpretation": "Diagnostic overlap agreement, not independent ground truth. Occlusion/calibration/stereo errors can disagree; per-view surfaces are not fused."
+    },
+    "ext2_to_ext1": {
+      "sampled_overlap_points": 2978,
+      "depth_agreement_fraction": 0.8898589657488247,
+      "median_abs_depth_difference_m": 0.011297478742164135,
+      "interpretation": "Diagnostic overlap agreement, not independent ground truth. Occlusion/calibration/stereo errors can disagree; per-view surfaces are not fused."
+    }
+  },
+  "representation": "calibrated_view_conditioned_metric_surfaces",
+  "scene_fused": false,
+  "novel_view_validated": false,
+  "supplemental_exclusion_applied": true,
+  "independent_mask_acceptance": false,
+  "independent_visual_acceptance": false,
+  "depth_method": "Rectified OpenCV SGBM, explicit left/right consistency, texture and temporal checks; invalid depth never filled.",
+  "color_method": "Conservative Astra foreground exclusion + temporal median/MAD; fixed-camera assumption checked by static image features.",
+  "fill_method": "OpenCV Telea, display-only synthesized pixels; audit mode exposes every filled pixel. Far carrier is not measured geometry.",
+  "occlusion_scope": "Metric triangles provide depth occlusion only in source views; holes have no reconstructed occlusion. Requires human visual review.",
+  "physical_background": false,
+  "physics_steps": 0,
+  "simulated_task_outcome": "can_tipped_and_not_in_bowl"
+}

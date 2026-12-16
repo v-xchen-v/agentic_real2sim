@@ -1,0 +1,32 @@
+{
+  "python": "3.10.18",
+  "numpy": "1.26.4",
+  "opencv": "4.12.0",
+  "mujoco": "3.5.0",
+  "source_code": {
+    "__init__.py": "e019e06708a3bf14f7bbb4439472d56fc02643b8088114d4d608b1abc1b34aba",
+    "__main__.py": "0e571df2a0882d7576fa28aca55b7d255414a00351ea6900ab3de02d33c08952",
+    "bundle.py": "ab97fb77cb9f36d2d1ef3ecb1ef2204bae79a799c3738ac7935b5e425d8fea52",
+    "fine_masks/__init__.py": "5e7940dbba252c55f3fac21299f017f118f76319883783c9a1aa6bed45049d9e",
+    "fine_masks/__main__.py": "e98f29aa9e31aa5ffee707c6fec84f44288066552109eb823d3723dcd9f8fcc9",
+    "fine_masks/bundle.py": "6c8deb1fe59a0bc5512cffd8689968e0703dc845c2c82dcfe73241c32bc42610",
+    "fine_masks/config.json": "4f4b5ed4b6991ad9e7aef20010c32c6038e13897af1dd783f07c69e897b7928a",
+    "fine_masks/masks.py": "ff36aa846e6d0bb136f9e744fd8e9311de259d18bbb86953de4b482651d1912d",
+    "fine_masks/observations.py": "0cb8c2032bc3b45799412236495c3391066a986d1359a559dcef60a767464826",
+    "fine_masks/page.py": "7a1b3e37007c7e66f0de9584fcb8a7ac7f7992711973fb075d72033d8c1378fb",
+    "fine_masks/pipeline.py": "1c81983d2ebac2dd26d66f7a2b3781baf2d46e8e74b993de0a039c9419d0172a",
+    "fine_masks/review.py": "a587742b2bcfe8d9494c303eb9d0b7723bb6142b76efac0e7fd4913169f3f7c5",
+    "model.py": "06b5e643bbce7170d4331ddccab9aa2ecc9bb91bbca11ac2231c2e530e925628",
+    "observations.py": "9b12311429c1b7b24db38baef25be44424dcc6750e608325fe8ad50c0f32c767",
+    "page.py": "5459bbc27323eaf9c8941260f54b09a769a2826be9cf1c74ba62481fc668cc08",
+    "reconstruction.py": "e1e341317b31b21c2f4c588a58affcfebe5a24c83a743f5194f5597099cdfeed",
+    "render.py": "140af50044515d81a33b22f5933a2829cec984e6f3559fc3739274a69be0f7ad"
+  },
+  "new_model_calls_during_build": 0,
+  "retained_annotation_calls": 17,
+  "retained_valid_annotation_calls": 16,
+  "retained_rejected_annotation_calls": 1,
+  "physics_rollouts": 0,
+  "mask_backend": "Astra only; no SAM or automatic segmentation",
+  "ground_truth_accuracy_evaluated": false
+}

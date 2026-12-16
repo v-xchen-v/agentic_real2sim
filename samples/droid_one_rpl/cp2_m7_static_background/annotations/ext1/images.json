@@ -1,0 +1,42 @@
+[
+  {
+    "frame_index": 0,
+    "path": "ext1/images/000000.jpg",
+    "sha256": "1b8749b35a1ba205408946823c65f08c728fd9f6938832158147da6f23242123"
+  },
+  {
+    "frame_index": 40,
+    "path": "ext1/images/000040.jpg",
+    "sha256": "d715e4777f29faccfc93b548390f737987e6d3fcf4c5db9ad52704739a3cbe2a"
+  },
+  {
+    "frame_index": 80,
+    "path": "ext1/images/000080.jpg",
+    "sha256": "9f2c7e429a223fa4e2bf2e4e9b01e316e59d62ac9000d84cc177054c4f0b61a4"
+  },
+  {
+    "frame_index": 120,
+    "path": "ext1/images/000120.jpg",
+    "sha256": "5ca7fb22c9e9e2b4b034ffb55e92e70a48e7c65c2e84581422e186c6ed712d5d"
+  },
+  {
+    "frame_index": 160,
+    "path": "ext1/images/000160.jpg",
+    "sha256": "46463714ada6246cdfe18737c9cb185f1a0ce92ff4d67ff5e5939c794ca17a63"
+  },
+  {
+    "frame_index": 200,
+    "path": "ext1/images/000200.jpg",
+    "sha256": "e8f83029b212e0fe4ba28176f8afa65219a842678dd5fa5d3479517cf249b547"
+  },
+  {
+    "frame_index": 240,
+    "path": "ext1/images/000240.jpg",
+    "sha256": "79373be066744be926e14e3a85e87e8d41fb380a4acd4b0445083f16b31b0155"
+  },
+  {
+    "frame_index": 283,
+    "path": "ext1/images/000283.jpg",
+    "sha256": "dcc8ad41c24ca6ff8923c41577b0e5c704f4b7cda5e32e953320e4936d79c90c"
+  }
+]

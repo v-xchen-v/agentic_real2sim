@@ -1,0 +1,41 @@
+{
+  "scope": "First pass before supplemental robot-base exclusions. Two historical stills retained; other inputs regenerated under annotations/supplemental/images. Not final acceptance.",
+  "images": [
+    {
+      "camera": "ext1",
+      "label": "original",
+      "path_from_package": "annotations/supplemental/images/ext1_original.jpg",
+      "sha256": "1b8749b35a1ba205408946823c65f08c728fd9f6938832158147da6f23242123"
+    },
+    {
+      "camera": "ext1",
+      "label": "background",
+      "path_from_package": "annotations/supplemental/images/ext1_filled.png",
+      "sha256": "46a8668aef5e0daff77b9a24fafb31eea7977ad4eed7072da624b925303234e8"
+    },
+    {
+      "camera": "ext1",
+      "label": "real_sim",
+      "path_from_package": "review_history/initial/ext1_first_pass_real_sim.png",
+      "sha256": "a7ba40564280c7675d3ea9baad7e7abc2f31f6f6cbe1c8ec86c758ec522081e2"
+    },
+    {
+      "camera": "ext2",
+      "label": "original",
+      "path_from_package": "annotations/supplemental/images/ext2_original.jpg",
+      "sha256": "1f1413b9ce890768e86353e47f028973fb63b3d2bf8949688fda164086f2e9f9"
+    },
+    {
+      "camera": "ext2",
+      "label": "background",
+      "path_from_package": "annotations/supplemental/images/ext2_filled.png",
+      "sha256": "a996de98cc6a377b5625b0bb92d02f722ee5cd2908d1a2db9dacd1c29634ec11"
+    },
+    {
+      "camera": "ext2",
+      "label": "real_sim",
+      "path_from_package": "review_history/initial/ext2_first_pass_real_sim.png",
+      "sha256": "17817f1ba428889c026549c82b57580705993ae006028b3df447097cd5c25109"
+    }
+  ]
+}

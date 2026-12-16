@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-16",
+  "package_validation": "passed_including_upstream_sources",
+  "tests": {
+    "existing_astra_tests": 122,
+    "m7_tests": 8,
+    "unique_tests_passed": 130,
+    "execution": "Full 129-test suite passed; final M7 8-test suite passed after adding coarse-hole regression (7 overlap)."
+  },
+  "browser": {
+    "baseline_controls": [
+      "video_decode",
+      "step_forward_backward",
+      "same_frame_camera_switch",
+      "zoom",
+      "speed_play_pause",
+      "event_seek",
+      "missing_real_start_and_tail",
+      "no_page_errors"
+    ],
+    "m7_mode_checks": [
+      {
+        "mode": "audit",
+        "camera": "ext1",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      },
+      {
+        "mode": "foreground",
+        "camera": "ext1",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      },
+      {
+        "mode": "filled",
+        "camera": "ext1",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      },
+      {
+        "mode": "audit",
+        "camera": "ext1",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      },
+      {
+        "mode": "audit",
+        "camera": "ext2",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      },
+      {
+        "mode": "foreground",
+        "camera": "ext2",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      },
+      {
+        "mode": "filled",
+        "camera": "ext2",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      },
+      {
+        "mode": "audit",
+        "camera": "ext2",
+        "frame": 250,
+        "time": 8.341666,
+        "paused": true,
+        "width": 1280
+      }
+    ],
+    "images_loaded": 14,
+    "page_errors": [],
+    "http_failures": []
+  },
+  "cache_restore": {
+    "passed": true,
+    "all_asset_hashes_compared": 108,
+    "restored_file": "background/ext2_evidence.npz",
+    "restored_files": 1,
+    "new_model_calls": 0,
+    "new_physics_rollouts": 0
+  },
+  "model_visual_screening": {
+    "passed": false,
+    "report": "review_history/final/review.json",
+    "limitation": "Supplemental mask removes recognizable hardware according to Astra; synthetic fill and boundaries still visibly distorted. Not independent acceptance."
+  },
+  "independent_visual_acceptance": false,
+  "physical_fidelity_accepted": false
+}

@@ -1,0 +1,21 @@
+{
+  "python": "3.10.18",
+  "numpy": "1.26.4",
+  "opencv": "4.12.0",
+  "mujoco": "3.5.0",
+  "source_code": {
+    "__init__.py": "e019e06708a3bf14f7bbb4439472d56fc02643b8088114d4d608b1abc1b34aba",
+    "__main__.py": "0e571df2a0882d7576fa28aca55b7d255414a00351ea6900ab3de02d33c08952",
+    "bundle.py": "ab97fb77cb9f36d2d1ef3ecb1ef2204bae79a799c3738ac7935b5e425d8fea52",
+    "config.json": "5a02ff9b11313a06feb28b9eb4fb3bab316f88919b5eaee41ca161ee137a9282",
+    "model.py": "06b5e643bbce7170d4331ddccab9aa2ecc9bb91bbca11ac2231c2e530e925628",
+    "observations.py": "9b12311429c1b7b24db38baef25be44424dcc6750e608325fe8ad50c0f32c767",
+    "page.py": "5459bbc27323eaf9c8941260f54b09a769a2826be9cf1c74ba62481fc668cc08",
+    "reconstruction.py": "e1e341317b31b21c2f4c588a58affcfebe5a24c83a743f5194f5597099cdfeed",
+    "render.py": "140af50044515d81a33b22f5933a2829cec984e6f3559fc3739274a69be0f7ad"
+  },
+  "new_model_calls_during_build": 0,
+  "retained_annotation_calls": 3,
+  "physics_rollouts": 0,
+  "policy": "Original M5 states and original M6 timeline/outcome; static visual background only. No hidden geometry/collision calibration."
+}

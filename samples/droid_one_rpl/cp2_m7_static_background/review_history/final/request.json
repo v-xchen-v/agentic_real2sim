@@ -1,0 +1,124 @@
+{
+  "model": "gpt-6.3-astra",
+  "stream": false,
+  "max_output_tokens": 128000,
+  "input": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Review the revised static-background reconstruction. A supplemental mask has removed suspected robot mounting hardware/cables in ext2 bottom right. Check whether recognizable robot hardware still remains, and report any remaining quality limitations. Synthetic fill in previously occluded regions is known to be approximate. The real/sim image is at a different time from the original-frame/background references; do not treat simulated foreground or differing robot/can pose as ghost background. For each camera you see original frame, restored background, and real/sim composite. Background should contain NO robot (including stationary base/cables), beverage can, transparent bowl, or moving foreground. Identify visible ghost remnants, texture distortion, object occlusion errors. Inpainted unobserved areas may be blurry. Report specific concerns in Chinese, do not claim independent ground truth or physical accuracy. Return passed_visual_screening=false if significant concerns remain."
+        },
+        {
+          "type": "input_text",
+          "text": "ext1 original"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/jpeg;base64",
+            "bytes": 44351,
+            "sha256": "1b8749b35a1ba205408946823c65f08c728fd9f6938832158147da6f23242123"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext1 background"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 259679,
+            "sha256": "46a8668aef5e0daff77b9a24fafb31eea7977ad4eed7072da624b925303234e8"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext1 real_sim"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 573634,
+            "sha256": "56c7634ec17125859212fbc958e399df8627f8b5d64acf61615004ba578ff50e"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext2 original"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/jpeg;base64",
+            "bytes": 49412,
+            "sha256": "1f1413b9ce890768e86353e47f028973fb63b3d2bf8949688fda164086f2e9f9"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext2 background"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 280686,
+            "sha256": "f32993d9d8dd5a21e7153460188da8dba6e2b84806351124c185f27e9c66bc3c"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext2 real_sim"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 608859,
+            "sha256": "5640cac44757dbd3935ef8a7189ef373392c068f53bc9f4ff8790d03c62672d0"
+          },
+          "detail": "original"
+        }
+      ]
+    }
+  ],
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "background_visual_screening",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "passed_visual_screening",
+          "concerns",
+          "summary"
+        ],
+        "properties": {
+          "passed_visual_screening": {
+            "type": "boolean"
+          },
+          "concerns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

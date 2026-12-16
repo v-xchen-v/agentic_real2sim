@@ -1,0 +1,106 @@
+[
+  {
+    "label": "ext2 frame=0 source",
+    "source_from_package": "annotations/ext2/000000/images/full.jpg",
+    "source_sha256": "6251630625ecf0c57e8f6b12f31380aa4e6f69839374e9c3dd92743e66e54f78",
+    "path": "images/00.jpg",
+    "sha256": "6355e2af1ca7d33ed77a2fea5d5c2de293452dee15705ba13532212f4ffa37e4",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=0 old",
+    "source_from_package": "comparison/ext2_000000_old.png",
+    "source_sha256": "29a75245f1231da0a65e00e53bda94472030afdba3f75b0f07f464e0b368df47",
+    "path": "images/01.jpg",
+    "sha256": "fc57a6520555fe4b8c7f8a0eacafa7b80844db57ed4d5233dc69116efd1f9037",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=0 exclusion",
+    "source_from_package": "comparison/ext2_000000_exclusion.png",
+    "source_sha256": "9ddaea784e1ff1e80cc09f52f0d75bb1c78d00047767e46647202e0b84157a60",
+    "path": "images/02.jpg",
+    "sha256": "eede07c2fa0a2ff9c69dc4f82ce181b02040185e652437a89ba918e362501879",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=120 source",
+    "source_from_package": "annotations/ext2/000120/images/full.jpg",
+    "source_sha256": "2cc870f95876fab9fbc7081071906aaeaa59b48102f4bf4ec57f177964130873",
+    "path": "images/03.jpg",
+    "sha256": "efd7bd144944f1b92db391947693ddbd607466319cc8d17dc269a3c2812ad018",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=120 old",
+    "source_from_package": "comparison/ext2_000120_old.png",
+    "source_sha256": "7438f990c58d93a90eb69d8423ac05cf37b70a012efc01d29d0e8f80c07f7d86",
+    "path": "images/04.jpg",
+    "sha256": "af390d52a6e1771d047cdd8bfd3203bf04f6c1de0192ccd06a2af27ed2a09925",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=120 exclusion",
+    "source_from_package": "comparison/ext2_000120_exclusion.png",
+    "source_sha256": "2980b9e1a68415fdd23a146e801fb6e3c6424be83ce7ce65eeef757a130d1a1a",
+    "path": "images/05.jpg",
+    "sha256": "9483f51c869766fcc9a511db26d3f7fceaf59e8fa0b58cb54f939eed05dceb0f",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=240 source",
+    "source_from_package": "annotations/ext2/000240/images/full.jpg",
+    "source_sha256": "d05a9953f3aa1f7bd21484e5fa7dc69f208530cd00316f19f064f6bc3aca0cac",
+    "path": "images/06.jpg",
+    "sha256": "9e3104cc9dd07ba904f449ebae2c18a99a1ddc297c89d8f465c34003c946b871",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=240 old",
+    "source_from_package": "comparison/ext2_000240_old.png",
+    "source_sha256": "9a94274316e4ad9e83227dfcad28f8a89f447bbd23693cc1812f22b2fac454ea",
+    "path": "images/07.jpg",
+    "sha256": "7e84dc187f231e860f97c497b305e5a5e0138e9dd2b2a86b5bb9d87b04c79c27",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 frame=240 exclusion",
+    "source_from_package": "comparison/ext2_000240_exclusion.png",
+    "source_sha256": "b867ff77e74779a16759d41f0a6fff3bcc6ecf8e684c5288644d99c4f00dc153",
+    "path": "images/08.jpg",
+    "sha256": "3481d3a5caafb120638369b295503a1e1e1d3c546562c4124dcf4e324d71ab41",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 OLD background filled",
+    "source_from_package": "comparison/ext2_old_filled.png",
+    "source_sha256": "f32993d9d8dd5a21e7153460188da8dba6e2b84806351124c185f27e9c66bc3c",
+    "path": "images/09.jpg",
+    "sha256": "523b4ea066c17ea0147ede08bc1464a4beb65a5066cd5ada04a60286e2ec810c",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 FINE background filled",
+    "source_from_package": "background/ext2_filled.png",
+    "source_sha256": "e63c9a63d040954c00663d9b7f74d0b5c8c252e89d31ba2cf50f44ec3993a8aa",
+    "path": "images/10.jpg",
+    "sha256": "2b3a8e32041865a601db5b8026363d7daeea04ba9addab0226de35eddd3021b0",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 OLD background audit",
+    "source_from_package": "comparison/ext2_old_audit.png",
+    "source_sha256": "b0f7159da730ee9f123cbb5d53672ba3d987f0b3fdbe34e96a746e6d90ca3b89",
+    "path": "images/11.jpg",
+    "sha256": "8c5668e861ec3ccecef7b3ac227a39ff9f56b744db1836c022abf43984eb69bb",
+    "jpeg_quality": 90
+  },
+  {
+    "label": "ext2 FINE background audit",
+    "source_from_package": "background/ext2_audit.png",
+    "source_sha256": "05a9a479a57d506bdb467e6de552ad94f955de7c0ed6b5f5f939020112b2b8c0",
+    "path": "images/12.jpg",
+    "sha256": "776fdda6f1ffc787fa4bb686e7d17c67c85780a86ad07d71816d0b8ca8efa1d6",
+    "jpeg_quality": 90
+  }
+]

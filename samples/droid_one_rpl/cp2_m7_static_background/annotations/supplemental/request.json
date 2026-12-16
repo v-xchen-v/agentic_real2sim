@@ -1,0 +1,217 @@
+{
+  "model": "gpt-6.3-astra",
+  "stream": false,
+  "max_output_tokens": 128000,
+  "input": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Propose SUPPLEMENTAL STATIC exclusion polygons for a fixed-camera static background reconstruction. Original foreground polygons already remove moving robot, can and transparent bowl at 8 times. A first pass visual review found possible unremoved robot base/mounting plate/cables (especially ext2 bottom right), and shadows/reflections from foreground. For each of ext1 and ext2, inspect original frame and current clean background/audit. Give additional polygons in ORIGINAL 640x360 left image pixel coordinates. They will be excluded AT ALL TIMES; use only for stationary robot hardware/cables or foreground-affected areas which remain unreliable. Do NOT mask genuine kitchen static cup, sponge, sink, wall just because it has a dark surface. Do not mask synthetic fill artifacts that are already purple in audit: those are already unknown. Cover residual hardware thoroughly. If uncertain report that. This is model-proposed segmentation, not independent truth. Chinese reasons. No depth or physics inference."
+        },
+        {
+          "type": "input_text",
+          "text": "ext1 original 640x360"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/jpeg;base64",
+            "bytes": 44351,
+            "sha256": "1b8749b35a1ba205408946823c65f08c728fd9f6938832158147da6f23242123"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext1 background 640x360"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 259679,
+            "sha256": "46a8668aef5e0daff77b9a24fafb31eea7977ad4eed7072da624b925303234e8"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext1 audit 640x360"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 256070,
+            "sha256": "1af68332bc67c2de1c213ad9150934db7b90c9555df2bb5036573716894507ab"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext2 original 640x360"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/jpeg;base64",
+            "bytes": 49412,
+            "sha256": "1f1413b9ce890768e86353e47f028973fb63b3d2bf8949688fda164086f2e9f9"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext2 background 640x360"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 285905,
+            "sha256": "a996de98cc6a377b5625b0bb92d02f722ee5cd2908d1a2db9dacd1c29634ec11"
+          },
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": "ext2 audit 640x360"
+        },
+        {
+          "type": "input_image",
+          "image_url": {
+            "data_url_header": "data:image/png;base64",
+            "bytes": 282321,
+            "sha256": "1362f0f337f64fe79913238197f7643ede87e8954b63055a7e009250ccf4ac9d"
+          },
+          "detail": "original"
+        }
+      ]
+    }
+  ],
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "background_static_mask_supplement",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ext1",
+          "ext2"
+        ],
+        "properties": {
+          "ext1": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "polygons",
+              "limitations"
+            ],
+            "properties": {
+              "polygons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "points",
+                    "reason"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "robot",
+                        "moving_shadow",
+                        "other_dynamic"
+                      ]
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "minItems": 3
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "ext2": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "polygons",
+              "limitations"
+            ],
+            "properties": {
+              "polygons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "points",
+                    "reason"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "robot",
+                        "moving_shadow",
+                        "other_dynamic"
+                      ]
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "minItems": 3
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

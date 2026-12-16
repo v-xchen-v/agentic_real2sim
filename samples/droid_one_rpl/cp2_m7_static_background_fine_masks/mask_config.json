@@ -1,0 +1,19 @@
+{
+  "schema_version": "ar2s.astra63.fine_background_masks_config.v1",
+  "model": "gpt-6.3-astra",
+  "source_size": [
+    1280,
+    720
+  ],
+  "jpeg_quality": 94,
+  "crop_padding_native_px": 40,
+  "crop_max_dimension": 1280,
+  "crop_magnification": 2.0,
+  "dilation_native_px": {
+    "low": 2,
+    "medium": 4,
+    "high": 6
+  },
+  "max_output_tokens": 128000,
+  "timeout_seconds": 300
+}

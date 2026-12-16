@@ -1,0 +1,77 @@
+[
+  {
+    "id": "full",
+    "crop_xywh": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "sent_size": [
+      1280,
+      720
+    ],
+    "path": "images/full.jpg",
+    "sha256": "b624f83f5ba6d819d1961ad7c36d10b62439309ea10cd183b08b7279b098eca0"
+  },
+  {
+    "id": "robot_detail",
+    "crop_xywh": [
+      868,
+      0,
+      374,
+      468
+    ],
+    "sent_size": [
+      748,
+      936
+    ],
+    "path": "images/robot_detail.jpg",
+    "sha256": "b7ac23edf8ae59020d9037a1947f929d0f21c227414d36d99a2dee5155711d13"
+  },
+  {
+    "id": "bowl_detail",
+    "crop_xywh": [
+      770,
+      340,
+      226,
+      190
+    ],
+    "sent_size": [
+      452,
+      380
+    ],
+    "path": "images/bowl_detail.jpg",
+    "sha256": "911016f93745b5abab6269d32883c3ffb5d9b2e69b9885577379c94adb2a3d59"
+  },
+  {
+    "id": "can_detail",
+    "crop_xywh": [
+      818,
+      352,
+      136,
+      158
+    ],
+    "sent_size": [
+      272,
+      316
+    ],
+    "path": "images/can_detail.jpg",
+    "sha256": "fac1acbe35044b36b8bac8176039db93eff89dd93f0c736a606b0442f456a533"
+  },
+  {
+    "id": "fixed_hardware_detail",
+    "crop_xywh": [
+      886,
+      516,
+      394,
+      204
+    ],
+    "sent_size": [
+      788,
+      408
+    ],
+    "path": "images/fixed_hardware_detail.jpg",
+    "sha256": "3297e562edcb73e32dbded03d76df91040da8287b50901469be8b0054c60f3f3"
+  }
+]

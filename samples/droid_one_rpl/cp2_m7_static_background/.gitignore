@@ -1,0 +1,8 @@
+# Rebuildable caches; exact hashes in background_package.json.
+background/
+videos/
+stills/
+index.html
+timeline.json
+evidence_traces.json
+annotations/*/images/

@@ -1,0 +1,125 @@
+{
+  "schema_version": "ar2s.astra63.background_annotations.v1",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "model": "gpt-6.3-astra",
+  "config_sha256": "5a02ff9b11313a06feb28b9eb4fb3bab316f88919b5eaee41ca161ee137a9282",
+  "cameras": {
+    "ext1": {
+      "serial": "24013089",
+      "video_sha256": "fb573fae4e53cc4a9a25474eb40ce56b1e624d8e30cea3f19ecf27e58e0d145e",
+      "annotation_sha256": "98dc9c2719fc6781132f0131fd5aff2ae0efb1c70462d10d23d387db7f260708",
+      "reply": "ext1/annotations.json",
+      "frames": [
+        0,
+        40,
+        80,
+        120,
+        160,
+        200,
+        240,
+        283
+      ],
+      "images": [
+        {
+          "frame_index": 0,
+          "path": "ext1/images/000000.jpg",
+          "sha256": "1b8749b35a1ba205408946823c65f08c728fd9f6938832158147da6f23242123"
+        },
+        {
+          "frame_index": 40,
+          "path": "ext1/images/000040.jpg",
+          "sha256": "d715e4777f29faccfc93b548390f737987e6d3fcf4c5db9ad52704739a3cbe2a"
+        },
+        {
+          "frame_index": 80,
+          "path": "ext1/images/000080.jpg",
+          "sha256": "9f2c7e429a223fa4e2bf2e4e9b01e316e59d62ac9000d84cc177054c4f0b61a4"
+        },
+        {
+          "frame_index": 120,
+          "path": "ext1/images/000120.jpg",
+          "sha256": "5ca7fb22c9e9e2b4b034ffb55e92e70a48e7c65c2e84581422e186c6ed712d5d"
+        },
+        {
+          "frame_index": 160,
+          "path": "ext1/images/000160.jpg",
+          "sha256": "46463714ada6246cdfe18737c9cb185f1a0ce92ff4d67ff5e5939c794ca17a63"
+        },
+        {
+          "frame_index": 200,
+          "path": "ext1/images/000200.jpg",
+          "sha256": "e8f83029b212e0fe4ba28176f8afa65219a842678dd5fa5d3479517cf249b547"
+        },
+        {
+          "frame_index": 240,
+          "path": "ext1/images/000240.jpg",
+          "sha256": "79373be066744be926e14e3a85e87e8d41fb380a4acd4b0445083f16b31b0155"
+        },
+        {
+          "frame_index": 283,
+          "path": "ext1/images/000283.jpg",
+          "sha256": "dcc8ad41c24ca6ff8923c41577b0e5c704f4b7cda5e32e953320e4936d79c90c"
+        }
+      ]
+    },
+    "ext2": {
+      "serial": "25047636",
+      "video_sha256": "cd92508c241965a2ccd744cb618c769f87645b958641763324da668d96784c09",
+      "annotation_sha256": "20a0c7024911f759caf711c8f65f38768e629b407c9876bc1279620fc25a1dff",
+      "reply": "ext2/annotations.json",
+      "frames": [
+        0,
+        40,
+        80,
+        120,
+        160,
+        200,
+        240,
+        283
+      ],
+      "images": [
+        {
+          "frame_index": 0,
+          "path": "ext2/images/000000.jpg",
+          "sha256": "1f1413b9ce890768e86353e47f028973fb63b3d2bf8949688fda164086f2e9f9"
+        },
+        {
+          "frame_index": 40,
+          "path": "ext2/images/000040.jpg",
+          "sha256": "63d2e7776b2d414d3c584a9912ba6593d3b7be8d67d59e209a72c87e84affb2d"
+        },
+        {
+          "frame_index": 80,
+          "path": "ext2/images/000080.jpg",
+          "sha256": "e0d4e2d94736cf1d6cd8e2f3a7eb725072653b17e0073188e5816f4eea507258"
+        },
+        {
+          "frame_index": 120,
+          "path": "ext2/images/000120.jpg",
+          "sha256": "1da68843f3a2a6d8398ed69d7035fc670650e727016134296cc862a3822ee5d2"
+        },
+        {
+          "frame_index": 160,
+          "path": "ext2/images/000160.jpg",
+          "sha256": "4a07ed04d7a83c21a6cf26609bb0fcd412526153b66f9019bcf9139b96b77412"
+        },
+        {
+          "frame_index": 200,
+          "path": "ext2/images/000200.jpg",
+          "sha256": "61e5a141c3386a4072e447978ef388ae7a5916070f216f5d47505e94dc9d1a47"
+        },
+        {
+          "frame_index": 240,
+          "path": "ext2/images/000240.jpg",
+          "sha256": "6af1629623c0e125318c5337a4a22a740bf23b0e283f7898d56de2f8aa411895"
+        },
+        {
+          "frame_index": 283,
+          "path": "ext2/images/000283.jpg",
+          "sha256": "44f24aca647c28363aa0d8cfec1d0369b55f3e4c0acebb8951bc8b7da938dabd"
+        }
+      ]
+    }
+  },
+  "independent_mask_acceptance": false
+}

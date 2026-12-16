@@ -1,0 +1,33 @@
+{
+  "schema_version": "ar2s.astra63.static_background_config.v1",
+  "frame_indices": [
+    0,
+    40,
+    80,
+    120,
+    160,
+    200,
+    240,
+    283
+  ],
+  "width": 640,
+  "mask_dilation_px": null,
+  "min_observations": 2,
+  "temporal_mad_limit": 12.0,
+  "disparities": 128,
+  "lr_tolerance_px": 1.0,
+  "depth_range_m": [
+    0.3,
+    5.0
+  ],
+  "min_depth_observations": 2,
+  "depth_relative_mad": 0.04,
+  "mesh_stride": 3,
+  "mesh_relative_edge_limit": 0.05,
+  "display_backdrop_depth_m": 8.0,
+  "inpaint_radius_px": 5,
+  "fps": 30,
+  "video_crf": 18,
+  "offscreen_samples": 0,
+  "mask_policy": "See mask_config.json; coarse global dilation is not applied"
+}

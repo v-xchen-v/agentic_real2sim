@@ -1,0 +1,12 @@
+# Rebuildable assets; exact hashes in background_package.json.
+background/
+masks/
+comparison/
+videos/
+stills/
+index.html
+mask_comparison.html
+timeline.json
+evidence_traces.json
+annotations/*/*/images/
+review/*/images/

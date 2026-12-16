@@ -1,0 +1,9 @@
+{
+  "prior_response_sha256": "b898efc59a2d5a6c011617f556325f5e48fcecc8e66510df6a8e681f967c624f",
+  "prior_directory": "../../repair_history/ext2_000200",
+  "error": "Hole outside outer polygon",
+  "invalid_hole_polygon_indices": [
+    6
+  ],
+  "policy": "One explicit Astra correction; original rejected response retained unchanged."
+}

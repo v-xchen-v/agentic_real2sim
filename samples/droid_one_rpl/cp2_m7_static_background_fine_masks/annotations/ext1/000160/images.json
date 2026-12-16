@@ -1,0 +1,62 @@
+[
+  {
+    "id": "full",
+    "crop_xywh": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "sent_size": [
+      1280,
+      720
+    ],
+    "path": "images/full.jpg",
+    "sha256": "e6e35d6f042ff9b9771701785d0eb73e9be9f0112c3dde9960a9b0821f4f4e3f"
+  },
+  {
+    "id": "robot_detail",
+    "crop_xywh": [
+      58,
+      0,
+      612,
+      534
+    ],
+    "sent_size": [
+      1224,
+      1068
+    ],
+    "path": "images/robot_detail.jpg",
+    "sha256": "aa61b369388f566a2043703a9e5921d1f401f6140f1ce3a6b60a310f73f9a522"
+  },
+  {
+    "id": "bowl_detail",
+    "crop_xywh": [
+      492,
+      432,
+      228,
+      208
+    ],
+    "sent_size": [
+      456,
+      416
+    ],
+    "path": "images/bowl_detail.jpg",
+    "sha256": "6538b1b4eed1dd776abbcff17ac9060694ba62ed178de8e625f959719771b8f3"
+  },
+  {
+    "id": "can_detail",
+    "crop_xywh": [
+      368,
+      380,
+      142,
+      186
+    ],
+    "sent_size": [
+      284,
+      372
+    ],
+    "path": "images/can_detail.jpg",
+    "sha256": "e9e337943320e9497661e6d08c2feeea57789a87a06df39547ab2c85beb4843a"
+  }
+]

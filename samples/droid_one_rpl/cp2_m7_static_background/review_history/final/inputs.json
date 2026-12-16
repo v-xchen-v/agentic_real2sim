@@ -1,0 +1,41 @@
+{
+  "scope": "Final package after supplemental exclusions; all input images are regenerable assets in background_package.json. Model screening, not independent acceptance.",
+  "images": [
+    {
+      "camera": "ext1",
+      "label": "original",
+      "path_from_package": "annotations/ext1/images/000000.jpg",
+      "sha256": "1b8749b35a1ba205408946823c65f08c728fd9f6938832158147da6f23242123"
+    },
+    {
+      "camera": "ext1",
+      "label": "background",
+      "path_from_package": "background/ext1_filled.png",
+      "sha256": "46a8668aef5e0daff77b9a24fafb31eea7977ad4eed7072da624b925303234e8"
+    },
+    {
+      "camera": "ext1",
+      "label": "real_sim",
+      "path_from_package": "stills/ext1_filled_000250.png",
+      "sha256": "56c7634ec17125859212fbc958e399df8627f8b5d64acf61615004ba578ff50e"
+    },
+    {
+      "camera": "ext2",
+      "label": "original",
+      "path_from_package": "annotations/ext2/images/000000.jpg",
+      "sha256": "1f1413b9ce890768e86353e47f028973fb63b3d2bf8949688fda164086f2e9f9"
+    },
+    {
+      "camera": "ext2",
+      "label": "background",
+      "path_from_package": "background/ext2_filled.png",
+      "sha256": "f32993d9d8dd5a21e7153460188da8dba6e2b84806351124c185f27e9c66bc3c"
+    },
+    {
+      "camera": "ext2",
+      "label": "real_sim",
+      "path_from_package": "stills/ext2_filled_000250.png",
+      "sha256": "5640cac44757dbd3935ef8a7189ef373392c068f53bc9f4ff8790d03c62672d0"
+    }
+  ]
+}

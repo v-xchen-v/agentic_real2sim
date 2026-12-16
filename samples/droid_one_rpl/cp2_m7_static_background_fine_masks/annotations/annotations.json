@@ -1,0 +1,127 @@
+{
+  "schema_version": "ar2s.astra63.fine_background_annotations.v1",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "baseline_sha256": "161e5823fb73d289ba05f174a529e81cc8e6382945afef0e924e5bbc44b85797",
+  "model": "gpt-6.3-astra",
+  "frame_indices": [
+    0,
+    40,
+    80,
+    120,
+    160,
+    200,
+    240,
+    283
+  ],
+  "cameras": {
+    "ext1": {
+      "serial": "24013089",
+      "video_sha256": "fb573fae4e53cc4a9a25474eb40ce56b1e624d8e30cea3f19ecf27e58e0d145e",
+      "frames": [
+        {
+          "frame_index": 0,
+          "directory": "ext1/000000",
+          "reply_sha256": "4f391dc57b58cea2ebeb7173d675ef28276911dd82badd4f030284ed119294d1",
+          "image_count": 4
+        },
+        {
+          "frame_index": 40,
+          "directory": "ext1/000040",
+          "reply_sha256": "4ab7771c81047ab292717313768c2ccef604a281570f6ce49ea4ddd366af993e",
+          "image_count": 4
+        },
+        {
+          "frame_index": 80,
+          "directory": "ext1/000080",
+          "reply_sha256": "9d9ee0e4c9f4e4f3e7879c843e6a68cc4e531c9a172539eb66534595b6324d2c",
+          "image_count": 4
+        },
+        {
+          "frame_index": 120,
+          "directory": "ext1/000120",
+          "reply_sha256": "124f02716a8139f4b992c963f0817c5ae6fa76de4604598800803485217e3a25",
+          "image_count": 4
+        },
+        {
+          "frame_index": 160,
+          "directory": "ext1/000160",
+          "reply_sha256": "e8deeb7dc307337d41a69cbda5bc002e09be5b0f29fbbc8e955f417d01ec0f61",
+          "image_count": 4
+        },
+        {
+          "frame_index": 200,
+          "directory": "ext1/000200",
+          "reply_sha256": "7dac5f928ba6a2c2bb6cd4c51d2b8b509e6f531061639ae81ceee62ce46b4ba5",
+          "image_count": 4
+        },
+        {
+          "frame_index": 240,
+          "directory": "ext1/000240",
+          "reply_sha256": "3bc87dd24daea3693112399a03381f9802901a3ed2b6b32912eafddb6aaf9995",
+          "image_count": 4
+        },
+        {
+          "frame_index": 283,
+          "directory": "ext1/000283",
+          "reply_sha256": "f5d2431ee2ed87245a0504948174cd8538ddda6984753b5690c30e8adca65c86",
+          "image_count": 4
+        }
+      ]
+    },
+    "ext2": {
+      "serial": "25047636",
+      "video_sha256": "cd92508c241965a2ccd744cb618c769f87645b958641763324da668d96784c09",
+      "frames": [
+        {
+          "frame_index": 0,
+          "directory": "ext2/000000",
+          "reply_sha256": "c435bec8e9ffb8ef417ab59b41e14d81a836f4ee137de4d144d446b3f737258b",
+          "image_count": 5
+        },
+        {
+          "frame_index": 40,
+          "directory": "ext2/000040",
+          "reply_sha256": "cbdd08663eec626cb757c0adc43eebdda2acfdb972740a1bc71219092addac1a",
+          "image_count": 5
+        },
+        {
+          "frame_index": 80,
+          "directory": "ext2/000080",
+          "reply_sha256": "3612c6e8fe4a2384106e4a393093a1886b7281fa03894b1f991395d09fb39cbe",
+          "image_count": 5
+        },
+        {
+          "frame_index": 120,
+          "directory": "ext2/000120",
+          "reply_sha256": "de8ee150b7b1dc9d2bb676f10061628fa765caa8bcc8bc22d243554e5766cfe3",
+          "image_count": 5
+        },
+        {
+          "frame_index": 160,
+          "directory": "ext2/000160",
+          "reply_sha256": "dcbe691ca811e0a813d619c4a431504d108ca938f773b7e92bbc0ae5a39d758a",
+          "image_count": 5
+        },
+        {
+          "frame_index": 200,
+          "directory": "ext2/000200",
+          "reply_sha256": "6db272784c30946b3b5600f4120973436b5fa9910458dc6f94189e783fc64cdd",
+          "image_count": 5
+        },
+        {
+          "frame_index": 240,
+          "directory": "ext2/000240",
+          "reply_sha256": "aeefe9454194eb42c8153b5b9b432456ef791b2aba1bb02fc2b44eefeb053acc",
+          "image_count": 5
+        },
+        {
+          "frame_index": 283,
+          "directory": "ext2/000283",
+          "reply_sha256": "7853b48931e50f08070ae9c54d03925a8a5bfc1814030ed94d502e01ebce3261",
+          "image_count": 5
+        }
+      ]
+    }
+  },
+  "policy": "Pure Astra JSON polygons; native frame plus crops, no SAM or automatic segmentation."
+}

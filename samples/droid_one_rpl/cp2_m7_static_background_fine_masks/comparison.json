@@ -1,0 +1,289 @@
+{
+  "schema_version": "ar2s.astra63.background_mask_comparison.v1",
+  "frame_indices": [
+    0,
+    40,
+    80,
+    120,
+    160,
+    200,
+    240,
+    283
+  ],
+  "cameras": {
+    "ext1": {
+      "frames": [
+        {
+          "frame_index": 0,
+          "images": {
+            "source": "annotations/ext1/000000/images/full.jpg",
+            "old": "comparison/ext1_000000_old.png",
+            "exclusion": "comparison/ext1_000000_exclusion.png",
+            "tight": "comparison/ext1_000000_tight.png",
+            "shadows": "comparison/ext1_000000_shadows.png",
+            "difference": "comparison/ext1_000000_difference.png"
+          },
+          "polygon_count": 13,
+          "old_excluded_fraction": 0.10077690972222222,
+          "new_excluded_fraction": 0.06657118055555555,
+          "released_fraction": 0.035173611111111114,
+          "newly_excluded_fraction": 0.0009678819444444445
+        },
+        {
+          "frame_index": 40,
+          "images": {
+            "source": "annotations/ext1/000040/images/full.jpg",
+            "old": "comparison/ext1_000040_old.png",
+            "exclusion": "comparison/ext1_000040_exclusion.png",
+            "tight": "comparison/ext1_000040_tight.png",
+            "shadows": "comparison/ext1_000040_shadows.png",
+            "difference": "comparison/ext1_000040_difference.png"
+          },
+          "polygon_count": 15,
+          "old_excluded_fraction": 0.17182725694444445,
+          "new_excluded_fraction": 0.11075086805555556,
+          "released_fraction": 0.061163194444444444,
+          "newly_excluded_fraction": 8.680555555555556e-05
+        },
+        {
+          "frame_index": 80,
+          "images": {
+            "source": "annotations/ext1/000080/images/full.jpg",
+            "old": "comparison/ext1_000080_old.png",
+            "exclusion": "comparison/ext1_000080_exclusion.png",
+            "tight": "comparison/ext1_000080_tight.png",
+            "shadows": "comparison/ext1_000080_shadows.png",
+            "difference": "comparison/ext1_000080_difference.png"
+          },
+          "polygon_count": 11,
+          "old_excluded_fraction": 0.20078125,
+          "new_excluded_fraction": 0.15219184027777777,
+          "released_fraction": 0.05280381944444444,
+          "newly_excluded_fraction": 0.004214409722222222
+        },
+        {
+          "frame_index": 120,
+          "images": {
+            "source": "annotations/ext1/000120/images/full.jpg",
+            "old": "comparison/ext1_000120_old.png",
+            "exclusion": "comparison/ext1_000120_exclusion.png",
+            "tight": "comparison/ext1_000120_tight.png",
+            "shadows": "comparison/ext1_000120_shadows.png",
+            "difference": "comparison/ext1_000120_difference.png"
+          },
+          "polygon_count": 11,
+          "old_excluded_fraction": 0.21,
+          "new_excluded_fraction": 0.1637934027777778,
+          "released_fraction": 0.0554296875,
+          "newly_excluded_fraction": 0.009223090277777778
+        },
+        {
+          "frame_index": 160,
+          "images": {
+            "source": "annotations/ext1/000160/images/full.jpg",
+            "old": "comparison/ext1_000160_old.png",
+            "exclusion": "comparison/ext1_000160_exclusion.png",
+            "tight": "comparison/ext1_000160_tight.png",
+            "shadows": "comparison/ext1_000160_shadows.png",
+            "difference": "comparison/ext1_000160_difference.png"
+          },
+          "polygon_count": 11,
+          "old_excluded_fraction": 0.19118055555555555,
+          "new_excluded_fraction": 0.15546875,
+          "released_fraction": 0.0542578125,
+          "newly_excluded_fraction": 0.018546006944444443
+        },
+        {
+          "frame_index": 200,
+          "images": {
+            "source": "annotations/ext1/000200/images/full.jpg",
+            "old": "comparison/ext1_000200_old.png",
+            "exclusion": "comparison/ext1_000200_exclusion.png",
+            "tight": "comparison/ext1_000200_tight.png",
+            "shadows": "comparison/ext1_000200_shadows.png",
+            "difference": "comparison/ext1_000200_difference.png"
+          },
+          "polygon_count": 10,
+          "old_excluded_fraction": 0.14981336805555556,
+          "new_excluded_fraction": 0.09710503472222222,
+          "released_fraction": 0.06032986111111111,
+          "newly_excluded_fraction": 0.007621527777777777
+        },
+        {
+          "frame_index": 240,
+          "images": {
+            "source": "annotations/ext1/000240/images/full.jpg",
+            "old": "comparison/ext1_000240_old.png",
+            "exclusion": "comparison/ext1_000240_exclusion.png",
+            "tight": "comparison/ext1_000240_tight.png",
+            "shadows": "comparison/ext1_000240_shadows.png",
+            "difference": "comparison/ext1_000240_difference.png"
+          },
+          "polygon_count": 9,
+          "old_excluded_fraction": 0.18697916666666667,
+          "new_excluded_fraction": 0.1363671875,
+          "released_fraction": 0.05061197916666667,
+          "newly_excluded_fraction": 0.0
+        },
+        {
+          "frame_index": 283,
+          "images": {
+            "source": "annotations/ext1/000283/images/full.jpg",
+            "old": "comparison/ext1_000283_old.png",
+            "exclusion": "comparison/ext1_000283_exclusion.png",
+            "tight": "comparison/ext1_000283_tight.png",
+            "shadows": "comparison/ext1_000283_shadows.png",
+            "difference": "comparison/ext1_000283_difference.png"
+          },
+          "polygon_count": 10,
+          "old_excluded_fraction": 0.22458767361111112,
+          "new_excluded_fraction": 0.14884114583333333,
+          "released_fraction": 0.07678819444444444,
+          "newly_excluded_fraction": 0.0010416666666666667
+        }
+      ],
+      "old_observed_fraction": 0.9559114583333334,
+      "new_observed_fraction": 0.96453125,
+      "old_metric_depth_fraction": 0.21413194444444444,
+      "new_metric_depth_fraction": 0.21557291666666667
+    },
+    "ext2": {
+      "frames": [
+        {
+          "frame_index": 0,
+          "images": {
+            "source": "annotations/ext2/000000/images/full.jpg",
+            "old": "comparison/ext2_000000_old.png",
+            "exclusion": "comparison/ext2_000000_exclusion.png",
+            "tight": "comparison/ext2_000000_tight.png",
+            "shadows": "comparison/ext2_000000_shadows.png",
+            "difference": "comparison/ext2_000000_difference.png"
+          },
+          "polygon_count": 10,
+          "old_excluded_fraction": 0.11965711805555555,
+          "new_excluded_fraction": 0.08435763888888889,
+          "released_fraction": 0.03776909722222222,
+          "newly_excluded_fraction": 0.0024696180555555556
+        },
+        {
+          "frame_index": 40,
+          "images": {
+            "source": "annotations/ext2/000040/images/full.jpg",
+            "old": "comparison/ext2_000040_old.png",
+            "exclusion": "comparison/ext2_000040_exclusion.png",
+            "tight": "comparison/ext2_000040_tight.png",
+            "shadows": "comparison/ext2_000040_shadows.png",
+            "difference": "comparison/ext2_000040_difference.png"
+          },
+          "polygon_count": 16,
+          "old_excluded_fraction": 0.1688888888888889,
+          "new_excluded_fraction": 0.11430989583333333,
+          "released_fraction": 0.05513020833333333,
+          "newly_excluded_fraction": 0.0005512152777777777
+        },
+        {
+          "frame_index": 80,
+          "images": {
+            "source": "annotations/ext2/000080/images/full.jpg",
+            "old": "comparison/ext2_000080_old.png",
+            "exclusion": "comparison/ext2_000080_exclusion.png",
+            "tight": "comparison/ext2_000080_tight.png",
+            "shadows": "comparison/ext2_000080_shadows.png",
+            "difference": "comparison/ext2_000080_difference.png"
+          },
+          "polygon_count": 15,
+          "old_excluded_fraction": 0.2284201388888889,
+          "new_excluded_fraction": 0.16859809027777778,
+          "released_fraction": 0.0604296875,
+          "newly_excluded_fraction": 0.0006076388888888889
+        },
+        {
+          "frame_index": 120,
+          "images": {
+            "source": "annotations/ext2/000120/images/full.jpg",
+            "old": "comparison/ext2_000120_old.png",
+            "exclusion": "comparison/ext2_000120_exclusion.png",
+            "tight": "comparison/ext2_000120_tight.png",
+            "shadows": "comparison/ext2_000120_shadows.png",
+            "difference": "comparison/ext2_000120_difference.png"
+          },
+          "polygon_count": 16,
+          "old_excluded_fraction": 0.2448611111111111,
+          "new_excluded_fraction": 0.20999565972222223,
+          "released_fraction": 0.06086805555555556,
+          "newly_excluded_fraction": 0.026002604166666665
+        },
+        {
+          "frame_index": 160,
+          "images": {
+            "source": "annotations/ext2/000160/images/full.jpg",
+            "old": "comparison/ext2_000160_old.png",
+            "exclusion": "comparison/ext2_000160_exclusion.png",
+            "tight": "comparison/ext2_000160_tight.png",
+            "shadows": "comparison/ext2_000160_shadows.png",
+            "difference": "comparison/ext2_000160_difference.png"
+          },
+          "polygon_count": 18,
+          "old_excluded_fraction": 0.1921657986111111,
+          "new_excluded_fraction": 0.15198350694444446,
+          "released_fraction": 0.05444878472222222,
+          "newly_excluded_fraction": 0.014266493055555555
+        },
+        {
+          "frame_index": 200,
+          "images": {
+            "source": "annotations/ext2/000200/images/full.jpg",
+            "old": "comparison/ext2_000200_old.png",
+            "exclusion": "comparison/ext2_000200_exclusion.png",
+            "tight": "comparison/ext2_000200_tight.png",
+            "shadows": "comparison/ext2_000200_shadows.png",
+            "difference": "comparison/ext2_000200_difference.png"
+          },
+          "polygon_count": 18,
+          "old_excluded_fraction": 0.17729166666666665,
+          "new_excluded_fraction": 0.11674479166666667,
+          "released_fraction": 0.060546875,
+          "newly_excluded_fraction": 0.0
+        },
+        {
+          "frame_index": 240,
+          "images": {
+            "source": "annotations/ext2/000240/images/full.jpg",
+            "old": "comparison/ext2_000240_old.png",
+            "exclusion": "comparison/ext2_000240_exclusion.png",
+            "tight": "comparison/ext2_000240_tight.png",
+            "shadows": "comparison/ext2_000240_shadows.png",
+            "difference": "comparison/ext2_000240_difference.png"
+          },
+          "polygon_count": 22,
+          "old_excluded_fraction": 0.18483506944444444,
+          "new_excluded_fraction": 0.12378038194444445,
+          "released_fraction": 0.0610546875,
+          "newly_excluded_fraction": 0.0
+        },
+        {
+          "frame_index": 283,
+          "images": {
+            "source": "annotations/ext2/000283/images/full.jpg",
+            "old": "comparison/ext2_000283_old.png",
+            "exclusion": "comparison/ext2_000283_exclusion.png",
+            "tight": "comparison/ext2_000283_tight.png",
+            "shadows": "comparison/ext2_000283_shadows.png",
+            "difference": "comparison/ext2_000283_difference.png"
+          },
+          "polygon_count": 11,
+          "old_excluded_fraction": 0.20808159722222222,
+          "new_excluded_fraction": 0.13451822916666667,
+          "released_fraction": 0.0743532986111111,
+          "newly_excluded_fraction": 0.0007899305555555555
+        }
+      ],
+      "old_observed_fraction": 0.8974045138888889,
+      "new_observed_fraction": 0.9227647569444445,
+      "old_metric_depth_fraction": 0.2349609375,
+      "new_metric_depth_fraction": 0.2461111111111111
+    }
+  },
+  "accuracy_ground_truth_available": false,
+  "policy": "Only mask source and exclusion margin change; original stereo, temporal aggregation, inpaint, physics and timeline retained."
+}
