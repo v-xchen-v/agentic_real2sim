@@ -1,0 +1,4 @@
+# Recomputable diagnostics; hashes recorded in preflight.json.
+traces/
+alignment/
+index.html

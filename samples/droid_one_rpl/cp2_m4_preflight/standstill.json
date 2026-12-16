@@ -1,0 +1,44 @@
+{
+  "completed": true,
+  "requested_duration_s": 2.0,
+  "simulated_duration_s": 1.9999999999998352,
+  "physics_steps": 4000,
+  "sample_interval_s": 0.005,
+  "minimum_sampled_contact_distance_m": -4.6717174741195416e-07,
+  "max_sampled_equality_connect_m": 6.468148029625809e-06,
+  "max_sampled_equality_joint_rad": 1.4601101949563529e-06,
+  "warnings": {},
+  "failure": null,
+  "numerical_passed": true,
+  "objects": [
+    {
+      "object_id": "beverage_can",
+      "max_sampled_translation_m": 1.747787787199717e-08,
+      "max_sampled_rotation_rad": 0.0,
+      "final_linear_speed_m_s": 9.740839526418655e-15,
+      "final_angular_speed_rad_s": 2.6278261762797713e-15,
+      "final_minus_initial_position_m": [
+        4.0523140398818214e-13,
+        -5.549727344345001e-14,
+        -1.7477877867211333e-08
+      ],
+      "passed": true
+    },
+    {
+      "object_id": "receiving_bowl",
+      "max_sampled_translation_m": 1.3232646740075795e-05,
+      "max_sampled_rotation_rad": 0.00027131977853912353,
+      "final_linear_speed_m_s": 6.873149961698243e-06,
+      "final_angular_speed_rad_s": 0.00013610157783790992,
+      "final_minus_initial_position_m": [
+        -1.4172699869252625e-07,
+        1.2177980845962111e-11,
+        1.3231887741563253e-05
+      ],
+      "passed": true
+    }
+  ],
+  "max_sampled_arm_hold_error_rad": 0.006643894275102813,
+  "passed": true,
+  "scope": "Full M3 scene, original contacts and frozen initial target; final state discarded, never substituted as M5 initial state."
+}

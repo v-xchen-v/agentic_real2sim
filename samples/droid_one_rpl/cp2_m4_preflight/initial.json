@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "joint_limit_violations": [],
+  "unexpected_initial_robot_contacts": [],
+  "support_contact_counts": {
+    "beverage_can": 60,
+    "receiving_bowl": 4
+  },
+  "min_contact_distance_m": -1.243033453945941e-10,
+  "equality_errors": {
+    "connect_m": 1.1102230246251565e-16,
+    "joint_rad": 0.0
+  },
+  "warnings": {},
+  "contact_count": 64,
+  "qvel_policy": "Original M3 all-zero velocity assumption retained."
+}

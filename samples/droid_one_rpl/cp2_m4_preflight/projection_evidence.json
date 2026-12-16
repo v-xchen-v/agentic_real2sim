@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "views": [
+    {
+      "camera": "ext1",
+      "video_frame": 0,
+      "capture_time_s": 0.0,
+      "observed_h5_row": 0,
+      "state_midpoint_minus_capture_ms": 66.5,
+      "initial_nearest_state_approximation": true,
+      "rendered_robot_pixels": 24998,
+      "images": {
+        "real": "alignment/ext1_000000_real.png",
+        "robot": "alignment/ext1_000000_robot.png",
+        "overlay": "alignment/ext1_000000_overlay.png"
+      }
+    },
+    {
+      "camera": "ext1",
+      "video_frame": 94,
+      "capture_time_s": 6.717,
+      "observed_h5_row": 93,
+      "state_midpoint_minus_capture_ms": -11.999999999999567,
+      "initial_nearest_state_approximation": false,
+      "rendered_robot_pixels": 77145,
+      "images": {
+        "real": "alignment/ext1_000094_real.png",
+        "robot": "alignment/ext1_000094_robot.png",
+        "overlay": "alignment/ext1_000094_overlay.png"
+      }
+    },
+    {
+      "camera": "ext1",
+      "video_frame": 188,
+      "capture_time_s": 13.434,
+      "observed_h5_row": 187,
+      "state_midpoint_minus_capture_ms": -17.999999999998906,
+      "initial_nearest_state_approximation": false,
+      "rendered_robot_pixels": 49468,
+      "images": {
+        "real": "alignment/ext1_000188_real.png",
+        "robot": "alignment/ext1_000188_robot.png",
+        "overlay": "alignment/ext1_000188_overlay.png"
+      }
+    },
+    {
+      "camera": "ext1",
+      "video_frame": 283,
+      "capture_time_s": 20.201,
+      "observed_h5_row": 282,
+      "state_midpoint_minus_capture_ms": -9.499999999999176,
+      "initial_nearest_state_approximation": false,
+      "rendered_robot_pixels": 92129,
+      "images": {
+        "real": "alignment/ext1_000283_real.png",
+        "robot": "alignment/ext1_000283_robot.png",
+        "overlay": "alignment/ext1_000283_overlay.png"
+      }
+    },
+    {
+      "camera": "ext2",
+      "video_frame": 0,
+      "capture_time_s": 0.005,
+      "observed_h5_row": 0,
+      "state_midpoint_minus_capture_ms": 61.50000000000001,
+      "initial_nearest_state_approximation": true,
+      "rendered_robot_pixels": 9473,
+      "images": {
+        "real": "alignment/ext2_000000_real.png",
+        "robot": "alignment/ext2_000000_robot.png",
+        "overlay": "alignment/ext2_000000_overlay.png"
+      }
+    },
+    {
+      "camera": "ext2",
+      "video_frame": 94,
+      "capture_time_s": 6.722,
+      "observed_h5_row": 93,
+      "state_midpoint_minus_capture_ms": -17.000000000000348,
+      "initial_nearest_state_approximation": false,
+      "rendered_robot_pixels": 59562,
+      "images": {
+        "real": "alignment/ext2_000094_real.png",
+        "robot": "alignment/ext2_000094_robot.png",
+        "overlay": "alignment/ext2_000094_overlay.png"
+      }
+    },
+    {
+      "camera": "ext2",
+      "video_frame": 188,
+      "capture_time_s": 13.439,
+      "observed_h5_row": 187,
+      "state_midpoint_minus_capture_ms": -22.999999999999687,
+      "initial_nearest_state_approximation": false,
+      "rendered_robot_pixels": 35642,
+      "images": {
+        "real": "alignment/ext2_000188_real.png",
+        "robot": "alignment/ext2_000188_robot.png",
+        "overlay": "alignment/ext2_000188_overlay.png"
+      }
+    },
+    {
+      "camera": "ext2",
+      "video_frame": 283,
+      "capture_time_s": 20.206,
+      "observed_h5_row": 282,
+      "state_midpoint_minus_capture_ms": -14.499999999998181,
+      "initial_nearest_state_approximation": false,
+      "rendered_robot_pixels": 59304,
+      "images": {
+        "real": "alignment/ext2_000283_real.png",
+        "robot": "alignment/ext2_000283_robot.png",
+        "overlay": "alignment/ext2_000283_overlay.png"
+      }
+    }
+  ],
+  "meaning": "passed means evidence rendered only. Kinematic measured robot states, not simulated task trajectories. No object pose invented beyond CP1. Real occluders absent; no silhouette/landmark accuracy threshold or independent image acceptance.",
+  "independent_alignment_status": "unverified",
+  "hardware_identity": "Robotiq family supported by pinned collector source; exact episode variant not independently verified."
+}

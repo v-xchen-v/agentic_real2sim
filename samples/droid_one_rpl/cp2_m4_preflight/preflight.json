@@ -1,0 +1,354 @@
+{
+  "schema_version": "ar2s.astra63.preflight.v1",
+  "module": "CP2-M4",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "status": "passed_for_assumption_labeled_baseline",
+  "execution_checks_passed": true,
+  "checks": {
+    "initial": {
+      "path": "initial.json",
+      "passed": true
+    },
+    "physics_inheritance": {
+      "path": "physics_inheritance.json",
+      "passed": true
+    },
+    "fk": {
+      "path": "fk.json",
+      "passed": true
+    },
+    "timing": {
+      "path": "timing.json",
+      "passed": true
+    },
+    "standstill": {
+      "path": "standstill.json",
+      "passed": true
+    },
+    "controls": {
+      "path": "controls.json",
+      "passed": true
+    },
+    "mixed_contacts": {
+      "path": "mixed_contacts.json",
+      "passed": true
+    },
+    "projection_evidence": {
+      "path": "projection_evidence.json",
+      "passed": true
+    }
+  },
+  "sources": {
+    "sim_scene": {
+      "path": "../cp2_m3_sim_scene/sim_scene.json",
+      "sha256": "b57fb49cc02184400605dc162e43f4cd6ce868cb6282cdb93887b630dd114abf",
+      "bytes": 158583
+    }
+  },
+  "config": "config.json",
+  "semantics": "semantics.json",
+  "viewer": "index.html",
+  "assets": [
+    {
+      "path": "alignment/ext1_000000_overlay.png",
+      "bytes": 732088,
+      "sha256": "6e1b53e561eb939dbd14d9c462ea021168c644a75f64101b6ce285ffd4dfc2ac"
+    },
+    {
+      "path": "alignment/ext1_000000_real.png",
+      "bytes": 725265,
+      "sha256": "acc912619664400f7819764dbd5019a19eb5b8f32d385b93239e8358697387f1"
+    },
+    {
+      "path": "alignment/ext1_000000_robot.png",
+      "bytes": 40759,
+      "sha256": "b7f08f856533864a30751b3d449e1dcba17e746394c32e556a44cba6065d0782"
+    },
+    {
+      "path": "alignment/ext1_000094_overlay.png",
+      "bytes": 930872,
+      "sha256": "646abde5a145669980876a29a69e4e0726da8fbd0abb6ad01fd8bc02068068dc"
+    },
+    {
+      "path": "alignment/ext1_000094_real.png",
+      "bytes": 925699,
+      "sha256": "4d0dc3eaf92d3210771993f49b1b25b92757f72c80e12c71bf7fbd664c6752da"
+    },
+    {
+      "path": "alignment/ext1_000094_robot.png",
+      "bytes": 80517,
+      "sha256": "ab93ea99a3688be1a4522dcd3fef52ff635abf52b0d67a93d73e84ab7d70f913"
+    },
+    {
+      "path": "alignment/ext1_000188_overlay.png",
+      "bytes": 931146,
+      "sha256": "88291b7a40db88b602841d3ed0efffecf56a8fd3855622a79b95998286b640fd"
+    },
+    {
+      "path": "alignment/ext1_000188_real.png",
+      "bytes": 928352,
+      "sha256": "aa6008f9c07870f0ad2f0a2588458251a9314e83f34d909ffb9ef0767670737f"
+    },
+    {
+      "path": "alignment/ext1_000188_robot.png",
+      "bytes": 69653,
+      "sha256": "e0ef98edd5d4c545f13ffc8a89b45b8cab8f7f0ce9980b8fe02fd655b3593a26"
+    },
+    {
+      "path": "alignment/ext1_000283_overlay.png",
+      "bytes": 928277,
+      "sha256": "1731bb1dcfb2ba92e3f16d1cc22ecdf9ecea61b80e0664fa128cea16a4db4484"
+    },
+    {
+      "path": "alignment/ext1_000283_real.png",
+      "bytes": 925442,
+      "sha256": "ec59b4c63969293bf6f6e07ea084013ed6134fdecb6292a61f6e737d0f0b21d8"
+    },
+    {
+      "path": "alignment/ext1_000283_robot.png",
+      "bytes": 87155,
+      "sha256": "a165a6b95060ee341658754d9e646a107754cf530a64ddfc0ce5bb79e539fd70"
+    },
+    {
+      "path": "alignment/ext2_000000_overlay.png",
+      "bytes": 824091,
+      "sha256": "4503a976afda3af5e28797a03fa1270c66327faeba9f036fe5a6cff2fe528424"
+    },
+    {
+      "path": "alignment/ext2_000000_real.png",
+      "bytes": 822610,
+      "sha256": "0417870fcce4e70c94518dfe515875c0cda8298e8f082dfe97e7eb75d9fd3d52"
+    },
+    {
+      "path": "alignment/ext2_000000_robot.png",
+      "bytes": 23477,
+      "sha256": "d3be56955080a3db37ea9caee8c44da5e8f674e9ee4ed79b26a6afb34ed7f20b"
+    },
+    {
+      "path": "alignment/ext2_000094_overlay.png",
+      "bytes": 1003281,
+      "sha256": "3665065f33fb0da697b02042cefd916a35659a7b54fa636fe5ed786649abbf98"
+    },
+    {
+      "path": "alignment/ext2_000094_real.png",
+      "bytes": 998130,
+      "sha256": "21ce413f5602acc6839cd319b19bc28059116aa3c9d5978913345e6967591026"
+    },
+    {
+      "path": "alignment/ext2_000094_robot.png",
+      "bytes": 79012,
+      "sha256": "c1f0c82ed1cb7486a100d3bc917618b408ce34f53db9c11bf2bf4e4b3442404c"
+    },
+    {
+      "path": "alignment/ext2_000188_overlay.png",
+      "bytes": 987041,
+      "sha256": "bb60e6c2097f92cfba49377b80ba0429ac03ddda2451e9a4b9663a27d8ec57bb"
+    },
+    {
+      "path": "alignment/ext2_000188_real.png",
+      "bytes": 985956,
+      "sha256": "fdbe15c1043ec52a1f9edaeccd7c22cd7634ea3406131ff1e5b111cd00e147bf"
+    },
+    {
+      "path": "alignment/ext2_000188_robot.png",
+      "bytes": 51428,
+      "sha256": "4ea0d62ff49b9fec20c4e51db6a822b58e8c316261bcd6cf4a4d4047da87404c"
+    },
+    {
+      "path": "alignment/ext2_000283_overlay.png",
+      "bytes": 945410,
+      "sha256": "08f835d2e26793ca27fb6761a51fbcd2df2a3ed6cb44aa95ccb189699726a23c"
+    },
+    {
+      "path": "alignment/ext2_000283_real.png",
+      "bytes": 939412,
+      "sha256": "a063aaedb36b7adc53d545df73a07121dd74aab2e98f94b6d7938414214c9763"
+    },
+    {
+      "path": "alignment/ext2_000283_robot.png",
+      "bytes": 71906,
+      "sha256": "08f7b92dca3355e2ed89d5b5c8eaf1269318f86b86945df35404ea2ae753fb70"
+    },
+    {
+      "path": "config.json",
+      "bytes": 1693,
+      "sha256": "44d30fa0f6ae4515c885fda800e35f7423446dae0bb42a24b93327698e0478c0"
+    },
+    {
+      "path": "controls.json",
+      "bytes": 13306,
+      "sha256": "9a7cad5bf82c4a5b68c6457d524202c73626a0c072ead1cba63891621e139a66"
+    },
+    {
+      "path": "fk.json",
+      "bytes": 53731,
+      "sha256": "af4df9ef35383d6d21737bfa20fea46bafd6011ed7981cf7e82fd65136925bac"
+    },
+    {
+      "path": "index.html",
+      "bytes": 84686,
+      "sha256": "8675a013a29454612295b30bb5b87a5789240ab03109bd38365cd8e63b61686a"
+    },
+    {
+      "path": "initial.json",
+      "bytes": 433,
+      "sha256": "cf85f67f484ff098d255fb22cbd1e31c870771bc154566d01caeb800d258c21c"
+    },
+    {
+      "path": "mixed_contacts.json",
+      "bytes": 3090,
+      "sha256": "320b3a584757c29636d29aa300e9617f7a833e189ce3932b60f5cf20da65f4c0"
+    },
+    {
+      "path": "physics_inheritance.json",
+      "bytes": 492,
+      "sha256": "092d3cf72e06a67cdfa0ac499c9dc7c0fecc5baab7e9327f262acd662e4273d0"
+    },
+    {
+      "path": "projection_evidence.json",
+      "bytes": 4109,
+      "sha256": "41b83550dd73c6a755c1828c02161fdcf2cd274cb2d4aed2175363383ec15daf"
+    },
+    {
+      "path": "run.json",
+      "bytes": 4506,
+      "sha256": "cfcfabaf9bcdad8ed356196b91c342d6683865a6f30a6aea5387f43840cb288d"
+    },
+    {
+      "path": "semantics.json",
+      "bytes": 2420,
+      "sha256": "f6472595e219b8cdbc0ffee4a97c2dd8494f2927c24a7ab24209dabd2605fd4c"
+    },
+    {
+      "path": "standstill.json",
+      "bytes": 1512,
+      "sha256": "397d412f7e9724157f6885b128d4634622693924ab01baaa00e9bf4660742dc7"
+    },
+    {
+      "path": "timing.json",
+      "bytes": 41281,
+      "sha256": "1baec5c084f83870efd6eb056b804cb48f4ff22ca55d0c89d9d96dab7718c031"
+    },
+    {
+      "path": "traces/gripper.npz",
+      "bytes": 89219,
+      "sha256": "03d6c39750d452666b8d4d87596e94dac52f4c31667b130451876ad71c990fec"
+    },
+    {
+      "path": "traces/joint_1.npz",
+      "bytes": 93185,
+      "sha256": "96d43c821968aabadaa3eb61082e1fce5ee293e15513c377e4584bba1ab50518"
+    },
+    {
+      "path": "traces/joint_2.npz",
+      "bytes": 93813,
+      "sha256": "8ee93ac82a3caf3ee559c68932969c3c1b585d23fe82fe01195a852ef8069451"
+    },
+    {
+      "path": "traces/joint_3.npz",
+      "bytes": 93217,
+      "sha256": "70e1a6f8beccebda4c77b77067495257e75b7811a944933fd4cba40da7ba18e4"
+    },
+    {
+      "path": "traces/joint_4.npz",
+      "bytes": 93909,
+      "sha256": "7a36b883196e1ed79add69bc854bdf7ecb2a89a817c43b2b552643004583a745"
+    },
+    {
+      "path": "traces/joint_5.npz",
+      "bytes": 93170,
+      "sha256": "60ba94d4c947b5169d55be0b10376217723630bb39b56b03c32ed05de73a5d97"
+    },
+    {
+      "path": "traces/joint_6.npz",
+      "bytes": 92657,
+      "sha256": "9590a955023fe3e1a9fdb06e7a26b44810ccf52cb5c2ec137ea7f9f1a79b6beb"
+    },
+    {
+      "path": "traces/joint_7.npz",
+      "bytes": 90882,
+      "sha256": "afc4a02c5e64a6d043ab8f6a6a6c248fe104419d5a150a7a3d5b69f9b8241837"
+    },
+    {
+      "path": "traces/pad1.npz",
+      "bytes": 3741,
+      "sha256": "df83d87401ee8ebb329ffd80d7139560896623b1913c965e29c8396bd63dbfc9"
+    },
+    {
+      "path": "traces/pad2.npz",
+      "bytes": 3758,
+      "sha256": "a038eea0dae0a053e9dcdf47bc1eeab9a10df65be06080aa56d15385711d14e6"
+    },
+    {
+      "path": "traces/shell_proxy.npz",
+      "bytes": 4106,
+      "sha256": "792f4d0befdd99412026e0badc67f7855bd6e03390a83df6a06d196201475a9a"
+    },
+    {
+      "path": "traces/standstill.npz",
+      "bytes": 147757,
+      "sha256": "32874e857c390a4c5602b16bf18a234e5597f4dc9cac488ccb1eaf5d47fba3fd"
+    }
+  ],
+  "handoff": {
+    "M5_allowed_under_recorded_assumptions": true,
+    "sim_scene": {
+      "path": "../cp2_m3_sim_scene/sim_scene.json",
+      "sha256": "b57fb49cc02184400605dc162e43f4cd6ce868cb6282cdb93887b630dd114abf",
+      "bytes": 158583
+    },
+    "initial_keyframe": "cp2_initial",
+    "initial_state_sha256": "d9875cd73721587a29a7ad965e3737ccfef4a43225b12c661a5b21d4385134b8",
+    "control_schedule_sha256": "6dda42c9780c6a5d19ce8ebfbb709873f7b045d43b6ecea5445babeb21025e51",
+    "reset_policy": "Reset ORIGINAL M3 cp2_initial and time zero. Never use a rested/probed state; use integer physics ticks for target queries."
+  },
+  "fidelity": {
+    "independent_real_image_alignment": "unverified",
+    "exact_hardware_identity": "unverified",
+    "real_controller_equivalence": "unverified; supplied MuJoCo position servos are a modeling approximation",
+    "physical_parameters": "unmeasured baseline assumptions",
+    "CP1_acceptance": {
+      "technical": "passed",
+      "package_ready": true,
+      "checkpoint1": "not_accepted",
+      "independent_geometry_acceptance": "not_performed",
+      "independent_metric_accuracy": "not_verified",
+      "mujoco_physics_ready": false,
+      "upstream_M5_decision": "insufficient_evidence",
+      "unresolved": [
+        "需要更清晰的碗口左右极点、下部真实外轮廓及接触区域证据，以区分ext2中的位置偏差与形状偏差。",
+        "碗的总高度、内开口直径及内腔深度仍为建模假设，真实壁厚、内底曲率和支承底圈尚未确定。",
+        "饮料罐的细部卷边、底面凹陷、拉环及盖面结构不由当前外轮廓充分约束。",
+        "外观中的亮度、透射、投影纹理及环境反射差异应与几何问题分开处理。",
+        "两个视角均参与了输入拟合，轮廓重合度和像素残差只能用于本轮视觉诊断，不能提供独立的尺寸精度验证。"
+      ],
+      "assumed_dimensions": [
+        {
+          "object_id": "receiving_bowl",
+          "parameter": "height",
+          "value_m": 0.098,
+          "source": "modeling_assumption",
+          "explanation": "M3未保留有效高度估计。依据宽口、明显的侧壁高度以及向下收窄的轮廓，初设总高为外径的约49.5%。该值用于产生可检验的碗形包络，不是测量结果；考虑半透明底部和透视影响，初步允许约0.02米量级的高度调整。"
+        },
+        {
+          "object_id": "receiving_bowl",
+          "parameter": "inner_opening_diameter",
+          "value_m": 0.192,
+          "source": "modeling_assumption",
+          "explanation": "M3未测得内开口直径。可见口沿相对于整体直径较薄，初设内径为0.192米，使径向壁厚为(0.198-0.192)/2=0.003米。该厚度是便于构造有效开放内腔的几何假设，半透明边缘不足以确定实际壁厚，后续应允许毫米量级调整。"
+        },
+        {
+          "object_id": "receiving_bowl",
+          "parameter": "cavity_depth",
+          "value_m": 0.09,
+          "source": "modeling_assumption",
+          "explanation": "M3未测得内腔深度。初设口沿至内底的深度为0.09米，在假设总高0.098米下保留0.008米底部材料高度，使内底高于外底且保有明显容纳空间。隐藏底部可能存在弧形过渡或底圈，因此该值并非实测，需与总高联合复核。"
+        }
+      ],
+      "next_evidence_needed": "Independent review/measurement of real object shape and layout; M5 fitting views are not held-out validation."
+    },
+    "task_success": "not_tested",
+    "predicts_real_success_rate": false
+  },
+  "limits": "Finite local probes establish execution readiness only. Contact/equality extrema sampled every 5 ms by default; warnings/nonfinite/qvel guard checked each step. No task replay or optimization."
+}

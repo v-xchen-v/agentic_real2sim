@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/droid-dataset/droid",
+  "commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+  "evidence": [
+    {
+      "path": "droid/franka/robot.py",
+      "sha256": "25f2edf095b13f590371a4c53c8fbf0b8948d5c08b42600542a579917442ec38",
+      "lines": "158-162",
+      "excerpt": "get_robot_state: robot_state = self._robot.get_robot_state(); pos, quat = self._robot.robot_model.forward_kinematics(torch.Tensor(robot_state.joint_positions)); cartesian_position = pos.tolist() + quat_to_euler(quat.numpy()).tolist()",
+      "interpretation": "Recorded Cartesian observation is FK derived from measured joint positions, not independent optical pose ground truth.",
+      "url": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/droid/franka/robot.py"
+    },
+    {
+      "path": "droid/misc/transformations.py",
+      "sha256": "125b51eaa7014e0663d0405f2057939332d8b8e5caf8b74ba2783e8ae03b48fa",
+      "lines": "6-7",
+      "excerpt": "R.from_quat(quat).as_euler(\"xyz\", degrees=False)",
+      "interpretation": "Euler xyz in radians.",
+      "url": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/droid/misc/transformations.py"
+    },
+    {
+      "path": "droid/franka/launch_gripper.sh",
+      "excerpt": "launch_gripper.py gripper=robotiq_2f gripper.comport=/dev/ttyUSB0",
+      "interpretation": "Supports the Robotiq family assumption, not independent verification of this episode model/geometry.",
+      "url": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/droid/franka/launch_gripper.sh"
+    }
+  ],
+  "frame_interpretation": {
+    "position": "Recorded EE and supplied Panda attachment origins coincide for this sample.",
+    "expected_local_z_rotation_rad": 1.5707963267948966,
+    "derivation": "Supplied attachment has +135 degree Z rotation; M1 subtracts 45 degrees on joint7. Net +90 degrees relative to the unrotated wrist convention; checked across all rows without fitting.",
+    "tcp_offset_from_attachment_m": [
+      0,
+      0,
+      0.167
+    ]
+  },
+  "historical_collection_commit_verified": false,
+  "limitation": "Episode records collector version 1.3 without Git SHA. Pinned source supports semantics, not proof of exact historical hardware/controller version. FK consistency does not verify video calibration, robot base mounting or real gripper geometry."
+}

@@ -1,0 +1,1736 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "h5_row": 0,
+      "position_error_m": 7.564541494432199e-09,
+      "rotation_error_rad": 1.1577351961709718e-06,
+      "tcp_offset_error_m": 2.499033928637753e-16
+    },
+    {
+      "h5_row": 1,
+      "position_error_m": 2.6293562860527664e-08,
+      "rotation_error_rad": 1.1568730466136075e-06,
+      "tcp_offset_error_m": 3.3349138758439793e-16
+    },
+    {
+      "h5_row": 2,
+      "position_error_m": 2.0038499711231107e-08,
+      "rotation_error_rad": 1.1595079402217194e-06,
+      "tcp_offset_error_m": 3.335977188879564e-16
+    },
+    {
+      "h5_row": 3,
+      "position_error_m": 1.858945734222162e-08,
+      "rotation_error_rad": 1.1542711849472022e-06,
+      "tcp_offset_error_m": 3.612035433203979e-16
+    },
+    {
+      "h5_row": 4,
+      "position_error_m": 6.892497047557049e-09,
+      "rotation_error_rad": 1.1538452549964452e-06,
+      "tcp_offset_error_m": 4.730256734445482e-16
+    },
+    {
+      "h5_row": 5,
+      "position_error_m": 2.559883826411454e-08,
+      "rotation_error_rad": 1.1543728006712483e-06,
+      "tcp_offset_error_m": 5.005381285786119e-16
+    },
+    {
+      "h5_row": 6,
+      "position_error_m": 9.455834465622833e-09,
+      "rotation_error_rad": 1.1582856983742956e-06,
+      "tcp_offset_error_m": 4.719414763498785e-16
+    },
+    {
+      "h5_row": 7,
+      "position_error_m": 1.9471319973774267e-08,
+      "rotation_error_rad": 1.160690910242218e-06,
+      "tcp_offset_error_m": 4.452104859924316e-16
+    },
+    {
+      "h5_row": 8,
+      "position_error_m": 2.3316226768263487e-08,
+      "rotation_error_rad": 1.15393249072439e-06,
+      "tcp_offset_error_m": 4.1659141691547746e-16
+    },
+    {
+      "h5_row": 9,
+      "position_error_m": 1.2752070910990246e-08,
+      "rotation_error_rad": 1.1519484039238994e-06,
+      "tcp_offset_error_m": 3.613379069478337e-16
+    },
+    {
+      "h5_row": 10,
+      "position_error_m": 1.6142018440331377e-08,
+      "rotation_error_rad": 1.1576549334848387e-06,
+      "tcp_offset_error_m": 3.363158455586269e-16
+    },
+    {
+      "h5_row": 11,
+      "position_error_m": 1.1933072937029243e-08,
+      "rotation_error_rad": 1.1545147178085552e-06,
+      "tcp_offset_error_m": 3.611530556379452e-16
+    },
+    {
+      "h5_row": 12,
+      "position_error_m": 4.209999470754403e-09,
+      "rotation_error_rad": 1.1535988908854798e-06,
+      "tcp_offset_error_m": 3.0664402884696486e-16
+    },
+    {
+      "h5_row": 13,
+      "position_error_m": 1.8849982394855282e-08,
+      "rotation_error_rad": 1.1521528257274681e-06,
+      "tcp_offset_error_m": 3.3320379236827924e-16
+    },
+    {
+      "h5_row": 14,
+      "position_error_m": 1.8737404845672964e-08,
+      "rotation_error_rad": 1.155005508349386e-06,
+      "tcp_offset_error_m": 1.693687364457808e-16
+    },
+    {
+      "h5_row": 15,
+      "position_error_m": 2.540099321105568e-08,
+      "rotation_error_rad": 1.1576743629730032e-06,
+      "tcp_offset_error_m": 4.997375383727246e-16
+    },
+    {
+      "h5_row": 16,
+      "position_error_m": 2.224486683596062e-08,
+      "rotation_error_rad": 1.1587234668225334e-06,
+      "tcp_offset_error_m": 3.905587006494046e-16
+    },
+    {
+      "h5_row": 17,
+      "position_error_m": 1.7790995041587745e-08,
+      "rotation_error_rad": 1.1543316466381795e-06,
+      "tcp_offset_error_m": 1.7073436639789874e-16
+    },
+    {
+      "h5_row": 18,
+      "position_error_m": 1.3980543929032939e-08,
+      "rotation_error_rad": 1.151882047504383e-06,
+      "tcp_offset_error_m": 2.506767125674372e-16
+    },
+    {
+      "h5_row": 19,
+      "position_error_m": 3.184964576827526e-08,
+      "rotation_error_rad": 1.1549812563442826e-06,
+      "tcp_offset_error_m": 3.8869345418745594e-16
+    },
+    {
+      "h5_row": 20,
+      "position_error_m": 1.8492787179539215e-08,
+      "rotation_error_rad": 1.1581649271246025e-06,
+      "tcp_offset_error_m": 2.5007022388196667e-16
+    },
+    {
+      "h5_row": 21,
+      "position_error_m": 1.6533849430150617e-08,
+      "rotation_error_rad": 1.1614000234075874e-06,
+      "tcp_offset_error_m": 4.733389547210946e-16
+    },
+    {
+      "h5_row": 22,
+      "position_error_m": 5.0875988724120535e-09,
+      "rotation_error_rad": 1.1536464507006955e-06,
+      "tcp_offset_error_m": 2.7801519915909997e-16
+    },
+    {
+      "h5_row": 23,
+      "position_error_m": 3.035793762829166e-08,
+      "rotation_error_rad": 1.1513201609462334e-06,
+      "tcp_offset_error_m": 4.451034116737178e-16
+    },
+    {
+      "h5_row": 24,
+      "position_error_m": 1.4439727889268592e-08,
+      "rotation_error_rad": 1.1597019256443591e-06,
+      "tcp_offset_error_m": 2.784882461679983e-16
+    },
+    {
+      "h5_row": 25,
+      "position_error_m": 1.3104538947766991e-08,
+      "rotation_error_rad": 1.1575148866014045e-06,
+      "tcp_offset_error_m": 2.776928058634477e-16
+    },
+    {
+      "h5_row": 26,
+      "position_error_m": 9.26954473941346e-09,
+      "rotation_error_rad": 1.1594863980514738e-06,
+      "tcp_offset_error_m": 1.96400559022681e-16
+    },
+    {
+      "h5_row": 27,
+      "position_error_m": 1.5345809923993374e-08,
+      "rotation_error_rad": 1.1611350181078084e-06,
+      "tcp_offset_error_m": 3.053179138354162e-16
+    },
+    {
+      "h5_row": 28,
+      "position_error_m": 9.432368852398161e-09,
+      "rotation_error_rad": 1.1507134893300686e-06,
+      "tcp_offset_error_m": 3.34834783707901e-16
+    },
+    {
+      "h5_row": 29,
+      "position_error_m": 6.702181310499799e-09,
+      "rotation_error_rad": 1.1613388069865125e-06,
+      "tcp_offset_error_m": 4.452722354588219e-16
+    },
+    {
+      "h5_row": 30,
+      "position_error_m": 2.0175534686828903e-08,
+      "rotation_error_rad": 1.1582283241818228e-06,
+      "tcp_offset_error_m": 1.6707060683954636e-16
+    },
+    {
+      "h5_row": 31,
+      "position_error_m": 1.9834559775590076e-08,
+      "rotation_error_rad": 1.1479504234626298e-06,
+      "tcp_offset_error_m": 3.8886480007928244e-16
+    },
+    {
+      "h5_row": 32,
+      "position_error_m": 1.6202059133166957e-08,
+      "rotation_error_rad": 1.155580552149239e-06,
+      "tcp_offset_error_m": 4.724547334237008e-16
+    },
+    {
+      "h5_row": 33,
+      "position_error_m": 1.3075800986003376e-08,
+      "rotation_error_rad": 1.155890639554746e-06,
+      "tcp_offset_error_m": 1.418586160724498e-16
+    },
+    {
+      "h5_row": 34,
+      "position_error_m": 9.224189239211137e-09,
+      "rotation_error_rad": 1.160267458215775e-06,
+      "tcp_offset_error_m": 3.8860605787766754e-16
+    },
+    {
+      "h5_row": 35,
+      "position_error_m": 7.45397626274271e-09,
+      "rotation_error_rad": 1.1499438572062554e-06,
+      "tcp_offset_error_m": 4.170727751110149e-16
+    },
+    {
+      "h5_row": 36,
+      "position_error_m": 4.695895986284626e-10,
+      "rotation_error_rad": 1.1523006408926374e-06,
+      "tcp_offset_error_m": 4.443635823215689e-16
+    },
+    {
+      "h5_row": 37,
+      "position_error_m": 1.6638100419378895e-08,
+      "rotation_error_rad": 1.154591046605808e-06,
+      "tcp_offset_error_m": 3.0699104913383713e-16
+    },
+    {
+      "h5_row": 38,
+      "position_error_m": 1.9252468441192698e-08,
+      "rotation_error_rad": 1.158597810344812e-06,
+      "tcp_offset_error_m": 8.360119824181296e-17
+    },
+    {
+      "h5_row": 39,
+      "position_error_m": 1.2892793998279068e-08,
+      "rotation_error_rad": 1.158360891521103e-06,
+      "tcp_offset_error_m": 3.6135373253761487e-16
+    },
+    {
+      "h5_row": 40,
+      "position_error_m": 1.875232549174229e-08,
+      "rotation_error_rad": 1.1558928233554806e-06,
+      "tcp_offset_error_m": 3.893108827261774e-16
+    },
+    {
+      "h5_row": 41,
+      "position_error_m": 7.1729734687575725e-09,
+      "rotation_error_rad": 1.1567657353546787e-06,
+      "tcp_offset_error_m": 1.665982744773049e-16
+    },
+    {
+      "h5_row": 42,
+      "position_error_m": 7.1163604946206805e-09,
+      "rotation_error_rad": 1.1566203786072924e-06,
+      "tcp_offset_error_m": 4.996402370477585e-16
+    },
+    {
+      "h5_row": 43,
+      "position_error_m": 1.313959747112614e-08,
+      "rotation_error_rad": 1.1487985403722186e-06,
+      "tcp_offset_error_m": 3.891689222029959e-16
+    },
+    {
+      "h5_row": 44,
+      "position_error_m": 7.701334205157876e-09,
+      "rotation_error_rad": 1.1544394622395415e-06,
+      "tcp_offset_error_m": 2.4998713086280303e-16
+    },
+    {
+      "h5_row": 45,
+      "position_error_m": 1.1585699495740207e-08,
+      "rotation_error_rad": 1.155625053530914e-06,
+      "tcp_offset_error_m": 1.969293955453714e-16
+    },
+    {
+      "h5_row": 46,
+      "position_error_m": 1.7342075729665956e-08,
+      "rotation_error_rad": 1.1571651768908241e-06,
+      "tcp_offset_error_m": 5.289118188660018e-16
+    },
+    {
+      "h5_row": 47,
+      "position_error_m": 1.3699857900411138e-08,
+      "rotation_error_rad": 1.1601427702550362e-06,
+      "tcp_offset_error_m": 3.618206446611773e-16
+    },
+    {
+      "h5_row": 48,
+      "position_error_m": 6.924761683696317e-09,
+      "rotation_error_rad": 1.162277322933423e-06,
+      "tcp_offset_error_m": 4.731591868764973e-16
+    },
+    {
+      "h5_row": 49,
+      "position_error_m": 1.5408589304908244e-08,
+      "rotation_error_rad": 1.1487959459270669e-06,
+      "tcp_offset_error_m": 2.232907542205923e-16
+    },
+    {
+      "h5_row": 50,
+      "position_error_m": 9.853667128018677e-09,
+      "rotation_error_rad": 1.1571229328944262e-06,
+      "tcp_offset_error_m": 3.6117713968304536e-16
+    },
+    {
+      "h5_row": 51,
+      "position_error_m": 5.259443301290174e-09,
+      "rotation_error_rad": 1.150733631255666e-06,
+      "tcp_offset_error_m": 3.897030941252622e-16
+    },
+    {
+      "h5_row": 52,
+      "position_error_m": 9.161042374021834e-09,
+      "rotation_error_rad": 1.1585672050693097e-06,
+      "tcp_offset_error_m": 3.0532653931878514e-16
+    },
+    {
+      "h5_row": 53,
+      "position_error_m": 4.295188522913274e-09,
+      "rotation_error_rad": 1.1518734765618855e-06,
+      "tcp_offset_error_m": 4.996884202949593e-16
+    },
+    {
+      "h5_row": 54,
+      "position_error_m": 9.043894101008488e-09,
+      "rotation_error_rad": 1.1496455493440948e-06,
+      "tcp_offset_error_m": 3.6089312690459797e-16
+    },
+    {
+      "h5_row": 55,
+      "position_error_m": 8.092215219374877e-09,
+      "rotation_error_rad": 1.1603347254097554e-06,
+      "tcp_offset_error_m": 4.997817231164512e-16
+    },
+    {
+      "h5_row": 56,
+      "position_error_m": 4.523766968904521e-09,
+      "rotation_error_rad": 1.1557210916021982e-06,
+      "tcp_offset_error_m": 1.7052814466108097e-16
+    },
+    {
+      "h5_row": 57,
+      "position_error_m": 1.1139066762114136e-08,
+      "rotation_error_rad": 1.162253463847291e-06,
+      "tcp_offset_error_m": 3.0546114062397683e-16
+    },
+    {
+      "h5_row": 58,
+      "position_error_m": 5.354609089495681e-09,
+      "rotation_error_rad": 1.157647990053105e-06,
+      "tcp_offset_error_m": 3.6089342867228143e-16
+    },
+    {
+      "h5_row": 59,
+      "position_error_m": 1.2836184265909722e-08,
+      "rotation_error_rad": 1.1496410861582051e-06,
+      "tcp_offset_error_m": 3.6218702830518043e-16
+    },
+    {
+      "h5_row": 60,
+      "position_error_m": 1.565227594804621e-08,
+      "rotation_error_rad": 1.1540615149595747e-06,
+      "tcp_offset_error_m": 3.6289634682287716e-16
+    },
+    {
+      "h5_row": 61,
+      "position_error_m": 1.1001334050425958e-08,
+      "rotation_error_rad": 1.1362971359945034e-06,
+      "tcp_offset_error_m": 3.615159755195428e-16
+    },
+    {
+      "h5_row": 62,
+      "position_error_m": 3.1366377579544597e-09,
+      "rotation_error_rad": 1.1519526694229366e-06,
+      "tcp_offset_error_m": 1.943565588624397e-16
+    },
+    {
+      "h5_row": 63,
+      "position_error_m": 1.2927680666396154e-08,
+      "rotation_error_rad": 1.1447798042187497e-06,
+      "tcp_offset_error_m": 3.345459502452731e-16
+    },
+    {
+      "h5_row": 64,
+      "position_error_m": 3.862239362533692e-09,
+      "rotation_error_rad": 1.1721517593139142e-06,
+      "tcp_offset_error_m": 4.441357007696423e-16
+    },
+    {
+      "h5_row": 65,
+      "position_error_m": 1.7513940750783533e-08,
+      "rotation_error_rad": 1.1563408448366132e-06,
+      "tcp_offset_error_m": 4.44424092676105e-16
+    },
+    {
+      "h5_row": 66,
+      "position_error_m": 1.11513980790745e-08,
+      "rotation_error_rad": 1.1536802335701026e-06,
+      "tcp_offset_error_m": 6.256807191384382e-17
+    },
+    {
+      "h5_row": 67,
+      "position_error_m": 6.28436176848669e-09,
+      "rotation_error_rad": 1.1424451812777425e-06,
+      "tcp_offset_error_m": 4.737888958679756e-16
+    },
+    {
+      "h5_row": 68,
+      "position_error_m": 9.495708899406553e-09,
+      "rotation_error_rad": 1.1558435594634521e-06,
+      "tcp_offset_error_m": 3.6170166730479517e-16
+    },
+    {
+      "h5_row": 69,
+      "position_error_m": 4.319532182695711e-09,
+      "rotation_error_rad": 1.1531801711115926e-06,
+      "tcp_offset_error_m": 4.444989950191168e-16
+    },
+    {
+      "h5_row": 70,
+      "position_error_m": 1.4533419575047213e-08,
+      "rotation_error_rad": 1.158339354503545e-06,
+      "tcp_offset_error_m": 3.3320539577770916e-16
+    },
+    {
+      "h5_row": 71,
+      "position_error_m": 1.4113481388275052e-08,
+      "rotation_error_rad": 1.1653321291033353e-06,
+      "tcp_offset_error_m": 4.442364122530906e-16
+    },
+    {
+      "h5_row": 72,
+      "position_error_m": 1.2557016143658012e-08,
+      "rotation_error_rad": 1.1459126797742631e-06,
+      "tcp_offset_error_m": 4.996033046471682e-16
+    },
+    {
+      "h5_row": 73,
+      "position_error_m": 6.9565849796762145e-09,
+      "rotation_error_rad": 1.1620415062873217e-06,
+      "tcp_offset_error_m": 2.777200763039641e-16
+    },
+    {
+      "h5_row": 74,
+      "position_error_m": 3.35607029344606e-09,
+      "rotation_error_rad": 1.1695726374939902e-06,
+      "tcp_offset_error_m": 3.612819690053755e-16
+    },
+    {
+      "h5_row": 75,
+      "position_error_m": 1.5451885881211095e-08,
+      "rotation_error_rad": 1.1650797956345862e-06,
+      "tcp_offset_error_m": 3.059270964028759e-16
+    },
+    {
+      "h5_row": 76,
+      "position_error_m": 1.3601165262226751e-08,
+      "rotation_error_rad": 1.1560434009845328e-06,
+      "tcp_offset_error_m": 4.1638524176602105e-16
+    },
+    {
+      "h5_row": 77,
+      "position_error_m": 6.312700343061642e-09,
+      "rotation_error_rad": 1.1673251996164349e-06,
+      "tcp_offset_error_m": 3.892656245493181e-16
+    },
+    {
+      "h5_row": 78,
+      "position_error_m": 1.516878079937449e-08,
+      "rotation_error_rad": 1.1521213796854298e-06,
+      "tcp_offset_error_m": 1.1325453710419103e-16
+    },
+    {
+      "h5_row": 79,
+      "position_error_m": 1.5461833812292688e-08,
+      "rotation_error_rad": 1.1647849169045812e-06,
+      "tcp_offset_error_m": 3.331177811386198e-16
+    },
+    {
+      "h5_row": 80,
+      "position_error_m": 9.753676172076641e-09,
+      "rotation_error_rad": 1.165527753048517e-06,
+      "tcp_offset_error_m": 4.1771863518801475e-16
+    },
+    {
+      "h5_row": 81,
+      "position_error_m": 1.029112911032882e-08,
+      "rotation_error_rad": 1.163976622350135e-06,
+      "tcp_offset_error_m": 2.796625797382356e-16
+    },
+    {
+      "h5_row": 82,
+      "position_error_m": 4.657316657333226e-09,
+      "rotation_error_rad": 1.148509659355977e-06,
+      "tcp_offset_error_m": 1.94563256586021e-16
+    },
+    {
+      "h5_row": 83,
+      "position_error_m": 5.223068815461744e-09,
+      "rotation_error_rad": 1.147939947067989e-06,
+      "tcp_offset_error_m": 2.7939632974270043e-16
+    },
+    {
+      "h5_row": 84,
+      "position_error_m": 4.467791819118706e-09,
+      "rotation_error_rad": 1.1466493516749175e-06,
+      "tcp_offset_error_m": 3.3058682897619674e-17
+    },
+    {
+      "h5_row": 85,
+      "position_error_m": 6.3984962023725565e-09,
+      "rotation_error_rad": 1.1739593581327153e-06,
+      "tcp_offset_error_m": 4.733122888262436e-16
+    },
+    {
+      "h5_row": 86,
+      "position_error_m": 1.4061046651020016e-08,
+      "rotation_error_rad": 1.1602705945351567e-06,
+      "tcp_offset_error_m": 3.896470692404711e-16
+    },
+    {
+      "h5_row": 87,
+      "position_error_m": 1.0325625148053286e-08,
+      "rotation_error_rad": 1.1568025974421562e-06,
+      "tcp_offset_error_m": 3.6109613379737316e-16
+    },
+    {
+      "h5_row": 88,
+      "position_error_m": 6.378114182300349e-09,
+      "rotation_error_rad": 1.1552203097065179e-06,
+      "tcp_offset_error_m": 1.392539361383247e-16
+    },
+    {
+      "h5_row": 89,
+      "position_error_m": 7.585843766503352e-09,
+      "rotation_error_rad": 1.1508366673083795e-06,
+      "tcp_offset_error_m": 4.719208605200018e-16
+    },
+    {
+      "h5_row": 90,
+      "position_error_m": 6.552438077803716e-09,
+      "rotation_error_rad": 1.1462038283285167e-06,
+      "tcp_offset_error_m": 8.366825591723958e-17
+    },
+    {
+      "h5_row": 91,
+      "position_error_m": 8.632610473777306e-09,
+      "rotation_error_rad": 1.137383420759228e-06,
+      "tcp_offset_error_m": 4.720918249075493e-16
+    },
+    {
+      "h5_row": 92,
+      "position_error_m": 9.536505644055778e-09,
+      "rotation_error_rad": 1.1506127033450027e-06,
+      "tcp_offset_error_m": 4.448367134569172e-16
+    },
+    {
+      "h5_row": 93,
+      "position_error_m": 7.778754972400379e-09,
+      "rotation_error_rad": 1.149814271252115e-06,
+      "tcp_offset_error_m": 1.6663762428936904e-16
+    },
+    {
+      "h5_row": 94,
+      "position_error_m": 8.929367497646044e-09,
+      "rotation_error_rad": 1.166047699597779e-06,
+      "tcp_offset_error_m": 4.718773302973768e-16
+    },
+    {
+      "h5_row": 95,
+      "position_error_m": 1.0899715967973326e-08,
+      "rotation_error_rad": 1.1468959423477704e-06,
+      "tcp_offset_error_m": 3.3423670707939266e-16
+    },
+    {
+      "h5_row": 96,
+      "position_error_m": 1.4155382150484846e-08,
+      "rotation_error_rad": 1.1618753955313394e-06,
+      "tcp_offset_error_m": 2.7766072619801276e-16
+    },
+    {
+      "h5_row": 97,
+      "position_error_m": 7.705355453602754e-09,
+      "rotation_error_rad": 1.1656614499521365e-06,
+      "tcp_offset_error_m": 4.441586691085872e-16
+    },
+    {
+      "h5_row": 98,
+      "position_error_m": 6.6967716757121065e-09,
+      "rotation_error_rad": 1.1646615955772205e-06,
+      "tcp_offset_error_m": 3.342705902496577e-16
+    },
+    {
+      "h5_row": 99,
+      "position_error_m": 1.542482246923085e-08,
+      "rotation_error_rad": 1.1524312359243822e-06,
+      "tcp_offset_error_m": 8.37416988664585e-17
+    },
+    {
+      "h5_row": 100,
+      "position_error_m": 9.99595564689165e-09,
+      "rotation_error_rad": 1.1442882384117545e-06,
+      "tcp_offset_error_m": 3.8898357733944083e-16
+    },
+    {
+      "h5_row": 101,
+      "position_error_m": 3.233011401706987e-09,
+      "rotation_error_rad": 1.1570103810846025e-06,
+      "tcp_offset_error_m": 4.1649275241018724e-16
+    },
+    {
+      "h5_row": 102,
+      "position_error_m": 5.26624833649186e-09,
+      "rotation_error_rad": 1.1489835240066146e-06,
+      "tcp_offset_error_m": 2.4999884982163113e-16
+    },
+    {
+      "h5_row": 103,
+      "position_error_m": 1.1330577400677676e-08,
+      "rotation_error_rad": 1.160767765357356e-06,
+      "tcp_offset_error_m": 5.861089378463658e-17
+    },
+    {
+      "h5_row": 104,
+      "position_error_m": 5.5902348560167616e-09,
+      "rotation_error_rad": 1.1754622106070253e-06,
+      "tcp_offset_error_m": 3.616990056485089e-16
+    },
+    {
+      "h5_row": 105,
+      "position_error_m": 7.673967740604714e-09,
+      "rotation_error_rad": 1.1501826448933885e-06,
+      "tcp_offset_error_m": 4.996864817917645e-16
+    },
+    {
+      "h5_row": 106,
+      "position_error_m": 9.007356888795991e-09,
+      "rotation_error_rad": 1.1597659798407279e-06,
+      "tcp_offset_error_m": 1.9471532235774668e-16
+    },
+    {
+      "h5_row": 107,
+      "position_error_m": 6.5222065404430605e-09,
+      "rotation_error_rad": 1.14615547942917e-06,
+      "tcp_offset_error_m": 4.458729346433631e-16
+    },
+    {
+      "h5_row": 108,
+      "position_error_m": 6.585157757042393e-09,
+      "rotation_error_rad": 1.175591799481402e-06,
+      "tcp_offset_error_m": 1.6808522057426925e-16
+    },
+    {
+      "h5_row": 109,
+      "position_error_m": 1.2903445226156653e-08,
+      "rotation_error_rad": 1.1474542387387254e-06,
+      "tcp_offset_error_m": 4.166800031293999e-16
+    },
+    {
+      "h5_row": 110,
+      "position_error_m": 6.3341824803452234e-09,
+      "rotation_error_rad": 1.1382778676672077e-06,
+      "tcp_offset_error_m": 3.6289405670040686e-16
+    },
+    {
+      "h5_row": 111,
+      "position_error_m": 6.941151759181921e-09,
+      "rotation_error_rad": 1.1552672362453428e-06,
+      "tcp_offset_error_m": 1.666455424691955e-16
+    },
+    {
+      "h5_row": 112,
+      "position_error_m": 1.0486946533998145e-08,
+      "rotation_error_rad": 1.1503799787086826e-06,
+      "tcp_offset_error_m": 2.776755800490618e-16
+    },
+    {
+      "h5_row": 113,
+      "position_error_m": 1.2413654786156574e-08,
+      "rotation_error_rad": 1.160047954118296e-06,
+      "tcp_offset_error_m": 4.1636251379722596e-16
+    },
+    {
+      "h5_row": 114,
+      "position_error_m": 9.761008548623844e-09,
+      "rotation_error_rad": 1.1455685029266142e-06,
+      "tcp_offset_error_m": 4.168744722776347e-16
+    },
+    {
+      "h5_row": 115,
+      "position_error_m": 2.9247015445151276e-09,
+      "rotation_error_rad": 1.1456116412348306e-06,
+      "tcp_offset_error_m": 4.999262900163295e-16
+    },
+    {
+      "h5_row": 116,
+      "position_error_m": 1.2237325722161347e-08,
+      "rotation_error_rad": 1.1403363462436188e-06,
+      "tcp_offset_error_m": 4.999090746480848e-16
+    },
+    {
+      "h5_row": 117,
+      "position_error_m": 1.4069060893892467e-08,
+      "rotation_error_rad": 1.1396133008659767e-06,
+      "tcp_offset_error_m": 1.409186211249642e-16
+    },
+    {
+      "h5_row": 118,
+      "position_error_m": 2.6170092070026435e-09,
+      "rotation_error_rad": 1.1574051197840492e-06,
+      "tcp_offset_error_m": 4.1659241969782475e-16
+    },
+    {
+      "h5_row": 119,
+      "position_error_m": 6.9815699353134e-09,
+      "rotation_error_rad": 1.1439039650293013e-06,
+      "tcp_offset_error_m": 5.287186199004273e-16
+    },
+    {
+      "h5_row": 120,
+      "position_error_m": 1.1483793756923189e-08,
+      "rotation_error_rad": 1.1408303742454147e-06,
+      "tcp_offset_error_m": 1.9442848710398215e-16
+    },
+    {
+      "h5_row": 121,
+      "position_error_m": 3.347621467901206e-09,
+      "rotation_error_rad": 1.1550536006821624e-06,
+      "tcp_offset_error_m": 4.734148847277194e-16
+    },
+    {
+      "h5_row": 122,
+      "position_error_m": 3.0086944015845844e-09,
+      "rotation_error_rad": 1.142691523099457e-06,
+      "tcp_offset_error_m": 3.0581717121461434e-16
+    },
+    {
+      "h5_row": 123,
+      "position_error_m": 7.808018229997184e-09,
+      "rotation_error_rad": 1.1564932578447674e-06,
+      "tcp_offset_error_m": 1.6705163291212238e-16
+    },
+    {
+      "h5_row": 124,
+      "position_error_m": 1.0801016558893826e-08,
+      "rotation_error_rad": 1.1452651834753747e-06,
+      "tcp_offset_error_m": 1.9430240246161327e-16
+    },
+    {
+      "h5_row": 125,
+      "position_error_m": 1.9300749872229994e-09,
+      "rotation_error_rad": 1.1656226231471926e-06,
+      "tcp_offset_error_m": 2.2324658055352916e-16
+    },
+    {
+      "h5_row": 126,
+      "position_error_m": 1.0106900969526374e-08,
+      "rotation_error_rad": 1.1659111231532591e-06,
+      "tcp_offset_error_m": 3.8993145213818514e-16
+    },
+    {
+      "h5_row": 127,
+      "position_error_m": 6.476248522075674e-09,
+      "rotation_error_rad": 1.1461194888972623e-06,
+      "tcp_offset_error_m": 3.623864316007987e-16
+    },
+    {
+      "h5_row": 128,
+      "position_error_m": 7.009862073880623e-09,
+      "rotation_error_rad": 1.1776918534526431e-06,
+      "tcp_offset_error_m": 3.0543723738571624e-16
+    },
+    {
+      "h5_row": 129,
+      "position_error_m": 1.0163674385608531e-08,
+      "rotation_error_rad": 1.1506022469527924e-06,
+      "tcp_offset_error_m": 3.8996328899360614e-16
+    },
+    {
+      "h5_row": 130,
+      "position_error_m": 1.1929812723473258e-08,
+      "rotation_error_rad": 1.151991435145009e-06,
+      "tcp_offset_error_m": 1.9443593940332913e-16
+    },
+    {
+      "h5_row": 131,
+      "position_error_m": 4.2882152101244426e-09,
+      "rotation_error_rad": 1.1461819097413525e-06,
+      "tcp_offset_error_m": 4.457190606496947e-16
+    },
+    {
+      "h5_row": 132,
+      "position_error_m": 1.306353282238676e-08,
+      "rotation_error_rad": 1.1565702585179227e-06,
+      "tcp_offset_error_m": 4.999554791377198e-16
+    },
+    {
+      "h5_row": 133,
+      "position_error_m": 1.4783594597720292e-08,
+      "rotation_error_rad": 1.159456263159133e-06,
+      "tcp_offset_error_m": 1.683892170048842e-16
+    },
+    {
+      "h5_row": 134,
+      "position_error_m": 1.0567379592837102e-08,
+      "rotation_error_rad": 1.1642556514715938e-06,
+      "tcp_offset_error_m": 1.9429245941858829e-16
+    },
+    {
+      "h5_row": 135,
+      "position_error_m": 1.4664587185920814e-08,
+      "rotation_error_rad": 1.1547310043925258e-06,
+      "tcp_offset_error_m": 5.0031784632585835e-16
+    },
+    {
+      "h5_row": 136,
+      "position_error_m": 5.63549076661125e-09,
+      "rotation_error_rad": 1.1474881371740548e-06,
+      "tcp_offset_error_m": 4.445694469986088e-16
+    },
+    {
+      "h5_row": 137,
+      "position_error_m": 3.844773180225373e-09,
+      "rotation_error_rad": 1.1457670405704722e-06,
+      "tcp_offset_error_m": 2.784680805048378e-16
+    },
+    {
+      "h5_row": 138,
+      "position_error_m": 5.181571467657512e-09,
+      "rotation_error_rad": 1.1608958450068902e-06,
+      "tcp_offset_error_m": 4.1647694263531876e-16
+    },
+    {
+      "h5_row": 139,
+      "position_error_m": 7.798360998288863e-09,
+      "rotation_error_rad": 1.1631736850183015e-06,
+      "tcp_offset_error_m": 5.27650657497015e-16
+    },
+    {
+      "h5_row": 140,
+      "position_error_m": 1.1113236216305663e-08,
+      "rotation_error_rad": 1.1603974124430885e-06,
+      "tcp_offset_error_m": 5.273774152672927e-16
+    },
+    {
+      "h5_row": 141,
+      "position_error_m": 2.8612992521859218e-09,
+      "rotation_error_rad": 1.1525175947449113e-06,
+      "tcp_offset_error_m": 2.2219851522328344e-16
+    },
+    {
+      "h5_row": 142,
+      "position_error_m": 1.0441353585587783e-08,
+      "rotation_error_rad": 1.1462793129518658e-06,
+      "tcp_offset_error_m": 2.2207697183324224e-16
+    },
+    {
+      "h5_row": 143,
+      "position_error_m": 2.0234689456463612e-08,
+      "rotation_error_rad": 1.1519165026866238e-06,
+      "tcp_offset_error_m": 3.889973022701234e-16
+    },
+    {
+      "h5_row": 144,
+      "position_error_m": 1.4328216291478634e-08,
+      "rotation_error_rad": 1.1663413925179183e-06,
+      "tcp_offset_error_m": 5.567560131982473e-16
+    },
+    {
+      "h5_row": 145,
+      "position_error_m": 1.9316536478208244e-08,
+      "rotation_error_rad": 1.1510266539606996e-06,
+      "tcp_offset_error_m": 1.9429120575166927e-16
+    },
+    {
+      "h5_row": 146,
+      "position_error_m": 1.2542452775820293e-08,
+      "rotation_error_rad": 1.1600481435160363e-06,
+      "tcp_offset_error_m": 1.9750156630276932e-16
+    },
+    {
+      "h5_row": 147,
+      "position_error_m": 2.0743681750923084e-09,
+      "rotation_error_rad": 1.1576301365149715e-06,
+      "tcp_offset_error_m": 1.3877825505355806e-16
+    },
+    {
+      "h5_row": 148,
+      "position_error_m": 8.814514871427639e-09,
+      "rotation_error_rad": 1.1564703565470074e-06,
+      "tcp_offset_error_m": 3.6159368562074173e-16
+    },
+    {
+      "h5_row": 149,
+      "position_error_m": 1.3691304735787423e-08,
+      "rotation_error_rad": 1.1559198917326431e-06,
+      "tcp_offset_error_m": 3.0539234346183073e-16
+    },
+    {
+      "h5_row": 150,
+      "position_error_m": 3.010630035121311e-09,
+      "rotation_error_rad": 1.1578588759413843e-06,
+      "tcp_offset_error_m": 3.905827617799696e-16
+    },
+    {
+      "h5_row": 151,
+      "position_error_m": 1.2122281902883613e-08,
+      "rotation_error_rad": 1.1569374322089303e-06,
+      "tcp_offset_error_m": 2.8281323659691885e-16
+    },
+    {
+      "h5_row": 152,
+      "position_error_m": 1.4391464196840154e-08,
+      "rotation_error_rad": 1.156046835117015e-06,
+      "tcp_offset_error_m": 2.5001068689620125e-16
+    },
+    {
+      "h5_row": 153,
+      "position_error_m": 1.227959827362519e-08,
+      "rotation_error_rad": 1.1563449430161135e-06,
+      "tcp_offset_error_m": 3.8869658870883946e-16
+    },
+    {
+      "h5_row": 154,
+      "position_error_m": 8.071238569737916e-09,
+      "rotation_error_rad": 1.1559844462751482e-06,
+      "tcp_offset_error_m": 3.3326078123759445e-16
+    },
+    {
+      "h5_row": 155,
+      "position_error_m": 5.276601698299441e-09,
+      "rotation_error_rad": 1.1557416145006763e-06,
+      "tcp_offset_error_m": 1.9499729689032765e-16
+    },
+    {
+      "h5_row": 156,
+      "position_error_m": 8.289778074343469e-09,
+      "rotation_error_rad": 1.157300906287795e-06,
+      "tcp_offset_error_m": 1.9706501614418484e-16
+    },
+    {
+      "h5_row": 157,
+      "position_error_m": 1.2322481844139366e-08,
+      "rotation_error_rad": 1.1542188596132157e-06,
+      "tcp_offset_error_m": 4.996042433825375e-16
+    },
+    {
+      "h5_row": 158,
+      "position_error_m": 1.3662376328455909e-08,
+      "rotation_error_rad": 1.1569540733582264e-06,
+      "tcp_offset_error_m": 5.574080187858379e-17
+    },
+    {
+      "h5_row": 159,
+      "position_error_m": 1.7316751281918173e-08,
+      "rotation_error_rad": 1.1551430664421043e-06,
+      "tcp_offset_error_m": 4.1746521525580435e-16
+    },
+    {
+      "h5_row": 160,
+      "position_error_m": 1.4189609571826622e-08,
+      "rotation_error_rad": 1.1583919170614122e-06,
+      "tcp_offset_error_m": 5.003871848295495e-16
+    },
+    {
+      "h5_row": 161,
+      "position_error_m": 1.348214487726104e-08,
+      "rotation_error_rad": 1.1578718305296887e-06,
+      "tcp_offset_error_m": 2.240537737827693e-16
+    },
+    {
+      "h5_row": 162,
+      "position_error_m": 1.0518000502744213e-08,
+      "rotation_error_rad": 1.1541776512493864e-06,
+      "tcp_offset_error_m": 4.1652723402843377e-16
+    },
+    {
+      "h5_row": 163,
+      "position_error_m": 1.4457213576881328e-08,
+      "rotation_error_rad": 1.155881845824793e-06,
+      "tcp_offset_error_m": 4.997398126678898e-16
+    },
+    {
+      "h5_row": 164,
+      "position_error_m": 8.333486667569432e-09,
+      "rotation_error_rad": 1.1540620896657756e-06,
+      "tcp_offset_error_m": 2.220891609028433e-16
+    },
+    {
+      "h5_row": 165,
+      "position_error_m": 1.6669903139726077e-08,
+      "rotation_error_rad": 1.1557638307743966e-06,
+      "tcp_offset_error_m": 2.525362738201283e-16
+    },
+    {
+      "h5_row": 166,
+      "position_error_m": 4.3129661698290945e-09,
+      "rotation_error_rad": 1.1517103198365075e-06,
+      "tcp_offset_error_m": 3.6177214527139474e-16
+    },
+    {
+      "h5_row": 167,
+      "position_error_m": 1.5037208709682225e-08,
+      "rotation_error_rad": 1.1563532983546142e-06,
+      "tcp_offset_error_m": 1.955382258892639e-16
+    },
+    {
+      "h5_row": 168,
+      "position_error_m": 1.2633389935437668e-08,
+      "rotation_error_rad": 1.1526958159773188e-06,
+      "tcp_offset_error_m": 3.3321728855682676e-16
+    },
+    {
+      "h5_row": 169,
+      "position_error_m": 1.0761019155241215e-08,
+      "rotation_error_rad": 1.1504230867534361e-06,
+      "tcp_offset_error_m": 2.223609517117321e-16
+    },
+    {
+      "h5_row": 170,
+      "position_error_m": 6.062539351742017e-09,
+      "rotation_error_rad": 1.1388045591872018e-06,
+      "tcp_offset_error_m": 2.257354179915114e-16
+    },
+    {
+      "h5_row": 171,
+      "position_error_m": 1.1453191745208782e-08,
+      "rotation_error_rad": 1.1675258997835555e-06,
+      "tcp_offset_error_m": 1.1676770539311668e-17
+    },
+    {
+      "h5_row": 172,
+      "position_error_m": 1.3084594320053196e-08,
+      "rotation_error_rad": 1.1666578897812772e-06,
+      "tcp_offset_error_m": 1.9573650358726706e-16
+    },
+    {
+      "h5_row": 173,
+      "position_error_m": 1.3570513182119019e-08,
+      "rotation_error_rad": 1.168849526676971e-06,
+      "tcp_offset_error_m": 1.4041589124243258e-16
+    },
+    {
+      "h5_row": 174,
+      "position_error_m": 1.6519714805012142e-08,
+      "rotation_error_rad": 1.158660185502567e-06,
+      "tcp_offset_error_m": 5.002068791483494e-16
+    },
+    {
+      "h5_row": 175,
+      "position_error_m": 1.6522065032150695e-08,
+      "rotation_error_rad": 1.1656794864195738e-06,
+      "tcp_offset_error_m": 4.720566325823528e-16
+    },
+    {
+      "h5_row": 176,
+      "position_error_m": 1.3771559287518353e-08,
+      "rotation_error_rad": 1.1488831350309792e-06,
+      "tcp_offset_error_m": 2.499741670618104e-16
+    },
+    {
+      "h5_row": 177,
+      "position_error_m": 8.462190689963068e-09,
+      "rotation_error_rad": 1.1504494465259903e-06,
+      "tcp_offset_error_m": 1.1290298444761171e-16
+    },
+    {
+      "h5_row": 178,
+      "position_error_m": 1.5327289734070355e-08,
+      "rotation_error_rad": 1.1512594307277888e-06,
+      "tcp_offset_error_m": 3.0652795952180277e-16
+    },
+    {
+      "h5_row": 179,
+      "position_error_m": 1.1165453211519666e-08,
+      "rotation_error_rad": 1.1639305151022632e-06,
+      "tcp_offset_error_m": 5.83095438075428e-16
+    },
+    {
+      "h5_row": 180,
+      "position_error_m": 1.6850582328198942e-08,
+      "rotation_error_rad": 1.14423118690378e-06,
+      "tcp_offset_error_m": 4.727156750373124e-16
+    },
+    {
+      "h5_row": 181,
+      "position_error_m": 1.896775193536955e-08,
+      "rotation_error_rad": 1.1516274157449766e-06,
+      "tcp_offset_error_m": 5.55626843082869e-16
+    },
+    {
+      "h5_row": 182,
+      "position_error_m": 3.39769741770942e-09,
+      "rotation_error_rad": 1.1588419570548474e-06,
+      "tcp_offset_error_m": 2.814331141809137e-16
+    },
+    {
+      "h5_row": 183,
+      "position_error_m": 1.703592885358566e-08,
+      "rotation_error_rad": 1.1561548243145572e-06,
+      "tcp_offset_error_m": 3.3355653345692055e-16
+    },
+    {
+      "h5_row": 184,
+      "position_error_m": 1.2492249165057062e-08,
+      "rotation_error_rad": 1.1562347414068966e-06,
+      "tcp_offset_error_m": 4.1711094996762053e-16
+    },
+    {
+      "h5_row": 185,
+      "position_error_m": 1.6319497847010456e-08,
+      "rotation_error_rad": 1.1556789939254974e-06,
+      "tcp_offset_error_m": 2.777918380435696e-16
+    },
+    {
+      "h5_row": 186,
+      "position_error_m": 1.1967224511683834e-08,
+      "rotation_error_rad": 1.1612140215244368e-06,
+      "tcp_offset_error_m": 1.1239500755084305e-16
+    },
+    {
+      "h5_row": 187,
+      "position_error_m": 1.4634255577660852e-08,
+      "rotation_error_rad": 1.1630685977962362e-06,
+      "tcp_offset_error_m": 4.999624409577849e-16
+    },
+    {
+      "h5_row": 188,
+      "position_error_m": 9.966416200680735e-09,
+      "rotation_error_rad": 1.1505539515643638e-06,
+      "tcp_offset_error_m": 2.2279960794132943e-16
+    },
+    {
+      "h5_row": 189,
+      "position_error_m": 1.782512394850711e-08,
+      "rotation_error_rad": 1.1724869660692315e-06,
+      "tcp_offset_error_m": 4.1768153230068013e-16
+    },
+    {
+      "h5_row": 190,
+      "position_error_m": 2.0474707839434382e-08,
+      "rotation_error_rad": 1.1535028328749179e-06,
+      "tcp_offset_error_m": 4.179316054178236e-16
+    },
+    {
+      "h5_row": 191,
+      "position_error_m": 2.8521953197771768e-08,
+      "rotation_error_rad": 1.153558625085032e-06,
+      "tcp_offset_error_m": 2.5233370410550216e-16
+    },
+    {
+      "h5_row": 192,
+      "position_error_m": 1.4684238285583449e-08,
+      "rotation_error_rad": 1.1549782855070069e-06,
+      "tcp_offset_error_m": 1.9442703112165596e-16
+    },
+    {
+      "h5_row": 193,
+      "position_error_m": 1.0089525106626482e-08,
+      "rotation_error_rad": 1.1522256360301666e-06,
+      "tcp_offset_error_m": 3.9051045447919785e-16
+    },
+    {
+      "h5_row": 194,
+      "position_error_m": 1.2735151615738486e-08,
+      "rotation_error_rad": 1.1682534025736404e-06,
+      "tcp_offset_error_m": 1.6866963065449093e-16
+    },
+    {
+      "h5_row": 195,
+      "position_error_m": 1.7721254391576332e-08,
+      "rotation_error_rad": 1.1555021292684575e-06,
+      "tcp_offset_error_m": 3.33176102840696e-16
+    },
+    {
+      "h5_row": 196,
+      "position_error_m": 1.4450551925639294e-08,
+      "rotation_error_rad": 1.165143453462914e-06,
+      "tcp_offset_error_m": 3.069538733899628e-16
+    },
+    {
+      "h5_row": 197,
+      "position_error_m": 8.66016168111979e-09,
+      "rotation_error_rad": 1.1515438885877848e-06,
+      "tcp_offset_error_m": 2.2669693850564405e-16
+    },
+    {
+      "h5_row": 198,
+      "position_error_m": 2.1183065290222074e-08,
+      "rotation_error_rad": 1.1527250268446925e-06,
+      "tcp_offset_error_m": 2.0961438842679392e-16
+    },
+    {
+      "h5_row": 199,
+      "position_error_m": 7.264563091512339e-09,
+      "rotation_error_rad": 1.1636585491564847e-06,
+      "tcp_offset_error_m": 5.830448374856947e-16
+    },
+    {
+      "h5_row": 200,
+      "position_error_m": 1.8006118483682263e-08,
+      "rotation_error_rad": 1.1549061361898228e-06,
+      "tcp_offset_error_m": 3.887180262987799e-16
+    },
+    {
+      "h5_row": 201,
+      "position_error_m": 2.603974130731108e-08,
+      "rotation_error_rad": 1.1738059636719091e-06,
+      "tcp_offset_error_m": 4.731296373662966e-16
+    },
+    {
+      "h5_row": 202,
+      "position_error_m": 6.224634203785991e-09,
+      "rotation_error_rad": 1.1612535790666296e-06,
+      "tcp_offset_error_m": 3.459975369924725e-16
+    },
+    {
+      "h5_row": 203,
+      "position_error_m": 1.901266475606517e-08,
+      "rotation_error_rad": 1.1680770725800142e-06,
+      "tcp_offset_error_m": 3.688423105106235e-16
+    },
+    {
+      "h5_row": 204,
+      "position_error_m": 1.660405751769509e-08,
+      "rotation_error_rad": 1.1785972586465956e-06,
+      "tcp_offset_error_m": 1.9572172926782882e-16
+    },
+    {
+      "h5_row": 205,
+      "position_error_m": 2.9307043789017804e-08,
+      "rotation_error_rad": 1.1655099059179295e-06,
+      "tcp_offset_error_m": 9.543163957582791e-17
+    },
+    {
+      "h5_row": 206,
+      "position_error_m": 2.435328947305207e-08,
+      "rotation_error_rad": 1.1554316327512657e-06,
+      "tcp_offset_error_m": 2.8096015331708897e-16
+    },
+    {
+      "h5_row": 207,
+      "position_error_m": 2.0619595474712897e-08,
+      "rotation_error_rad": 1.1591128323083098e-06,
+      "tcp_offset_error_m": 3.34658999518712e-16
+    },
+    {
+      "h5_row": 208,
+      "position_error_m": 1.697228010585436e-08,
+      "rotation_error_rad": 1.1767811946943634e-06,
+      "tcp_offset_error_m": 3.640104619736045e-16
+    },
+    {
+      "h5_row": 209,
+      "position_error_m": 2.8930643316123464e-08,
+      "rotation_error_rad": 1.161552684141017e-06,
+      "tcp_offset_error_m": 2.8164101114992367e-16
+    },
+    {
+      "h5_row": 210,
+      "position_error_m": 1.1275821686049965e-08,
+      "rotation_error_rad": 1.170293392593105e-06,
+      "tcp_offset_error_m": 3.3341689367391567e-16
+    },
+    {
+      "h5_row": 211,
+      "position_error_m": 2.6737093944751968e-08,
+      "rotation_error_rad": 1.1704360296661647e-06,
+      "tcp_offset_error_m": 4.44527769108431e-16
+    },
+    {
+      "h5_row": 212,
+      "position_error_m": 8.885477703804792e-09,
+      "rotation_error_rad": 1.1655684067573176e-06,
+      "tcp_offset_error_m": 3.3459733355308054e-16
+    },
+    {
+      "h5_row": 213,
+      "position_error_m": 1.1593344383676278e-08,
+      "rotation_error_rad": 1.138569421018448e-06,
+      "tcp_offset_error_m": 2.776843317104152e-16
+    },
+    {
+      "h5_row": 214,
+      "position_error_m": 1.9133619972773915e-08,
+      "rotation_error_rad": 1.1564373843889752e-06,
+      "tcp_offset_error_m": 2.776101463808988e-16
+    },
+    {
+      "h5_row": 215,
+      "position_error_m": 2.0859186411856464e-08,
+      "rotation_error_rad": 1.1572863538451352e-06,
+      "tcp_offset_error_m": 3.3555401084038803e-16
+    },
+    {
+      "h5_row": 216,
+      "position_error_m": 1.3161643250700482e-08,
+      "rotation_error_rad": 1.1570665640217975e-06,
+      "tcp_offset_error_m": 3.0618008681748934e-16
+    },
+    {
+      "h5_row": 217,
+      "position_error_m": 2.8796676396753226e-08,
+      "rotation_error_rad": 1.1527553236863741e-06,
+      "tcp_offset_error_m": 4.2009334827724693e-16
+    },
+    {
+      "h5_row": 218,
+      "position_error_m": 1.5907047828651697e-08,
+      "rotation_error_rad": 1.15556948790763e-06,
+      "tcp_offset_error_m": 3.063556358812091e-16
+    },
+    {
+      "h5_row": 219,
+      "position_error_m": 1.9141074550113177e-08,
+      "rotation_error_rad": 1.1744511314495062e-06,
+      "tcp_offset_error_m": 4.724515424746791e-16
+    },
+    {
+      "h5_row": 220,
+      "position_error_m": 3.083647051640898e-08,
+      "rotation_error_rad": 1.1447356755631233e-06,
+      "tcp_offset_error_m": 7.341122100152586e-17
+    },
+    {
+      "h5_row": 221,
+      "position_error_m": 2.5480843440931277e-08,
+      "rotation_error_rad": 1.149074981259679e-06,
+      "tcp_offset_error_m": 2.234366173153772e-16
+    },
+    {
+      "h5_row": 222,
+      "position_error_m": 8.681736416439263e-09,
+      "rotation_error_rad": 1.167476919454029e-06,
+      "tcp_offset_error_m": 4.183393916747011e-16
+    },
+    {
+      "h5_row": 223,
+      "position_error_m": 9.809216769734423e-09,
+      "rotation_error_rad": 1.1450618783748816e-06,
+      "tcp_offset_error_m": 3.377354179315083e-16
+    },
+    {
+      "h5_row": 224,
+      "position_error_m": 1.2773250646003003e-08,
+      "rotation_error_rad": 1.1443649127006038e-06,
+      "tcp_offset_error_m": 4.737475329285422e-16
+    },
+    {
+      "h5_row": 225,
+      "position_error_m": 1.9754665476136982e-08,
+      "rotation_error_rad": 1.1576785720415437e-06,
+      "tcp_offset_error_m": 2.5486704276343184e-16
+    },
+    {
+      "h5_row": 226,
+      "position_error_m": 1.1577722448726039e-08,
+      "rotation_error_rad": 1.1492443427343334e-06,
+      "tcp_offset_error_m": 6.11416704749513e-16
+    },
+    {
+      "h5_row": 227,
+      "position_error_m": 4.087242882861085e-09,
+      "rotation_error_rad": 1.1577629236668536e-06,
+      "tcp_offset_error_m": 1.1731906662606338e-16
+    },
+    {
+      "h5_row": 228,
+      "position_error_m": 3.0516437011874254e-08,
+      "rotation_error_rad": 1.180137686841884e-06,
+      "tcp_offset_error_m": 2.8079932337065574e-16
+    },
+    {
+      "h5_row": 229,
+      "position_error_m": 2.499288377635496e-08,
+      "rotation_error_rad": 1.1444836330189755e-06,
+      "tcp_offset_error_m": 1.86385066293032e-16
+    },
+    {
+      "h5_row": 230,
+      "position_error_m": 6.153049861499796e-09,
+      "rotation_error_rad": 1.1658073542651227e-06,
+      "tcp_offset_error_m": 4.1781953536433865e-16
+    },
+    {
+      "h5_row": 231,
+      "position_error_m": 1.3813656143176385e-08,
+      "rotation_error_rad": 1.1382931520236025e-06,
+      "tcp_offset_error_m": 4.446692995897441e-16
+    },
+    {
+      "h5_row": 232,
+      "position_error_m": 2.5240600220336784e-08,
+      "rotation_error_rad": 1.1511387771098217e-06,
+      "tcp_offset_error_m": 2.154187200252473e-16
+    },
+    {
+      "h5_row": 233,
+      "position_error_m": 2.7058109198525873e-08,
+      "rotation_error_rad": 1.1497364942599915e-06,
+      "tcp_offset_error_m": 3.331139546588413e-16
+    },
+    {
+      "h5_row": 234,
+      "position_error_m": 2.2162828485893018e-08,
+      "rotation_error_rad": 1.167524811102999e-06,
+      "tcp_offset_error_m": 2.8231012558874674e-16
+    },
+    {
+      "h5_row": 235,
+      "position_error_m": 1.8237621019939426e-08,
+      "rotation_error_rad": 1.1578146255214068e-06,
+      "tcp_offset_error_m": 4.753703415981752e-16
+    },
+    {
+      "h5_row": 236,
+      "position_error_m": 2.3930664393554615e-08,
+      "rotation_error_rad": 1.1554178622366987e-06,
+      "tcp_offset_error_m": 2.2302891121533804e-16
+    },
+    {
+      "h5_row": 237,
+      "position_error_m": 1.4255187605326775e-08,
+      "rotation_error_rad": 1.1429692909787314e-06,
+      "tcp_offset_error_m": 3.6671004399200684e-16
+    },
+    {
+      "h5_row": 238,
+      "position_error_m": 1.9024970641732255e-08,
+      "rotation_error_rad": 1.1802839513652466e-06,
+      "tcp_offset_error_m": 1.9452015162542613e-16
+    },
+    {
+      "h5_row": 239,
+      "position_error_m": 2.9076019528095447e-08,
+      "rotation_error_rad": 1.1568492797902246e-06,
+      "tcp_offset_error_m": 5.551195316695388e-16
+    },
+    {
+      "h5_row": 240,
+      "position_error_m": 1.6795085327450086e-08,
+      "rotation_error_rad": 1.149504584988298e-06,
+      "tcp_offset_error_m": 3.8882756524479236e-16
+    },
+    {
+      "h5_row": 241,
+      "position_error_m": 1.2026477897018738e-08,
+      "rotation_error_rad": 1.1556209254656354e-06,
+      "tcp_offset_error_m": 4.722977365393864e-16
+    },
+    {
+      "h5_row": 242,
+      "position_error_m": 1.3425183614600812e-08,
+      "rotation_error_rad": 1.1565534484646975e-06,
+      "tcp_offset_error_m": 2.9672481493971706e-16
+    },
+    {
+      "h5_row": 243,
+      "position_error_m": 1.602664344076725e-08,
+      "rotation_error_rad": 1.1616967746275877e-06,
+      "tcp_offset_error_m": 3.0893371219130605e-16
+    },
+    {
+      "h5_row": 244,
+      "position_error_m": 1.9716978522081648e-08,
+      "rotation_error_rad": 1.161752070700689e-06,
+      "tcp_offset_error_m": 1.691981524139229e-16
+    },
+    {
+      "h5_row": 245,
+      "position_error_m": 1.8619078937645076e-08,
+      "rotation_error_rad": 1.1705337613241924e-06,
+      "tcp_offset_error_m": 3.174289856502909e-16
+    },
+    {
+      "h5_row": 246,
+      "position_error_m": 4.304672537636785e-09,
+      "rotation_error_rad": 1.169107805085882e-06,
+      "tcp_offset_error_m": 3.3335064067331513e-16
+    },
+    {
+      "h5_row": 247,
+      "position_error_m": 1.3643126492701821e-08,
+      "rotation_error_rad": 1.1661226285308845e-06,
+      "tcp_offset_error_m": 3.3558268640382485e-16
+    },
+    {
+      "h5_row": 248,
+      "position_error_m": 1.596866194378067e-08,
+      "rotation_error_rad": 1.1774309374229632e-06,
+      "tcp_offset_error_m": 3.902870018128269e-16
+    },
+    {
+      "h5_row": 249,
+      "position_error_m": 1.008686592375074e-08,
+      "rotation_error_rad": 1.1566870827722357e-06,
+      "tcp_offset_error_m": 3.6156236360107363e-16
+    },
+    {
+      "h5_row": 250,
+      "position_error_m": 2.7472327967211905e-08,
+      "rotation_error_rad": 1.1782525022988257e-06,
+      "tcp_offset_error_m": 4.726558910185064e-16
+    },
+    {
+      "h5_row": 251,
+      "position_error_m": 1.1976351385183622e-08,
+      "rotation_error_rad": 1.1526868016282112e-06,
+      "tcp_offset_error_m": 5.036458744328357e-16
+    },
+    {
+      "h5_row": 252,
+      "position_error_m": 2.1814790407197358e-08,
+      "rotation_error_rad": 1.1724073416234525e-06,
+      "tcp_offset_error_m": 2.267056817143807e-16
+    },
+    {
+      "h5_row": 253,
+      "position_error_m": 1.8369839927374178e-08,
+      "rotation_error_rad": 1.1527951343485019e-06,
+      "tcp_offset_error_m": 2.519234845707074e-16
+    },
+    {
+      "h5_row": 254,
+      "position_error_m": 1.1097301419062781e-08,
+      "rotation_error_rad": 1.1534531007376742e-06,
+      "tcp_offset_error_m": 1.7142323576200716e-16
+    },
+    {
+      "h5_row": 255,
+      "position_error_m": 2.5733627832017833e-08,
+      "rotation_error_rad": 1.1771336692018024e-06,
+      "tcp_offset_error_m": 2.8284503849350884e-16
+    },
+    {
+      "h5_row": 256,
+      "position_error_m": 1.3072325397561449e-08,
+      "rotation_error_rad": 1.143584923299669e-06,
+      "tcp_offset_error_m": 4.722261576535959e-16
+    },
+    {
+      "h5_row": 257,
+      "position_error_m": 1.5460524061827174e-08,
+      "rotation_error_rad": 1.138100708553173e-06,
+      "tcp_offset_error_m": 4.461027759310558e-16
+    },
+    {
+      "h5_row": 258,
+      "position_error_m": 2.3361547697486275e-08,
+      "rotation_error_rad": 1.137812003971613e-06,
+      "tcp_offset_error_m": 2.3026861946841493e-16
+    },
+    {
+      "h5_row": 259,
+      "position_error_m": 1.3178904847853344e-08,
+      "rotation_error_rad": 1.135881705176364e-06,
+      "tcp_offset_error_m": 1.6957960844967953e-16
+    },
+    {
+      "h5_row": 260,
+      "position_error_m": 1.5473845091286733e-08,
+      "rotation_error_rad": 1.165720493277405e-06,
+      "tcp_offset_error_m": 2.915311626324343e-16
+    },
+    {
+      "h5_row": 261,
+      "position_error_m": 2.8487320121612363e-08,
+      "rotation_error_rad": 1.160919110514983e-06,
+      "tcp_offset_error_m": 5.560694329428082e-16
+    },
+    {
+      "h5_row": 262,
+      "position_error_m": 1.396544676999038e-08,
+      "rotation_error_rad": 1.1545621359506275e-06,
+      "tcp_offset_error_m": 3.3622694126166193e-16
+    },
+    {
+      "h5_row": 263,
+      "position_error_m": 1.1555168802268535e-08,
+      "rotation_error_rad": 1.1673519980891208e-06,
+      "tcp_offset_error_m": 3.061964750483085e-16
+    },
+    {
+      "h5_row": 264,
+      "position_error_m": 7.532634527416076e-09,
+      "rotation_error_rad": 1.1441144898584816e-06,
+      "tcp_offset_error_m": 3.3368655392602266e-16
+    },
+    {
+      "h5_row": 265,
+      "position_error_m": 1.0572722140689723e-08,
+      "rotation_error_rad": 1.167848578683759e-06,
+      "tcp_offset_error_m": 3.629215335535265e-16
+    },
+    {
+      "h5_row": 266,
+      "position_error_m": 2.632903688923077e-08,
+      "rotation_error_rad": 1.1560420497925067e-06,
+      "tcp_offset_error_m": 3.3387844164968924e-16
+    },
+    {
+      "h5_row": 267,
+      "position_error_m": 2.4920617560308254e-08,
+      "rotation_error_rad": 1.1515082512180893e-06,
+      "tcp_offset_error_m": 5.000303163578395e-16
+    },
+    {
+      "h5_row": 268,
+      "position_error_m": 2.1797799679742547e-08,
+      "rotation_error_rad": 1.1478276528265214e-06,
+      "tcp_offset_error_m": 3.885933338889217e-16
+    },
+    {
+      "h5_row": 269,
+      "position_error_m": 2.530461726132441e-08,
+      "rotation_error_rad": 1.1465391942546954e-06,
+      "tcp_offset_error_m": 4.2138818058892535e-16
+    },
+    {
+      "h5_row": 270,
+      "position_error_m": 9.712889461692528e-09,
+      "rotation_error_rad": 1.1638018941344384e-06,
+      "tcp_offset_error_m": 2.501208247298213e-16
+    },
+    {
+      "h5_row": 271,
+      "position_error_m": 7.812039456622604e-09,
+      "rotation_error_rad": 1.1526281760911282e-06,
+      "tcp_offset_error_m": 6.646150232722668e-17
+    },
+    {
+      "h5_row": 272,
+      "position_error_m": 1.4907785085009756e-08,
+      "rotation_error_rad": 1.1535655133192192e-06,
+      "tcp_offset_error_m": 4.461985038427232e-16
+    },
+    {
+      "h5_row": 273,
+      "position_error_m": 1.0289433775219723e-08,
+      "rotation_error_rad": 1.1497020842975772e-06,
+      "tcp_offset_error_m": 1.146762584442324e-16
+    },
+    {
+      "h5_row": 274,
+      "position_error_m": 4.03416501828404e-09,
+      "rotation_error_rad": 1.1510853936273439e-06,
+      "tcp_offset_error_m": 2.2332443165614877e-16
+    },
+    {
+      "h5_row": 275,
+      "position_error_m": 1.2494207496439559e-08,
+      "rotation_error_rad": 1.1570819378586336e-06,
+      "tcp_offset_error_m": 4.999132426008428e-16
+    },
+    {
+      "h5_row": 276,
+      "position_error_m": 9.806427376646326e-09,
+      "rotation_error_rad": 1.1575974532471756e-06,
+      "tcp_offset_error_m": 3.3357820533879457e-16
+    },
+    {
+      "h5_row": 277,
+      "position_error_m": 1.6001678106849133e-08,
+      "rotation_error_rad": 1.1588671719812596e-06,
+      "tcp_offset_error_m": 3.3319232561608003e-16
+    },
+    {
+      "h5_row": 278,
+      "position_error_m": 1.1083042315259056e-08,
+      "rotation_error_rad": 1.1576674102237898e-06,
+      "tcp_offset_error_m": 1.4267181143852075e-16
+    },
+    {
+      "h5_row": 279,
+      "position_error_m": 3.326259985451338e-09,
+      "rotation_error_rad": 1.156821228343507e-06,
+      "tcp_offset_error_m": 2.7879097810069496e-16
+    },
+    {
+      "h5_row": 280,
+      "position_error_m": 6.234843193907209e-09,
+      "rotation_error_rad": 1.1556109810101768e-06,
+      "tcp_offset_error_m": 2.5046022947374412e-16
+    },
+    {
+      "h5_row": 281,
+      "position_error_m": 6.545206866886149e-09,
+      "rotation_error_rad": 1.1547701903419027e-06,
+      "tcp_offset_error_m": 3.3309284272779753e-16
+    },
+    {
+      "h5_row": 282,
+      "position_error_m": 8.68134286310307e-09,
+      "rotation_error_rad": 1.1578634550653493e-06,
+      "tcp_offset_error_m": 1.95884468180896e-16
+    },
+    {
+      "h5_row": 283,
+      "position_error_m": 1.7840619887039347e-08,
+      "rotation_error_rad": 1.1591031300882284e-06,
+      "tcp_offset_error_m": 6.485224428982757e-18
+    },
+    {
+      "h5_row": 284,
+      "position_error_m": 1.3432840487893662e-08,
+      "rotation_error_rad": 1.1574207217644038e-06,
+      "tcp_offset_error_m": 2.8042328263449253e-16
+    },
+    {
+      "h5_row": 285,
+      "position_error_m": 9.146040333020568e-09,
+      "rotation_error_rad": 1.1567122487099187e-06,
+      "tcp_offset_error_m": 3.614932542258584e-16
+    }
+  ],
+  "max_position_error_m": 3.184964576827526e-08,
+  "max_rotation_error_rad": 1.1802839513652466e-06,
+  "max_tcp_offset_error_m": 6.11416704749513e-16,
+  "fixed_attachment_yaw_rad": 1.5707963267948966,
+  "source": "observation/robot_state/cartesian_position; Euler xyz radians",
+  "initial_observed_joint_velocities_rad_s": [
+    -0.001298774965107441,
+    0.006127303931862116,
+    0.0006960445316508412,
+    -0.008115108124911785,
+    3.227710840292275e-05,
+    0.003272285917773843,
+    -0.0005130173522047698
+  ],
+  "meaning": "Software/frame consistency only: recorded Cartesian observation is itself FK from measured joints. No independent real calibration or base-pose validation."
+}

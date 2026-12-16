@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "collision_geoms_checked": 771,
+  "global_options": {
+    "timestep": 0.0005,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "integrator": 3,
+    "solver": 2,
+    "iterations": 100,
+    "tolerance": 1e-10,
+    "cone": 0,
+    "impratio": 1.0,
+    "enableflags": 16,
+    "disableflags": 0
+  },
+  "cavity_probe": "Inherited M2 finite bowl-cavity and drop tests under preserved geometry/parameters; not rerun here. New robot mixed pairs tested separately."
+}

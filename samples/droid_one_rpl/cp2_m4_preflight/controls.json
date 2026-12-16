@@ -1,0 +1,546 @@
+{
+  "passed": true,
+  "joint_trials": [
+    {
+      "completed": true,
+      "requested_duration_s": 2.0,
+      "simulated_duration_s": 1.9999999999998352,
+      "physics_steps": 4000,
+      "sample_interval_s": 0.005,
+      "minimum_sampled_contact_distance_m": 0.0,
+      "max_sampled_equality_connect_m": 6.543145132764661e-06,
+      "max_sampled_equality_joint_rad": 5.945304469405889e-06,
+      "warnings": {},
+      "failure": null,
+      "numerical_passed": true,
+      "joint_name": "robot_joint1",
+      "command_delta_rad": 0.04,
+      "observed_delta_rad": 0.03998051373936793,
+      "step_end_target_error_rad": 1.9043655069737875e-05,
+      "return_target_error_rad": 1.90347823872776e-05,
+      "max_other_joint_delta_rad": 0.0009082920738748279,
+      "passed": true
+    },
+    {
+      "completed": true,
+      "requested_duration_s": 2.0,
+      "simulated_duration_s": 1.9999999999998352,
+      "physics_steps": 4000,
+      "sample_interval_s": 0.005,
+      "minimum_sampled_contact_distance_m": 0.0,
+      "max_sampled_equality_connect_m": 6.986357455773806e-06,
+      "max_sampled_equality_joint_rad": 2.679221407053938e-06,
+      "warnings": {},
+      "failure": null,
+      "numerical_passed": true,
+      "joint_name": "robot_joint2",
+      "command_delta_rad": 0.04,
+      "observed_delta_rad": 0.040297991515303055,
+      "step_end_target_error_rad": 0.004467232825355605,
+      "return_target_error_rad": 0.004207351931555858,
+      "max_other_joint_delta_rad": 0.0007753278880189285,
+      "passed": true
+    },
+    {
+      "completed": true,
+      "requested_duration_s": 2.0,
+      "simulated_duration_s": 1.9999999999998352,
+      "physics_steps": 4000,
+      "sample_interval_s": 0.005,
+      "minimum_sampled_contact_distance_m": 0.0,
+      "max_sampled_equality_connect_m": 7.062902154658657e-06,
+      "max_sampled_equality_joint_rad": 7.404675251246871e-06,
+      "warnings": {},
+      "failure": null,
+      "numerical_passed": true,
+      "joint_name": "robot_joint3",
+      "command_delta_rad": 0.04,
+      "observed_delta_rad": 0.040085431605885985,
+      "step_end_target_error_rad": 0.0005367209947625406,
+      "return_target_error_rad": 0.0006085176526786085,
+      "max_other_joint_delta_rad": 0.0007059520206003575,
+      "passed": true
+    },
+    {
+      "completed": true,
+      "requested_duration_s": 2.0,
+      "simulated_duration_s": 1.9999999999998352,
+      "physics_steps": 4000,
+      "sample_interval_s": 0.005,
+      "minimum_sampled_contact_distance_m": 0.0,
+      "max_sampled_equality_connect_m": 7.086426558639003e-06,
+      "max_sampled_equality_joint_rad": 2.0081342085158946e-06,
+      "warnings": {},
+      "failure": null,
+      "numerical_passed": true,
+      "joint_name": "robot_joint4",
+      "command_delta_rad": 0.04,
+      "observed_delta_rad": 0.039939146031335415,
+      "step_end_target_error_rad": 0.006668564098423424,
+      "return_target_error_rad": 0.006626005914578403,
+      "max_other_joint_delta_rad": 0.0006131273773872792,
+      "passed": true
+    },
+    {
+      "completed": true,
+      "requested_duration_s": 2.0,
+      "simulated_duration_s": 1.9999999999998352,
+      "physics_steps": 4000,
+      "sample_interval_s": 0.005,
+      "minimum_sampled_contact_distance_m": 0.0,
+      "max_sampled_equality_connect_m": 6.989250020128512e-06,
+      "max_sampled_equality_joint_rad": 5.938396160838004e-06,
+      "warnings": {},
+      "failure": null,
+      "numerical_passed": true,
+      "joint_name": "robot_joint5",
+      "command_delta_rad": 0.04,
+      "observed_delta_rad": 0.0399312021992808,
+      "step_end_target_error_rad": 0.0005311288909141468,
+      "return_target_error_rad": 0.0004433874261687131,
+      "max_other_joint_delta_rad": 9.250749569245098e-05,
+      "passed": true
+    },
+    {
+      "completed": true,
+      "requested_duration_s": 2.0,
+      "simulated_duration_s": 1.9999999999998352,
+      "physics_steps": 4000,
+      "sample_interval_s": 0.005,
+      "minimum_sampled_contact_distance_m": 0.0,
+      "max_sampled_equality_connect_m": 6.6768697656871545e-06,
+      "max_sampled_equality_joint_rad": 2.8811012680301368e-06,
+      "warnings": {},
+      "failure": null,
+      "numerical_passed": true,
+      "joint_name": "robot_joint6",
+      "command_delta_rad": 0.04,
+      "observed_delta_rad": 0.03991778998150286,
+      "step_end_target_error_rad": 0.0009648607784844554,
+      "return_target_error_rad": 0.000865242433890856,
+      "max_other_joint_delta_rad": 0.0001271497896340179,
+      "passed": true
+    },
+    {
+      "completed": true,
+      "requested_duration_s": 2.0,
+      "simulated_duration_s": 1.9999999999998352,
+      "physics_steps": 4000,
+      "sample_interval_s": 0.005,
+      "minimum_sampled_contact_distance_m": 0.0,
+      "max_sampled_equality_connect_m": 6.505681680563091e-06,
+      "max_sampled_equality_joint_rad": 1.4640975685068338e-06,
+      "warnings": {},
+      "failure": null,
+      "numerical_passed": true,
+      "joint_name": "robot_joint7",
+      "command_delta_rad": 0.04,
+      "observed_delta_rad": 0.03997817523912994,
+      "step_end_target_error_rad": 1.0069520639532925e-05,
+      "return_target_error_rad": 3.3831075802348565e-05,
+      "max_other_joint_delta_rad": 3.7062691333744624e-05,
+      "passed": true
+    }
+  ],
+  "gripper_trial": {
+    "completed": true,
+    "requested_duration_s": 2.0,
+    "simulated_duration_s": 1.9999999999998352,
+    "physics_steps": 4000,
+    "sample_interval_s": 0.005,
+    "minimum_sampled_contact_distance_m": 0.0,
+    "max_sampled_equality_connect_m": 0.00022463905000830175,
+    "max_sampled_equality_joint_rad": 7.313393345503849e-05,
+    "warnings": {},
+    "failure": null,
+    "numerical_passed": true,
+    "closed_target_norm": 0.6,
+    "driver_target_rad": 0.48,
+    "driver_close_error_rad": 0.0004605148238868706,
+    "driver_final_rad": [
+      0.0005836220300878996,
+      0.0005850578903261074
+    ],
+    "pad_center_distance_initial_m": 0.09339999999999991,
+    "pad_center_distance_closed_m": 0.04309157380814744,
+    "pad_center_distance_reopened_m": 0.09334865084054972,
+    "distance_interpretation": "Distance between matching pad geom centers; not independently measured free jaw aperture.",
+    "passed": true
+  },
+  "fixture_mapping": {
+    "schema_version": "ar2s.astra63.sim_control_mapping.v1",
+    "arm": [
+      {
+        "source_joint": "joint1",
+        "joint_name": "robot_joint1",
+        "joint_id": 0,
+        "qpos_address": 0,
+        "qvel_address": 0,
+        "actuator_name": "robot_actuator1",
+        "actuator_id": 0
+      },
+      {
+        "source_joint": "joint2",
+        "joint_name": "robot_joint2",
+        "joint_id": 1,
+        "qpos_address": 1,
+        "qvel_address": 1,
+        "actuator_name": "robot_actuator2",
+        "actuator_id": 1
+      },
+      {
+        "source_joint": "joint3",
+        "joint_name": "robot_joint3",
+        "joint_id": 2,
+        "qpos_address": 2,
+        "qvel_address": 2,
+        "actuator_name": "robot_actuator3",
+        "actuator_id": 2
+      },
+      {
+        "source_joint": "joint4",
+        "joint_name": "robot_joint4",
+        "joint_id": 3,
+        "qpos_address": 3,
+        "qvel_address": 3,
+        "actuator_name": "robot_actuator4",
+        "actuator_id": 3
+      },
+      {
+        "source_joint": "joint5",
+        "joint_name": "robot_joint5",
+        "joint_id": 4,
+        "qpos_address": 4,
+        "qvel_address": 4,
+        "actuator_name": "robot_actuator5",
+        "actuator_id": 4
+      },
+      {
+        "source_joint": "joint6",
+        "joint_name": "robot_joint6",
+        "joint_id": 5,
+        "qpos_address": 5,
+        "qvel_address": 5,
+        "actuator_name": "robot_actuator6",
+        "actuator_id": 5
+      },
+      {
+        "source_joint": "joint7",
+        "joint_name": "robot_joint7",
+        "joint_id": 6,
+        "qpos_address": 6,
+        "qvel_address": 6,
+        "actuator_name": "robot_actuator7",
+        "actuator_id": 6
+      }
+    ],
+    "gripper": {
+      "actuator_name": "robot_gripper_fingers_actuator",
+      "actuator_id": 7,
+      "tendon_name": "robot_gripper_split",
+      "units": "M1 converted 0..255 target, capped upstream"
+    },
+    "ordered_actuator_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "conversion_policy": "M1 values already converted. No further joint offset, scaling, smoothing or resampling.",
+    "actuator_parameters": [
+      {
+        "name": "robot_actuator1",
+        "id": 0,
+        "ctrlrange": [
+          -2.8973,
+          2.8973
+        ],
+        "forcerange": [
+          -87.0,
+          87.0
+        ],
+        "gainprm": [
+          4500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -4500.0,
+          -450.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "robot_actuator2",
+        "id": 1,
+        "ctrlrange": [
+          -1.7628,
+          1.7628
+        ],
+        "forcerange": [
+          -87.0,
+          87.0
+        ],
+        "gainprm": [
+          4500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -4500.0,
+          -450.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "robot_actuator3",
+        "id": 2,
+        "ctrlrange": [
+          -2.8973,
+          2.8973
+        ],
+        "forcerange": [
+          -87.0,
+          87.0
+        ],
+        "gainprm": [
+          3500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -3500.0,
+          -350.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "robot_actuator4",
+        "id": 3,
+        "ctrlrange": [
+          -3.0718,
+          -0.0698
+        ],
+        "forcerange": [
+          -87.0,
+          87.0
+        ],
+        "gainprm": [
+          3500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -3500.0,
+          -350.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "robot_actuator5",
+        "id": 4,
+        "ctrlrange": [
+          -2.8973,
+          2.8973
+        ],
+        "forcerange": [
+          -12.0,
+          12.0
+        ],
+        "gainprm": [
+          2000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -2000.0,
+          -200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "robot_actuator6",
+        "id": 5,
+        "ctrlrange": [
+          -0.0175,
+          3.7525
+        ],
+        "forcerange": [
+          -12.0,
+          12.0
+        ],
+        "gainprm": [
+          2000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -2000.0,
+          -200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "robot_actuator7",
+        "id": 6,
+        "ctrlrange": [
+          -2.8973,
+          2.8973
+        ],
+        "forcerange": [
+          -12.0,
+          12.0
+        ],
+        "gainprm": [
+          2000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -2000.0,
+          -200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "robot_gripper_fingers_actuator",
+        "id": 7,
+        "ctrlrange": [
+          0.0,
+          255.0
+        ],
+        "forcerange": [
+          -50.0,
+          50.0
+        ],
+        "gainprm": [
+          1.56863,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "biasprm": [
+          0.0,
+          -500.0,
+          -10.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "scope": "Robot-only fixture removes objects/support, preserves authored self-collisions, starts each trial from the measured M3 robot initial state. Local steps and close/open only; not task trajectory replay."
+}
