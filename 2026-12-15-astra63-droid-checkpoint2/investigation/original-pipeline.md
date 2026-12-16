@@ -52,3 +52,7 @@ visual_processing → geometry_prior → scene_view_repair
 完整原下游目前消费 `manifest.yaml`、`scale.npy`、FoundationPose pose store、相机侧文件和扁平机器人轨迹。CP1-M6 的 JSON 不是它的直接替代品，必须通过新增适配入口或隔离的兼容 bundle 明确桥接。若转为单帧主相机 pose，需做 `T_camera_from_object = T_camera_from_world × T_world_from_object`，米制网格只应用一次尺度。是否采用这个兼容接口，还是添加直接初态的可选入口，留在 CP2-M1 实现设计时确定，不在本轮修改原格式或校验。
 
 本调查支持[CP2 设计草稿](../checkpoint2-design.md)，不支持“接上原入口即可自动成功”或“CP1 已经物理可用”的结论。
+
+## 后续补充：M9的三项诊断参考
+
+2026-12-16新增 [原抓取路径的接触/相对姿态/闭合调查](cp2-m9-original-pipeline-reference.md)，按当前源码区分默认sweep与可选loop、指令与实际响应、真实标定机位渲染与真实视频。此补充为后续M9设计服务，不改变本文首次调查的时间与范围。
