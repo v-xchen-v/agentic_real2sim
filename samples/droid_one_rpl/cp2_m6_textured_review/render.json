@@ -1,0 +1,189 @@
+{
+  "videos": {
+    "ext1": {
+      "path": "videos/ext1_real_sim.mp4",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "poster": "stills/ext1_000000.png"
+    },
+    "ext2": {
+      "path": "videos/ext2_real_sim.mp4",
+      "probe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 424,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "20.533333",
+        "nb_read_frames": "616"
+      },
+      "poster": "stills/ext2_000000.png"
+    }
+  },
+  "stills": [
+    {
+      "camera": "ext1",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext1_000000.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 229,
+      "review_time_s": 7.633333333333334,
+      "path": "stills/ext1_000229.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 230,
+      "review_time_s": 7.666666666666667,
+      "path": "stills/ext1_000230.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 237,
+      "review_time_s": 7.9,
+      "path": "stills/ext1_000237.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 242,
+      "review_time_s": 8.066666666666666,
+      "path": "stills/ext1_000242.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 250,
+      "review_time_s": 8.333333333333334,
+      "path": "stills/ext1_000250.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 522,
+      "review_time_s": 17.4,
+      "path": "stills/ext1_000522.png"
+    },
+    {
+      "camera": "ext1",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext1_000615.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 0,
+      "review_time_s": 0.0,
+      "path": "stills/ext2_000000.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 229,
+      "review_time_s": 7.633333333333334,
+      "path": "stills/ext2_000229.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 230,
+      "review_time_s": 7.666666666666667,
+      "path": "stills/ext2_000230.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 237,
+      "review_time_s": 7.9,
+      "path": "stills/ext2_000237.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 242,
+      "review_time_s": 8.066666666666666,
+      "path": "stills/ext2_000242.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 250,
+      "review_time_s": 8.333333333333334,
+      "path": "stills/ext2_000250.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 522,
+      "review_time_s": 17.4,
+      "path": "stills/ext2_000522.png"
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 615,
+      "review_time_s": 20.475,
+      "path": "stills/ext2_000615.png"
+    }
+  ],
+  "comparisons": [
+    {
+      "camera": "ext1",
+      "frame_index": 0,
+      "path": "stills/ext1_appearance_comparison.png",
+      "can_detail": "stills/ext1_can_detail.png",
+      "crop_source_xyxy": [
+        253,
+        478,
+        375,
+        634
+      ]
+    },
+    {
+      "camera": "ext2",
+      "frame_index": 1,
+      "path": "stills/ext2_appearance_comparison.png",
+      "can_detail": "stills/ext2_can_detail.png",
+      "crop_source_xyxy": [
+        682,
+        448,
+        798,
+        617
+      ]
+    }
+  ],
+  "pixel_checks": {
+    "ext1": {
+      "can_pixels": 4787,
+      "colored_RGB_std": [
+        33.593168143144226,
+        30.60562780343983,
+        31.312090104882156
+      ],
+      "baseline_RGB_std_same_region": [
+        18.81467749959832,
+        4.571250630422064,
+        3.94193974382195
+      ],
+      "mean_absolute_RGB_change": 46.67850428243158
+    },
+    "ext2": {
+      "can_pixels": 5285,
+      "colored_RGB_std": [
+        38.8881907219255,
+        36.78114879092078,
+        37.00672294787574
+      ],
+      "baseline_RGB_std_same_region": [
+        17.70378200568723,
+        5.193881800704111,
+        4.767766817086047
+      ],
+      "mean_absolute_RGB_change": 51.97067171239357
+    }
+  },
+  "rendered_frames": 1232,
+  "physics_steps": 0,
+  "antialiasing": "MSAA disabled for stable transparent-surface rendering; render 1280x720 then INTER_AREA downsample to 640x360 for both baseline and colored comparison.",
+  "renderer": "MuJoCo calibrated cameras, final CP1 dense meshes, baked can vertex RGB including lid, tinted-alpha bowl approximation; no reconstructed background.",
+  "state_validation": "Every rendered object/TCP pose checked against exact original M5 state; mj_fwdPosition only."
+}

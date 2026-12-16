@@ -1,0 +1,10 @@
+{
+  "schema_version": "ar2s.astra63.textured_review_config.v1",
+  "can_texture": {
+    "width": 1024,
+    "side_height": 1024,
+    "cap_size": 512
+  },
+  "bowl_preview_alpha": 0.35,
+  "offscreen_samples": 0
+}

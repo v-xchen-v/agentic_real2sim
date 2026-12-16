@@ -1,0 +1,132 @@
+{
+  "source": {
+    "path": "../cp1_m6_checkpoint/scene_package.json",
+    "sha256": "b70897ea074b660c41a2ae4547629a018d75a0aba5a23686b7ace80e80fb5752",
+    "bytes": 35973
+  },
+  "source_meshes": {
+    "beverage_can": {
+      "path": "../cp1_m6_checkpoint/assets/appearance/meshes/beverage_can.obj",
+      "sha256": "8f216d3ac9925c895935fb8f1810d2586822464da548f33a85ed17502ae504d3",
+      "bytes": 9350024
+    },
+    "receiving_bowl": {
+      "path": "../cp1_m6_checkpoint/assets/appearance/meshes/receiving_bowl.obj",
+      "sha256": "3f65d69863141ee3079ae730d7b7e039dc3b6df0df08bd32b1097dce4bad23e0",
+      "bytes": 19878415
+    }
+  },
+  "beverage_can": {
+    "bake": {
+      "vertices": 80354,
+      "triangles": 160704,
+      "texture_size": [
+        1024,
+        1536
+      ],
+      "charts": [
+        "cylindrical_side",
+        "planar_lid",
+        "planar_bottom"
+      ],
+      "uv_convention": "Export standard OBJ V=1-image_Y; MuJoCo OBJ import flips V internally; PNG vflip=false.",
+      "chart_triangles": [
+        144960,
+        7968,
+        7776
+      ],
+      "chart_covered_texels": [
+        1032192,
+        171748,
+        145552
+      ],
+      "geometry_modified": false,
+      "interpolation": "linear RGB barycentric interpolation, PNG encoded sRGB; separate chart gutters",
+      "renderer_color_policy": "legacy MuJoCo display: colorspace=linear prevents second sRGB decoding; emission=1 preserves baked illumination",
+      "limitations": "UV resampling approximates existing vertex colors; no added image detail, no unobserved surface recovery."
+    },
+    "cp1_coverage": {
+      "vertices": 80354,
+      "observed_vertices": 44071,
+      "observed_vertex_fraction": 0.548460562013092,
+      "approx_observed_area_fraction": 0.5089886377564784,
+      "view_assignment": {
+        "ext1": 20971,
+        "ext2": 23100
+      },
+      "diagnostics": {
+        "ext1": {
+          "eligible_mask_pixels": 3904,
+          "vertices_in_mask_and_front_facing": 25590,
+          "visible_updates": 25587
+        },
+        "ext2": {
+          "eligible_mask_pixels": 4270,
+          "vertices_in_mask_and_front_facing": 24994,
+          "visible_updates": 23100
+        }
+      },
+      "status": "partially_observed_vertex_colors",
+      "unique_observed_rgb_8bit": 8661,
+      "local_extent_m": [
+        0.05700000002980232,
+        0.05700000002980232,
+        0.10400000214576721
+      ],
+      "transform_unchanged": true,
+      "mesh_check": {
+        "vertices": 80354,
+        "faces": 160704,
+        "nonmanifold_edges": 0,
+        "signed_volume_m3": 0.00026081837944032596,
+        "local_extent_m": [
+          0.05700000002980232,
+          0.05700000002980232,
+          0.10400000214576721
+        ],
+        "finite_closed_material_volume": true
+      },
+      "lid_diagnostic": {
+        "vertices": 4033,
+        "observed_vertices": 3563,
+        "approx_observed_area_fraction": 0.8581814221507931,
+        "interpretation": "Flat geometric lid; observed highlights/tab appearance are baked colors, not recovered relief or metal BRDF"
+      }
+    },
+    "mesh": "visual/beverage_can.obj",
+    "texture": "visual/beverage_can.png"
+  },
+  "receiving_bowl": {
+    "vertices": 167810,
+    "triangles": 335616,
+    "mesh": "visual/receiving_bowl.obj",
+    "tint_srgb": [
+      0.916273475,
+      0.930924535,
+      0.926074803
+    ],
+    "preview_alpha": 0.35,
+    "cp1_material": {
+      "object_id": "receiving_bowl",
+      "mode": "tinted_transmission",
+      "base_color_linear_rgb": [
+        0.82,
+        0.85,
+        0.84
+      ],
+      "transmission_weight": 0.65,
+      "roughness": 0.3,
+      "ior": 1.47,
+      "source": "modeling_assumption",
+      "explanation": "按用户要求为半透明碗添加有色透射材质。沿用 M4 预览的浅灰绿线性 RGB 作为初始色调；透射权重、粗糙度、折射率为可调整的初始假设，没有从背景混合像素反演物理材质。"
+    },
+    "interpretation": "Display-only tinted alpha approximation. Alpha=0.35 is a chosen preview value, not a physical conversion of transmission=0.65; no refraction, Fresnel or recovered background texture."
+  },
+  "limitations": [
+    "CP1 partial image colors, including baked illumination; unseen surfaces keep base color.",
+    "Can lid image includes highlights/tab appearance, not recovered relief or metallic BRDF.",
+    "Dense appearance meshes only; original collision representation remains unchanged.",
+    "MuJoCo transparency is approximate and can have surface-sorting artifacts; Blender optics are not reproduced.",
+    "No reconstructed background, independent visual acceptance, or new geometric/physical accuracy claim."
+  ]
+}

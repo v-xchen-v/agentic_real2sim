@@ -1,0 +1,201 @@
+{
+  "schema_version": "ar2s.astra63.textured_review.v1",
+  "module": "CP2-M6 optional colored appearance",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "status": "colored_review_complete",
+  "sources": {
+    "baseline_review": {
+      "path": "../cp2_m6_replay_review/replay_review.json",
+      "sha256": "4e8c4c267f5c532a872c5d1cfb0c81067c79affd3cc239f382c7d018ea6a611e",
+      "bytes": 8613
+    },
+    "cp1_package": {
+      "path": "../cp1_m6_checkpoint/scene_package.json",
+      "sha256": "b70897ea074b660c41a2ae4547629a018d75a0aba5a23686b7ace80e80fb5752",
+      "bytes": 35973
+    }
+  },
+  "assets": [
+    {
+      "path": "appearance.json",
+      "bytes": 4709,
+      "sha256": "931b7571aead0c89bc34c09634d6095c2aaf4e8a50edb6ba28cd6a19e6e26bec"
+    },
+    {
+      "path": "appearance_config.json",
+      "bytes": 209,
+      "sha256": "2797e4870be3e4565c8b303449d8be21c2ce2f509573da365f8879bd1c515b75"
+    },
+    {
+      "path": "config.json",
+      "bytes": 1197,
+      "sha256": "8d4fccaa60c0ef219f91ab218269a7c830ce447247fd896b3940be6c22bff8ed"
+    },
+    {
+      "path": "events.json",
+      "bytes": 24102,
+      "sha256": "ea72e1152a11bf57ca33c9371578a1036f8130ac2819580f9401fab57c833442"
+    },
+    {
+      "path": "evidence_traces.json",
+      "bytes": 736576,
+      "sha256": "503b7b67d7e6cf0e5cf069d98a99186e44988999f11398bd9b6098d457a3cf22"
+    },
+    {
+      "path": "index.html",
+      "bytes": 830206,
+      "sha256": "692125396207f839a2072037ad6e17771b9bba8962434b422257860603b0cc58"
+    },
+    {
+      "path": "physics_invariants.json",
+      "bytes": 850,
+      "sha256": "b3ccca6a22b7c72e180462530864532aeaa1fc74a9f3448ec1a715901bc74b04"
+    },
+    {
+      "path": "render.json",
+      "bytes": 4652,
+      "sha256": "08cce81976e772e85e3d9c92a81808692bb0aa1ad30fbf551466aff5279c10c2"
+    },
+    {
+      "path": "run.json",
+      "bytes": 6831,
+      "sha256": "8e1529b60ad9f645122022001428f7ca4598c247afb50b58869536b58d4cd496"
+    },
+    {
+      "path": "stills/ext1_000000.png",
+      "bytes": 291026,
+      "sha256": "b2e1cbca24d1b85a3e0c701a9d426c1402518a6cc05f22f891807c030e580289"
+    },
+    {
+      "path": "stills/ext1_000229.png",
+      "bytes": 357956,
+      "sha256": "50c80a8acfb8bee7723eb3116b357e6182f562badbeeeaedf5fa1db06e894eba"
+    },
+    {
+      "path": "stills/ext1_000230.png",
+      "bytes": 357744,
+      "sha256": "81c6850196c3e8a02b2ef94d8adc248db59f28146d3a7cdfea677db0f6a9a534"
+    },
+    {
+      "path": "stills/ext1_000237.png",
+      "bytes": 356781,
+      "sha256": "2a0059df798e694859e1b95b5737ad20e7ba766eca4e958b14f188a41d63a8fb"
+    },
+    {
+      "path": "stills/ext1_000242.png",
+      "bytes": 357044,
+      "sha256": "02334971ab3545324328a7cece1b37cc3cf74669f78c91b853fe72b5f913c7a4"
+    },
+    {
+      "path": "stills/ext1_000250.png",
+      "bytes": 355159,
+      "sha256": "2ae2591fd51f34534d1ecd7710d1b65b252052acdf436e003bdf86a086924cc2"
+    },
+    {
+      "path": "stills/ext1_000522.png",
+      "bytes": 365739,
+      "sha256": "f31d575303fe50f0a3dc12936e38c2e7022152ad6420270740dcfbf97b51f560"
+    },
+    {
+      "path": "stills/ext1_000615.png",
+      "bytes": 77880,
+      "sha256": "d272cf3c589c954261f780160fbc0f6ee4d0a4b679d7c72115043d1bca07de4c"
+    },
+    {
+      "path": "stills/ext1_appearance_comparison.png",
+      "bytes": 299694,
+      "sha256": "164578308f7d7891b96fdf33ff0868f00d1a6a1ab9e5f2bae466d07bb4c15cb5"
+    },
+    {
+      "path": "stills/ext1_can_detail.png",
+      "bytes": 39009,
+      "sha256": "a0481413ffb8640ff314cf1fad5fcad356bd847a3976db274f5b3d08df6d5bf6"
+    },
+    {
+      "path": "stills/ext2_000000.png",
+      "bytes": 56447,
+      "sha256": "de4f07f800028633e6e1e997414c76908c05b3ddf277f46916675960f4809460"
+    },
+    {
+      "path": "stills/ext2_000229.png",
+      "bytes": 379297,
+      "sha256": "41172c20cd5ea3611ea42f4777ae37f04fe8c7c393d8e277597dbd4a4a4db0b2"
+    },
+    {
+      "path": "stills/ext2_000230.png",
+      "bytes": 379110,
+      "sha256": "748b9e26140cabe5a6e7d33f02baa57e6ad3c3b532129f639989c7d6ffc31a62"
+    },
+    {
+      "path": "stills/ext2_000237.png",
+      "bytes": 378784,
+      "sha256": "f189086638e2c60abcb62be1464813656e752ac1121e02f200fc8804e495f3bf"
+    },
+    {
+      "path": "stills/ext2_000242.png",
+      "bytes": 378677,
+      "sha256": "6c02ab8c94ec2368f0d7f6bbc98733130e2ab4532437d0fa31a63109d71fc65e"
+    },
+    {
+      "path": "stills/ext2_000250.png",
+      "bytes": 378143,
+      "sha256": "8d978657d48e89c05d00af2eb1f47909f75ec768428f06269674481551d1bba4"
+    },
+    {
+      "path": "stills/ext2_000522.png",
+      "bytes": 365769,
+      "sha256": "1636ae87a05e2782b437e693fba1fe265881bd9e0ec29c053ebdb34cec108591"
+    },
+    {
+      "path": "stills/ext2_000615.png",
+      "bytes": 75249,
+      "sha256": "af5abf35f5250d9b30c1b629debf584f0cf6e35d4270e65c51ca3aca699d59b6"
+    },
+    {
+      "path": "stills/ext2_appearance_comparison.png",
+      "bytes": 318972,
+      "sha256": "9dccd15a213e6a9997395ff9760de3ebd1c618e7e27618874801d9b87871b801"
+    },
+    {
+      "path": "stills/ext2_can_detail.png",
+      "bytes": 47179,
+      "sha256": "ce9e9b29e6358c322c74f96204fa845c7e56411be64809b4afc5898071b17467"
+    },
+    {
+      "path": "timeline.json",
+      "bytes": 424551,
+      "sha256": "03b71db130153cdbb0bc3a5863cfa9a26fdaae4fd8254653591d3c4d03e0ce89"
+    },
+    {
+      "path": "videos/ext1_real_sim.mp4",
+      "bytes": 2183443,
+      "sha256": "de2fc50542672f7a2012641be029ef3aa75d95a50ef2578803757fddfe3f42fd"
+    },
+    {
+      "path": "videos/ext2_real_sim.mp4",
+      "bytes": 2210333,
+      "sha256": "ce9e0aafd9b3330a33f17c342e908ef8ec4f523d5744810d61b006d8de69e31d"
+    },
+    {
+      "path": "visual/beverage_can.obj",
+      "bytes": 31839001,
+      "sha256": "dd79405bdf42ee758ec988c87f5d43dcc15bb67fca2c2d26a7a771f995443851"
+    },
+    {
+      "path": "visual/beverage_can.png",
+      "bytes": 697770,
+      "sha256": "4537b9d4479698893309b92cae5256ba39d3b031528fc321fa3f8730a5582d82"
+    },
+    {
+      "path": "visual/receiving_bowl.obj",
+      "bytes": 19878415,
+      "sha256": "3f65d69863141ee3079ae730d7b7e039dc3b6df0df08bd32b1097dce4bad23e0"
+    }
+  ],
+  "simulated_task_outcome": "can_tipped_and_not_in_bowl",
+  "physical_fidelity_accepted": false,
+  "physics_steps": 0,
+  "viewer": "index.html",
+  "appearance": "appearance.json",
+  "physics_invariants": "physics_invariants.json"
+}

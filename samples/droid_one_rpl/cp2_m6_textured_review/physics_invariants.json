@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "non_appearance_geoms_checked": 858,
+  "state_dimensions": [
+    29,
+    27,
+    0,
+    8
+  ],
+  "checks": "Exact body mass/inertia, joints/DOFs, actuators, tendons, constraints, options, keyframes, sites/cameras and non-appearance geom/mesh arrays; visual geoms remain collision-free.",
+  "compiler_derived_values": {
+    "dof_length_max_compiler_delta": 3.2811864336679264e-11,
+    "policy": "Copy original dof_length and scene statistics after compiling visual assets."
+  },
+  "visual_alignment": {
+    "beverage_can_visual": {
+      "sampled_vertices": 2048,
+      "max_local_error_m": 1.4359488575013124e-09,
+      "bounds_unchanged_within_m": 2e-07
+    },
+    "receiving_bowl_visual": {
+      "sampled_vertices": 2048,
+      "max_local_error_m": 1.816823952634432e-09,
+      "bounds_unchanged_within_m": 2e-07
+    }
+  }
+}
