@@ -1,0 +1,3 @@
+# Exact fixed-run replay caches; hashes live in replay_run.json.
+cache/
+index.html

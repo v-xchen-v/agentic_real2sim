@@ -1,0 +1,154 @@
+{
+  "schema_version": "ar2s.astra63.replay_run.v1",
+  "module": "CP2-M5",
+  "episode_uuid": "RPL+32cba90c+2023-11-30-20h-49m-27s",
+  "status": "completed",
+  "baseline_complete": true,
+  "task_outcome": "unclassified_pending_M6_review",
+  "numerical_budget_status": "within_declared_diagnostic_budgets",
+  "sources": {
+    "preflight": {
+      "path": "../cp2_m4_preflight/preflight.json",
+      "sha256": "dfc0a7d1f6a5ec414fba86553fd9a4ea1532ddf4800c3afe298eee4bbbb8bb13",
+      "bytes": 12733
+    },
+    "sim_scene": {
+      "path": "../cp2_m3_sim_scene/sim_scene.json",
+      "sha256": "b57fb49cc02184400605dc162e43f4cd6ce868cb6282cdb93887b630dd114abf",
+      "bytes": 158583
+    },
+    "replay_inputs": {
+      "path": "../cp2_m1_replay_inputs/replay_inputs.json",
+      "sha256": "7917c34890f0dc3a6b6ff8b3d95f230a4da1bfc318ba0ed234d45d375906d32c",
+      "bytes": 10983
+    }
+  },
+  "assets": [
+    {
+      "path": "cache/contacts.npz",
+      "bytes": 3988786,
+      "sha256": "cade38a04a2751dd3b583fe329748e97549395cf5a058df9575703ceab2bd276"
+    },
+    {
+      "path": "cache/states.npz",
+      "bytes": 25997319,
+      "sha256": "2006e986b66b172e670af28415dc203a20e9e0b1dd1695f3eff0169131cf19fd"
+    },
+    {
+      "path": "cache/terminal_state.npz",
+      "bytes": 2458,
+      "sha256": "7b495cec8804a515bf805e3606b6517e8eeb67c1d799ecb8087608a9c650cc15"
+    },
+    {
+      "path": "command_dispatch.json",
+      "bytes": 47910,
+      "sha256": "26b8f23f1581bf1be23affa7b7473b2b77ce2d2d31a160756c76df8d8c090afb"
+    },
+    {
+      "path": "config.json",
+      "bytes": 1149,
+      "sha256": "263df7a02b3d39612943a6a887397dfe2af95bb9afffccaabc5936b9280fe1c4"
+    },
+    {
+      "path": "contact_catalogue.json",
+      "bytes": 142344,
+      "sha256": "ff741149d85bcaf052b675699e939876dbf0e9d1cd185b890b72e4f07d2af534"
+    },
+    {
+      "path": "diagnostics.json",
+      "bytes": 38962,
+      "sha256": "83a38faf67bb54ed848009d53d9f13075e5fc7325ff56dbe32d30bd088a3cf9d"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 983,
+      "sha256": "98c53dfd80e0f89fcc9b34b6ce68463d8061e96f61b241ee0e21acb033a7a5e0"
+    },
+    {
+      "path": "index.html",
+      "bytes": 260670,
+      "sha256": "ee05e95f6b0a995fdfc2d717e8db56b6bf9125f5238af0b9522d41162816f529"
+    },
+    {
+      "path": "observed_robot.json",
+      "bytes": 157770,
+      "sha256": "156e36b62ec536e0825cdabbc872945fc9eeacdcd7ac2e4d3c60a5e07347f39d"
+    },
+    {
+      "path": "run.json",
+      "bytes": 5244,
+      "sha256": "367fec07af8504d3a28c962cd4ef08172d4e61e6803d39aa9f1451e0a2b92bc6"
+    }
+  ],
+  "config": "config.json",
+  "execution": "execution.json",
+  "diagnostics": "diagnostics.json",
+  "observed_robot": "observed_robot.json",
+  "command_dispatch": "command_dispatch.json",
+  "contact_catalogue": "contact_catalogue.json",
+  "run": "run.json",
+  "viewer": "index.html",
+  "states": "cache/states.npz",
+  "contacts": "cache/contacts.npz",
+  "terminal_state": "cache/terminal_state.npz",
+  "initial_state_sha256": "d9875cd73721587a29a7ad965e3737ccfef4a43225b12c661a5b21d4385134b8",
+  "control_schedule_sha256": "6dda42c9780c6a5d19ce8ebfbb709873f7b045d43b6ecea5445babeb21025e51",
+  "handoff": {
+    "M6_review_available": true,
+    "valid_time_coverage_s": [
+      0.0,
+      20.475
+    ],
+    "state_frame": "Original CP1/M3 world in metres; quaternions wxyz. Full physics qpos/qvel in original compiled order.",
+    "render_policy": "M6 must render recorded dynamic states with original M3 cameras; no independent object animation. Pair real video by M1 capture timestamps only within valid overlap; preserve any failed tail as missing."
+  },
+  "inherited_fidelity": {
+    "independent_real_image_alignment": "unverified",
+    "exact_hardware_identity": "unverified",
+    "real_controller_equivalence": "unverified; supplied MuJoCo position servos are a modeling approximation",
+    "physical_parameters": "unmeasured baseline assumptions",
+    "CP1_acceptance": {
+      "technical": "passed",
+      "package_ready": true,
+      "checkpoint1": "not_accepted",
+      "independent_geometry_acceptance": "not_performed",
+      "independent_metric_accuracy": "not_verified",
+      "mujoco_physics_ready": false,
+      "upstream_M5_decision": "insufficient_evidence",
+      "unresolved": [
+        "需要更清晰的碗口左右极点、下部真实外轮廓及接触区域证据，以区分ext2中的位置偏差与形状偏差。",
+        "碗的总高度、内开口直径及内腔深度仍为建模假设，真实壁厚、内底曲率和支承底圈尚未确定。",
+        "饮料罐的细部卷边、底面凹陷、拉环及盖面结构不由当前外轮廓充分约束。",
+        "外观中的亮度、透射、投影纹理及环境反射差异应与几何问题分开处理。",
+        "两个视角均参与了输入拟合，轮廓重合度和像素残差只能用于本轮视觉诊断，不能提供独立的尺寸精度验证。"
+      ],
+      "assumed_dimensions": [
+        {
+          "object_id": "receiving_bowl",
+          "parameter": "height",
+          "value_m": 0.098,
+          "source": "modeling_assumption",
+          "explanation": "M3未保留有效高度估计。依据宽口、明显的侧壁高度以及向下收窄的轮廓，初设总高为外径的约49.5%。该值用于产生可检验的碗形包络，不是测量结果；考虑半透明底部和透视影响，初步允许约0.02米量级的高度调整。"
+        },
+        {
+          "object_id": "receiving_bowl",
+          "parameter": "inner_opening_diameter",
+          "value_m": 0.192,
+          "source": "modeling_assumption",
+          "explanation": "M3未测得内开口直径。可见口沿相对于整体直径较薄，初设内径为0.192米，使径向壁厚为(0.198-0.192)/2=0.003米。该厚度是便于构造有效开放内腔的几何假设，半透明边缘不足以确定实际壁厚，后续应允许毫米量级调整。"
+        },
+        {
+          "object_id": "receiving_bowl",
+          "parameter": "cavity_depth",
+          "value_m": 0.09,
+          "source": "modeling_assumption",
+          "explanation": "M3未测得内腔深度。初设口沿至内底的深度为0.09米，在假设总高0.098米下保留0.008米底部材料高度，使内底高于外底且保有明显容纳空间。隐藏底部可能存在弧形过渡或底圈，因此该值并非实测，需与总高联合复核。"
+        }
+      ],
+      "next_evidence_needed": "Independent review/measurement of real object shape and layout; M5 fitting views are not held-out validation."
+    },
+    "task_success": "not_tested",
+    "predicts_real_success_rate": false
+  },
+  "interpretation": "One untouched baseline run. Completion only means the declared interval was integrated without a hard execution fault. Contact/equality budget exceedances remain explicit. Grasp/lift/release/containment and real/sim video review belong to M6."
+}

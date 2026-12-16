@@ -1,0 +1,6351 @@
+{
+  "roles": [
+    "arm",
+    "gripper_left",
+    "gripper_right",
+    "gripper_other",
+    "beverage_can",
+    "receiving_bowl",
+    "countertop"
+  ],
+  "pairs": [
+    {
+      "index": 0,
+      "roles": [
+        "arm",
+        "arm"
+      ]
+    },
+    {
+      "index": 1,
+      "roles": [
+        "arm",
+        "gripper_left"
+      ]
+    },
+    {
+      "index": 2,
+      "roles": [
+        "arm",
+        "gripper_right"
+      ]
+    },
+    {
+      "index": 3,
+      "roles": [
+        "arm",
+        "gripper_other"
+      ]
+    },
+    {
+      "index": 4,
+      "roles": [
+        "arm",
+        "beverage_can"
+      ]
+    },
+    {
+      "index": 5,
+      "roles": [
+        "arm",
+        "receiving_bowl"
+      ]
+    },
+    {
+      "index": 6,
+      "roles": [
+        "arm",
+        "countertop"
+      ]
+    },
+    {
+      "index": 7,
+      "roles": [
+        "gripper_left",
+        "gripper_left"
+      ]
+    },
+    {
+      "index": 8,
+      "roles": [
+        "gripper_left",
+        "gripper_right"
+      ]
+    },
+    {
+      "index": 9,
+      "roles": [
+        "gripper_left",
+        "gripper_other"
+      ]
+    },
+    {
+      "index": 10,
+      "roles": [
+        "gripper_left",
+        "beverage_can"
+      ]
+    },
+    {
+      "index": 11,
+      "roles": [
+        "gripper_left",
+        "receiving_bowl"
+      ]
+    },
+    {
+      "index": 12,
+      "roles": [
+        "gripper_left",
+        "countertop"
+      ]
+    },
+    {
+      "index": 13,
+      "roles": [
+        "gripper_right",
+        "gripper_right"
+      ]
+    },
+    {
+      "index": 14,
+      "roles": [
+        "gripper_right",
+        "gripper_other"
+      ]
+    },
+    {
+      "index": 15,
+      "roles": [
+        "gripper_right",
+        "beverage_can"
+      ]
+    },
+    {
+      "index": 16,
+      "roles": [
+        "gripper_right",
+        "receiving_bowl"
+      ]
+    },
+    {
+      "index": 17,
+      "roles": [
+        "gripper_right",
+        "countertop"
+      ]
+    },
+    {
+      "index": 18,
+      "roles": [
+        "gripper_other",
+        "gripper_other"
+      ]
+    },
+    {
+      "index": 19,
+      "roles": [
+        "gripper_other",
+        "beverage_can"
+      ]
+    },
+    {
+      "index": 20,
+      "roles": [
+        "gripper_other",
+        "receiving_bowl"
+      ]
+    },
+    {
+      "index": 21,
+      "roles": [
+        "gripper_other",
+        "countertop"
+      ]
+    },
+    {
+      "index": 22,
+      "roles": [
+        "beverage_can",
+        "beverage_can"
+      ]
+    },
+    {
+      "index": 23,
+      "roles": [
+        "beverage_can",
+        "receiving_bowl"
+      ]
+    },
+    {
+      "index": 24,
+      "roles": [
+        "beverage_can",
+        "countertop"
+      ]
+    },
+    {
+      "index": 25,
+      "roles": [
+        "receiving_bowl",
+        "receiving_bowl"
+      ]
+    },
+    {
+      "index": 26,
+      "roles": [
+        "receiving_bowl",
+        "countertop"
+      ]
+    },
+    {
+      "index": 27,
+      "roles": [
+        "countertop",
+        "countertop"
+      ]
+    }
+  ],
+  "geoms": [
+    {
+      "id": 0,
+      "name": "beverage_can_000",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 1,
+      "name": "beverage_can_001",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 2,
+      "name": "beverage_can_002",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 3,
+      "name": "beverage_can_003",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 4,
+      "name": "beverage_can_004",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 5,
+      "name": "beverage_can_005",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 6,
+      "name": "beverage_can_006",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 7,
+      "name": "beverage_can_007",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 8,
+      "name": "beverage_can_008",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 9,
+      "name": "beverage_can_009",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 10,
+      "name": "beverage_can_010",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 11,
+      "name": "beverage_can_011",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 12,
+      "name": "beverage_can_012",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 13,
+      "name": "beverage_can_013",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 14,
+      "name": "beverage_can_014",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 15,
+      "name": "beverage_can_015",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 16,
+      "name": "beverage_can_016",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 17,
+      "name": "beverage_can_017",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 18,
+      "name": "beverage_can_018",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 19,
+      "name": "beverage_can_019",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 20,
+      "name": "beverage_can_020",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 21,
+      "name": "beverage_can_021",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 22,
+      "name": "beverage_can_022",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 23,
+      "name": "beverage_can_023",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 24,
+      "name": "beverage_can_024",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 25,
+      "name": "beverage_can_025",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 26,
+      "name": "beverage_can_026",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 27,
+      "name": "beverage_can_027",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 28,
+      "name": "beverage_can_028",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 29,
+      "name": "beverage_can_029",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 30,
+      "name": "beverage_can_030",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 31,
+      "name": "beverage_can_031",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 32,
+      "name": "beverage_can_032",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 33,
+      "name": "beverage_can_033",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 34,
+      "name": "beverage_can_034",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 35,
+      "name": "beverage_can_035",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 36,
+      "name": "beverage_can_036",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 37,
+      "name": "beverage_can_037",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 38,
+      "name": "beverage_can_038",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 39,
+      "name": "beverage_can_039",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 40,
+      "name": "beverage_can_040",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 41,
+      "name": "beverage_can_041",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 42,
+      "name": "beverage_can_042",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 43,
+      "name": "beverage_can_043",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 44,
+      "name": "beverage_can_044",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 45,
+      "name": "beverage_can_045",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 46,
+      "name": "beverage_can_046",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 47,
+      "name": "beverage_can_047",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 48,
+      "name": "beverage_can_048",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 49,
+      "name": "beverage_can_049",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 50,
+      "name": "beverage_can_050",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 51,
+      "name": "beverage_can_051",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 52,
+      "name": "beverage_can_052",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 53,
+      "name": "beverage_can_053",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 54,
+      "name": "beverage_can_054",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 55,
+      "name": "beverage_can_055",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 56,
+      "name": "beverage_can_056",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 57,
+      "name": "beverage_can_057",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 58,
+      "name": "beverage_can_058",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 59,
+      "name": "beverage_can_059",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 60,
+      "name": "beverage_can_060",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 61,
+      "name": "beverage_can_061",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 62,
+      "name": "beverage_can_062",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 63,
+      "name": "beverage_can_063",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 64,
+      "name": "beverage_can_064",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 65,
+      "name": "beverage_can_065",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 66,
+      "name": "beverage_can_066",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 67,
+      "name": "beverage_can_067",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 68,
+      "name": "beverage_can_068",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 69,
+      "name": "beverage_can_069",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 70,
+      "name": "beverage_can_070",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 71,
+      "name": "beverage_can_071",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 72,
+      "name": "beverage_can_072",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 73,
+      "name": "beverage_can_073",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 74,
+      "name": "beverage_can_074",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 75,
+      "name": "beverage_can_075",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 76,
+      "name": "beverage_can_076",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 77,
+      "name": "beverage_can_077",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 78,
+      "name": "beverage_can_078",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 79,
+      "name": "beverage_can_079",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 80,
+      "name": "beverage_can_080",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 81,
+      "name": "beverage_can_081",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 82,
+      "name": "beverage_can_082",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 83,
+      "name": "beverage_can_083",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 84,
+      "name": "beverage_can_084",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 85,
+      "name": "beverage_can_085",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 86,
+      "name": "beverage_can_086",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 87,
+      "name": "beverage_can_087",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 88,
+      "name": "beverage_can_088",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 89,
+      "name": "beverage_can_089",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 90,
+      "name": "beverage_can_090",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 91,
+      "name": "beverage_can_091",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 92,
+      "name": "beverage_can_092",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 93,
+      "name": "beverage_can_093",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 94,
+      "name": "beverage_can_094",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 95,
+      "name": "beverage_can_095",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 96,
+      "name": "beverage_can_096",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 97,
+      "name": "beverage_can_097",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 98,
+      "name": "beverage_can_098",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 99,
+      "name": "beverage_can_099",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 100,
+      "name": "beverage_can_100",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 101,
+      "name": "beverage_can_101",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 102,
+      "name": "beverage_can_102",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 103,
+      "name": "beverage_can_103",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 104,
+      "name": "beverage_can_104",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 105,
+      "name": "beverage_can_105",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 106,
+      "name": "beverage_can_106",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 107,
+      "name": "beverage_can_107",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 108,
+      "name": "beverage_can_108",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 109,
+      "name": "beverage_can_109",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 110,
+      "name": "beverage_can_110",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 111,
+      "name": "beverage_can_111",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 112,
+      "name": "beverage_can_112",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 113,
+      "name": "beverage_can_113",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 114,
+      "name": "beverage_can_114",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 115,
+      "name": "beverage_can_115",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 116,
+      "name": "beverage_can_116",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 117,
+      "name": "beverage_can_117",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 118,
+      "name": "beverage_can_118",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 119,
+      "name": "beverage_can_119",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 120,
+      "name": "beverage_can_120",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 121,
+      "name": "beverage_can_121",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 122,
+      "name": "beverage_can_122",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 123,
+      "name": "beverage_can_123",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 124,
+      "name": "beverage_can_124",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 125,
+      "name": "beverage_can_125",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 126,
+      "name": "beverage_can_126",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 127,
+      "name": "beverage_can_127",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 128,
+      "name": "beverage_can_128",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 129,
+      "name": "beverage_can_129",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 130,
+      "name": "beverage_can_130",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 131,
+      "name": "beverage_can_131",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 132,
+      "name": "beverage_can_132",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 133,
+      "name": "beverage_can_133",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 134,
+      "name": "beverage_can_134",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 135,
+      "name": "beverage_can_135",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 136,
+      "name": "beverage_can_136",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 137,
+      "name": "beverage_can_137",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 138,
+      "name": "beverage_can_138",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 139,
+      "name": "beverage_can_139",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 140,
+      "name": "beverage_can_140",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 141,
+      "name": "beverage_can_141",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 142,
+      "name": "beverage_can_142",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 143,
+      "name": "beverage_can_143",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 144,
+      "name": "beverage_can_144",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 145,
+      "name": "beverage_can_145",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 146,
+      "name": "beverage_can_146",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 147,
+      "name": "beverage_can_147",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 148,
+      "name": "beverage_can_148",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 149,
+      "name": "beverage_can_149",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 150,
+      "name": "beverage_can_150",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 151,
+      "name": "beverage_can_151",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 152,
+      "name": "beverage_can_152",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 153,
+      "name": "beverage_can_153",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 154,
+      "name": "beverage_can_154",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 155,
+      "name": "beverage_can_155",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 156,
+      "name": "beverage_can_156",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 157,
+      "name": "beverage_can_157",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 158,
+      "name": "beverage_can_158",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 159,
+      "name": "beverage_can_159",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 160,
+      "name": "beverage_can_160",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 161,
+      "name": "beverage_can_161",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 162,
+      "name": "beverage_can_162",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 163,
+      "name": "beverage_can_163",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 164,
+      "name": "beverage_can_164",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 165,
+      "name": "beverage_can_165",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 166,
+      "name": "beverage_can_166",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 167,
+      "name": "beverage_can_167",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 168,
+      "name": "beverage_can_168",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 169,
+      "name": "beverage_can_169",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 170,
+      "name": "beverage_can_170",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 171,
+      "name": "beverage_can_171",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 172,
+      "name": "beverage_can_172",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 173,
+      "name": "beverage_can_173",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 174,
+      "name": "beverage_can_174",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 175,
+      "name": "beverage_can_175",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 176,
+      "name": "beverage_can_176",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 177,
+      "name": "beverage_can_177",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 178,
+      "name": "beverage_can_178",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 179,
+      "name": "beverage_can_179",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 180,
+      "name": "beverage_can_180",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 181,
+      "name": "beverage_can_181",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 182,
+      "name": "beverage_can_182",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 183,
+      "name": "beverage_can_183",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 184,
+      "name": "beverage_can_184",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 185,
+      "name": "beverage_can_185",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 186,
+      "name": "beverage_can_186",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 187,
+      "name": "beverage_can_187",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 188,
+      "name": "beverage_can_188",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 189,
+      "name": "beverage_can_189",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 190,
+      "name": "beverage_can_190",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 191,
+      "name": "beverage_can_191",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 192,
+      "name": "beverage_can_192",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 193,
+      "name": "beverage_can_193",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 194,
+      "name": "beverage_can_194",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 195,
+      "name": "beverage_can_195",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 196,
+      "name": "beverage_can_196",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 197,
+      "name": "beverage_can_197",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 198,
+      "name": "beverage_can_198",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 199,
+      "name": "beverage_can_199",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 200,
+      "name": "beverage_can_200",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 201,
+      "name": "beverage_can_201",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 202,
+      "name": "beverage_can_202",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 203,
+      "name": "beverage_can_203",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 204,
+      "name": "beverage_can_204",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 205,
+      "name": "beverage_can_205",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 206,
+      "name": "beverage_can_206",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 207,
+      "name": "beverage_can_207",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 208,
+      "name": "beverage_can_208",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 209,
+      "name": "beverage_can_209",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 210,
+      "name": "beverage_can_210",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 211,
+      "name": "beverage_can_211",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 212,
+      "name": "beverage_can_212",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 213,
+      "name": "beverage_can_213",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 214,
+      "name": "beverage_can_214",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 215,
+      "name": "beverage_can_215",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 216,
+      "name": "beverage_can_216",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 217,
+      "name": "beverage_can_217",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 218,
+      "name": "beverage_can_218",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 219,
+      "name": "beverage_can_219",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 220,
+      "name": "beverage_can_220",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 221,
+      "name": "beverage_can_221",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 222,
+      "name": "beverage_can_222",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 223,
+      "name": "beverage_can_223",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 224,
+      "name": "beverage_can_224",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 225,
+      "name": "beverage_can_225",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 226,
+      "name": "beverage_can_226",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 227,
+      "name": "beverage_can_227",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 228,
+      "name": "beverage_can_228",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 229,
+      "name": "beverage_can_229",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 230,
+      "name": "beverage_can_230",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 231,
+      "name": "beverage_can_231",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 232,
+      "name": "beverage_can_232",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 233,
+      "name": "beverage_can_233",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 234,
+      "name": "beverage_can_234",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 235,
+      "name": "beverage_can_235",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 236,
+      "name": "beverage_can_236",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 237,
+      "name": "beverage_can_237",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 238,
+      "name": "beverage_can_238",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 239,
+      "name": "beverage_can_239",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 240,
+      "name": "beverage_can_240",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 241,
+      "name": "beverage_can_241",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 242,
+      "name": "beverage_can_242",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 243,
+      "name": "beverage_can_243",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 244,
+      "name": "beverage_can_244",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 245,
+      "name": "beverage_can_245",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 246,
+      "name": "beverage_can_246",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 247,
+      "name": "beverage_can_247",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 248,
+      "name": "beverage_can_248",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 249,
+      "name": "beverage_can_249",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 250,
+      "name": "beverage_can_250",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 251,
+      "name": "beverage_can_251",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 252,
+      "name": "beverage_can_252",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 253,
+      "name": "beverage_can_253",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 254,
+      "name": "beverage_can_254",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 255,
+      "name": "beverage_can_255",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 256,
+      "name": "beverage_can_256",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 257,
+      "name": "beverage_can_257",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 258,
+      "name": "beverage_can_258",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 259,
+      "name": "beverage_can_259",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 260,
+      "name": "beverage_can_260",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 261,
+      "name": "beverage_can_261",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 262,
+      "name": "beverage_can_262",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 263,
+      "name": "beverage_can_263",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 264,
+      "name": "beverage_can_264",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 265,
+      "name": "beverage_can_265",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 266,
+      "name": "beverage_can_266",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 267,
+      "name": "beverage_can_267",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 268,
+      "name": "beverage_can_268",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 269,
+      "name": "beverage_can_269",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 270,
+      "name": "beverage_can_270",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 271,
+      "name": "beverage_can_271",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 272,
+      "name": "beverage_can_272",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 273,
+      "name": "beverage_can_273",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 274,
+      "name": "beverage_can_274",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 275,
+      "name": "beverage_can_275",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 276,
+      "name": "beverage_can_276",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 277,
+      "name": "beverage_can_277",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 278,
+      "name": "beverage_can_278",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 279,
+      "name": "beverage_can_279",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 280,
+      "name": "beverage_can_280",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 281,
+      "name": "beverage_can_281",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 282,
+      "name": "beverage_can_282",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 283,
+      "name": "beverage_can_283",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 284,
+      "name": "beverage_can_284",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 285,
+      "name": "beverage_can_285",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 286,
+      "name": "beverage_can_286",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 287,
+      "name": "beverage_can_287",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 288,
+      "name": "beverage_can_288",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 289,
+      "name": "beverage_can_289",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 290,
+      "name": "beverage_can_290",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 291,
+      "name": "beverage_can_291",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 292,
+      "name": "beverage_can_292",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 293,
+      "name": "beverage_can_293",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 294,
+      "name": "beverage_can_294",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 295,
+      "name": "beverage_can_295",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 296,
+      "name": "beverage_can_296",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 297,
+      "name": "beverage_can_297",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 298,
+      "name": "beverage_can_298",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 299,
+      "name": "beverage_can_299",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 300,
+      "name": "beverage_can_300",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 301,
+      "name": "beverage_can_301",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 302,
+      "name": "beverage_can_302",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 303,
+      "name": "beverage_can_303",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 304,
+      "name": "beverage_can_304",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 305,
+      "name": "beverage_can_305",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 306,
+      "name": "beverage_can_306",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 307,
+      "name": "beverage_can_307",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 308,
+      "name": "beverage_can_308",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 309,
+      "name": "beverage_can_309",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 310,
+      "name": "beverage_can_310",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 311,
+      "name": "beverage_can_311",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 312,
+      "name": "beverage_can_312",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 313,
+      "name": "beverage_can_313",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 314,
+      "name": "beverage_can_314",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 315,
+      "name": "beverage_can_315",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 316,
+      "name": "beverage_can_316",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 317,
+      "name": "beverage_can_317",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 318,
+      "name": "beverage_can_318",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 319,
+      "name": "beverage_can_319",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 320,
+      "name": "beverage_can_320",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 321,
+      "name": "beverage_can_321",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 322,
+      "name": "beverage_can_322",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 323,
+      "name": "beverage_can_323",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 324,
+      "name": "beverage_can_324",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 325,
+      "name": "beverage_can_325",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 326,
+      "name": "beverage_can_326",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 327,
+      "name": "beverage_can_327",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 328,
+      "name": "beverage_can_328",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 329,
+      "name": "beverage_can_329",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 330,
+      "name": "beverage_can_330",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 331,
+      "name": "beverage_can_331",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 332,
+      "name": "beverage_can_332",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 333,
+      "name": "beverage_can_333",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 334,
+      "name": "beverage_can_334",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 335,
+      "name": "beverage_can_335",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 336,
+      "name": "beverage_can_336",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 337,
+      "name": "beverage_can_337",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 338,
+      "name": "beverage_can_338",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 339,
+      "name": "beverage_can_339",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 340,
+      "name": "beverage_can_340",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 341,
+      "name": "beverage_can_341",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 342,
+      "name": "beverage_can_342",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 343,
+      "name": "beverage_can_343",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 344,
+      "name": "beverage_can_344",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 345,
+      "name": "beverage_can_345",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 346,
+      "name": "beverage_can_346",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 347,
+      "name": "beverage_can_347",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 348,
+      "name": "beverage_can_348",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 349,
+      "name": "beverage_can_349",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 350,
+      "name": "beverage_can_350",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 351,
+      "name": "beverage_can_351",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 352,
+      "name": "beverage_can_352",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 353,
+      "name": "beverage_can_353",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 354,
+      "name": "beverage_can_354",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 355,
+      "name": "beverage_can_355",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 356,
+      "name": "beverage_can_356",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 357,
+      "name": "beverage_can_357",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 358,
+      "name": "beverage_can_358",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 359,
+      "name": "beverage_can_359",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 360,
+      "name": "beverage_can_360",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 361,
+      "name": "beverage_can_361",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 362,
+      "name": "beverage_can_362",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 363,
+      "name": "beverage_can_363",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 364,
+      "name": "beverage_can_364",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 365,
+      "name": "beverage_can_365",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 366,
+      "name": "beverage_can_366",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 367,
+      "name": "beverage_can_367",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 368,
+      "name": "beverage_can_368",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 369,
+      "name": "beverage_can_369",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 370,
+      "name": "beverage_can_370",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 371,
+      "name": "beverage_can_371",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 372,
+      "name": "beverage_can_372",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 373,
+      "name": "beverage_can_373",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 374,
+      "name": "beverage_can_374",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 375,
+      "name": "beverage_can_375",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 376,
+      "name": "beverage_can_376",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 377,
+      "name": "beverage_can_377",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 378,
+      "name": "beverage_can_378",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 379,
+      "name": "beverage_can_379",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 380,
+      "name": "beverage_can_380",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 381,
+      "name": "beverage_can_381",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 382,
+      "name": "beverage_can_382",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 383,
+      "name": "beverage_can_383",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 384,
+      "name": "beverage_can_384",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 385,
+      "name": "beverage_can_385",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 386,
+      "name": "beverage_can_386",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 387,
+      "name": "beverage_can_387",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 388,
+      "name": "beverage_can_388",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 389,
+      "name": "beverage_can_389",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 390,
+      "name": "beverage_can_390",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 391,
+      "name": "beverage_can_391",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 392,
+      "name": "beverage_can_392",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 393,
+      "name": "beverage_can_393",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 394,
+      "name": "beverage_can_394",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 395,
+      "name": "beverage_can_395",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 396,
+      "name": "beverage_can_396",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 397,
+      "name": "beverage_can_397",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 398,
+      "name": "beverage_can_398",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 399,
+      "name": "beverage_can_399",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 400,
+      "name": "beverage_can_400",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 401,
+      "name": "beverage_can_401",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 402,
+      "name": "beverage_can_402",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 403,
+      "name": "beverage_can_403",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 404,
+      "name": "beverage_can_404",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 405,
+      "name": "beverage_can_405",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 406,
+      "name": "beverage_can_406",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 407,
+      "name": "beverage_can_407",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 408,
+      "name": "beverage_can_408",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 409,
+      "name": "beverage_can_409",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 410,
+      "name": "beverage_can_410",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 411,
+      "name": "beverage_can_411",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 412,
+      "name": "beverage_can_412",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 413,
+      "name": "beverage_can_413",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 414,
+      "name": "beverage_can_414",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 415,
+      "name": "beverage_can_415",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 416,
+      "name": "beverage_can_416",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 417,
+      "name": "beverage_can_417",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 418,
+      "name": "beverage_can_418",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 419,
+      "name": "beverage_can_419",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 420,
+      "name": "beverage_can_420",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 421,
+      "name": "beverage_can_421",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 422,
+      "name": "beverage_can_422",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 423,
+      "name": "beverage_can_423",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 424,
+      "name": "beverage_can_424",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 425,
+      "name": "beverage_can_425",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 426,
+      "name": "beverage_can_426",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 427,
+      "name": "beverage_can_427",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 428,
+      "name": "beverage_can_428",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 429,
+      "name": "beverage_can_429",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 430,
+      "name": "beverage_can_430",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 431,
+      "name": "beverage_can_431",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 432,
+      "name": "beverage_can_432",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": true
+    },
+    {
+      "id": 433,
+      "name": "beverage_can_visual",
+      "body": "beverage_can",
+      "role": "beverage_can",
+      "collision_enabled": false
+    },
+    {
+      "id": 434,
+      "name": "receiving_bowl_000",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 435,
+      "name": "receiving_bowl_001",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 436,
+      "name": "receiving_bowl_002",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 437,
+      "name": "receiving_bowl_003",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 438,
+      "name": "receiving_bowl_004",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 439,
+      "name": "receiving_bowl_005",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 440,
+      "name": "receiving_bowl_006",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 441,
+      "name": "receiving_bowl_007",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 442,
+      "name": "receiving_bowl_008",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 443,
+      "name": "receiving_bowl_009",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 444,
+      "name": "receiving_bowl_010",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 445,
+      "name": "receiving_bowl_011",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 446,
+      "name": "receiving_bowl_012",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 447,
+      "name": "receiving_bowl_013",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 448,
+      "name": "receiving_bowl_014",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 449,
+      "name": "receiving_bowl_015",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 450,
+      "name": "receiving_bowl_016",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 451,
+      "name": "receiving_bowl_017",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 452,
+      "name": "receiving_bowl_018",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 453,
+      "name": "receiving_bowl_019",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 454,
+      "name": "receiving_bowl_020",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 455,
+      "name": "receiving_bowl_021",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 456,
+      "name": "receiving_bowl_022",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 457,
+      "name": "receiving_bowl_023",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 458,
+      "name": "receiving_bowl_024",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 459,
+      "name": "receiving_bowl_025",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 460,
+      "name": "receiving_bowl_026",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 461,
+      "name": "receiving_bowl_027",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 462,
+      "name": "receiving_bowl_028",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 463,
+      "name": "receiving_bowl_029",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 464,
+      "name": "receiving_bowl_030",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 465,
+      "name": "receiving_bowl_031",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 466,
+      "name": "receiving_bowl_032",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 467,
+      "name": "receiving_bowl_033",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 468,
+      "name": "receiving_bowl_034",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 469,
+      "name": "receiving_bowl_035",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 470,
+      "name": "receiving_bowl_036",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 471,
+      "name": "receiving_bowl_037",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 472,
+      "name": "receiving_bowl_038",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 473,
+      "name": "receiving_bowl_039",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 474,
+      "name": "receiving_bowl_040",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 475,
+      "name": "receiving_bowl_041",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 476,
+      "name": "receiving_bowl_042",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 477,
+      "name": "receiving_bowl_043",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 478,
+      "name": "receiving_bowl_044",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 479,
+      "name": "receiving_bowl_045",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 480,
+      "name": "receiving_bowl_046",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 481,
+      "name": "receiving_bowl_047",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 482,
+      "name": "receiving_bowl_048",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 483,
+      "name": "receiving_bowl_049",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 484,
+      "name": "receiving_bowl_050",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 485,
+      "name": "receiving_bowl_051",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 486,
+      "name": "receiving_bowl_052",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 487,
+      "name": "receiving_bowl_053",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 488,
+      "name": "receiving_bowl_054",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 489,
+      "name": "receiving_bowl_055",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 490,
+      "name": "receiving_bowl_056",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 491,
+      "name": "receiving_bowl_057",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 492,
+      "name": "receiving_bowl_058",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 493,
+      "name": "receiving_bowl_059",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 494,
+      "name": "receiving_bowl_060",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 495,
+      "name": "receiving_bowl_061",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 496,
+      "name": "receiving_bowl_062",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 497,
+      "name": "receiving_bowl_063",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 498,
+      "name": "receiving_bowl_064",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 499,
+      "name": "receiving_bowl_065",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 500,
+      "name": "receiving_bowl_066",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 501,
+      "name": "receiving_bowl_067",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 502,
+      "name": "receiving_bowl_068",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 503,
+      "name": "receiving_bowl_069",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 504,
+      "name": "receiving_bowl_070",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 505,
+      "name": "receiving_bowl_071",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 506,
+      "name": "receiving_bowl_072",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 507,
+      "name": "receiving_bowl_073",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 508,
+      "name": "receiving_bowl_074",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 509,
+      "name": "receiving_bowl_075",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 510,
+      "name": "receiving_bowl_076",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 511,
+      "name": "receiving_bowl_077",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 512,
+      "name": "receiving_bowl_078",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 513,
+      "name": "receiving_bowl_079",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 514,
+      "name": "receiving_bowl_080",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 515,
+      "name": "receiving_bowl_081",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 516,
+      "name": "receiving_bowl_082",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 517,
+      "name": "receiving_bowl_083",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 518,
+      "name": "receiving_bowl_084",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 519,
+      "name": "receiving_bowl_085",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 520,
+      "name": "receiving_bowl_086",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 521,
+      "name": "receiving_bowl_087",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 522,
+      "name": "receiving_bowl_088",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 523,
+      "name": "receiving_bowl_089",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 524,
+      "name": "receiving_bowl_090",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 525,
+      "name": "receiving_bowl_091",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 526,
+      "name": "receiving_bowl_092",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 527,
+      "name": "receiving_bowl_093",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 528,
+      "name": "receiving_bowl_094",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 529,
+      "name": "receiving_bowl_095",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 530,
+      "name": "receiving_bowl_096",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 531,
+      "name": "receiving_bowl_097",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 532,
+      "name": "receiving_bowl_098",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 533,
+      "name": "receiving_bowl_099",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 534,
+      "name": "receiving_bowl_100",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 535,
+      "name": "receiving_bowl_101",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 536,
+      "name": "receiving_bowl_102",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 537,
+      "name": "receiving_bowl_103",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 538,
+      "name": "receiving_bowl_104",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 539,
+      "name": "receiving_bowl_105",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 540,
+      "name": "receiving_bowl_106",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 541,
+      "name": "receiving_bowl_107",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 542,
+      "name": "receiving_bowl_108",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 543,
+      "name": "receiving_bowl_109",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 544,
+      "name": "receiving_bowl_110",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 545,
+      "name": "receiving_bowl_111",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 546,
+      "name": "receiving_bowl_112",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 547,
+      "name": "receiving_bowl_113",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 548,
+      "name": "receiving_bowl_114",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 549,
+      "name": "receiving_bowl_115",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 550,
+      "name": "receiving_bowl_116",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 551,
+      "name": "receiving_bowl_117",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 552,
+      "name": "receiving_bowl_118",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 553,
+      "name": "receiving_bowl_119",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 554,
+      "name": "receiving_bowl_120",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 555,
+      "name": "receiving_bowl_121",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 556,
+      "name": "receiving_bowl_122",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 557,
+      "name": "receiving_bowl_123",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 558,
+      "name": "receiving_bowl_124",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 559,
+      "name": "receiving_bowl_125",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 560,
+      "name": "receiving_bowl_126",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 561,
+      "name": "receiving_bowl_127",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 562,
+      "name": "receiving_bowl_128",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 563,
+      "name": "receiving_bowl_129",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 564,
+      "name": "receiving_bowl_130",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 565,
+      "name": "receiving_bowl_131",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 566,
+      "name": "receiving_bowl_132",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 567,
+      "name": "receiving_bowl_133",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 568,
+      "name": "receiving_bowl_134",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 569,
+      "name": "receiving_bowl_135",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 570,
+      "name": "receiving_bowl_136",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 571,
+      "name": "receiving_bowl_137",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 572,
+      "name": "receiving_bowl_138",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 573,
+      "name": "receiving_bowl_139",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 574,
+      "name": "receiving_bowl_140",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 575,
+      "name": "receiving_bowl_141",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 576,
+      "name": "receiving_bowl_142",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 577,
+      "name": "receiving_bowl_143",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 578,
+      "name": "receiving_bowl_144",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 579,
+      "name": "receiving_bowl_145",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 580,
+      "name": "receiving_bowl_146",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 581,
+      "name": "receiving_bowl_147",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 582,
+      "name": "receiving_bowl_148",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 583,
+      "name": "receiving_bowl_149",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 584,
+      "name": "receiving_bowl_150",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 585,
+      "name": "receiving_bowl_151",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 586,
+      "name": "receiving_bowl_152",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 587,
+      "name": "receiving_bowl_153",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 588,
+      "name": "receiving_bowl_154",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 589,
+      "name": "receiving_bowl_155",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 590,
+      "name": "receiving_bowl_156",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 591,
+      "name": "receiving_bowl_157",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 592,
+      "name": "receiving_bowl_158",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 593,
+      "name": "receiving_bowl_159",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 594,
+      "name": "receiving_bowl_160",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 595,
+      "name": "receiving_bowl_161",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 596,
+      "name": "receiving_bowl_162",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 597,
+      "name": "receiving_bowl_163",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 598,
+      "name": "receiving_bowl_164",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 599,
+      "name": "receiving_bowl_165",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 600,
+      "name": "receiving_bowl_166",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 601,
+      "name": "receiving_bowl_167",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 602,
+      "name": "receiving_bowl_168",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 603,
+      "name": "receiving_bowl_169",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 604,
+      "name": "receiving_bowl_170",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 605,
+      "name": "receiving_bowl_171",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 606,
+      "name": "receiving_bowl_172",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 607,
+      "name": "receiving_bowl_173",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 608,
+      "name": "receiving_bowl_174",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 609,
+      "name": "receiving_bowl_175",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 610,
+      "name": "receiving_bowl_176",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 611,
+      "name": "receiving_bowl_177",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 612,
+      "name": "receiving_bowl_178",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 613,
+      "name": "receiving_bowl_179",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 614,
+      "name": "receiving_bowl_180",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 615,
+      "name": "receiving_bowl_181",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 616,
+      "name": "receiving_bowl_182",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 617,
+      "name": "receiving_bowl_183",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 618,
+      "name": "receiving_bowl_184",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 619,
+      "name": "receiving_bowl_185",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 620,
+      "name": "receiving_bowl_186",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 621,
+      "name": "receiving_bowl_187",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 622,
+      "name": "receiving_bowl_188",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 623,
+      "name": "receiving_bowl_189",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 624,
+      "name": "receiving_bowl_190",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 625,
+      "name": "receiving_bowl_191",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 626,
+      "name": "receiving_bowl_192",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 627,
+      "name": "receiving_bowl_193",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 628,
+      "name": "receiving_bowl_194",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 629,
+      "name": "receiving_bowl_195",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 630,
+      "name": "receiving_bowl_196",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 631,
+      "name": "receiving_bowl_197",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 632,
+      "name": "receiving_bowl_198",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 633,
+      "name": "receiving_bowl_199",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 634,
+      "name": "receiving_bowl_200",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 635,
+      "name": "receiving_bowl_201",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 636,
+      "name": "receiving_bowl_202",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 637,
+      "name": "receiving_bowl_203",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 638,
+      "name": "receiving_bowl_204",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 639,
+      "name": "receiving_bowl_205",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 640,
+      "name": "receiving_bowl_206",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 641,
+      "name": "receiving_bowl_207",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 642,
+      "name": "receiving_bowl_208",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 643,
+      "name": "receiving_bowl_209",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 644,
+      "name": "receiving_bowl_210",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 645,
+      "name": "receiving_bowl_211",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 646,
+      "name": "receiving_bowl_212",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 647,
+      "name": "receiving_bowl_213",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 648,
+      "name": "receiving_bowl_214",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 649,
+      "name": "receiving_bowl_215",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 650,
+      "name": "receiving_bowl_216",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 651,
+      "name": "receiving_bowl_217",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 652,
+      "name": "receiving_bowl_218",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 653,
+      "name": "receiving_bowl_219",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 654,
+      "name": "receiving_bowl_220",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 655,
+      "name": "receiving_bowl_221",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 656,
+      "name": "receiving_bowl_222",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 657,
+      "name": "receiving_bowl_223",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 658,
+      "name": "receiving_bowl_224",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 659,
+      "name": "receiving_bowl_225",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 660,
+      "name": "receiving_bowl_226",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 661,
+      "name": "receiving_bowl_227",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 662,
+      "name": "receiving_bowl_228",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 663,
+      "name": "receiving_bowl_229",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 664,
+      "name": "receiving_bowl_230",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 665,
+      "name": "receiving_bowl_231",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 666,
+      "name": "receiving_bowl_232",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 667,
+      "name": "receiving_bowl_233",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 668,
+      "name": "receiving_bowl_234",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 669,
+      "name": "receiving_bowl_235",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 670,
+      "name": "receiving_bowl_236",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 671,
+      "name": "receiving_bowl_237",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 672,
+      "name": "receiving_bowl_238",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 673,
+      "name": "receiving_bowl_239",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 674,
+      "name": "receiving_bowl_240",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 675,
+      "name": "receiving_bowl_241",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 676,
+      "name": "receiving_bowl_242",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 677,
+      "name": "receiving_bowl_243",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 678,
+      "name": "receiving_bowl_244",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 679,
+      "name": "receiving_bowl_245",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 680,
+      "name": "receiving_bowl_246",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 681,
+      "name": "receiving_bowl_247",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 682,
+      "name": "receiving_bowl_248",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 683,
+      "name": "receiving_bowl_249",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 684,
+      "name": "receiving_bowl_250",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 685,
+      "name": "receiving_bowl_251",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 686,
+      "name": "receiving_bowl_252",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 687,
+      "name": "receiving_bowl_253",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 688,
+      "name": "receiving_bowl_254",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 689,
+      "name": "receiving_bowl_255",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 690,
+      "name": "receiving_bowl_256",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 691,
+      "name": "receiving_bowl_257",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 692,
+      "name": "receiving_bowl_258",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 693,
+      "name": "receiving_bowl_259",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 694,
+      "name": "receiving_bowl_260",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 695,
+      "name": "receiving_bowl_261",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 696,
+      "name": "receiving_bowl_262",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 697,
+      "name": "receiving_bowl_263",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 698,
+      "name": "receiving_bowl_264",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 699,
+      "name": "receiving_bowl_265",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 700,
+      "name": "receiving_bowl_266",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 701,
+      "name": "receiving_bowl_267",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 702,
+      "name": "receiving_bowl_268",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 703,
+      "name": "receiving_bowl_269",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 704,
+      "name": "receiving_bowl_270",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 705,
+      "name": "receiving_bowl_271",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 706,
+      "name": "receiving_bowl_272",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 707,
+      "name": "receiving_bowl_273",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 708,
+      "name": "receiving_bowl_274",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 709,
+      "name": "receiving_bowl_275",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 710,
+      "name": "receiving_bowl_276",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 711,
+      "name": "receiving_bowl_277",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 712,
+      "name": "receiving_bowl_278",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 713,
+      "name": "receiving_bowl_279",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 714,
+      "name": "receiving_bowl_280",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 715,
+      "name": "receiving_bowl_281",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 716,
+      "name": "receiving_bowl_282",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 717,
+      "name": "receiving_bowl_283",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 718,
+      "name": "receiving_bowl_284",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 719,
+      "name": "receiving_bowl_285",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 720,
+      "name": "receiving_bowl_286",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 721,
+      "name": "receiving_bowl_287",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 722,
+      "name": "receiving_bowl_288",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 723,
+      "name": "receiving_bowl_289",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 724,
+      "name": "receiving_bowl_290",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 725,
+      "name": "receiving_bowl_291",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 726,
+      "name": "receiving_bowl_292",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 727,
+      "name": "receiving_bowl_293",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 728,
+      "name": "receiving_bowl_294",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 729,
+      "name": "receiving_bowl_295",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 730,
+      "name": "receiving_bowl_296",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 731,
+      "name": "receiving_bowl_297",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 732,
+      "name": "receiving_bowl_298",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 733,
+      "name": "receiving_bowl_299",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 734,
+      "name": "receiving_bowl_300",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 735,
+      "name": "receiving_bowl_301",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 736,
+      "name": "receiving_bowl_302",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 737,
+      "name": "receiving_bowl_303",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 738,
+      "name": "receiving_bowl_304",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 739,
+      "name": "receiving_bowl_305",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 740,
+      "name": "receiving_bowl_306",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 741,
+      "name": "receiving_bowl_307",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 742,
+      "name": "receiving_bowl_308",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 743,
+      "name": "receiving_bowl_309",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 744,
+      "name": "receiving_bowl_310",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 745,
+      "name": "receiving_bowl_311",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 746,
+      "name": "receiving_bowl_312",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 747,
+      "name": "receiving_bowl_313",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 748,
+      "name": "receiving_bowl_314",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 749,
+      "name": "receiving_bowl_315",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 750,
+      "name": "receiving_bowl_316",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 751,
+      "name": "receiving_bowl_317",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 752,
+      "name": "receiving_bowl_318",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 753,
+      "name": "receiving_bowl_319",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 754,
+      "name": "receiving_bowl_320",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 755,
+      "name": "receiving_bowl_321",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 756,
+      "name": "receiving_bowl_322",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 757,
+      "name": "receiving_bowl_323",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 758,
+      "name": "receiving_bowl_324",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 759,
+      "name": "receiving_bowl_325",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 760,
+      "name": "receiving_bowl_326",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 761,
+      "name": "receiving_bowl_327",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 762,
+      "name": "receiving_bowl_328",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 763,
+      "name": "receiving_bowl_329",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 764,
+      "name": "receiving_bowl_330",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 765,
+      "name": "receiving_bowl_331",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 766,
+      "name": "receiving_bowl_332",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 767,
+      "name": "receiving_bowl_333",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 768,
+      "name": "receiving_bowl_334",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 769,
+      "name": "receiving_bowl_335",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 770,
+      "name": "receiving_bowl_336",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": true
+    },
+    {
+      "id": 771,
+      "name": "receiving_bowl_visual",
+      "body": "receiving_bowl",
+      "role": "receiving_bowl",
+      "collision_enabled": false
+    },
+    {
+      "id": 772,
+      "name": "countertop",
+      "body": "countertop",
+      "role": "countertop",
+      "collision_enabled": true
+    },
+    {
+      "id": 773,
+      "name": "robot_arm_geom_000",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 774,
+      "name": "robot_arm_geom_001",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 775,
+      "name": "robot_arm_geom_002",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 776,
+      "name": "robot_arm_geom_003",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 777,
+      "name": "robot_arm_geom_004",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 778,
+      "name": "robot_arm_geom_005",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 779,
+      "name": "robot_arm_geom_006",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 780,
+      "name": "robot_arm_geom_007",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 781,
+      "name": "robot_arm_geom_008",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 782,
+      "name": "robot_arm_geom_009",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 783,
+      "name": "robot_arm_geom_010",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 784,
+      "name": "robot_arm_geom_011",
+      "body": "robot_link0",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 785,
+      "name": "robot_arm_geom_012",
+      "body": "robot_link1",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 786,
+      "name": "robot_arm_geom_013",
+      "body": "robot_link1",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 787,
+      "name": "robot_arm_geom_014",
+      "body": "robot_link2",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 788,
+      "name": "robot_arm_geom_015",
+      "body": "robot_link2",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 789,
+      "name": "robot_arm_geom_016",
+      "body": "robot_link3",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 790,
+      "name": "robot_arm_geom_017",
+      "body": "robot_link3",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 791,
+      "name": "robot_arm_geom_018",
+      "body": "robot_link3",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 792,
+      "name": "robot_arm_geom_019",
+      "body": "robot_link3",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 793,
+      "name": "robot_arm_geom_020",
+      "body": "robot_link3",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 794,
+      "name": "robot_arm_geom_021",
+      "body": "robot_link4",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 795,
+      "name": "robot_arm_geom_022",
+      "body": "robot_link4",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 796,
+      "name": "robot_arm_geom_023",
+      "body": "robot_link4",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 797,
+      "name": "robot_arm_geom_024",
+      "body": "robot_link4",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 798,
+      "name": "robot_arm_geom_025",
+      "body": "robot_link4",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 799,
+      "name": "robot_arm_geom_026",
+      "body": "robot_link5",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 800,
+      "name": "robot_arm_geom_027",
+      "body": "robot_link5",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 801,
+      "name": "robot_arm_geom_028",
+      "body": "robot_link5",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 802,
+      "name": "robot_arm_geom_029",
+      "body": "robot_link5",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 803,
+      "name": "robot_arm_geom_030",
+      "body": "robot_link5",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 804,
+      "name": "robot_arm_geom_031",
+      "body": "robot_link5",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 805,
+      "name": "robot_arm_geom_032",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 806,
+      "name": "robot_arm_geom_033",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 807,
+      "name": "robot_arm_geom_034",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 808,
+      "name": "robot_arm_geom_035",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 809,
+      "name": "robot_arm_geom_036",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 810,
+      "name": "robot_arm_geom_037",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 811,
+      "name": "robot_arm_geom_038",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 812,
+      "name": "robot_arm_geom_039",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 813,
+      "name": "robot_arm_geom_040",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 814,
+      "name": "robot_arm_geom_041",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 815,
+      "name": "robot_arm_geom_042",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 816,
+      "name": "robot_arm_geom_043",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 817,
+      "name": "robot_arm_geom_044",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 818,
+      "name": "robot_arm_geom_045",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 819,
+      "name": "robot_arm_geom_046",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 820,
+      "name": "robot_arm_geom_047",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 821,
+      "name": "robot_arm_geom_048",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 822,
+      "name": "robot_arm_geom_049",
+      "body": "robot_link6",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 823,
+      "name": "robot_arm_geom_050",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 824,
+      "name": "robot_arm_geom_051",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 825,
+      "name": "robot_arm_geom_052",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 826,
+      "name": "robot_arm_geom_053",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 827,
+      "name": "robot_arm_geom_054",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 828,
+      "name": "robot_arm_geom_055",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 829,
+      "name": "robot_arm_geom_056",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 830,
+      "name": "robot_arm_geom_057",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": false
+    },
+    {
+      "id": 831,
+      "name": "robot_arm_geom_058",
+      "body": "robot_link7",
+      "role": "arm",
+      "collision_enabled": true
+    },
+    {
+      "id": 832,
+      "name": "robot_gripper_gripper_geom_000",
+      "body": "robot_gripper_base_mount",
+      "role": "gripper_other",
+      "collision_enabled": false
+    },
+    {
+      "id": 833,
+      "name": "robot_gripper_gripper_geom_001",
+      "body": "robot_gripper_base_mount",
+      "role": "gripper_other",
+      "collision_enabled": true
+    },
+    {
+      "id": 834,
+      "name": "robot_gripper_gripper_geom_002",
+      "body": "robot_gripper_base",
+      "role": "gripper_other",
+      "collision_enabled": false
+    },
+    {
+      "id": 835,
+      "name": "robot_gripper_gripper_geom_003",
+      "body": "robot_gripper_base",
+      "role": "gripper_other",
+      "collision_enabled": true
+    },
+    {
+      "id": 836,
+      "name": "robot_gripper_gripper_geom_004",
+      "body": "robot_gripper_right_driver",
+      "role": "gripper_right",
+      "collision_enabled": false
+    },
+    {
+      "id": 837,
+      "name": "robot_gripper_gripper_geom_005",
+      "body": "robot_gripper_right_driver",
+      "role": "gripper_right",
+      "collision_enabled": true
+    },
+    {
+      "id": 838,
+      "name": "robot_gripper_gripper_geom_006",
+      "body": "robot_gripper_right_coupler",
+      "role": "gripper_right",
+      "collision_enabled": false
+    },
+    {
+      "id": 839,
+      "name": "robot_gripper_gripper_geom_007",
+      "body": "robot_gripper_right_coupler",
+      "role": "gripper_right",
+      "collision_enabled": true
+    },
+    {
+      "id": 840,
+      "name": "robot_gripper_gripper_geom_008",
+      "body": "robot_gripper_right_spring_link",
+      "role": "gripper_right",
+      "collision_enabled": false
+    },
+    {
+      "id": 841,
+      "name": "robot_gripper_gripper_geom_009",
+      "body": "robot_gripper_right_spring_link",
+      "role": "gripper_right",
+      "collision_enabled": true
+    },
+    {
+      "id": 842,
+      "name": "robot_gripper_gripper_geom_010",
+      "body": "robot_gripper_right_follower",
+      "role": "gripper_right",
+      "collision_enabled": false
+    },
+    {
+      "id": 843,
+      "name": "robot_gripper_gripper_geom_011",
+      "body": "robot_gripper_right_follower",
+      "role": "gripper_right",
+      "collision_enabled": true
+    },
+    {
+      "id": 844,
+      "name": "robot_gripper_right_pad1",
+      "body": "robot_gripper_right_pad",
+      "role": "gripper_right",
+      "collision_enabled": true
+    },
+    {
+      "id": 845,
+      "name": "robot_gripper_right_pad2",
+      "body": "robot_gripper_right_pad",
+      "role": "gripper_right",
+      "collision_enabled": true
+    },
+    {
+      "id": 846,
+      "name": "robot_gripper_gripper_geom_014",
+      "body": "robot_gripper_right_pad",
+      "role": "gripper_right",
+      "collision_enabled": false
+    },
+    {
+      "id": 847,
+      "name": "robot_gripper_gripper_geom_015",
+      "body": "robot_gripper_right_silicone_pad",
+      "role": "gripper_right",
+      "collision_enabled": false
+    },
+    {
+      "id": 848,
+      "name": "robot_gripper_gripper_geom_016",
+      "body": "robot_gripper_left_driver",
+      "role": "gripper_left",
+      "collision_enabled": false
+    },
+    {
+      "id": 849,
+      "name": "robot_gripper_gripper_geom_017",
+      "body": "robot_gripper_left_driver",
+      "role": "gripper_left",
+      "collision_enabled": true
+    },
+    {
+      "id": 850,
+      "name": "robot_gripper_gripper_geom_018",
+      "body": "robot_gripper_left_coupler",
+      "role": "gripper_left",
+      "collision_enabled": false
+    },
+    {
+      "id": 851,
+      "name": "robot_gripper_gripper_geom_019",
+      "body": "robot_gripper_left_coupler",
+      "role": "gripper_left",
+      "collision_enabled": true
+    },
+    {
+      "id": 852,
+      "name": "robot_gripper_gripper_geom_020",
+      "body": "robot_gripper_left_spring_link",
+      "role": "gripper_left",
+      "collision_enabled": false
+    },
+    {
+      "id": 853,
+      "name": "robot_gripper_gripper_geom_021",
+      "body": "robot_gripper_left_spring_link",
+      "role": "gripper_left",
+      "collision_enabled": true
+    },
+    {
+      "id": 854,
+      "name": "robot_gripper_gripper_geom_022",
+      "body": "robot_gripper_left_follower",
+      "role": "gripper_left",
+      "collision_enabled": false
+    },
+    {
+      "id": 855,
+      "name": "robot_gripper_gripper_geom_023",
+      "body": "robot_gripper_left_follower",
+      "role": "gripper_left",
+      "collision_enabled": true
+    },
+    {
+      "id": 856,
+      "name": "robot_gripper_left_pad1",
+      "body": "robot_gripper_left_pad",
+      "role": "gripper_left",
+      "collision_enabled": true
+    },
+    {
+      "id": 857,
+      "name": "robot_gripper_left_pad2",
+      "body": "robot_gripper_left_pad",
+      "role": "gripper_left",
+      "collision_enabled": true
+    },
+    {
+      "id": 858,
+      "name": "robot_gripper_gripper_geom_026",
+      "body": "robot_gripper_left_pad",
+      "role": "gripper_left",
+      "collision_enabled": false
+    },
+    {
+      "id": 859,
+      "name": "robot_gripper_gripper_geom_027",
+      "body": "robot_gripper_left_silicone_pad",
+      "role": "gripper_left",
+      "collision_enabled": false
+    }
+  ],
+  "objects": [
+    "beverage_can",
+    "receiving_bowl"
+  ],
+  "qpos_order": "Original M3 compiled model; no reordered or reduced physics state",
+  "joints": [
+    {
+      "name": "beverage_can_free",
+      "qpos_address": 0,
+      "qvel_address": 0,
+      "type": 0
+    },
+    {
+      "name": "receiving_bowl_free",
+      "qpos_address": 7,
+      "qvel_address": 6,
+      "type": 0
+    },
+    {
+      "name": "robot_joint1",
+      "qpos_address": 14,
+      "qvel_address": 12,
+      "type": 3
+    },
+    {
+      "name": "robot_joint2",
+      "qpos_address": 15,
+      "qvel_address": 13,
+      "type": 3
+    },
+    {
+      "name": "robot_joint3",
+      "qpos_address": 16,
+      "qvel_address": 14,
+      "type": 3
+    },
+    {
+      "name": "robot_joint4",
+      "qpos_address": 17,
+      "qvel_address": 15,
+      "type": 3
+    },
+    {
+      "name": "robot_joint5",
+      "qpos_address": 18,
+      "qvel_address": 16,
+      "type": 3
+    },
+    {
+      "name": "robot_joint6",
+      "qpos_address": 19,
+      "qvel_address": 17,
+      "type": 3
+    },
+    {
+      "name": "robot_joint7",
+      "qpos_address": 20,
+      "qvel_address": 18,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_right_driver_joint",
+      "qpos_address": 21,
+      "qvel_address": 19,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_right_coupler_joint",
+      "qpos_address": 22,
+      "qvel_address": 20,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_right_spring_link_joint",
+      "qpos_address": 23,
+      "qvel_address": 21,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_right_follower_joint",
+      "qpos_address": 24,
+      "qvel_address": 22,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_left_driver_joint",
+      "qpos_address": 25,
+      "qvel_address": 23,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_left_coupler_joint",
+      "qpos_address": 26,
+      "qvel_address": 24,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_left_spring_link_joint",
+      "qpos_address": 27,
+      "qvel_address": 25,
+      "type": 3
+    },
+    {
+      "name": "robot_gripper_left_follower_joint",
+      "qpos_address": 28,
+      "qvel_address": 26,
+      "type": 3
+    }
+  ],
+  "actuators": [
+    "robot_actuator1",
+    "robot_actuator2",
+    "robot_actuator3",
+    "robot_actuator4",
+    "robot_actuator5",
+    "robot_actuator6",
+    "robot_actuator7",
+    "robot_gripper_fingers_actuator"
+  ],
+  "contact_convention": "Pair counts include detected contacts; active means efc_address>=0. Active constraint is not proof of positive force, grasp or task success. Detailed wrench is mj_contactForce [normal,tangent1,tangent2,torque_normal,torque_tangent1,torque_tangent2] in its recorded contact frame; first three in N, last three in Nm. Contact frame rows are world axes. No aggregate wrench is inferred across frames."
+}

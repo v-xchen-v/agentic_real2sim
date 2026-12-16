@@ -1,0 +1,5458 @@
+{
+  "rows": [
+    {
+      "h5_row": 0,
+      "state_read_midpoint_time_s": 0.0665,
+      "paired": true,
+      "simulation_state_index": 133,
+      "simulation_time_s": 0.0665,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -4.946656149276002e-06,
+        0.0019523866208385199,
+        -0.0003064457853266256,
+        -0.003156503394429855,
+        -0.00022187744374515704,
+        -0.00042268840515569117,
+        5.408155630215461e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 1,
+      "state_read_midpoint_time_s": 0.1375,
+      "paired": true,
+      "simulation_state_index": 275,
+      "simulation_time_s": 0.1375,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -8.082231281403285e-06,
+        0.002942067201620324,
+        -0.00047302820225231246,
+        -0.004816449869173844,
+        -0.0003496514713068528,
+        -0.0009398976968968409,
+        7.905107535677303e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 2,
+      "state_read_midpoint_time_s": 0.2115,
+      "paired": true,
+      "simulation_state_index": 423,
+      "simulation_time_s": 0.2115,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -1.3220199207672478e-05,
+        0.0035085357965311537,
+        -0.0005571193275275554,
+        -0.005704319658379919,
+        -0.0004137155959293426,
+        -0.001104249405196045,
+        8.628690683520901e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 3,
+      "state_read_midpoint_time_s": 0.2785,
+      "paired": true,
+      "simulation_state_index": 557,
+      "simulation_time_s": 0.2785,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -6.556424791248627e-06,
+        0.0037535989389862467,
+        -0.0005890785624235728,
+        -0.006094727572436565,
+        -0.0004380897543903718,
+        -0.0011695313441422162,
+        8.45309376162895e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 4,
+      "state_read_midpoint_time_s": 0.348,
+      "paired": true,
+      "simulation_state_index": 696,
+      "simulation_time_s": 0.34800000000000003,
+      "pair_error_ms": 5.551115123125783e-14,
+      "sim_minus_observed_arm_rad": [
+        -8.107572772454719e-06,
+        0.0038767708400360146,
+        -0.0006077000394173471,
+        -0.006288373982057838,
+        -0.0004522706559618901,
+        -0.0012033833804803162,
+        6.7366549343361726e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 5,
+      "state_read_midpoint_time_s": 0.42,
+      "paired": true,
+      "simulation_state_index": 840,
+      "simulation_time_s": 0.42,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -1.599765891665758e-05,
+        0.0039243109261454245,
+        -0.0006228602597868615,
+        -0.0063763068877804585,
+        -0.0004608980727573947,
+        -0.0012205913502389976,
+        9.365719915610526e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 6,
+      "state_read_midpoint_time_s": 0.4895,
+      "paired": true,
+      "simulation_state_index": 979,
+      "simulation_time_s": 0.4895,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -1.1765044303817945e-05,
+        0.0039509080603076785,
+        -0.0006236601594399316,
+        -0.006421329703579559,
+        -0.0004620327559439804,
+        -0.0012349038177934535,
+        5.547892835577883e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 7,
+      "state_read_midpoint_time_s": 0.5595,
+      "paired": true,
+      "simulation_state_index": 1119,
+      "simulation_time_s": 0.5595,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -1.3884143863978488e-05,
+        0.003960282264514059,
+        -0.0006222086391038384,
+        -0.006440490106930596,
+        -0.00046422960656248343,
+        -0.0012355114681503743,
+        7.736110241296501e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 8,
+      "state_read_midpoint_time_s": 0.6295,
+      "paired": true,
+      "simulation_state_index": 1259,
+      "simulation_time_s": 0.6295000000000001,
+      "pair_error_ms": 1.1102230246251565e-13,
+      "sim_minus_observed_arm_rad": [
+        -1.4969461670295836e-05,
+        0.003974266023023865,
+        -0.0006230194796374988,
+        -0.006451764341561361,
+        -0.0004649411674940698,
+        -0.0012410265048123925,
+        5.611029080698771e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 9,
+      "state_read_midpoint_time_s": 0.7,
+      "paired": true,
+      "simulation_state_index": 1400,
+      "simulation_time_s": 0.7000000000000001,
+      "pair_error_ms": 1.1102230246251565e-13,
+      "sim_minus_observed_arm_rad": [
+        -1.3479164494994283e-05,
+        0.0039676310671936665,
+        -0.0006273770212454899,
+        -0.00645494494406007,
+        -0.000464928742032392,
+        -0.0012447553078231977,
+        4.905906946239824e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 10,
+      "state_read_midpoint_time_s": 0.7705,
+      "paired": true,
+      "simulation_state_index": 1541,
+      "simulation_time_s": 0.7705,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -1.4915372993088566e-05,
+        0.0039775262402323985,
+        -0.0006256880322888514,
+        -0.006458923819231188,
+        -0.0004647351583785494,
+        -0.0012467760764394153,
+        4.195568161113883e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 11,
+      "state_read_midpoint_time_s": 0.8415,
+      "paired": true,
+      "simulation_state_index": 1683,
+      "simulation_time_s": 0.8415,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -1.1605012253598779e-05,
+        0.003972597624062213,
+        -0.0006277457066291015,
+        -0.006461937032690823,
+        -0.0004635502972850465,
+        -0.001246286269170449,
+        7.0589894274331044e-06
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 12,
+      "state_read_midpoint_time_s": 0.9145,
+      "paired": true,
+      "simulation_state_index": 1829,
+      "simulation_time_s": 0.9145,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0023162378672499755,
+        0.00425281649699194,
+        0.0012219405609870115,
+        -0.006283520641206408,
+        7.321781301009543e-05,
+        -0.0014381322101271188,
+        -0.0005924877765099978
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 13,
+      "state_read_midpoint_time_s": 0.986,
+      "paired": true,
+      "simulation_state_index": 1972,
+      "simulation_time_s": 0.986,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015295185598161495,
+        0.005899501097658133,
+        0.011802439997853409,
+        -0.005088951305528777,
+        0.0034160724185615097,
+        -0.002449473924037715,
+        -0.00391380687287457
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 14,
+      "state_read_midpoint_time_s": 1.058,
+      "paired": true,
+      "simulation_state_index": 2116,
+      "simulation_time_s": 1.058,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02142310957492983,
+        0.006337163977379268,
+        0.016652839538232267,
+        -0.005648764271414919,
+        0.006401728067670281,
+        -0.0016991396043186668,
+        -0.0038554762939433385
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 15,
+      "state_read_midpoint_time_s": 1.131,
+      "paired": true,
+      "simulation_state_index": 2262,
+      "simulation_time_s": 1.131,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.024768497193193434,
+        0.003738687117357198,
+        0.02026172554434294,
+        -0.010618736762025183,
+        0.007579850240987904,
+        0.004327073815253879,
+        -0.00013719139530565805
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 16,
+      "state_read_midpoint_time_s": 1.2015,
+      "paired": true,
+      "simulation_state_index": 2403,
+      "simulation_time_s": 1.2015,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.026210562719469338,
+        -0.003215462520760881,
+        0.02271924217478785,
+        -0.020310358138380114,
+        0.008964892423192834,
+        0.012652425476721296,
+        0.005033644191434705
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 17,
+      "state_read_midpoint_time_s": 1.2775,
+      "paired": true,
+      "simulation_state_index": 2555,
+      "simulation_time_s": 1.2775,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.027158478125357655,
+        -0.013017246456895115,
+        0.025053379386783092,
+        -0.03103516036581233,
+        0.00981666071539963,
+        0.020831881774676875,
+        0.011825059558081552
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 18,
+      "state_read_midpoint_time_s": 1.351,
+      "paired": true,
+      "simulation_state_index": 2702,
+      "simulation_time_s": 1.351,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02753007600197379,
+        -0.0239804154486154,
+        0.026807560175694717,
+        -0.04173631856668836,
+        0.010703102140761358,
+        0.028141406486924758,
+        0.01728062546268916
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 19,
+      "state_read_midpoint_time_s": 1.4225,
+      "paired": true,
+      "simulation_state_index": 2845,
+      "simulation_time_s": 1.4225,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.027267043017602424,
+        -0.03206582332578667,
+        0.02710044237562459,
+        -0.048370596363603635,
+        0.01087061608125327,
+        0.030077973896364796,
+        0.020849744274967108
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 20,
+      "state_read_midpoint_time_s": 1.4945,
+      "paired": true,
+      "simulation_state_index": 2989,
+      "simulation_time_s": 1.4945,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.026263125882138305,
+        -0.03864669444862068,
+        0.02757740773995329,
+        -0.05331395401582828,
+        0.009445160965539828,
+        0.03199910955473673,
+        0.023530371595372523
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 21,
+      "state_read_midpoint_time_s": 1.565,
+      "paired": true,
+      "simulation_state_index": 3130,
+      "simulation_time_s": 1.565,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.024559705024972865,
+        -0.04223701938724078,
+        0.027816036362123764,
+        -0.05451765278086107,
+        0.007354192037165725,
+        0.03068895917154757,
+        0.024059674892218164
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 22,
+      "state_read_midpoint_time_s": 1.637,
+      "paired": true,
+      "simulation_state_index": 3274,
+      "simulation_time_s": 1.637,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.022427225636161452,
+        -0.04383398175548198,
+        0.02668874926998785,
+        -0.05429650546365439,
+        0.0064190250405136776,
+        0.029379351375546703,
+        0.024054963264084517
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 23,
+      "state_read_midpoint_time_s": 1.7075,
+      "paired": true,
+      "simulation_state_index": 3415,
+      "simulation_time_s": 1.7075,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.020056493019836703,
+        -0.04531189717583939,
+        0.025858285758829008,
+        -0.05508877410183555,
+        0.004632147049470337,
+        0.029660249240890835,
+        0.025431984473391456
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 24,
+      "state_read_midpoint_time_s": 1.778,
+      "paired": true,
+      "simulation_state_index": 3556,
+      "simulation_time_s": 1.778,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017820350678318497,
+        -0.04636106842621607,
+        0.024797260744743588,
+        -0.054807153042518486,
+        0.002433357563364746,
+        0.029337244728096845,
+        0.02640494632556556
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 25,
+      "state_read_midpoint_time_s": 1.849,
+      "paired": true,
+      "simulation_state_index": 3698,
+      "simulation_time_s": 1.849,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015179601965612265,
+        -0.04591591831527764,
+        0.023843214751558373,
+        -0.05358406489978096,
+        -0.0004047716446392783,
+        0.028720688383077952,
+        0.02786572959425837
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 26,
+      "state_read_midpoint_time_s": 1.92,
+      "paired": true,
+      "simulation_state_index": 3840,
+      "simulation_time_s": 1.92,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01243135815037253,
+        -0.04536097636370284,
+        0.02248832415138244,
+        -0.052729404699769944,
+        -0.0033825846238911914,
+        0.02873271323611104,
+        0.029666862613086264
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 27,
+      "state_read_midpoint_time_s": 1.992,
+      "paired": true,
+      "simulation_state_index": 3984,
+      "simulation_time_s": 1.992,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.009146962211483589,
+        -0.043344595632741345,
+        0.0199021863758774,
+        -0.0497680201859767,
+        -0.005211633092274119,
+        0.026486697357084088,
+        0.029369618328767944
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 28,
+      "state_read_midpoint_time_s": 2.0645,
+      "paired": true,
+      "simulation_state_index": 4129,
+      "simulation_time_s": 2.0645000000000002,
+      "pair_error_ms": 4.440892098500626e-13,
+      "sim_minus_observed_arm_rad": [
+        -0.005713933022459084,
+        -0.04164208433762834,
+        0.01866334238566869,
+        -0.049930170583225575,
+        -0.005709337324272687,
+        0.028351463014930856,
+        0.030156238502313304
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 29,
+      "state_read_midpoint_time_s": 2.136,
+      "paired": true,
+      "simulation_state_index": 4272,
+      "simulation_time_s": 2.136,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.00259189079176831,
+        -0.040054953494551515,
+        0.016193937950935683,
+        -0.04795739497835427,
+        -0.0063228883710748545,
+        0.027123086044103184,
+        0.030021024652927997
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 30,
+      "state_read_midpoint_time_s": 2.209,
+      "paired": true,
+      "simulation_state_index": 4418,
+      "simulation_time_s": 2.209,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0004888809713583034,
+        -0.03748588645631118,
+        0.015592208062337479,
+        -0.04642321797065341,
+        -0.006845642214284688,
+        0.028000453570617978,
+        0.03163812266253774
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 31,
+      "state_read_midpoint_time_s": 2.2805,
+      "paired": true,
+      "simulation_state_index": 4561,
+      "simulation_time_s": 2.2805,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.00044493159145235495,
+        -0.034684146830367135,
+        0.015548198882968031,
+        -0.043891695835001965,
+        -0.007132748170299899,
+        0.026915318037638913,
+        0.033763058091275555
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 32,
+      "state_read_midpoint_time_s": 2.3515,
+      "paired": true,
+      "simulation_state_index": 4703,
+      "simulation_time_s": 2.3515,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0008624237864290393,
+        -0.03042844311362164,
+        0.01533621944621151,
+        -0.039928163902769764,
+        -0.007436389615987065,
+        0.0256891476614034,
+        0.032764119808166514
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 33,
+      "state_read_midpoint_time_s": 2.423,
+      "paired": true,
+      "simulation_state_index": 4846,
+      "simulation_time_s": 2.423,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0005550172674717536,
+        -0.02540721909314203,
+        0.015543055111958096,
+        -0.03523094296065077,
+        -0.008063722525891536,
+        0.023922086418446398,
+        0.03357398811224854
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 34,
+      "state_read_midpoint_time_s": 2.497,
+      "paired": true,
+      "simulation_state_index": 4994,
+      "simulation_time_s": 2.497,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0006761357283684684,
+        -0.018366272459208133,
+        0.015482180234317106,
+        -0.028906855317964997,
+        -0.009477368646735016,
+        0.021615375719667096,
+        0.03360030182485785
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 35,
+      "state_read_midpoint_time_s": 2.57,
+      "paired": true,
+      "simulation_state_index": 5140,
+      "simulation_time_s": 2.57,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0007870394743104032,
+        -0.010389222889845395,
+        0.014722102371023116,
+        -0.0229811307387906,
+        -0.010893099696600267,
+        0.019945293502275696,
+        0.03320217844583717
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 36,
+      "state_read_midpoint_time_s": 2.6435,
+      "paired": true,
+      "simulation_state_index": 5287,
+      "simulation_time_s": 2.6435,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0006207752668101266,
+        -0.0038658742717525563,
+        0.014790466340190024,
+        -0.019345060777742784,
+        -0.011755867888036273,
+        0.020372535233971423,
+        0.03462083111578251
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 37,
+      "state_read_midpoint_time_s": 2.7145,
+      "paired": true,
+      "simulation_state_index": 5429,
+      "simulation_time_s": 2.7145,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.00014406069416385628,
+        0.002719491856736811,
+        0.014455809085328298,
+        -0.01568590795442759,
+        -0.012005537863841655,
+        0.020999931817887507,
+        0.03287206506712381
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 38,
+      "state_read_midpoint_time_s": 2.7855,
+      "paired": true,
+      "simulation_state_index": 5571,
+      "simulation_time_s": 2.7855,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0009567626765728844,
+        0.007865883376701799,
+        0.014993041105516976,
+        -0.012234782304696878,
+        -0.012586673847959782,
+        0.019992758464081994,
+        0.0338109147332043
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 39,
+      "state_read_midpoint_time_s": 2.8565,
+      "paired": true,
+      "simulation_state_index": 5713,
+      "simulation_time_s": 2.8565,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0005956517962088306,
+        0.01214426981822364,
+        0.013931017208922467,
+        -0.0091323041771596,
+        -0.013741895050372585,
+        0.02026996872166764,
+        0.034020539396664606
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 40,
+      "state_read_midpoint_time_s": 2.928,
+      "paired": true,
+      "simulation_state_index": 5856,
+      "simulation_time_s": 2.928,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.000587588130110589,
+        0.015291669532819352,
+        0.013142189322534702,
+        -0.006070911125901635,
+        -0.015420194151444248,
+        0.01785318464437058,
+        0.033459552616975974
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 41,
+      "state_read_midpoint_time_s": 2.999,
+      "paired": true,
+      "simulation_state_index": 5998,
+      "simulation_time_s": 2.999,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.00018399622751234107,
+        0.01922283217376891,
+        0.012883189041728953,
+        -0.002864527355256552,
+        -0.017821305065531853,
+        0.0171568069479604,
+        0.03533772748465602
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 42,
+      "state_read_midpoint_time_s": 3.0695,
+      "paired": true,
+      "simulation_state_index": 6139,
+      "simulation_time_s": 3.0695,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -8.299292514932222e-06,
+        0.0218109664749096,
+        0.012486021578171365,
+        0.0003843849114990583,
+        -0.019631782610396678,
+        0.015653969636174825,
+        0.0364412520352293
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 43,
+      "state_read_midpoint_time_s": 3.1415,
+      "paired": true,
+      "simulation_state_index": 6283,
+      "simulation_time_s": 3.1415,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -1.6993935327599963e-05,
+        0.0247765020046391,
+        0.012594566681593776,
+        0.0039320371634641305,
+        -0.021637523070678042,
+        0.013239032186309174,
+        0.03523950207027193
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 44,
+      "state_read_midpoint_time_s": 3.2115,
+      "paired": true,
+      "simulation_state_index": 6423,
+      "simulation_time_s": 3.2115,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.00011263675458791922,
+        0.02680624584696456,
+        0.011717175856530739,
+        0.006793929010186606,
+        -0.023808464553384867,
+        0.01241113111259029,
+        0.03560027610723371
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 45,
+      "state_read_midpoint_time_s": 3.283,
+      "paired": true,
+      "simulation_state_index": 6566,
+      "simulation_time_s": 3.283,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0014376659519604595,
+        0.03145040461719417,
+        0.012817065732913566,
+        0.010576624061705342,
+        -0.025398679984605058,
+        0.011033780220105704,
+        0.03665187711190976
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 46,
+      "state_read_midpoint_time_s": 3.3535,
+      "paired": true,
+      "simulation_state_index": 6707,
+      "simulation_time_s": 3.3535,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0008816650326565686,
+        0.03333066014640662,
+        0.011926600573637564,
+        0.013969469230453946,
+        -0.02548331315483996,
+        0.008116870929204545,
+        0.036626257576360954
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 47,
+      "state_read_midpoint_time_s": 3.4235,
+      "paired": true,
+      "simulation_state_index": 6847,
+      "simulation_time_s": 3.4235,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0008378015126187313,
+        0.03417385336544987,
+        0.011526101643865083,
+        0.016864035488564966,
+        -0.025296993934430564,
+        0.006893867053102465,
+        0.03809214101676783
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 48,
+      "state_read_midpoint_time_s": 3.4965,
+      "paired": true,
+      "simulation_state_index": 6993,
+      "simulation_time_s": 3.4965,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -6.5416918701641236e-06,
+        0.03344633102944078,
+        0.010311430768222843,
+        0.018924924362245577,
+        -0.02529034360648258,
+        0.004768275646900744,
+        0.03741666165931268
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 49,
+      "state_read_midpoint_time_s": 3.568,
+      "paired": true,
+      "simulation_state_index": 7136,
+      "simulation_time_s": 3.568,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.00013350238941141346,
+        0.032748563782381696,
+        0.010347105811751592,
+        0.02103355951893615,
+        -0.02518741489598139,
+        0.0016431983116449445,
+        0.03761362206143559
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 50,
+      "state_read_midpoint_time_s": 3.6395,
+      "paired": true,
+      "simulation_state_index": 7279,
+      "simulation_time_s": 3.6395,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        4.661995701682464e-05,
+        0.03285086464911216,
+        0.011497293264700392,
+        0.022573147526100623,
+        -0.026695822322245447,
+        0.0006646039635018752,
+        0.03963509581799196
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 51,
+      "state_read_midpoint_time_s": 3.711,
+      "paired": true,
+      "simulation_state_index": 7422,
+      "simulation_time_s": 3.7110000000000003,
+      "pair_error_ms": 4.440892098500626e-13,
+      "sim_minus_observed_arm_rad": [
+        0.000556526899708018,
+        0.03380971811201608,
+        0.011493073364803222,
+        0.024265415208898578,
+        -0.025979470247977907,
+        0.000968508264803436,
+        0.04110786278356382
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 52,
+      "state_read_midpoint_time_s": 3.7835,
+      "paired": true,
+      "simulation_state_index": 7567,
+      "simulation_time_s": 3.7835,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0016427288283786118,
+        0.03482517858833578,
+        0.011915999237587252,
+        0.025559139636027517,
+        -0.02510651358234532,
+        0.0010790531000184345,
+        0.04159262981358125
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 53,
+      "state_read_midpoint_time_s": 3.8535,
+      "paired": true,
+      "simulation_state_index": 7707,
+      "simulation_time_s": 3.8535,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0024525218563528073,
+        0.03454268165895817,
+        0.011959422057589097,
+        0.025716565199578323,
+        -0.02463477647466006,
+        0.0009618371626709532,
+        0.041319888036460584
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 54,
+      "state_read_midpoint_time_s": 3.9245,
+      "paired": true,
+      "simulation_state_index": 7849,
+      "simulation_time_s": 3.9245,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.004111500298423977,
+        0.0356977777597266,
+        0.010734856656881217,
+        0.026795922815259665,
+        -0.024125998470896304,
+        0.00023422400911998764,
+        0.04178587487961427
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 55,
+      "state_read_midpoint_time_s": 3.9955,
+      "paired": true,
+      "simulation_state_index": 7991,
+      "simulation_time_s": 3.9955000000000003,
+      "pair_error_ms": 4.440892098500626e-13,
+      "sim_minus_observed_arm_rad": [
+        0.004330501410837434,
+        0.03578480739571638,
+        0.009771808512948926,
+        0.027151002970381644,
+        -0.02410911178019451,
+        -0.001276140509316459,
+        0.04016372854180972
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 56,
+      "state_read_midpoint_time_s": 4.067,
+      "paired": true,
+      "simulation_state_index": 8134,
+      "simulation_time_s": 4.067,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0032692817189597795,
+        0.037220491321578966,
+        0.011111165703537929,
+        0.02768599503999658,
+        -0.025030745531008092,
+        -0.0020227355260296065,
+        0.04061222937598241
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 57,
+      "state_read_midpoint_time_s": 4.137,
+      "paired": true,
+      "simulation_state_index": 8274,
+      "simulation_time_s": 4.1370000000000005,
+      "pair_error_ms": 8.881784197001252e-13,
+      "sim_minus_observed_arm_rad": [
+        0.0032211130895360846,
+        0.03797462033816121,
+        0.010075045151139661,
+        0.0280544391671822,
+        -0.024935785323794812,
+        -0.0020668570898174643,
+        0.04045186749822627
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 58,
+      "state_read_midpoint_time_s": 4.21,
+      "paired": true,
+      "simulation_state_index": 8420,
+      "simulation_time_s": 4.21,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.002494767748978513,
+        0.03849011071593485,
+        0.009268998095077904,
+        0.028621240988111474,
+        -0.02589957185501815,
+        -0.003317382223304133,
+        0.038523333274162797
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 59,
+      "state_read_midpoint_time_s": 4.2815,
+      "paired": true,
+      "simulation_state_index": 8563,
+      "simulation_time_s": 4.2815,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0019793552673084275,
+        0.03821960130056137,
+        0.007734460319620787,
+        0.029331801900112975,
+        -0.027240166890451473,
+        -0.00495621406313429,
+        0.03710954567355962
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 60,
+      "state_read_midpoint_time_s": 4.3505,
+      "paired": true,
+      "simulation_state_index": 8701,
+      "simulation_time_s": 4.3505,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0013036324032141139,
+        0.03748246380025893,
+        0.006958496142133785,
+        0.029673064872496546,
+        -0.026760019660872353,
+        -0.008060850793043084,
+        0.0357190124651694
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 61,
+      "state_read_midpoint_time_s": 4.4225,
+      "paired": true,
+      "simulation_state_index": 8845,
+      "simulation_time_s": 4.4225,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0014155480755112942,
+        0.03673334811041459,
+        0.005926993376254228,
+        0.030598014758175474,
+        -0.027392161072373772,
+        -0.011223027454613899,
+        0.035719508892324114
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 62,
+      "state_read_midpoint_time_s": 4.493,
+      "paired": true,
+      "simulation_state_index": 8986,
+      "simulation_time_s": 4.493,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0026409105679008754,
+        0.034902762314043684,
+        0.004376990773148973,
+        0.02942705290766856,
+        -0.027996371120656532,
+        -0.013267560973093673,
+        0.03751527028829993
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 63,
+      "state_read_midpoint_time_s": 4.5645,
+      "paired": true,
+      "simulation_state_index": 9129,
+      "simulation_time_s": 4.5645,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.003984878011948495,
+        0.03181089218007051,
+        0.0023333476111814105,
+        0.027390963526852108,
+        -0.02809045691946191,
+        -0.012904275878537153,
+        0.03705271715038272
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 64,
+      "state_read_midpoint_time_s": 4.635,
+      "paired": true,
+      "simulation_state_index": 9270,
+      "simulation_time_s": 4.635,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.005326283644776386,
+        0.02927048016762604,
+        0.00028216078772394515,
+        0.024770758449084163,
+        -0.027242664752154006,
+        -0.012227453507622332,
+        0.03527667497928666
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 65,
+      "state_read_midpoint_time_s": 4.707,
+      "paired": true,
+      "simulation_state_index": 9414,
+      "simulation_time_s": 4.707,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0068599415719633045,
+        0.02623039832507662,
+        -0.0016261250525485965,
+        0.021723393333573426,
+        -0.0276004363510072,
+        -0.01069393764046378,
+        0.036029485090097735
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 66,
+      "state_read_midpoint_time_s": 4.778,
+      "paired": true,
+      "simulation_state_index": 9556,
+      "simulation_time_s": 4.7780000000000005,
+      "pair_error_ms": 8.881784197001252e-13,
+      "sim_minus_observed_arm_rad": [
+        0.008664385050071832,
+        0.023588841224300938,
+        -0.003469122186844878,
+        0.018066989342738093,
+        -0.028362266382997547,
+        -0.00669560970404337,
+        0.037879942910703845
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 67,
+      "state_read_midpoint_time_s": 4.8485,
+      "paired": true,
+      "simulation_state_index": 9697,
+      "simulation_time_s": 4.8485000000000005,
+      "pair_error_ms": 8.881784197001252e-13,
+      "sim_minus_observed_arm_rad": [
+        0.01024651994152545,
+        0.0216111198313631,
+        -0.005194685467580132,
+        0.01521362939333537,
+        -0.02851621790780573,
+        -0.003220355392864249,
+        0.03777495839686262
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 68,
+      "state_read_midpoint_time_s": 4.9195,
+      "paired": true,
+      "simulation_state_index": 9839,
+      "simulation_time_s": 4.9195,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.010903591039479466,
+        0.020373291076323685,
+        -0.006670989668023555,
+        0.012902195364462798,
+        -0.02850856412950767,
+        -0.0006464185156267455,
+        0.03765267380213322
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 69,
+      "state_read_midpoint_time_s": 4.9915,
+      "paired": true,
+      "simulation_state_index": 9983,
+      "simulation_time_s": 4.9915,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.011457464268998935,
+        0.01961120160035157,
+        -0.008084610927252073,
+        0.011325286086286468,
+        -0.028080013537233245,
+        0.0015137798074000841,
+        0.037091385557812884
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 70,
+      "state_read_midpoint_time_s": 5.064,
+      "paired": true,
+      "simulation_state_index": 10128,
+      "simulation_time_s": 5.064,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.012236849026383528,
+        0.019707175716435488,
+        -0.009224775214325298,
+        0.010723004728794283,
+        -0.02726566701469338,
+        0.0024406773163323514,
+        0.03581665927472466
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 71,
+      "state_read_midpoint_time_s": 5.1355,
+      "paired": true,
+      "simulation_state_index": 10271,
+      "simulation_time_s": 5.1355,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.01296033582743547,
+        0.019306782553532242,
+        -0.009980077006865512,
+        0.010364944877220506,
+        -0.02696961515925894,
+        0.0021098254859897025,
+        0.035773654418590484
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 72,
+      "state_read_midpoint_time_s": 5.208,
+      "paired": true,
+      "simulation_state_index": 10416,
+      "simulation_time_s": 5.208,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013888647060515624,
+        0.019442683080227507,
+        -0.010556230145866027,
+        0.01121708543467781,
+        -0.027136597675998297,
+        0.0018267978490476011,
+        0.03559116239454685
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 73,
+      "state_read_midpoint_time_s": 5.281,
+      "paired": true,
+      "simulation_state_index": 10562,
+      "simulation_time_s": 5.281,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.015048746849875977,
+        0.020582997560174565,
+        -0.011292606732887706,
+        0.012674999922562602,
+        -0.027381892281814146,
+        0.0012083818078987285,
+        0.036492015695731905
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 74,
+      "state_read_midpoint_time_s": 5.3525,
+      "paired": true,
+      "simulation_state_index": 10705,
+      "simulation_time_s": 5.3525,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.015895905456779852,
+        0.0208586240756444,
+        -0.012141889595963684,
+        0.01385726860981995,
+        -0.02713554433473442,
+        5.0043424579815365e-05,
+        0.036480573466113886
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 75,
+      "state_read_midpoint_time_s": 5.4235,
+      "paired": true,
+      "simulation_state_index": 10847,
+      "simulation_time_s": 5.4235,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.016407925987575234,
+        0.021261654467530422,
+        -0.01286984801088853,
+        0.01608747792367371,
+        -0.026591010507073853,
+        -0.0021378596932426497,
+        0.035657050390502265
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 76,
+      "state_read_midpoint_time_s": 5.4955,
+      "paired": true,
+      "simulation_state_index": 10991,
+      "simulation_time_s": 5.4955,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.01743217084351162,
+        0.022472420948249194,
+        -0.01332967787521945,
+        0.018696233453919575,
+        -0.02699507286660449,
+        -0.005817254340276801,
+        0.03606012701803374
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 77,
+      "state_read_midpoint_time_s": 5.567,
+      "paired": true,
+      "simulation_state_index": 11134,
+      "simulation_time_s": 5.567,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.01881726286012872,
+        0.022831835843992843,
+        -0.013796866360104701,
+        0.020067106469691787,
+        -0.028055904827656603,
+        -0.008631792331981636,
+        0.037606416994435565
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 78,
+      "state_read_midpoint_time_s": 5.638,
+      "paired": true,
+      "simulation_state_index": 11276,
+      "simulation_time_s": 5.638,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.01959775495832322,
+        0.02323407243837955,
+        -0.01366057959886656,
+        0.021797430710251753,
+        -0.028150488039958316,
+        -0.01101006286038686,
+        0.038399597982891276
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 79,
+      "state_read_midpoint_time_s": 5.708,
+      "paired": true,
+      "simulation_state_index": 11416,
+      "simulation_time_s": 5.708,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.019185723463982923,
+        0.02436214283806032,
+        -0.013276994635797068,
+        0.023482073467019582,
+        -0.027533542219893098,
+        -0.014105517899767328,
+        0.03770939013376895
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 80,
+      "state_read_midpoint_time_s": 5.7795,
+      "paired": true,
+      "simulation_state_index": 11559,
+      "simulation_time_s": 5.7795000000000005,
+      "pair_error_ms": 8.881784197001252e-13,
+      "sim_minus_observed_arm_rad": [
+        0.01821783295328297,
+        0.024585612066300777,
+        -0.013006917372041946,
+        0.024740070062094333,
+        -0.027264621705317987,
+        -0.0179498586804403,
+        0.036846736164237615
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 81,
+      "state_read_midpoint_time_s": 5.851,
+      "paired": true,
+      "simulation_state_index": 11702,
+      "simulation_time_s": 5.851,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.018074694461896884,
+        0.025460665167017615,
+        -0.01318624447545072,
+        0.026377374543304022,
+        -0.028152948016283513,
+        -0.021652141219020482,
+        0.037181185273469364
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 82,
+      "state_read_midpoint_time_s": 5.9225,
+      "paired": true,
+      "simulation_state_index": 11845,
+      "simulation_time_s": 5.9225,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.017617507702410995,
+        0.02568289007353436,
+        -0.012988078556353339,
+        0.02659957170216698,
+        -0.028720606184034075,
+        -0.02443398780744177,
+        0.037092905430664236
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 83,
+      "state_read_midpoint_time_s": 5.9935,
+      "paired": true,
+      "simulation_state_index": 11987,
+      "simulation_time_s": 5.9935,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.01589395814023553,
+        0.02473614689706194,
+        -0.01181360762849254,
+        0.0265154418490936,
+        -0.028855480670450684,
+        -0.026462820302020074,
+        0.036292998698301826
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 84,
+      "state_read_midpoint_time_s": 6.0645,
+      "paired": true,
+      "simulation_state_index": 12129,
+      "simulation_time_s": 6.0645,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.014731535987159844,
+        0.02435482918484938,
+        -0.011470954857503615,
+        0.026151955857218745,
+        -0.0282339938539983,
+        -0.027534868526648548,
+        0.03568047632850069
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 85,
+      "state_read_midpoint_time_s": 6.1365,
+      "paired": true,
+      "simulation_state_index": 12273,
+      "simulation_time_s": 6.1365,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.014645406330377614,
+        0.023405455681593967,
+        -0.012341468520840226,
+        0.02461531389468652,
+        -0.02762380255994648,
+        -0.027284107156527515,
+        0.03516038813346478
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 86,
+      "state_read_midpoint_time_s": 6.2065,
+      "paired": true,
+      "simulation_state_index": 12413,
+      "simulation_time_s": 6.2065,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.014427074964606296,
+        0.02202578439078129,
+        -0.012342599555596481,
+        0.023607418970436722,
+        -0.02724763618411344,
+        -0.027326798057186963,
+        0.034857935413880936
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 87,
+      "state_read_midpoint_time_s": 6.2775,
+      "paired": true,
+      "simulation_state_index": 12555,
+      "simulation_time_s": 6.2775,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013623625926172278,
+        0.02179005852955873,
+        -0.011427101099940717,
+        0.02316416130929566,
+        -0.02677839744433927,
+        -0.027517197505965374,
+        0.0343677796697025
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 88,
+      "state_read_midpoint_time_s": 6.3485,
+      "paired": true,
+      "simulation_state_index": 12697,
+      "simulation_time_s": 6.3485000000000005,
+      "pair_error_ms": 8.881784197001252e-13,
+      "sim_minus_observed_arm_rad": [
+        0.0139215556060171,
+        0.020421771365281505,
+        -0.011148576027104035,
+        0.02207899518170553,
+        -0.026262382075906837,
+        -0.027420638180043255,
+        0.03411778316478642
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 89,
+      "state_read_midpoint_time_s": 6.421,
+      "paired": true,
+      "simulation_state_index": 12842,
+      "simulation_time_s": 6.421,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.015042363990606461,
+        0.01961416581265002,
+        -0.01176675330924759,
+        0.021223907503768125,
+        -0.025928517415890112,
+        -0.02685114158186419,
+        0.03392660361522715
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 90,
+      "state_read_midpoint_time_s": 6.4905,
+      "paired": true,
+      "simulation_state_index": 12981,
+      "simulation_time_s": 6.4905,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.015725956048808803,
+        0.018343148570998224,
+        -0.011943460238918069,
+        0.019424341780999388,
+        -0.025609393081544224,
+        -0.02531874203623108,
+        0.0334954064646632
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 91,
+      "state_read_midpoint_time_s": 6.5625,
+      "paired": true,
+      "simulation_state_index": 13125,
+      "simulation_time_s": 6.5625,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.016452389844086174,
+        0.016912033062150833,
+        -0.011882912661825368,
+        0.017779650079036813,
+        -0.026275554348566182,
+        -0.024070123369411167,
+        0.033715982279788004
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 92,
+      "state_read_midpoint_time_s": 6.6325,
+      "paired": true,
+      "simulation_state_index": 13265,
+      "simulation_time_s": 6.6325,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.017376467796178102,
+        0.017314012286277825,
+        -0.01194543463147655,
+        0.0175032303329119,
+        -0.02844784599806857,
+        -0.023409218827282974,
+        0.036791637929004306
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 93,
+      "state_read_midpoint_time_s": 6.705,
+      "paired": true,
+      "simulation_state_index": 13410,
+      "simulation_time_s": 6.705,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.018070505779533813,
+        0.01794320328468657,
+        -0.01202997161769271,
+        0.017616415180169653,
+        -0.030369016592775522,
+        -0.023288087227404386,
+        0.03957382568337464
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 94,
+      "state_read_midpoint_time_s": 6.775,
+      "paired": true,
+      "simulation_state_index": 13550,
+      "simulation_time_s": 6.775,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.018170296236408368,
+        0.01892816862663399,
+        -0.012427028558026978,
+        0.018497655517381695,
+        -0.0314284778792783,
+        -0.023833372566639532,
+        0.0398014346106329
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 95,
+      "state_read_midpoint_time_s": 6.848,
+      "paired": true,
+      "simulation_state_index": 13696,
+      "simulation_time_s": 6.848,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.017444246557365484,
+        0.020053036298203264,
+        -0.012460243770621618,
+        0.019906871507504587,
+        -0.03160650192634698,
+        -0.024987215382767047,
+        0.03912747957152707
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 96,
+      "state_read_midpoint_time_s": 6.92,
+      "paired": true,
+      "simulation_state_index": 13840,
+      "simulation_time_s": 6.92,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.016681607005078064,
+        0.01997257597843549,
+        -0.012315288550996263,
+        0.020896996483025454,
+        -0.031117341646115626,
+        -0.026515337323809174,
+        0.038049387127369716
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 97,
+      "state_read_midpoint_time_s": 6.9905,
+      "paired": true,
+      "simulation_state_index": 13981,
+      "simulation_time_s": 6.9905,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.015100385937032362,
+        0.020113415154154046,
+        -0.011415724203056532,
+        0.022064015658658676,
+        -0.029941662429950777,
+        -0.027940937689663325,
+        0.03706143059582434
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 98,
+      "state_read_midpoint_time_s": 7.0615,
+      "paired": true,
+      "simulation_state_index": 14123,
+      "simulation_time_s": 7.0615000000000006,
+      "pair_error_ms": 8.881784197001252e-13,
+      "sim_minus_observed_arm_rad": [
+        0.014361163043536851,
+        0.02056822985557366,
+        -0.01122469341538844,
+        0.023089418480891855,
+        -0.027713037247747235,
+        -0.029065804746205348,
+        0.035009088900270324
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 99,
+      "state_read_midpoint_time_s": 7.1325,
+      "paired": true,
+      "simulation_state_index": 14265,
+      "simulation_time_s": 7.1325,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.014200559407455182,
+        0.02025967644108012,
+        -0.011129493926549043,
+        0.0231812518245591,
+        -0.025501272624966098,
+        -0.030173849449393497,
+        0.033218290660001926
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 100,
+      "state_read_midpoint_time_s": 7.204,
+      "paired": true,
+      "simulation_state_index": 14408,
+      "simulation_time_s": 7.204,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013871077307129415,
+        0.02013376026951119,
+        -0.011016210245868123,
+        0.02365694009342345,
+        -0.02377595093924484,
+        -0.03130683730473294,
+        0.03211383204196261
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 101,
+      "state_read_midpoint_time_s": 7.276,
+      "paired": true,
+      "simulation_state_index": 14552,
+      "simulation_time_s": 7.276,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013114893878642037,
+        0.020382022766241903,
+        -0.010448006677624869,
+        0.024089954749014098,
+        -0.021879519473306186,
+        -0.03251400717553965,
+        0.02991033261498066
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 102,
+      "state_read_midpoint_time_s": 7.348,
+      "paired": true,
+      "simulation_state_index": 14696,
+      "simulation_time_s": 7.348,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.012561023074825511,
+        0.01954249976063832,
+        -0.00984779692624875,
+        0.023357985756510935,
+        -0.020396335364521234,
+        -0.033159559947871564,
+        0.028308110484664306
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 103,
+      "state_read_midpoint_time_s": 7.4195,
+      "paired": true,
+      "simulation_state_index": 14839,
+      "simulation_time_s": 7.4195,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.012612373821914408,
+        0.01849384572710594,
+        -0.00935835624696759,
+        0.022295544800468914,
+        -0.0197440596406101,
+        -0.03323481367818948,
+        0.027851415656177436
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 104,
+      "state_read_midpoint_time_s": 7.4895,
+      "paired": true,
+      "simulation_state_index": 14979,
+      "simulation_time_s": 7.4895000000000005,
+      "pair_error_ms": 8.881784197001252e-13,
+      "sim_minus_observed_arm_rad": [
+        0.013184979126230734,
+        0.017107901341790188,
+        -0.008842541345759035,
+        0.021076976365180577,
+        -0.019805378590506045,
+        -0.03256443969121836,
+        0.027902096044088887
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 105,
+      "state_read_midpoint_time_s": 7.561,
+      "paired": true,
+      "simulation_state_index": 15122,
+      "simulation_time_s": 7.561,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013511786677980087,
+        0.016369020870354134,
+        -0.008586090788404742,
+        0.020046465742000752,
+        -0.019561471148018345,
+        -0.032218190921204926,
+        0.02729822021934636
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 106,
+      "state_read_midpoint_time_s": 7.634,
+      "paired": true,
+      "simulation_state_index": 15268,
+      "simulation_time_s": 7.634,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.014082598551462905,
+        0.01636773731187685,
+        -0.008848545084135621,
+        0.020109395814168263,
+        -0.01963063953468791,
+        -0.0322701265535148,
+        0.027055246246345366
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.25
+    },
+    {
+      "h5_row": 107,
+      "state_read_midpoint_time_s": 7.705,
+      "paired": true,
+      "simulation_state_index": 15410,
+      "simulation_time_s": 7.705,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.014982297739354111,
+        0.016110828537399646,
+        -0.009694445413563544,
+        0.019763337046549534,
+        -0.02033332892012718,
+        -0.032531262053698384,
+        0.027223129223522435
+      ],
+      "observed_gripper_norm": 0.026431767101514736,
+      "commanded_gripper_norm": 0.27643176710151474
+    },
+    {
+      "h5_row": 108,
+      "state_read_midpoint_time_s": 7.7755,
+      "paired": true,
+      "simulation_state_index": 15551,
+      "simulation_time_s": 7.7755,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.015707984348667214,
+        0.014893426296634482,
+        -0.010433938135244073,
+        0.018832646768867978,
+        -0.02114481358320655,
+        -0.032768595587185256,
+        0.02703800059528738
+      ],
+      "observed_gripper_norm": 0.09251105337446874,
+      "commanded_gripper_norm": 0.34251105337446874
+    },
+    {
+      "h5_row": 109,
+      "state_read_midpoint_time_s": 7.8465,
+      "paired": true,
+      "simulation_state_index": 15693,
+      "simulation_time_s": 7.8465,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.01589479825724141,
+        0.013423924196879877,
+        -0.010262324846641097,
+        0.018293056148934284,
+        -0.02072122053912237,
+        -0.032575304504439906,
+        0.026233712694451294
+      ],
+      "observed_gripper_norm": 0.18942732822094954,
+      "commanded_gripper_norm": 0.41740087024533534
+    },
+    {
+      "h5_row": 110,
+      "state_read_midpoint_time_s": 7.9175,
+      "paired": true,
+      "simulation_state_index": 15835,
+      "simulation_time_s": 7.9175,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.015342218824682785,
+        0.012142598177959152,
+        -0.009934866874927797,
+        0.018442602556336674,
+        -0.01989450497157022,
+        -0.03318773179585799,
+        0.025208303874722726
+      ],
+      "observed_gripper_norm": 0.26431714509181614,
+      "commanded_gripper_norm": 0.5143171450918161
+    },
+    {
+      "h5_row": 111,
+      "state_read_midpoint_time_s": 7.9905,
+      "paired": true,
+      "simulation_state_index": 15981,
+      "simulation_time_s": 7.9905,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.014471070825912175,
+        0.011990598532230834,
+        -0.009591892492955261,
+        0.018242131309976095,
+        -0.019319543368086917,
+        -0.03412676398874792,
+        0.023601312657045348
+      ],
+      "observed_gripper_norm": 0.348017624041428,
+      "commanded_gripper_norm": 0.5803964751917144
+    },
+    {
+      "h5_row": 112,
+      "state_read_midpoint_time_s": 8.061,
+      "paired": true,
+      "simulation_state_index": 16122,
+      "simulation_time_s": 8.061,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013001390659173967,
+        0.012155000951395267,
+        -0.00932253270602346,
+        0.017129379792192978,
+        -0.01921467309199279,
+        -0.033354353468486586,
+        0.021039671255367653
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 113,
+      "state_read_midpoint_time_s": 8.132,
+      "paired": true,
+      "simulation_state_index": 16264,
+      "simulation_time_s": 8.132,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.012399825094378841,
+        0.011951363647287383,
+        -0.009182489220834564,
+        0.016557591060200494,
+        -0.019201483382903756,
+        -0.03253685530423889,
+        0.018510262078471618
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 114,
+      "state_read_midpoint_time_s": 8.204,
+      "paired": true,
+      "simulation_state_index": 16408,
+      "simulation_time_s": 8.204,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.011856661446847105,
+        0.01121763574779533,
+        -0.009147710104111816,
+        0.015644314329379405,
+        -0.01878605652761231,
+        -0.031563225342059464,
+        0.017346094188271155
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 115,
+      "state_read_midpoint_time_s": 8.2745,
+      "paired": true,
+      "simulation_state_index": 16549,
+      "simulation_time_s": 8.2745,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.011658348344527919,
+        0.010718914544227687,
+        -0.009053573162782207,
+        0.015157455765383077,
+        -0.018659868906721805,
+        -0.03132745167072404,
+        0.01662704511287716
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 116,
+      "state_read_midpoint_time_s": 8.3465,
+      "paired": true,
+      "simulation_state_index": 16693,
+      "simulation_time_s": 8.3465,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.011637997199557049,
+        0.009859885226518483,
+        -0.008955126910122884,
+        0.014551823980178291,
+        -0.01869813242028623,
+        -0.0312417922012429,
+        0.016247201321996085
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 117,
+      "state_read_midpoint_time_s": 8.4175,
+      "paired": true,
+      "simulation_state_index": 16835,
+      "simulation_time_s": 8.4175,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.01166484097623452,
+        0.007149816804770059,
+        -0.008644754244638411,
+        0.012351820937634095,
+        -0.018968045398929184,
+        -0.030380158511597255,
+        0.01561261316722029
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 118,
+      "state_read_midpoint_time_s": 8.489,
+      "paired": true,
+      "simulation_state_index": 16978,
+      "simulation_time_s": 8.489,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.012060403112568036,
+        -0.0018351875401695361,
+        -0.008623326158639852,
+        0.0038235078131054756,
+        -0.02018569328555192,
+        -0.02440726839491969,
+        0.016906660850510624
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 119,
+      "state_read_midpoint_time_s": 8.562,
+      "paired": true,
+      "simulation_state_index": 17124,
+      "simulation_time_s": 8.562,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.012544521854721435,
+        -0.01397636216685405,
+        -0.008966612598772565,
+        -0.008260063774678361,
+        -0.022371138312842792,
+        -0.017335921907799534,
+        0.018435870081085604
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 120,
+      "state_read_midpoint_time_s": 8.6335,
+      "paired": true,
+      "simulation_state_index": 17267,
+      "simulation_time_s": 8.6335,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013004148084415107,
+        -0.02827145152042626,
+        -0.009715772192804846,
+        -0.021919647161996014,
+        -0.025572992961761076,
+        -0.010316838525251892,
+        0.019978920475843598
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 121,
+      "state_read_midpoint_time_s": 8.705,
+      "paired": true,
+      "simulation_state_index": 17410,
+      "simulation_time_s": 8.705,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0127309971549813,
+        -0.03927071518839803,
+        -0.010048562810711759,
+        -0.033109394972933526,
+        -0.027812078276629182,
+        -0.004708768480542247,
+        0.019296895191539765
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 122,
+      "state_read_midpoint_time_s": 8.776,
+      "paired": true,
+      "simulation_state_index": 17552,
+      "simulation_time_s": 8.776,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.010924362082224165,
+        -0.04786523604574816,
+        -0.009154078996652142,
+        -0.041483088538003976,
+        -0.028122553503461517,
+        -0.0016182459231806057,
+        0.014873075279999814
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 123,
+      "state_read_midpoint_time_s": 8.8475,
+      "paired": true,
+      "simulation_state_index": 17695,
+      "simulation_time_s": 8.8475,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.008991715639127984,
+        -0.05299226799789042,
+        -0.007903158919907567,
+        -0.04733847743926978,
+        -0.02778848783686913,
+        0.0003764004419108957,
+        0.010029099090455795
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 124,
+      "state_read_midpoint_time_s": 8.919,
+      "paired": true,
+      "simulation_state_index": 17838,
+      "simulation_time_s": 8.919,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0069596746360338635,
+        -0.056394933741624576,
+        -0.00628214571164095,
+        -0.05177583006039477,
+        -0.0261389276519996,
+        0.0023449911601072237,
+        0.0059815739127203615
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 125,
+      "state_read_midpoint_time_s": 8.9895,
+      "paired": true,
+      "simulation_state_index": 17979,
+      "simulation_time_s": 8.9895,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.005066242063398452,
+        -0.05837849085015384,
+        -0.004954122409687428,
+        -0.054286645083131635,
+        -0.025643633649753583,
+        0.004349702643478448,
+        0.0034284697496090866
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 126,
+      "state_read_midpoint_time_s": 9.0605,
+      "paired": true,
+      "simulation_state_index": 18121,
+      "simulation_time_s": 9.0605,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0023595750042742503,
+        -0.06085239857737185,
+        -0.0037305372733208234,
+        -0.05696866375209897,
+        -0.025366096501319824,
+        0.006866280790134738,
+        0.0010960704756586281
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 127,
+      "state_read_midpoint_time_s": 9.1315,
+      "paired": true,
+      "simulation_state_index": 18263,
+      "simulation_time_s": 9.1315,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0006897124285397127,
+        -0.061934681667578206,
+        -0.0025122296762479374,
+        -0.05833728364166069,
+        -0.024907582672288903,
+        0.008414252616118834,
+        -0.0017922855803019777
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 128,
+      "state_read_midpoint_time_s": 9.203,
+      "paired": true,
+      "simulation_state_index": 18406,
+      "simulation_time_s": 9.203,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.004302096528903482,
+        -0.06535943643901415,
+        -0.001445056738138252,
+        -0.06078639399447994,
+        -0.02464388066064266,
+        0.009219434152854422,
+        -0.005846912405204185
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 129,
+      "state_read_midpoint_time_s": 9.2735,
+      "paired": true,
+      "simulation_state_index": 18547,
+      "simulation_time_s": 9.2735,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.007744802075735385,
+        -0.06683311107954598,
+        -0.0005162548312526022,
+        -0.06157924440379947,
+        -0.023426064877521025,
+        0.009361094099056277,
+        -0.009184113560430252
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 130,
+      "state_read_midpoint_time_s": 9.3485,
+      "paired": true,
+      "simulation_state_index": 18697,
+      "simulation_time_s": 9.3485,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.011140583497588952,
+        -0.06819350569760041,
+        0.00023215572666706458,
+        -0.061655881694747006,
+        -0.02062553051004762,
+        0.008928982688399145,
+        -0.013044156308873456
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 131,
+      "state_read_midpoint_time_s": 9.42,
+      "paired": true,
+      "simulation_state_index": 18840,
+      "simulation_time_s": 9.42,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.013125961169685119,
+        -0.06813741888470326,
+        0.0007425259645232746,
+        -0.06054535400360983,
+        -0.017886839203750338,
+        0.008060712917623114,
+        -0.015773432093035944
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 132,
+      "state_read_midpoint_time_s": 9.4915,
+      "paired": true,
+      "simulation_state_index": 18983,
+      "simulation_time_s": 9.4915,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015057826827430232,
+        -0.06734349963514102,
+        0.0011024793887415008,
+        -0.05843769314649894,
+        -0.015318070135704437,
+        0.0059603302647430745,
+        -0.01789975137930222
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 133,
+      "state_read_midpoint_time_s": 9.565,
+      "paired": true,
+      "simulation_state_index": 19130,
+      "simulation_time_s": 9.565,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01654407259433152,
+        -0.0662025542168167,
+        0.0018228927126130098,
+        -0.055964100121311144,
+        -0.012091089565790192,
+        0.0034120870874692066,
+        -0.020119707549725696
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 134,
+      "state_read_midpoint_time_s": 9.636,
+      "paired": true,
+      "simulation_state_index": 19272,
+      "simulation_time_s": 9.636000000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.01791871439828613,
+        -0.06657584479627271,
+        0.0020232208743064806,
+        -0.05496250531854674,
+        -0.006949176253979533,
+        0.0023067749034568763,
+        -0.02297159380848901
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 135,
+      "state_read_midpoint_time_s": 9.7065,
+      "paired": true,
+      "simulation_state_index": 19413,
+      "simulation_time_s": 9.7065,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01866772151633908,
+        -0.06587101320440603,
+        0.001987078845987443,
+        -0.05365441642889879,
+        -0.0009403699796486642,
+        0.0020008084733400544,
+        -0.026935745173264913
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 136,
+      "state_read_midpoint_time_s": 9.7785,
+      "paired": true,
+      "simulation_state_index": 19557,
+      "simulation_time_s": 9.778500000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.018873457949940747,
+        -0.06465343655034683,
+        0.002426720563805572,
+        -0.05230184769393187,
+        0.004349908771955874,
+        0.002471616876209115,
+        -0.03009890455021147
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 137,
+      "state_read_midpoint_time_s": 9.85,
+      "paired": true,
+      "simulation_state_index": 19700,
+      "simulation_time_s": 9.85,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.018556470767833094,
+        -0.06163382922450407,
+        0.003411031739463437,
+        -0.04967121486961279,
+        0.009905685471036207,
+        0.002964617287386062,
+        -0.033396566362378644
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 138,
+      "state_read_midpoint_time_s": 9.9215,
+      "paired": true,
+      "simulation_state_index": 19843,
+      "simulation_time_s": 9.9215,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.018498734689427476,
+        -0.05965250457961163,
+        0.0033026656197893377,
+        -0.04801462659653444,
+        0.014060688225264989,
+        0.004190528876202304,
+        -0.035578323129495715
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 139,
+      "state_read_midpoint_time_s": 9.993,
+      "paired": true,
+      "simulation_state_index": 19986,
+      "simulation_time_s": 9.993,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017390297323146037,
+        -0.05649778613638203,
+        0.002370480671626988,
+        -0.045131900467484165,
+        0.017419086301321135,
+        0.0038144735386276274,
+        -0.036672782648781044
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 140,
+      "state_read_midpoint_time_s": 10.0635,
+      "paired": true,
+      "simulation_state_index": 20127,
+      "simulation_time_s": 10.0635,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017743216452343766,
+        -0.05321804198015537,
+        0.0014514225741934263,
+        -0.04180376285510601,
+        0.020456849292072643,
+        0.0028547987211018366,
+        -0.04025044718594606
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 141,
+      "state_read_midpoint_time_s": 10.135,
+      "paired": true,
+      "simulation_state_index": 20270,
+      "simulation_time_s": 10.135,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01875745656100916,
+        -0.050790805777948166,
+        0.0015591043229642183,
+        -0.03886137498471287,
+        0.022788603146646658,
+        0.0015779996140481423,
+        -0.04303752049585885
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 142,
+      "state_read_midpoint_time_s": 10.207,
+      "paired": true,
+      "simulation_state_index": 20414,
+      "simulation_time_s": 10.207,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.018921698010329432,
+        -0.04953333519209089,
+        0.00034679972335633063,
+        -0.03726662407318271,
+        0.02193659480067167,
+        0.0003784624122999958,
+        -0.042679858231642664
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 143,
+      "state_read_midpoint_time_s": 10.278,
+      "paired": true,
+      "simulation_state_index": 20556,
+      "simulation_time_s": 10.278,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017940367623602425,
+        -0.04835222276105921,
+        0.0011460643760807026,
+        -0.035679158338107086,
+        0.021191395821178752,
+        -0.0013314913049984334,
+        -0.04053581232334702
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 144,
+      "state_read_midpoint_time_s": 10.3495,
+      "paired": true,
+      "simulation_state_index": 20699,
+      "simulation_time_s": 10.3495,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.016782013233855603,
+        -0.04644737067404335,
+        0.0011808513773946799,
+        -0.03395100656670236,
+        0.02015902292935033,
+        -0.0026269078822496184,
+        -0.039043614558912365
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 145,
+      "state_read_midpoint_time_s": 10.4195,
+      "paired": true,
+      "simulation_state_index": 20839,
+      "simulation_time_s": 10.419500000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.015326355698338248,
+        -0.04511836200205774,
+        0.0016566849782690303,
+        -0.031529673070812336,
+        0.01959746664686511,
+        -0.006168405968848045,
+        -0.036321796812370244
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 146,
+      "state_read_midpoint_time_s": 10.49,
+      "paired": true,
+      "simulation_state_index": 20980,
+      "simulation_time_s": 10.49,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015186441044007999,
+        -0.042576382816322145,
+        0.0011824551031415394,
+        -0.02820896711099996,
+        0.020489374122037655,
+        -0.009375729000017152,
+        -0.03670883680317483
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 147,
+      "state_read_midpoint_time_s": 10.562,
+      "paired": true,
+      "simulation_state_index": 21124,
+      "simulation_time_s": 10.562,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015018558546923615,
+        -0.03894185713030318,
+        0.0017775629803681234,
+        -0.02448655370909858,
+        0.021315721383953653,
+        -0.012549629874649249,
+        -0.0362941878996651
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 148,
+      "state_read_midpoint_time_s": 10.632,
+      "paired": true,
+      "simulation_state_index": 21264,
+      "simulation_time_s": 10.632,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.014939931487356926,
+        -0.0362478649146563,
+        0.0013765747160028804,
+        -0.02103771685199529,
+        0.02238206181011786,
+        -0.015603661703799343,
+        -0.03781120005689065
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 149,
+      "state_read_midpoint_time_s": 10.703,
+      "paired": true,
+      "simulation_state_index": 21406,
+      "simulation_time_s": 10.703,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0144469513395287,
+        -0.034709919305534236,
+        0.0020000257976586083,
+        -0.018095510482496024,
+        0.02307624002451049,
+        -0.01861149692253994,
+        -0.036083529582715435
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 150,
+      "state_read_midpoint_time_s": 10.775,
+      "paired": true,
+      "simulation_state_index": 21550,
+      "simulation_time_s": 10.775,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.014959295515888892,
+        -0.0330092659130813,
+        0.00193605493955043,
+        -0.014893296937141809,
+        0.02257889290483897,
+        -0.02139565163443713,
+        -0.036886917254998264
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 151,
+      "state_read_midpoint_time_s": 10.845,
+      "paired": true,
+      "simulation_state_index": 21690,
+      "simulation_time_s": 10.845,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015046075866103424,
+        -0.03125075836380343,
+        0.0020985621045710445,
+        -0.011379337968207004,
+        0.02326996672921984,
+        -0.02443609933597024,
+        -0.03558537248715421
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 152,
+      "state_read_midpoint_time_s": 10.9165,
+      "paired": true,
+      "simulation_state_index": 21833,
+      "simulation_time_s": 10.916500000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.015558701093519624,
+        -0.029022475595415514,
+        0.001597558012218267,
+        -0.0072752442688703844,
+        0.02212622479157446,
+        -0.028277499129475192,
+        -0.03439320228617815
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 153,
+      "state_read_midpoint_time_s": 10.987,
+      "paired": true,
+      "simulation_state_index": 21974,
+      "simulation_time_s": 10.987,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0169098544274741,
+        -0.027188467928832033,
+        0.0015710542845761566,
+        -0.0033252451984191467,
+        0.022160407601366172,
+        -0.03268242841980973,
+        -0.03549116784349904
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 154,
+      "state_read_midpoint_time_s": 11.059,
+      "paired": true,
+      "simulation_state_index": 22118,
+      "simulation_time_s": 11.059000000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.01707201125237627,
+        -0.026006183686129256,
+        0.0012517967378598699,
+        0.000282142846657063,
+        0.0239479616186771,
+        -0.037377262414044043,
+        -0.03570660214994148
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 155,
+      "state_read_midpoint_time_s": 11.13,
+      "paired": true,
+      "simulation_state_index": 22260,
+      "simulation_time_s": 11.13,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017391801373964344,
+        -0.024638504126300392,
+        0.0005621489745811226,
+        0.0037990158473930613,
+        0.023528766408112786,
+        -0.04184862895690422,
+        -0.03595122597037759
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 156,
+      "state_read_midpoint_time_s": 11.2005,
+      "paired": true,
+      "simulation_state_index": 22401,
+      "simulation_time_s": 11.2005,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017963445632500408,
+        -0.023946598611591582,
+        0.0008310481825602178,
+        0.006423777217138493,
+        0.022602067581868043,
+        -0.04590362338664988,
+        -0.03482338488315517
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 157,
+      "state_read_midpoint_time_s": 11.272,
+      "paired": true,
+      "simulation_state_index": 22544,
+      "simulation_time_s": 11.272,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01809214975027619,
+        -0.022858288194782257,
+        0.00016964825227172575,
+        0.008911499368123632,
+        0.02320627667478853,
+        -0.04862430838186116,
+        -0.03578923193699546
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 158,
+      "state_read_midpoint_time_s": 11.343,
+      "paired": true,
+      "simulation_state_index": 22686,
+      "simulation_time_s": 11.343,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017854051976056676,
+        -0.021170533736602635,
+        0.00016065742638252112,
+        0.011220268322346794,
+        0.023897438051027314,
+        -0.050274995795570376,
+        -0.03694391814621123
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 159,
+      "state_read_midpoint_time_s": 11.4145,
+      "paired": true,
+      "simulation_state_index": 22829,
+      "simulation_time_s": 11.4145,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.018256623115174023,
+        -0.019263182553649734,
+        0.0005305744712355842,
+        0.012902524205827604,
+        0.02287327435231848,
+        -0.05137775598124028,
+        -0.03637581329894268
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 160,
+      "state_read_midpoint_time_s": 11.485,
+      "paired": true,
+      "simulation_state_index": 22970,
+      "simulation_time_s": 11.485,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01721666867326585,
+        -0.01722908150018171,
+        0.0008851596580772836,
+        0.014047533754490082,
+        0.02266741956782803,
+        -0.05020532258209709,
+        -0.03407057998459373
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 161,
+      "state_read_midpoint_time_s": 11.556,
+      "paired": true,
+      "simulation_state_index": 23112,
+      "simulation_time_s": 11.556000000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.017153827028996343,
+        -0.014905542398703012,
+        0.0011839641070672258,
+        0.01567347276758113,
+        0.022573595078827974,
+        -0.049583657482012544,
+        -0.03331711144862126
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 162,
+      "state_read_midpoint_time_s": 11.6275,
+      "paired": true,
+      "simulation_state_index": 23255,
+      "simulation_time_s": 11.6275,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.016980137145747504,
+        -0.013052344037235753,
+        0.001555437919325997,
+        0.01725994883473403,
+        0.02405456693961594,
+        -0.05059393475656293,
+        -0.0333277602047799
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 163,
+      "state_read_midpoint_time_s": 11.699,
+      "paired": true,
+      "simulation_state_index": 23398,
+      "simulation_time_s": 11.699,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01638567153374157,
+        -0.01127981556777662,
+        0.001070622225107981,
+        0.018320701272149797,
+        0.02451396488933727,
+        -0.05060732032239734,
+        -0.033935417172902715
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 164,
+      "state_read_midpoint_time_s": 11.77,
+      "paired": true,
+      "simulation_state_index": 23540,
+      "simulation_time_s": 11.77,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.016169313194461327,
+        -0.009825199349518293,
+        0.0012870297252374485,
+        0.019181968926221593,
+        0.023604317715118478,
+        -0.05010064220099064,
+        -0.033461564980866276
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 165,
+      "state_read_midpoint_time_s": 11.842,
+      "paired": true,
+      "simulation_state_index": 23684,
+      "simulation_time_s": 11.842,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.016647054824570046,
+        -0.008018234761365537,
+        0.0015983773710847304,
+        0.020660924282336346,
+        0.02254979555388112,
+        -0.05113868937432153,
+        -0.031110200632620932
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 166,
+      "state_read_midpoint_time_s": 11.914,
+      "paired": true,
+      "simulation_state_index": 23828,
+      "simulation_time_s": 11.914,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.016725787128756636,
+        -0.006945885541929498,
+        0.0017227134465553073,
+        0.021661581869650615,
+        0.021514781135037797,
+        -0.05099117368722261,
+        -0.027097278343023223
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 167,
+      "state_read_midpoint_time_s": 11.985,
+      "paired": true,
+      "simulation_state_index": 23970,
+      "simulation_time_s": 11.985,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015504556958451432,
+        -0.005289844691840108,
+        0.001410764411525961,
+        0.022744940397660507,
+        0.02207643935572226,
+        -0.05054061346297534,
+        -0.02230097691718025
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 168,
+      "state_read_midpoint_time_s": 12.0565,
+      "paired": true,
+      "simulation_state_index": 24113,
+      "simulation_time_s": 12.0565,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015897468436284923,
+        -0.003824284781080033,
+        0.0024434875198358075,
+        0.02349465083859803,
+        0.021277611640001,
+        -0.05104822899566486,
+        -0.0165532562423496
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 169,
+      "state_read_midpoint_time_s": 12.128,
+      "paired": true,
+      "simulation_state_index": 24256,
+      "simulation_time_s": 12.128,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015360518705899079,
+        -0.0011234275687389385,
+        0.0027817068974821113,
+        0.02463749186950759,
+        0.020372841203451064,
+        -0.04962215109311563,
+        -0.010809267240663223
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 170,
+      "state_read_midpoint_time_s": 12.1995,
+      "paired": true,
+      "simulation_state_index": 24399,
+      "simulation_time_s": 12.1995,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01459615299967379,
+        0.0018105759884601853,
+        0.0033100958971188366,
+        0.02616548860823098,
+        0.02011197058477912,
+        -0.050032828955138164,
+        -0.0049331139072779084
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 171,
+      "state_read_midpoint_time_s": 12.271,
+      "paired": true,
+      "simulation_state_index": 24542,
+      "simulation_time_s": 12.271,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01382615304116483,
+        0.00550738823588048,
+        0.0028536056313220315,
+        0.028775798580212175,
+        0.020030573363402027,
+        -0.04987820541218291,
+        0.00047131764136598697
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 172,
+      "state_read_midpoint_time_s": 12.3435,
+      "paired": true,
+      "simulation_state_index": 24687,
+      "simulation_time_s": 12.3435,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01332125981566315,
+        0.009520350540399732,
+        0.0029066099269204615,
+        0.03132339873190659,
+        0.019345610393188162,
+        -0.0486112627959443,
+        0.005480427992100134
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 173,
+      "state_read_midpoint_time_s": 12.4135,
+      "paired": true,
+      "simulation_state_index": 24827,
+      "simulation_time_s": 12.4135,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.014219453284729594,
+        0.012559457240450182,
+        0.0043892110955597585,
+        0.033338385937078385,
+        0.016993773307843574,
+        -0.04936793593358901,
+        0.009686271091446708
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 174,
+      "state_read_midpoint_time_s": 12.4855,
+      "paired": true,
+      "simulation_state_index": 24971,
+      "simulation_time_s": 12.4855,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.014653884651984916,
+        0.016145839065857592,
+        0.00495858922416989,
+        0.03654919848154403,
+        0.01633365289114086,
+        -0.050880755690489554,
+        0.013184612068015245
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 175,
+      "state_read_midpoint_time_s": 12.5555,
+      "paired": true,
+      "simulation_state_index": 25111,
+      "simulation_time_s": 12.5555,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.014513959005122229,
+        0.020162121987260365,
+        0.005559265867956464,
+        0.03889618273137163,
+        0.016320163044753755,
+        -0.050705697392293914,
+        0.015085457725891205
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 176,
+      "state_read_midpoint_time_s": 12.628,
+      "paired": true,
+      "simulation_state_index": 25256,
+      "simulation_time_s": 12.628,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.014412367883462007,
+        0.023084961481553874,
+        0.006448106037920814,
+        0.041196476159750084,
+        0.01677699407315042,
+        -0.04991281771034206,
+        0.01667112151194261
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 177,
+      "state_read_midpoint_time_s": 12.6975,
+      "paired": true,
+      "simulation_state_index": 25395,
+      "simulation_time_s": 12.6975,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.013860826160213308,
+        0.026578704206234087,
+        0.006748029777050912,
+        0.0442219202413483,
+        0.017968920296359103,
+        -0.05108936295168398,
+        0.018226314349391926
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 178,
+      "state_read_midpoint_time_s": 12.7705,
+      "paired": true,
+      "simulation_state_index": 25541,
+      "simulation_time_s": 12.7705,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01384227081790848,
+        0.02938131840877474,
+        0.007040317244162375,
+        0.04777189560373518,
+        0.018260290841957516,
+        -0.052664781263043636,
+        0.019353248784053312
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 179,
+      "state_read_midpoint_time_s": 12.8425,
+      "paired": true,
+      "simulation_state_index": 25685,
+      "simulation_time_s": 12.842500000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.014183308675724315,
+        0.03166730734734699,
+        0.008192151880887538,
+        0.05030781068606238,
+        0.01656313976993251,
+        -0.05435324236354688,
+        0.021364609568066295
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 180,
+      "state_read_midpoint_time_s": 12.9145,
+      "paired": true,
+      "simulation_state_index": 25829,
+      "simulation_time_s": 12.9145,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.014901128862148894,
+        0.03309911949946166,
+        0.009843817539895883,
+        0.05230252977550842,
+        0.015944764650019816,
+        -0.05411970751075801,
+        0.02315009530399137
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 181,
+      "state_read_midpoint_time_s": 12.985,
+      "paired": true,
+      "simulation_state_index": 25970,
+      "simulation_time_s": 12.985,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015253959594504707,
+        0.03394637797327521,
+        0.011771596702484233,
+        0.05293119848532246,
+        0.015138233589287564,
+        -0.053355735202428534,
+        0.02267934032478469
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 182,
+      "state_read_midpoint_time_s": 13.058,
+      "paired": true,
+      "simulation_state_index": 26116,
+      "simulation_time_s": 13.058,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.015921560164517484,
+        0.03415075696629433,
+        0.013303455796660285,
+        0.053501968858864046,
+        0.015227247084102391,
+        -0.05418994506008712,
+        0.023653218781968466
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 183,
+      "state_read_midpoint_time_s": 13.1285,
+      "paired": true,
+      "simulation_state_index": 26257,
+      "simulation_time_s": 13.1285,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01632043241367978,
+        0.03377279451757101,
+        0.014933976568091173,
+        0.05345419697757681,
+        0.015157967866359923,
+        -0.054562479665085206,
+        0.02455873335747427
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 184,
+      "state_read_midpoint_time_s": 13.2005,
+      "paired": true,
+      "simulation_state_index": 26401,
+      "simulation_time_s": 13.2005,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.017126247283884843,
+        0.03306987214330631,
+        0.016437664433549576,
+        0.05304034708214189,
+        0.014506118080423791,
+        -0.054585529304412406,
+        0.02530231023837204
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 185,
+      "state_read_midpoint_time_s": 13.2715,
+      "paired": true,
+      "simulation_state_index": 26543,
+      "simulation_time_s": 13.2715,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.018372415588600532,
+        0.03173754095082107,
+        0.017125339645944565,
+        0.0517774374396609,
+        0.012828461665251645,
+        -0.053252541641473305,
+        0.02622396991742837
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 186,
+      "state_read_midpoint_time_s": 13.343,
+      "paired": true,
+      "simulation_state_index": 26686,
+      "simulation_time_s": 13.343,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.01991232761297912,
+        0.030628976225804905,
+        0.017353911343988254,
+        0.0499597650758159,
+        0.011952912342844901,
+        -0.05222263727036491,
+        0.026065345443798238
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 187,
+      "state_read_midpoint_time_s": 13.416,
+      "paired": true,
+      "simulation_state_index": 26832,
+      "simulation_time_s": 13.416,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.021707672648576704,
+        0.030592108757755643,
+        0.017902030427497218,
+        0.04996191918156434,
+        0.01263111835712899,
+        -0.05324035312278319,
+        0.024905021371360414
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 188,
+      "state_read_midpoint_time_s": 13.4945,
+      "paired": true,
+      "simulation_state_index": 26989,
+      "simulation_time_s": 13.4945,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.023629672258492357,
+        0.02970728604764944,
+        0.018566734106318622,
+        0.049116179731473864,
+        0.013415135579853132,
+        -0.0535629792373431,
+        0.02255316019532616
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 189,
+      "state_read_midpoint_time_s": 13.5675,
+      "paired": true,
+      "simulation_state_index": 27135,
+      "simulation_time_s": 13.5675,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02541230649793791,
+        0.02899611074647368,
+        0.019528028767127503,
+        0.04867478558128102,
+        0.01361190373352339,
+        -0.05389731067173553,
+        0.020978659108992215
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 190,
+      "state_read_midpoint_time_s": 13.639,
+      "paired": true,
+      "simulation_state_index": 27278,
+      "simulation_time_s": 13.639000000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.02757621292846449,
+        0.02986951045055314,
+        0.02107234961927143,
+        0.04958722146208139,
+        0.013555274260430628,
+        -0.05511454119549719,
+        0.020462578291550737
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 191,
+      "state_read_midpoint_time_s": 13.711,
+      "paired": true,
+      "simulation_state_index": 27422,
+      "simulation_time_s": 13.711,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.029104616935079375,
+        0.02935589079094908,
+        0.022418469453975853,
+        0.04942790947158682,
+        0.013568412266942886,
+        -0.054876755313324255,
+        0.020170860360707255
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 192,
+      "state_read_midpoint_time_s": 13.7835,
+      "paired": true,
+      "simulation_state_index": 27567,
+      "simulation_time_s": 13.7835,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02977267973106823,
+        0.029196405801869163,
+        0.023289286616417743,
+        0.050000554490268634,
+        0.013130272860759518,
+        -0.053451902876354485,
+        0.02091399697756302
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 193,
+      "state_read_midpoint_time_s": 13.856,
+      "paired": true,
+      "simulation_state_index": 27712,
+      "simulation_time_s": 13.856,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.03070134341765654,
+        0.030563914637506295,
+        0.024541284650234862,
+        0.05105200801257204,
+        0.013012319775509873,
+        -0.053017063362561956,
+        0.022193642747755038
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 194,
+      "state_read_midpoint_time_s": 13.9275,
+      "paired": true,
+      "simulation_state_index": 27855,
+      "simulation_time_s": 13.9275,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.03096967458983918,
+        0.031057243008675517,
+        0.025325124556698414,
+        0.051643848305559015,
+        0.013289692732084413,
+        -0.05362933228918365,
+        0.022728127264651565
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 195,
+      "state_read_midpoint_time_s": 13.999,
+      "paired": true,
+      "simulation_state_index": 27998,
+      "simulation_time_s": 13.999,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.030647037383533526,
+        0.03164740993582277,
+        0.02575385555207335,
+        0.05269779971429189,
+        0.012843574112310185,
+        -0.054536125774128585,
+        0.024236669070356376
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 196,
+      "state_read_midpoint_time_s": 14.0695,
+      "paired": true,
+      "simulation_state_index": 28139,
+      "simulation_time_s": 14.0695,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.03085541042341744,
+        0.032057898111406136,
+        0.026593578626896486,
+        0.05347433396682777,
+        0.011933453210814404,
+        -0.0554001746731001,
+        0.025659558641659252
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 197,
+      "state_read_midpoint_time_s": 14.1425,
+      "paired": true,
+      "simulation_state_index": 28285,
+      "simulation_time_s": 14.1425,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.031227160996520675,
+        0.03094222361893645,
+        0.027284436666086376,
+        0.05364847617246049,
+        0.011296296898875402,
+        -0.05594264691919126,
+        0.02574286631201317
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 198,
+      "state_read_midpoint_time_s": 14.215,
+      "paired": true,
+      "simulation_state_index": 28430,
+      "simulation_time_s": 14.215,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.031153781812662706,
+        0.03118057973110977,
+        0.02684492141865724,
+        0.05390426459081765,
+        0.011228724653233213,
+        -0.055162315812669505,
+        0.025733883218535647
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 199,
+      "state_read_midpoint_time_s": 14.286,
+      "paired": true,
+      "simulation_state_index": 28572,
+      "simulation_time_s": 14.286,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.030315451229304624,
+        0.031913022996133356,
+        0.025498916287826412,
+        0.05491515899056432,
+        0.010710476740117603,
+        -0.0548638344097514,
+        0.025450335703128935
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 200,
+      "state_read_midpoint_time_s": 14.3565,
+      "paired": true,
+      "simulation_state_index": 28713,
+      "simulation_time_s": 14.3565,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.030632283701862273,
+        0.032959568337688205,
+        0.02553911555590796,
+        0.055711927359030966,
+        0.010430903583215023,
+        -0.055954464549458516,
+        0.025133395933181646
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 201,
+      "state_read_midpoint_time_s": 14.428,
+      "paired": true,
+      "simulation_state_index": 28856,
+      "simulation_time_s": 14.428,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.030791585758497164,
+        0.033144900911443564,
+        0.02592533872240152,
+        0.05699604361827748,
+        0.009620353647616875,
+        -0.05678356933417561,
+        0.025933496502403508
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 202,
+      "state_read_midpoint_time_s": 14.4995,
+      "paired": true,
+      "simulation_state_index": 28999,
+      "simulation_time_s": 14.499500000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.0295779634331918,
+        0.03282070981623342,
+        0.024671260536438228,
+        0.05668497208343837,
+        0.009034151793646694,
+        -0.05766852300176817,
+        0.02625842062930439
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 203,
+      "state_read_midpoint_time_s": 14.57,
+      "paired": true,
+      "simulation_state_index": 29140,
+      "simulation_time_s": 14.57,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.029520976615683092,
+        0.03154430293434962,
+        0.02465668587885006,
+        0.05558169553364278,
+        0.00847305466075543,
+        -0.057593866060952736,
+        0.02644990099065958
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 204,
+      "state_read_midpoint_time_s": 14.6415,
+      "paired": true,
+      "simulation_state_index": 29283,
+      "simulation_time_s": 14.6415,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.030970693168516916,
+        0.02967306606031317,
+        0.026053919560937916,
+        0.053821571070090446,
+        0.007816649918749197,
+        -0.055274742759797046,
+        0.026485208275863203
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 205,
+      "state_read_midpoint_time_s": 14.7135,
+      "paired": true,
+      "simulation_state_index": 29427,
+      "simulation_time_s": 14.7135,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.03138223819715397,
+        0.02771663253117118,
+        0.026625519785464347,
+        0.051063284419203825,
+        0.006906548646672506,
+        -0.05390030328042128,
+        0.026747306840645302
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 206,
+      "state_read_midpoint_time_s": 14.7855,
+      "paired": true,
+      "simulation_state_index": 29571,
+      "simulation_time_s": 14.7855,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.030271441231826457,
+        0.025746047929759208,
+        0.02539192211636518,
+        0.048544421224511414,
+        0.005808060937356085,
+        -0.05309537173375456,
+        0.027110195967899098
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 207,
+      "state_read_midpoint_time_s": 14.8565,
+      "paired": true,
+      "simulation_state_index": 29713,
+      "simulation_time_s": 14.8565,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.028807056481961968,
+        0.02424572704495287,
+        0.02454957731612628,
+        0.04636110141800209,
+        0.004525186242812118,
+        -0.05293282766855412,
+        0.027335309171428013
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 208,
+      "state_read_midpoint_time_s": 14.927,
+      "paired": true,
+      "simulation_state_index": 29854,
+      "simulation_time_s": 14.927,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.028332567821553523,
+        0.024072919415482397,
+        0.024776423114923757,
+        0.046038202093145575,
+        0.0036187254819331494,
+        -0.052845515213896244,
+        0.02713157323946158
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 209,
+      "state_read_midpoint_time_s": 14.9985,
+      "paired": true,
+      "simulation_state_index": 29997,
+      "simulation_time_s": 14.9985,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.028132066429775282,
+        0.024174064537169748,
+        0.02493139389218446,
+        0.04540706628676938,
+        0.0025471938220236745,
+        -0.052595686735684044,
+        0.02711954536279415
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 210,
+      "state_read_midpoint_time_s": 15.0705,
+      "paired": true,
+      "simulation_state_index": 30141,
+      "simulation_time_s": 15.070500000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.028759260801192066,
+        0.02418827457009709,
+        0.02547813367464649,
+        0.04481182011728091,
+        0.0015003453388173216,
+        -0.0520094007510048,
+        0.027102813883112975
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 211,
+      "state_read_midpoint_time_s": 15.1415,
+      "paired": true,
+      "simulation_state_index": 30283,
+      "simulation_time_s": 15.1415,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.029196051900378828,
+        0.02403410023571495,
+        0.025912251984390178,
+        0.04470311307818031,
+        0.0009585671325827438,
+        -0.05164829650135472,
+        0.026582669257088076
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 212,
+      "state_read_midpoint_time_s": 15.2125,
+      "paired": true,
+      "simulation_state_index": 30425,
+      "simulation_time_s": 15.2125,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.029662649348769277,
+        0.023773123429857268,
+        0.02598920448811798,
+        0.043317377564664916,
+        0.0004147137299906345,
+        -0.050647788210109734,
+        0.025928943791169945
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 213,
+      "state_read_midpoint_time_s": 15.283,
+      "paired": true,
+      "simulation_state_index": 30566,
+      "simulation_time_s": 15.283,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.029377668514254995,
+        0.022991468571581408,
+        0.025100807887853793,
+        0.04211277356310239,
+        0.0002403107431817597,
+        -0.049682250003691086,
+        0.024750034380063513
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 214,
+      "state_read_midpoint_time_s": 15.353,
+      "paired": true,
+      "simulation_state_index": 30706,
+      "simulation_time_s": 15.353,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.028468541149501092,
+        0.02266024536102096,
+        0.023118750300144958,
+        0.04120145927559027,
+        0.0003663746556584191,
+        -0.048532932445718435,
+        0.02331827427891464
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 215,
+      "state_read_midpoint_time_s": 15.426,
+      "paired": true,
+      "simulation_state_index": 30852,
+      "simulation_time_s": 15.426,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.027924068486286813,
+        0.02163479202165086,
+        0.02205141651796405,
+        0.03955590890286942,
+        0.0006168625072757727,
+        -0.04739270423506725,
+        0.02228635146555158
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 216,
+      "state_read_midpoint_time_s": 15.498,
+      "paired": true,
+      "simulation_state_index": 30996,
+      "simulation_time_s": 15.498000000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.02844733275782879,
+        0.021277973700904118,
+        0.022500424597933694,
+        0.03897990534243245,
+        0.0009843304751510629,
+        -0.046104829533273994,
+        0.02113895263832244
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 217,
+      "state_read_midpoint_time_s": 15.5695,
+      "paired": true,
+      "simulation_state_index": 31139,
+      "simulation_time_s": 15.5695,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02812981980609347,
+        0.021125290589350754,
+        0.02273743232321887,
+        0.038698542598587515,
+        0.0008091787728384814,
+        -0.04546074318979931,
+        0.020504008609358526
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 218,
+      "state_read_midpoint_time_s": 15.64,
+      "paired": true,
+      "simulation_state_index": 31280,
+      "simulation_time_s": 15.64,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.027883197721492725,
+        0.02144185668862164,
+        0.022619318642823683,
+        0.038527633700648156,
+        0.0007668304787374347,
+        -0.045283741768975316,
+        0.020577550289772595
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 219,
+      "state_read_midpoint_time_s": 15.7105,
+      "paired": true,
+      "simulation_state_index": 31421,
+      "simulation_time_s": 15.7105,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.027599384430527174,
+        0.02127286278884588,
+        0.02236164337584523,
+        0.038986929740873366,
+        0.0008859088468334275,
+        -0.04586100758701228,
+        0.020837506864553546
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 220,
+      "state_read_midpoint_time_s": 15.7825,
+      "paired": true,
+      "simulation_state_index": 31565,
+      "simulation_time_s": 15.7825,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0273933817557091,
+        0.021067537766941147,
+        0.0221309648840963,
+        0.0392068361794331,
+        0.0009682794381720705,
+        -0.04682567549377237,
+        0.020116878764390833
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 221,
+      "state_read_midpoint_time_s": 15.8525,
+      "paired": true,
+      "simulation_state_index": 31705,
+      "simulation_time_s": 15.852500000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.026954840376323064,
+        0.019691078101045756,
+        0.021803893041159483,
+        0.03795602180177693,
+        0.0012119576670505672,
+        -0.04713374920079416,
+        0.019786838134778106
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 222,
+      "state_read_midpoint_time_s": 15.9245,
+      "paired": true,
+      "simulation_state_index": 31849,
+      "simulation_time_s": 15.9245,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.026099585206314335,
+        0.018601528659397903,
+        0.021624550038175955,
+        0.0369900110005168,
+        0.0011563604658133553,
+        -0.04712081629424891,
+        0.01991341081747744
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 223,
+      "state_read_midpoint_time_s": 15.995,
+      "paired": true,
+      "simulation_state_index": 31990,
+      "simulation_time_s": 15.995000000000001,
+      "pair_error_ms": 1.7763568394002505e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.024937922514299382,
+        0.01849542761146783,
+        0.02154138905025424,
+        0.03720538703342702,
+        0.000599024980226015,
+        -0.046879117290647976,
+        0.02086703349441088
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 224,
+      "state_read_midpoint_time_s": 16.067,
+      "paired": true,
+      "simulation_state_index": 32134,
+      "simulation_time_s": 16.067,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.023738295609985582,
+        0.0184982853205361,
+        0.02170105450259377,
+        0.03689618965219843,
+        -0.00026043462092828484,
+        -0.04614582206061191,
+        0.02228189966040972
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 225,
+      "state_read_midpoint_time_s": 16.138,
+      "paired": true,
+      "simulation_state_index": 32276,
+      "simulation_time_s": 16.138,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02327107667438788,
+        0.01828261229079131,
+        0.02196858926628159,
+        0.036726835125582946,
+        -0.0010106813712744134,
+        -0.045857788633915764,
+        0.023264791966922105
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 226,
+      "state_read_midpoint_time_s": 16.209,
+      "paired": true,
+      "simulation_state_index": 32418,
+      "simulation_time_s": 16.209,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02322632107482303,
+        0.018150008308299603,
+        0.0224358834311639,
+        0.03645941195554192,
+        -0.00160577507499432,
+        -0.04521100599779193,
+        0.024259324404420135
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 227,
+      "state_read_midpoint_time_s": 16.2805,
+      "paired": true,
+      "simulation_state_index": 32561,
+      "simulation_time_s": 16.2805,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02348665902358854,
+        0.01715465477620315,
+        0.022629221678474254,
+        0.03503694453624795,
+        -0.0019125812719508195,
+        -0.04369592312345705,
+        0.025280761325993772
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 228,
+      "state_read_midpoint_time_s": 16.352,
+      "paired": true,
+      "simulation_state_index": 32704,
+      "simulation_time_s": 16.352,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0233971102575381,
+        0.01793365328066132,
+        0.022530731602925874,
+        0.03550605295255216,
+        -0.002331574588335217,
+        -0.042642370769419013,
+        0.026179859174225717
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 229,
+      "state_read_midpoint_time_s": 16.4225,
+      "paired": true,
+      "simulation_state_index": 32845,
+      "simulation_time_s": 16.4225,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.023167751811615622,
+        0.019164458266939022,
+        0.022464780524144218,
+        0.03635574598604685,
+        -0.002800563442810433,
+        -0.04242312741743204,
+        0.0267933560310446
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 230,
+      "state_read_midpoint_time_s": 16.497,
+      "paired": true,
+      "simulation_state_index": 32994,
+      "simulation_time_s": 16.497,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02274652640082625,
+        0.021337936331271345,
+        0.022338766425162693,
+        0.03775189699100179,
+        -0.0032503947384212584,
+        -0.042371578941190924,
+        0.02771763462723209
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 231,
+      "state_read_midpoint_time_s": 16.5645,
+      "paired": true,
+      "simulation_state_index": 33129,
+      "simulation_time_s": 16.5645,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.022211401956302612,
+        0.022852181450704667,
+        0.021830624795324993,
+        0.038987916823589375,
+        -0.0037826698677943527,
+        -0.04283092213312756,
+        0.02894945676167615
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 232,
+      "state_read_midpoint_time_s": 16.6365,
+      "paired": true,
+      "simulation_state_index": 33273,
+      "simulation_time_s": 16.6365,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.021471046611672817,
+        0.024434240016246833,
+        0.021519806091015226,
+        0.040360183718676224,
+        -0.004777077165595389,
+        -0.044130701447373966,
+        0.030697882025929824
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 233,
+      "state_read_midpoint_time_s": 16.7065,
+      "paired": true,
+      "simulation_state_index": 33413,
+      "simulation_time_s": 16.706500000000002,
+      "pair_error_ms": 3.552713678800501e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.020795513936782473,
+        0.025440676670541507,
+        0.020831842643579707,
+        0.04271015901806585,
+        -0.005800366671322943,
+        -0.04550716006121869,
+        0.032238989133036244
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 234,
+      "state_read_midpoint_time_s": 16.7775,
+      "paired": true,
+      "simulation_state_index": 33555,
+      "simulation_time_s": 16.7775,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02078897915420197,
+        0.026399850973714556,
+        0.020040978237584967,
+        0.04416514911322489,
+        -0.0063250564768873585,
+        -0.04706656866071057,
+        0.03302024079474031
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 235,
+      "state_read_midpoint_time_s": 16.8495,
+      "paired": true,
+      "simulation_state_index": 33699,
+      "simulation_time_s": 16.8495,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02138762429050206,
+        0.026063670722767385,
+        0.019601122839643464,
+        0.043755689188595515,
+        -0.0065332438075961785,
+        -0.04824063675318313,
+        0.031518027157564465
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 236,
+      "state_read_midpoint_time_s": 16.9195,
+      "paired": true,
+      "simulation_state_index": 33839,
+      "simulation_time_s": 16.9195,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.022448666880023116,
+        0.02466529002721185,
+        0.019434253586642136,
+        0.04366982082826687,
+        -0.0064893559864313555,
+        -0.048799510199595275,
+        0.029785418836111632
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 237,
+      "state_read_midpoint_time_s": 16.9905,
+      "paired": true,
+      "simulation_state_index": 33981,
+      "simulation_time_s": 16.9905,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.023731628538714633,
+        0.023804841491289475,
+        0.019974349858644463,
+        0.04285470450557982,
+        -0.006184236338010851,
+        -0.04904455051608414,
+        0.029161382578648642
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 238,
+      "state_read_midpoint_time_s": 17.0625,
+      "paired": true,
+      "simulation_state_index": 34125,
+      "simulation_time_s": 17.0625,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.025033630634498705,
+        0.021641005753445963,
+        0.02045823551694484,
+        0.04115292945411264,
+        -0.005798266107605254,
+        -0.04893502435158248,
+        0.02820077669355514
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 239,
+      "state_read_midpoint_time_s": 17.133,
+      "paired": true,
+      "simulation_state_index": 34266,
+      "simulation_time_s": 17.133,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02566879077999651,
+        0.020420101523820455,
+        0.020834579101681433,
+        0.04062470788365147,
+        -0.005453232847253187,
+        -0.049150869345012005,
+        0.027812091986123222
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 240,
+      "state_read_midpoint_time_s": 17.2045,
+      "paired": true,
+      "simulation_state_index": 34409,
+      "simulation_time_s": 17.2045,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.026020803815078042,
+        0.019019421050656127,
+        0.021188848842370656,
+        0.039280514677543676,
+        -0.004872313821432328,
+        -0.049299754990507205,
+        0.02704231965809245
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.6288546126149548
+    },
+    {
+      "h5_row": 241,
+      "state_read_midpoint_time_s": 17.2745,
+      "paired": true,
+      "simulation_state_index": 34549,
+      "simulation_time_s": 17.2745,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.026387270530800422,
+        0.017016968489117268,
+        0.02183224371669068,
+        0.0376760634529163,
+        -0.004132892451171544,
+        -0.049786116440909245,
+        0.025241763393841432
+      ],
+      "observed_gripper_norm": 0.3788546126149548,
+      "commanded_gripper_norm": 0.34471340315373866
+    },
+    {
+      "h5_row": 242,
+      "state_read_midpoint_time_s": 17.346,
+      "paired": true,
+      "simulation_state_index": 34692,
+      "simulation_time_s": 17.346,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02660731129901084,
+        0.016220934189341785,
+        0.02246053668641748,
+        0.037448492723109794,
+        -0.0027370956913987943,
+        -0.05019685228433812,
+        0.023621200079729898
+      ],
+      "observed_gripper_norm": 0.3612335075921854,
+      "commanded_gripper_norm": 0.12004403819009801
+    },
+    {
+      "h5_row": 243,
+      "state_read_midpoint_time_s": 17.418,
+      "paired": true,
+      "simulation_state_index": 34836,
+      "simulation_time_s": 17.418,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.025886890375543647,
+        0.015409852824089021,
+        0.022196050861137767,
+        0.03579499323893143,
+        -0.0017405816279454922,
+        -0.04938182048913364,
+        0.02564529795966597
+      ],
+      "observed_gripper_norm": 0.348017624041428,
+      "commanded_gripper_norm": 0.098017624041428
+    },
+    {
+      "h5_row": 244,
+      "state_read_midpoint_time_s": 17.4885,
+      "paired": true,
+      "simulation_state_index": 34977,
+      "simulation_time_s": 17.488500000000002,
+      "pair_error_ms": 3.552713678800501e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.02508844648041969,
+        0.015280150571543749,
+        0.022012064390066505,
+        0.03409565245331336,
+        -0.0016730328647553971,
+        -0.04805791714840191,
+        0.026267044972559717
+      ],
+      "observed_gripper_norm": 0.3171806354679013,
+      "commanded_gripper_norm": 0.08039647519171444
+    },
+    {
+      "h5_row": 245,
+      "state_read_midpoint_time_s": 17.5595,
+      "paired": true,
+      "simulation_state_index": 35119,
+      "simulation_time_s": 17.5595,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02436907557799517,
+        0.014925238563248011,
+        0.02194236854440268,
+        0.03142429785806744,
+        -0.0015151242929916098,
+        -0.046256397517664194,
+        0.02713520137560188
+      ],
+      "observed_gripper_norm": 0.25550661449390355,
+      "commanded_gripper_norm": 0.017621137892977562
+    },
+    {
+      "h5_row": 246,
+      "state_read_midpoint_time_s": 17.6295,
+      "paired": true,
+      "simulation_state_index": 35259,
+      "simulation_time_s": 17.6295,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.024059485569769334,
+        0.014175434826550593,
+        0.021906057382011096,
+        0.02878784921598765,
+        -0.0012816329221965184,
+        -0.045123135707989315,
+        0.02768403444432288
+      ],
+      "observed_gripper_norm": 0.18942732822094954,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 247,
+      "state_read_midpoint_time_s": 17.7,
+      "paired": true,
+      "simulation_state_index": 35400,
+      "simulation_time_s": 17.7,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02373627962986924,
+        0.012252174106596847,
+        0.021883573165884324,
+        0.024900164505046618,
+        -0.0007423929658426642,
+        -0.043055332570240745,
+        0.027929693627639418
+      ],
+      "observed_gripper_norm": 0.11013220222418241,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 248,
+      "state_read_midpoint_time_s": 17.774,
+      "paired": true,
+      "simulation_state_index": 35548,
+      "simulation_time_s": 17.774,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02334948816006449,
+        0.010027609084096833,
+        0.021851552561262783,
+        0.021494730890725844,
+        -0.0003653596032268669,
+        -0.041258884296530685,
+        0.028119378552199925
+      ],
+      "observed_gripper_norm": 0.04405291595122829,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 249,
+      "state_read_midpoint_time_s": 17.841,
+      "paired": true,
+      "simulation_state_index": 35682,
+      "simulation_time_s": 17.841,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02280544762445963,
+        0.007138000264907185,
+        0.021512681358392127,
+        0.017698826130386536,
+        -0.0005247366164259915,
+        -0.03963635949738675,
+        0.028475815275576077
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 250,
+      "state_read_midpoint_time_s": 17.912,
+      "paired": true,
+      "simulation_state_index": 35824,
+      "simulation_time_s": 17.912,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.02196755568254144,
+        0.0034124164763073006,
+        0.021084308408213848,
+        0.013475810931783405,
+        -0.0012183618415744224,
+        -0.037874578755529686,
+        0.028176280744159676
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 251,
+      "state_read_midpoint_time_s": 17.983,
+      "paired": true,
+      "simulation_state_index": 35966,
+      "simulation_time_s": 17.983,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.019777695781984073,
+        -0.0033932831310692357,
+        0.020116701890012356,
+        0.005103772499817749,
+        -0.0027271955952189453,
+        -0.03372582857790407,
+        0.028271703893977818
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 252,
+      "state_read_midpoint_time_s": 18.057,
+      "paired": true,
+      "simulation_state_index": 36114,
+      "simulation_time_s": 18.057,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.016898491732895482,
+        -0.011106226050273449,
+        0.018570389096514428,
+        -0.005738862425002322,
+        -0.0047324289050541535,
+        -0.028034115994570508,
+        0.028680580686141544
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 253,
+      "state_read_midpoint_time_s": 18.126,
+      "paired": true,
+      "simulation_state_index": 36252,
+      "simulation_time_s": 18.126,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.013558282732568538,
+        -0.019200866378917825,
+        0.01676822136666259,
+        -0.018104660938010886,
+        -0.007362143681352573,
+        -0.021254275744957418,
+        0.028405208848444774
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 254,
+      "state_read_midpoint_time_s": 18.1975,
+      "paired": true,
+      "simulation_state_index": 36395,
+      "simulation_time_s": 18.1975,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.010057323027004683,
+        -0.02793396608340415,
+        0.01473920448563612,
+        -0.03154345399252256,
+        -0.011286455703248377,
+        -0.01464151335837327,
+        0.02503075529995158
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 255,
+      "state_read_midpoint_time_s": 18.269,
+      "paired": true,
+      "simulation_state_index": 36538,
+      "simulation_time_s": 18.269000000000002,
+      "pair_error_ms": 3.552713678800501e-12,
+      "sim_minus_observed_arm_rad": [
+        -0.006528894305934285,
+        -0.03871849134151828,
+        0.012995152321984033,
+        -0.047682683223530864,
+        -0.01574870360654651,
+        -0.005929273728407569,
+        0.01798029722146066
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 256,
+      "state_read_midpoint_time_s": 18.34,
+      "paired": true,
+      "simulation_state_index": 36680,
+      "simulation_time_s": 18.34,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.003339511882373969,
+        -0.04712346105626286,
+        0.011176230644932644,
+        -0.06210208021426111,
+        -0.018822271697189974,
+        0.004108045261347115,
+        0.009391535111881955
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 257,
+      "state_read_midpoint_time_s": 18.4115,
+      "paired": true,
+      "simulation_state_index": 36823,
+      "simulation_time_s": 18.4115,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        6.546101835319673e-05,
+        -0.056172853359202524,
+        0.00900462610575789,
+        -0.07642453100557645,
+        -0.021941430852898375,
+        0.014602505342513394,
+        0.0015958576018183512
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 258,
+      "state_read_midpoint_time_s": 18.483,
+      "paired": true,
+      "simulation_state_index": 36966,
+      "simulation_time_s": 18.483,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.003104671196696829,
+        -0.060483099133246676,
+        0.006634916899760618,
+        -0.08488180249368704,
+        -0.02260680894099515,
+        0.023165815270618895,
+        -0.005267522551990256
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 259,
+      "state_read_midpoint_time_s": 18.554,
+      "paired": true,
+      "simulation_state_index": 37108,
+      "simulation_time_s": 18.554000000000002,
+      "pair_error_ms": 3.552713678800501e-12,
+      "sim_minus_observed_arm_rad": [
+        0.007361646065444261,
+        -0.06363770474224184,
+        0.003722859138646728,
+        -0.09178402355516702,
+        -0.021935980591418824,
+        0.02860757339130182,
+        -0.01093415992447544
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 260,
+      "state_read_midpoint_time_s": 18.6255,
+      "paired": true,
+      "simulation_state_index": 37251,
+      "simulation_time_s": 18.6255,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.010577735497794394,
+        -0.06532930333420206,
+        0.0013136420185593523,
+        -0.09636351369966323,
+        -0.022113591112299602,
+        0.034039945678632,
+        -0.014223014058772687
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 261,
+      "state_read_midpoint_time_s": 18.6985,
+      "paired": true,
+      "simulation_state_index": 37397,
+      "simulation_time_s": 18.6985,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013284149839745463,
+        -0.0680135384816446,
+        -0.0008691513839352849,
+        -0.10194279842770015,
+        -0.022071661818035826,
+        0.039729029369858226,
+        -0.017192065025578684
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 262,
+      "state_read_midpoint_time_s": 18.77,
+      "paired": true,
+      "simulation_state_index": 37540,
+      "simulation_time_s": 18.77,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013562751996987976,
+        -0.06955429947922742,
+        -0.002450139389786804,
+        -0.1047184656039557,
+        -0.02066502907687351,
+        0.04137850266129339,
+        -0.018915528011460236
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 263,
+      "state_read_midpoint_time_s": 18.8415,
+      "paired": true,
+      "simulation_state_index": 37683,
+      "simulation_time_s": 18.8415,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.013263129559059283,
+        -0.07151269308326669,
+        -0.0037517233829455487,
+        -0.10625812391670308,
+        -0.020687281680321204,
+        0.04317620145604284,
+        -0.018650436598235398
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 264,
+      "state_read_midpoint_time_s": 18.9125,
+      "paired": true,
+      "simulation_state_index": 37825,
+      "simulation_time_s": 18.9125,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0117154670111273,
+        -0.07133317522376659,
+        -0.004002528650503184,
+        -0.10450297948050125,
+        -0.020734566060180606,
+        0.042868015373386914,
+        -0.01803743386119383
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 265,
+      "state_read_midpoint_time_s": 18.9845,
+      "paired": true,
+      "simulation_state_index": 37969,
+      "simulation_time_s": 18.9845,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.010453058765581835,
+        -0.07192706300111162,
+        -0.004296378391208777,
+        -0.10334035476331649,
+        -0.021351809933652363,
+        0.0422443979123055,
+        -0.01728043501317822
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 266,
+      "state_read_midpoint_time_s": 19.055,
+      "paired": true,
+      "simulation_state_index": 38110,
+      "simulation_time_s": 19.055,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.009281106194109046,
+        -0.07091852106026825,
+        -0.004595314744296863,
+        -0.10050767912104153,
+        -0.021687671035476815,
+        0.04103323137807546,
+        -0.01627844208009721
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 267,
+      "state_read_midpoint_time_s": 19.1265,
+      "paired": true,
+      "simulation_state_index": 38253,
+      "simulation_time_s": 19.1265,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.008866527806654478,
+        -0.07239216726662268,
+        -0.004711985570231336,
+        -0.10035397114902045,
+        -0.02222382343501483,
+        0.04108610696395543,
+        -0.015784294429269208
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 268,
+      "state_read_midpoint_time_s": 19.199,
+      "paired": true,
+      "simulation_state_index": 38398,
+      "simulation_time_s": 19.199,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.008234649306816527,
+        -0.07246952712348487,
+        -0.005285414365612695,
+        -0.0971857766176707,
+        -0.023195675578181522,
+        0.03928218588494525,
+        -0.015681370128706074
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 269,
+      "state_read_midpoint_time_s": 19.271,
+      "paired": true,
+      "simulation_state_index": 38542,
+      "simulation_time_s": 19.271,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.008008005171106503,
+        -0.07321710246299684,
+        -0.005416073581241965,
+        -0.09614513835499672,
+        -0.022865394808580672,
+        0.03875335560168702,
+        -0.016979979538844225
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 270,
+      "state_read_midpoint_time_s": 19.341,
+      "paired": true,
+      "simulation_state_index": 38682,
+      "simulation_time_s": 19.341,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.007265636254784824,
+        -0.07295730290641472,
+        -0.005638261758540819,
+        -0.09336848454672086,
+        -0.022487690564140163,
+        0.03680289304862594,
+        -0.01690583518196742
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 271,
+      "state_read_midpoint_time_s": 19.413,
+      "paired": true,
+      "simulation_state_index": 38826,
+      "simulation_time_s": 19.413,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0071409935178899375,
+        -0.07383249727827107,
+        -0.005823750489568014,
+        -0.09275443021804985,
+        -0.023648618484990502,
+        0.03669717242994697,
+        -0.017210489404324236
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 272,
+      "state_read_midpoint_time_s": 19.484,
+      "paired": true,
+      "simulation_state_index": 38968,
+      "simulation_time_s": 19.484,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.007257185344144157,
+        -0.0733125532346584,
+        -0.006504037570775195,
+        -0.08914177255396227,
+        -0.023429469554944723,
+        0.03431428907685774,
+        -0.016449373196720796
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 273,
+      "state_read_midpoint_time_s": 19.555,
+      "paired": true,
+      "simulation_state_index": 39110,
+      "simulation_time_s": 19.555,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.007586035541088443,
+        -0.07415166701026918,
+        -0.007286315802268184,
+        -0.088079368680825,
+        -0.024128013828443096,
+        0.033174810096469276,
+        -0.015453490675848669
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 274,
+      "state_read_midpoint_time_s": 19.626,
+      "paired": true,
+      "simulation_state_index": 39252,
+      "simulation_time_s": 19.626,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.007459694321338167,
+        -0.07276285210489003,
+        -0.00828827266604415,
+        -0.08398111360502813,
+        -0.023875134786628643,
+        0.030357477755702522,
+        -0.013351362203074868
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 275,
+      "state_read_midpoint_time_s": 19.6985,
+      "paired": true,
+      "simulation_state_index": 39397,
+      "simulation_time_s": 19.6985,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.008194282916591522,
+        -0.0746255153555179,
+        -0.009745261981595477,
+        -0.08301246998436218,
+        -0.026413462142295535,
+        0.029152204375475055,
+        -0.009589881433366698
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 276,
+      "state_read_midpoint_time_s": 19.77,
+      "paired": true,
+      "simulation_state_index": 39540,
+      "simulation_time_s": 19.77,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.008495110993690408,
+        -0.07427153670012737,
+        -0.011074430168494964,
+        -0.0798131783576812,
+        -0.026709438343223535,
+        0.026326779672783296,
+        -0.006142578623398953
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 277,
+      "state_read_midpoint_time_s": 19.8425,
+      "paired": true,
+      "simulation_state_index": 39685,
+      "simulation_time_s": 19.8425,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.008721452151486786,
+        -0.07583105085262101,
+        -0.012157027683787347,
+        -0.07870799109484183,
+        -0.028202357807171646,
+        0.024333688821481125,
+        -0.0019846479650342808
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 278,
+      "state_read_midpoint_time_s": 19.9115,
+      "paired": true,
+      "simulation_state_index": 39823,
+      "simulation_time_s": 19.9115,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.00822474239215143,
+        -0.07563740558531859,
+        -0.01273665618892142,
+        -0.07477454550618967,
+        -0.028048012443300907,
+        0.02050327822521103,
+        0.0015463268961707355
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 279,
+      "state_read_midpoint_time_s": 19.9825,
+      "paired": true,
+      "simulation_state_index": 39965,
+      "simulation_time_s": 19.9825,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.007349794788291147,
+        -0.07755217064369638,
+        -0.01273089232257918,
+        -0.07369030461743797,
+        -0.028196535490641883,
+        0.019408778967907825,
+        0.0034225815881173682
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 280,
+      "state_read_midpoint_time_s": 20.0525,
+      "paired": true,
+      "simulation_state_index": 40105,
+      "simulation_time_s": 20.052500000000002,
+      "pair_error_ms": 3.552713678800501e-12,
+      "sim_minus_observed_arm_rad": [
+        0.005154846598909746,
+        -0.07660008877470557,
+        -0.01182951999167639,
+        -0.07006270327280673,
+        -0.027511066882920487,
+        0.016720910081283957,
+        0.003479752659761637
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 281,
+      "state_read_midpoint_time_s": 20.123,
+      "paired": true,
+      "simulation_state_index": 40246,
+      "simulation_time_s": 20.123,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        0.0017788790543993571,
+        -0.07768171890232982,
+        -0.010221196631898022,
+        -0.06887893719254334,
+        -0.026544562066249222,
+        0.014449781152535035,
+        0.00013638153312744983
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 282,
+      "state_read_midpoint_time_s": 20.1915,
+      "paired": true,
+      "simulation_state_index": 40383,
+      "simulation_time_s": 20.1915,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0015591536637744874,
+        -0.07687490387628151,
+        -0.008252990879467764,
+        -0.06573981528798889,
+        -0.02265596217534449,
+        0.012328516137950274,
+        -0.009866287849983668
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 283,
+      "state_read_midpoint_time_s": 20.262,
+      "paired": true,
+      "simulation_state_index": 40524,
+      "simulation_time_s": 20.262,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.0032963825696558924,
+        -0.06246783961568089,
+        -0.007371335169260473,
+        -0.0528022686357934,
+        -0.019847497532791414,
+        0.012756251007237651,
+        -0.014800387364788725
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 284,
+      "state_read_midpoint_time_s": 20.334,
+      "paired": true,
+      "simulation_state_index": 40668,
+      "simulation_time_s": 20.334,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.004149590497162875,
+        -0.04510646331266241,
+        -0.006901559536136775,
+        -0.039855756928155905,
+        -0.01852870530168449,
+        0.014293628379823176,
+        -0.01714041792733112
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    },
+    {
+      "h5_row": 285,
+      "state_read_midpoint_time_s": 20.405,
+      "paired": true,
+      "simulation_state_index": 40810,
+      "simulation_time_s": 20.405,
+      "pair_error_ms": 0.0,
+      "sim_minus_observed_arm_rad": [
+        -0.004573247611288939,
+        -0.032753013028340106,
+        -0.006692583077877456,
+        -0.03194847318908156,
+        -0.01939660221911882,
+        0.015459291772301764,
+        -0.01764748023061724
+      ],
+      "observed_gripper_norm": 0.0,
+      "commanded_gripper_norm": 0.0
+    }
+  ],
+  "paired_rows": 286,
+  "max_absolute_arm_error_rad": [
+    0.03138223819715397,
+    0.07768171890232982,
+    0.027816036362123764,
+    0.10625812391670308,
+    0.03160650192634698,
+    0.05766852300176817,
+    0.04303752049585885
+  ],
+  "rms_arm_error_rad": [
+    0.017121501502025186,
+    0.03584990976349677,
+    0.014437195106718217,
+    0.04268351214732826,
+    0.018762885493142412,
+    0.03389728544022575,
+    0.02740946365440169
+  ],
+  "meaning": "Simulated joints versus recorded observed joints, not action targets. Nearest tick to read-interval midpoint; timestamp is a host proxy. Both use the same one-time joint7 convention. Gripper observed/commanded normalization is reported separately, not used as a driver-angle ground truth."
+}

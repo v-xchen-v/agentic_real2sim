@@ -1,0 +1,15 @@
+{
+  "schema_version": "ar2s.astra63.dynamic_replay_config.v1",
+  "contact_detail_stride_steps": 10,
+  "progress_interval_steps": 2000,
+  "absolute_qvel_guard": 30.0,
+  "diagnostic_limits": {
+    "penetration_m": 0.003,
+    "equality_connect_m": 0.001,
+    "equality_joint_rad": 0.001,
+    "arm_target_error_rad": 0.03,
+    "object_lift_m": 0.02
+  },
+  "policy": "Run the original M3 initial state and M1 causal command schedule once through the declared interval. Do not warm up, settle, alter model parameters, or overwrite object poses. Stop only for engine warnings, nonfinite state/solver output, time discontinuity, numerical velocity guard or runtime error. Penetration/equality/tracking budget exceedances remain recorded diagnostics, not tuning triggers. Task success is deferred to M6.",
+  "rationale": "Keep the M4 30 mixed-unit numerical qvel guard and 3 mm/1 mm/0.001 rad contact/equality budgets. Every physics tick records state and contact aggregates; raw contact frames and wrenches sampled every 5 ms at the original 0.5 ms timestep. A 2 cm elevation flag is descriptive only, never a grasp classifier. No randomization is used."
+}
