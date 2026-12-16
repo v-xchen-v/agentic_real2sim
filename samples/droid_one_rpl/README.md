@@ -1,4 +1,4 @@
-# 单条 DROID 样例：输入与 CP1-M1～M6 输出
+# 单条 DROID 样例：输入、CP1 场景与 CP2 回放输入
 
 Episode：`RPL+32cba90c+2023-11-30-20h-49m-27s`。任务标注为 `pnp-table-to-bowl-cans`。
 
@@ -28,7 +28,14 @@ droid_one_rpl/
 │   └── appearance_dense_2mm/ M5 输入：2 mm 视觉网格与有色透射材质候选
 ├── cp1_m5_refinement/     双视角审阅、局部修改、选定场景及停止理由
 │   └── neutral_geometry/ 另一次中性几何审阅；保留同一候选与原实验
-└── cp1_m6_checkpoint/     可搬移场景包、实际资产验证和独立审阅材料
+├── cp1_m6_checkpoint/     可搬移场景包、实际资产验证和独立审阅材料
+├── cp2_m1_replay_inputs/  现有机器人引用、有效动作目标和实拍时间对应
+├── cp2_m2_physics_assets/ 凸碰撞资产、质量/摩擦假设、惯量和局部碰撞检查
+├── cp2_m3_sim_scene/      已有机器人装配、控制映射、初态和双机位预览
+├── cp2_m4_preflight/      回放前检查、独立试验日志及双机位运动学叠加
+├── cp2_m5_dynamic_replay/ 首次完整动态回放、状态/接触日志与数值诊断
+├── cp2_m6_replay_review/  双机位 real / sim 视频、事件与基线结果诊断
+└── cp2_m6_textured_review/ 可选：CP1 彩色外观、同一 M5 状态与三方对比
 ```
 
 - [source_data/](source_data/README.md)：约 28 MB，Git 跟踪；七个原始来源文件，含两路 SVO，未包含腕部视频。可用于重做数据准备，解码环境需另行安装。
@@ -43,6 +50,20 @@ droid_one_rpl/
 - [cp1_m6_checkpoint/](cp1_m6_checkpoint/README.md)：零模型调用导出两份场景，重新加载验证并生成双视角对照。JSON 交付和报告跟踪，Blend/OBJ/图片本地保留并忽略。技术验证通过；真实几何、尺寸与外观仍待独立验收。
 
 各部分有独立的 `SHA256SUMS`，M1/M3/M4/M5/M6 顶层校验表只覆盖跟踪文件；M6 `scene_package.json` 另记录完整场景所需资产（包括忽略缓存）的哈希。数据流为 `source_data → prepared_episode → cp1_m1_observations → cp1_m2_scene_spec → cp1_m3_measurements → cp1_m4_scene → cp1_m5_refinement → cp1_m6_checkpoint`。CP1-M1～M6 已运行：M5 保留一次碗形修正，M6 交付技术可用的局部场景包；尺寸、摆放与外观仍待独立复核，CP1 尚未验收通过。
+
+- [cp2_m1_replay_inputs/](cp2_m1_replay_inputs/README.md)：已运行第二个检查点的输入准备。引用 CP1 包、prepared 数据和已有 Panda/Robotiq 模型，保存 270 条有效命令、20.475 秒时间轴及双机位逐帧映射。合同、控制目标和报告拟跟踪；原始数组副本 NPZ 可恢复并忽略。尚未执行动态仿真。
+
+- [cp2_m2_physics_assets/](cp2_m2_physics_assets/README.md)：已生成罐/碗碰撞片，保留有限支撑及两物体动态状态，保存质量/摩擦假设与惯量；1,042 个接触检查及局部落入试验通过。合同/配置/报告拟跟踪，网格/XML/HTML/轨迹缓存忽略并可恢复；没有机器人任务回放。
+
+- [cp2_m3_sim_scene/](cp2_m3_sim_scene/README.md)：已装配现有 Panda＋Robotiq、M2 物理资产和标定相机，提供初态及执行器映射与双机位 real / sim 页面。JSON 合同/结果拟跟踪，XML/网格/预览可恢复并忽略；M3 本身不执行任务回放。
+
+- [cp2_m4_preflight/](cp2_m4_preflight/README.md)：初态、FK 约定、时钟、2 秒静置、局部关节/夹爪响应及新混合接触检查通过；生成 8 组运动学投影材料。JSON 判定与数值拟跟踪，NPZ/PNG/HTML 可恢复并忽略。允许带已记录假设进入 M5，真实画面对齐及物理准确度仍未知；M4 本身不执行任务回放。
+
+- [cp2_m5_dynamic_replay/](cp2_m5_dynamic_replay/README.md)：完整运行 20.475 秒、40,950 个物理步，保存 40,951 个状态。无引擎警告，接触/闭环预算内；罐侧倒的日志证据保留，不为任务成功调参。合同/配置/结果拟跟踪，NPZ 与数值网页可恢复并忽略；M5 自身不生成同步视频，后续材料见 M6。
+
+- [cp2_m6_replay_review/](cp2_m6_replay_review/README.md)：两机位各 616 帧的同步 real / sim 合成视频、机位切换/逐帧/事件跳转网页和诊断证据。网格底部最高间隙仅 1.52 mm，末态侧倒且明确在碗外；CP2 工程范围交付，不等于任务成功或高保真。事件/时间映射与合同拟跟踪，曲线/视频/PNG/HTML 可恢复并忽略，未新增物理回放。
+
+- [cp2_m6_textured_review/](cp2_m6_textured_review/README.md)：可选彩色回放。最终 CP1 的罐身/罐盖顶点色转成 UV 纹理，碗保留色调并采用明确的透明显示近似；相同 M5 状态、原 M6 时间映射和诊断。提供实拍／原统一配色／彩色版对比；合同和结果拟跟踪，网格、图片、视频与页面可恢复并忽略。
 
 ## 运行入口
 

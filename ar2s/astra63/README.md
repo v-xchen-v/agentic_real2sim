@@ -1,4 +1,4 @@
-# Astra 可选路径：CP1-M1～CP1-M6
+# Astra 可选路径：CP1 场景重建与 CP2 动态回放
 
 本文详细说明 **CP1-M1 观测准备**；[CP1-M2 场景理解与目标定义](scene_spec.md)读取这些观测，调用 Astra 并输出可审阅的 `SceneSpec`。编号只覆盖检查点 1 之前的流程，新增入口均不改动原 AR2S 默认流程。
 
@@ -11,6 +11,18 @@
 M5 新运行默认将中性几何与实际外观分开审阅，历史实验重放保留原模式。[中性审阅样例](../../samples/droid_one_rpl/cp1_m5_refinement/neutral_geometry/README.md)从已选候选继续，仍因实拍透明碗边界不清而停止，没有追加修改；原场景材质与几何保持不变。
 
 [CP1-M6 导出与验证](checkpoint.md)不调用模型，导出可搬移的场景包，重新打开两份 Blend 检查实际资产、相机和支撑并渲染。[样例场景包](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)技术验证通过，独立几何验收仍未完成，CP1 状态为 `not_accepted`，未成为 MuJoCo 动态仿真成品。
+
+[CP2-M1 输入与回放约定](replay_inputs.md)已实现并对本例运行：固定 CP1、已有机器人、动作目标和真实时间轴，交付 [sample 输入包](../../samples/droid_one_rpl/cp2_m1_replay_inputs/README.md)。286 行中有 270 条有效命令，声明回放时长 20.475 秒；尚未执行 MuJoCo 动态回放。CP2 后续模块继续独立编号，不改变原方法。
+
+[CP2-M2 碰撞资产与物理先验](physics_assets.md)已实现并运行，交付 [sample](../../samples/droid_one_rpl/cp2_m2_physics_assets/README.md)：凸碰撞分片、显式质量/摩擦假设、惯量、MuJoCo 接触与局部落入检查。1,042 个探针检查通过，机器人任务回放尚未执行。后续装配见 CP2-M3。
+
+[CP2-M3 机器人与场景装配](sim_scene.md)已运行并交付 [sample](../../samples/droid_one_rpl/cp2_m3_sim_scene/README.md)：已有 Panda＋Robotiq、M2 动态物体/支撑、两机位相机、初态 keyframe、按名称绑定的原生时间控制接口及 real / sim 静态页。M3 本身不执行动力学时间步，后续检查见 M4。
+
+[CP2-M4 回放前检查](preflight.md)已运行并交付 [sample](../../samples/droid_one_rpl/cp2_m4_preflight/README.md)：完整场景静置、局部关节/夹爪控制、混合接触、全部观测 FK 与时间检查通过，生成双机位运动学叠加页。可以进入带明确假设的 M5 首次回放；实拍对齐精度、硬件与真实控制器仍未独立验证。
+
+[CP2-M5 首次动态回放](dynamic_replay.md)已运行并交付 [sample](../../samples/droid_one_rpl/cp2_m5_dynamic_replay/README.md)：原初态下完整执行 20.475 秒，40,950 个物理步，无警告，保存全部状态与接触。罐发生约 7.4 cm 位移及约 91° 旋转，未记录到罐—碗接触；保留首次结果。目标跟踪误差单独报告，任务事件和 real / sim 同步视频待 M6。
+
+[CP2-M6 视频与事件诊断](replay_review.md)已运行并交付 [sample](../../samples/droid_one_rpl/cp2_m6_replay_review/README.md)：双机位同步 real / sim MP4 和交互页面，逐帧来源、事件与几何/接触依据。结果为罐子侧倒、未入碗；CP2 首次基线与诊断材料已交付，真实图像/物理精度仍未独立验收。M6 不新增物理 rollout。
 
 ## CP1-M1 观测准备
 
@@ -92,3 +104,7 @@ python -m unittest discover -s tests -p test_astra_observations.py -v
 ```
 
 测试使用有意设置的不规则时间和错位机位，检查按时间而非帧号配对、像素拆分、缩放投影与逆映射、源数据只读、不覆盖旧结果，以及损坏哈希、CSV/H5 不一致、视频截断和无效外参的拒绝行为。
+
+### CP2-M6 彩色外观回放（可选）
+
+[彩色回放说明](textured_review/README.md)：把最终 CP1 的罐身/罐盖顶点色烘焙为 MuJoCo UV 纹理，碗使用显式有色透明显示近似；复用同一次 M5 状态与 M6 时间轴，生成独立 real / 原版 sim / 彩色 sim 对比材料。原碰撞、物理参数和基线结果保留。
