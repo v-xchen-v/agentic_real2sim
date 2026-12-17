@@ -1,5 +1,7 @@
 # Astra 可选路径：CP1 场景、CP2 首次回放与 CP3 反馈校正
 
+固定操作入口：[样例脚本](../../scripts/astra_sample.md)：重跑 CP2、重放已选 c008、打开结果页。
+
 检查点边界：[CP1 / CP2 / CP3](../../docs/astra-checkpoints.md)。CP2 截止 M7 静态背景；原 CP2-M8/M9 现归 CP3-M1/M2，历史实验包仍保留原路径与编号。
 
 本文详细说明 **CP1-M1 观测准备**；[CP1-M2 场景理解与目标定义](scene_spec.md)读取这些观测，调用 Astra 并输出可审阅的 `SceneSpec`。编号只覆盖检查点 1 之前的流程，新增入口均不改动原 AR2S 默认流程。
