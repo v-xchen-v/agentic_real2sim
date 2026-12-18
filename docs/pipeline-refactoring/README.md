@@ -46,24 +46,45 @@
 
 ## 本轮进展
 
-- **目标**　让接手者能从 Astra 的观测输入一路追到最终交付，分清本次运行、历史复用和需要人判断的部分。
-- **已知**　固定 c008 回放已有技术交付证据。重新搜索仍可能出现两个问题。新输出目录会继续读取历史样例，搜索中断后还可能多请求一次模型。详见[七项判断](./decisions.md#questions)和[目标流程](./decisions.md#target)。
-- **下一步**　只做 [R1 搜索恢复补测](./decisions.md#next)。已有离线对照可复现一次差异，先补第二处中断的证据。无需模型、真实仿真或改动业务逻辑。
+- **问题**　同一份 c004 评价，正常搜索已满足停止条件，中断恢复后却还要再取一次提案。
+- **实测**　[R1 三组对照](./02-baseline.md#r1)中，正常路径的连续未改善次数为 3，在候选写回前后中断再恢复都只有 2。两个恢复路径均在第二次进入提案函数时被替身截停，真实模型请求和物理重跑均为零。
+- **下一步**　[R1 补证通过，待人工 Review](./changes/R01-search-recovery-baseline.md)。可发 `Review R1` 复核。两处中断的复现条件已经查清，[R2 修复](./decisions.md#next)尚未开始。
 
-[整体计划与优先级](./decisions.md#backlog) · [按阶段核对来源](./decisions.md#plan) · [固定回放独立验收](#fixed-verification)
+[整体计划与优先级](./decisions.md#backlog) · [七项判断](./decisions.md#questions) · [目标流程](./decisions.md#target) · [按阶段核对来源](./decisions.md#plan) · [固定回放独立验收](#fixed-verification)
+
+<a name="work-item"></a>
+
+### 按编号执行与 Review
+
+在本仓库的 **Codex 对话**里一次发一条。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
+
+| 指令 | 在这个项目中会做什么 |
+| --- | --- |
+| `执行 R1` | 对照正常完成和两个中断时点。只补测试和证据，更新 [R1 变更记录](./changes/R01-search-recovery-baseline.md)与[计划](./decisions.md#r1)，保持业务逻辑不变。 |
+| `Review R1` | 只读核对三组测试、实际差异与验收条件。重点检查已保存的 `calls` 和实际进入 `propose` 的次数是否分开记录。 |
+| `git commit R1` | 只在本地提交 R1 的测试与文档，返回提交哈希和文件范围。保留其他工作区改动，不推送。 |
+| `执行 R2` | 先看 R1 是否确认了恢复差异和复现条件。证据充分才按 [R2](./decisions.md#r2) 修复，否则说明缺口。 |
+
+需要调整时可说“按 Review 意见调整 R1，复验并追加到原记录”。要查其他编号，从[计划表](./decisions.md#backlog)的“状态与证据”打开对应记录。固定回放的独立验收按[专用入口](#fixed-verification)另做。
+
+1. **动手前**　核对基线版本、依赖、允许差异和验收条件。按编号查找 `changes/` 中的记录，首次才新建，文件名如 `R01-search-recovery-baseline.md`。每项一份，复验保留首次结果。
+2. **验证后**　用同一输入写 Before / After。补证写原来已知和本次新证据，修复写程序行为的实际差异。链接改动的函数、测试、复现命令和阶段证据，列出限制、回退条件、对后续项的影响和一个审阅问题。
+3. **交给人审阅**　记录回链计划的固定编号，计划行链接记录。分开写验收与人工 Review 状态。更新本页进展，给出下一项提示词后停下。若受阻，保留首个缺口。收到人工意见后再记决定和复验结果。
+
+提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
 <details>
-<summary>下一轮 · 只做 R1，复制这段到项目 Session</summary>
+<summary>下一项 · 仅当决定执行 R2 时，复制这段到项目 Session</summary>
 
 ```text
-只做 Phase 2 的 R1 搜索恢复补测。读 docs/pipeline-refactoring/decisions.md 的“下一项 R1”、
-orchestration.md 第 4 节、check_extraction.py 的 test_interrupted_patience 和
-ar2s/astra63/grasp_alignment/search.py 的 run。核对版本和已有基线。
-用保存的 c004 评价、临时目录和替身，对比正常完成、候选写入历史前中断、写入后仍有 pending 时中断。
-分别记录恢复前磁盘状态、最终候选与计数、模型提案函数进入次数、物理执行次数、停止原因。
-只新增独立测试，在 02-baseline.md 追加脱敏结果，按编号更新 decisions.md 和 README.md。
-不改业务代码、历史样例、原离线检查和固定回放入口，不调用真实模型、仿真或渲染。
-无法隔离或原始基线不符时记录缺口后停下。三组证据齐备后给出下一步，不实施 R2。
+只做 Phase 3 的 R2 搜索恢复修复。按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”执行。
+先查 decisions.md 的 R2、changes/R01-search-recovery-baseline.md 和 02-baseline.md 的 R1 对照。
+复核原基线后，修复 ar2s/astra63/grasp_alignment/search.py 的候选结算。保留 R1 的两个中断状态，
+让三条路径都在 calls=4、stale=3 时以 no_improvement_patience 停止，c004 仅一条，
+清除 pending，不多进入 propose，不重跑物理。补测改善时清零和无效候选不改变计数。
+保留改前证据，将复现缺陷的测试转成回归检查。不改历史样例、排序、预算或固定回放，不用真实模型或仿真。
+若基线不符或出现额外行为变化，记录首个差异后停下。写 R2 变更记录，更新实际流程、计划和首页，
+给出审阅入口和验收结论，不自动推进其他编号。
 ```
 
 </details>
