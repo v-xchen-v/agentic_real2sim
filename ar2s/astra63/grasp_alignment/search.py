@@ -1,7 +1,9 @@
 """Persist before execution, retain failure budgets, select without validation leakage."""
 import json
+import math
+from zipfile import BadZipFile
+
 import requests
-from pathlib import Path
 import numpy as np
 from ..astra_client import write_json
 from ..checkpoint_contract import load_json
@@ -15,41 +17,176 @@ from .review import Review
 from ..grasp_alignment_review.selection import rank,select,accepted
 
 
+def _read_record(path):
+    try:
+        record = load_json(path)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"Cannot read {path}: {exc}") from exc
+    require(isinstance(record, dict), f"{path}: expected a JSON object")
+    return record
+
+
+def _read_cache(path):
+    try:
+        return arrays(path)
+    except (OSError, ValueError, EOFError, BadZipFile) as exc:
+        raise ValueError(f"Cannot read {path}: {exc}") from exc
+
+
+def _is_translation(value):
+    return (isinstance(value, list) and len(value) == 3
+            and all(type(v) in (int, float) and math.isfinite(v) for v in value))
+
+
+def _check_translation(record, cid, delta, source):
+    actual = record.get('translation_world_m')
+    require(_is_translation(actual) and np.allclose(actual, delta, rtol=0, atol=1e-12),
+            f"{source}: translation_world_m differs from {cid}")
+
+
+def _check_evaluation(ev, cid, delta, source):
+    require(ev.get('id') == cid, f"{source}: expected candidate id {cid}")
+    _check_translation(ev, cid, delta, source)
+    require(type(ev.get('valid')) is bool and type(ev.get('eligible')) is bool,
+            f"{source}: invalid valid/eligible flags")
+    require(not ev['eligible'] or ev['valid'], f"{source}: invalid candidate cannot be eligible")
+    task = ev.get('task', {})
+    require(isinstance(task, dict) and isinstance(task.get('containment', {}), dict),
+            f"{source}: invalid task evidence")
+    loss = ev.get('fit_loss')
+    require(('fit_loss' in ev and loss is None and not ev['eligible']) or
+            (type(loss) in (int, float) and math.isfinite(loss)),
+            f"{source}: invalid fit_loss")
+
+
+def _saved_result(folder, delta, recorded, history_path):
+    """Read any completed outcome before writing status or starting another trial."""
+    cid = folder.name
+    if recorded is not None:
+        _check_evaluation(recorded, cid, delta, f"{history_path} {cid}")
+    saved = folder / 'evaluation.json'
+    failure = folder / 'failure.json'
+    if failure.exists():
+        require(not saved.exists(), f"{folder}: both evaluation.json and failure.json exist")
+        saved = failure
+    if not saved.exists():
+        return recorded
+    ev = _read_record(saved)
+    _check_evaluation(ev, cid, delta, saved)
+    if saved == failure:
+        require(not ev['valid'] and isinstance(ev.get('failure'), str), f"{saved}: invalid failure")
+    if recorded is not None:
+        require(all(ev[k] == recorded[k] for k in ('valid', 'eligible', 'fit_loss'))
+                and accepted(ev) == accepted(recorded),
+                f"{saved}: ranking conflicts with search history {history_path}")
+        return recorded
+    return ev
+
+
 def run(output=DEFAULT_OUTPUT):
     output=output.resolve();exp=Experiment();exp.freeze(output)
     (output/'candidates').mkdir(exist_ok=True)
-    history_path=output/'search_history.json';state=load_json(history_path) if history_path.exists() else {'candidates':[],'attempts':[],'calls':0,'stale':0}
-    history=state['candidates'];attempts=state['attempts']
-    def save():write_json(history_path,state)
-    def candidate(cid,delta,proposal=None,reuse=False):
-        folder=output/'candidates'/cid;folder.mkdir(exist_ok=True)
-        write_json(folder/'proposal.json',proposal or {'decision':'zero_baseline','translation_world_m':[0,0,0]})
-        write_json(folder/'status.json',{'status':'running','translation_world_m':list(delta)})
-        try:
-            # Completed result can be recovered after interruption without repeating physical run.
-            if (folder/'evaluation.json').exists():ev=load_json(folder/'evaluation.json')
-            elif (folder/'execution.json').exists():
-                model,payload,physics=model_for(exp,delta)
-                result=(model,payload,physics,load_json(folder/'execution.json'),arrays(folder/'cache/states.npz'),arrays(folder/'cache/contacts.npz'),load_json(folder/'catalogue.json'))
-                ev=evaluate(exp,folder,delta,result)
-            elif (folder/'cache/states.npz').exists():raise RuntimeError('Interrupted physical run retained; no implicit retry')
-            else:ev=evaluate(exp,folder,delta,execute(exp,folder,delta,reuse))
-            ev['proposal']=proposal;write_json(folder/'status.json',{'status':'evaluated'})
-        except Exception as e:
-            ev={'id':cid,'translation_world_m':list(delta),'valid':False,'eligible':False,'fit_loss':None,'failure':str(e),'proposal':proposal}
-            write_json(folder/'failure.json',ev);write_json(folder/'status.json',{'status':'failed'})
-            print('M9 candidate failed:',cid,str(e),flush=True)
-        history.append(ev);save();return ev
-    if state.get('pending'):
-        pending=state['pending']
-        if not any(r['id']==pending['id'] for r in history):candidate(pending['id'],pending['delta'],pending['proposal'])
-        state.pop('pending');save()
-    if not history:candidate('c000',np.zeros(3),reuse=True)
+    history_path = output / 'search_history.json'
+    state = _read_record(history_path) if history_path.exists() else dict(candidates=[], attempts=[], calls=0, stale=0)
+    for key in ('calls', 'stale'):
+        require(type(state.get(key)) is int and state[key] >= 0, f"{history_path}: invalid {key}")
+    for key in ('candidates', 'attempts'):
+        require(isinstance(state.get(key), list) and all(isinstance(row, dict) for row in state[key]),
+                f"{history_path}: invalid {key}")
+    history = state['candidates']
+    attempts = state['attempts']
+
+    def save():
+        write_json(history_path, state)
+
+    def candidate(cid, delta, proposal=None, reuse=False, recorded=None):
+        folder = output / 'candidates' / cid
+        ev = _saved_result(folder, delta, recorded, history_path)
+        if recorded is not None:
+            return ev
+        if ev is not None and (folder / 'failure.json').exists():
+            write_json(folder / 'status.json', {'status': 'failed'})
+            return ev
+
+        execution_path = folder / 'execution.json'
+        states_path = folder / 'cache/states.npz'
+        if ev is None and execution_path.exists():
+            execution = _read_record(execution_path)
+            override = folder / 'override.json'
+            _check_translation(_read_record(override), cid, delta, override)
+            catalogue = _read_record(folder / 'catalogue.json')
+            states = _read_cache(states_path)
+            contacts = _read_cache(folder / 'cache/contacts.npz')
+            model, payload, physics = model_for(exp, delta)
+            ev = evaluate(exp, folder, delta, (model, payload, physics, execution, states, contacts, catalogue))
+
+        interrupted = ev is None and states_path.exists()
+        if interrupted:
+            # A readable partial run consumes its slot. A broken archive needs inspection.
+            _read_cache(states_path)
+        folder.mkdir(exist_ok=True)
+        write_json(folder / 'proposal.json', proposal or {'decision': 'zero_baseline', 'translation_world_m': [0, 0, 0]})
+        if ev is None:
+            write_json(folder / 'status.json', {'status': 'running', 'translation_world_m': list(delta)})
+            try:
+                if interrupted:
+                    raise RuntimeError('Interrupted physical run retained; no implicit retry')
+                ev = evaluate(exp, folder, delta, execute(exp, folder, delta, reuse))
+            except (OSError, json.JSONDecodeError):
+                raise
+            except Exception as exc:
+                ev = {'id': cid, 'translation_world_m': list(delta), 'valid': False, 'eligible': False,
+                      'fit_loss': None, 'failure': str(exc), 'proposal': proposal}
+                write_json(folder / 'failure.json', ev)
+                write_json(folder / 'status.json', {'status': 'failed'})
+                print('M9 candidate failed:', cid, str(exc), flush=True)
+                return ev
+        ev['proposal'] = proposal
+        write_json(folder / 'status.json', {'status': 'evaluated'})
+        return ev
+
+    def settle_pending(*, recovering=False):
+        pending = state['pending']
+        require(isinstance(pending, dict) and isinstance(pending.get('id'), str)
+                and _is_translation(pending.get('delta')) and isinstance(pending.get('proposal'), dict),
+                f"{history_path}: invalid pending record")
+        cid = pending['id']
+        # Older histories can contain the row while its patience update is still pending.
+        rows = [row for row in history if row['id'] == cid]
+        require(len(rows) <= 1, f"{history_path}: duplicate candidate {cid}")
+        prior = history[:-1] if rows else history.copy()
+        require(prior and cid == f'c{len(prior):03d}' and (not rows or history[-1]['id'] == cid),
+                f"{history_path}: inconsistent pending id {cid}")
+        if recovering:
+            # Reconstruct the accepted absolute translation using only the pre-candidate history.
+            try:
+                require(pending['proposal'].get('decision') == 'propose', 'expected a proposal')
+                expected = validate(pending['proposal'], prior)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"{history_path}: invalid pending proposal for {cid}: {exc}") from exc
+            require(np.allclose(pending['delta'], expected, rtol=0, atol=1e-12),
+                    f"{history_path}: pending delta differs from proposal for {cid}")
+        ev = candidate(cid, pending['delta'], pending['proposal'], recorded=rows[0] if rows else None)
+        if not rows:
+            history.append(ev)
+        if ev.get('valid'):
+            improved = rank(best(history)) < rank(best(prior))
+            state['stale'] = 0 if improved else state['stale'] + 1
+        del state['pending']
+        save()
+        return ev
+
+    if 'pending' in state:
+        settle_pending(recovering=True)
+    if not history:
+        history.append(candidate('c000', np.zeros(3), reuse=True))
+        save()
     review=Review(exp)
     if not (output/'selected_alignment.json').exists():
         while len(history)<CONFIG['max_configurations'] and state['calls']<CONFIG['max_model_calls'] and state['stale']<CONFIG['patience']:
-            i=state['calls'];previous=rank(best(history))
-            print(f'M9 Astra call {i+1}, best={best(history)["id"]}, rank={previous}',flush=True)
+            i = state['calls']
+            current = best(history)
+            print(f'M9 Astra call {i+1}, best={current["id"]}, rank={rank(current)}',flush=True)
             try:
                 p=propose(exp,review,output,history,attempts,i)
                 delta=validate(p,history)
@@ -58,12 +195,11 @@ def run(output=DEFAULT_OUTPUT):
                 state['calls']+=1;save();continue
             state['calls']+=1
             if p['decision']=='stop':attempts.append({'call':i,'status':'stop','proposal':p});state['stop_reason']='astra_stop';save();break
-            cid=f'c{len(history):03d}';attempts.append({'call':i,'status':'accepted','candidate':cid,'proposal':p});state['pending']={'id':cid,'delta':delta.tolist(),'proposal':p};save()
-            ev=candidate(cid,delta.tolist(),p)
-            state.pop('pending')
-            if ev.get('valid'):
-                state['stale']=0 if rank(best(history))<previous else state['stale']+1
+            cid = f'c{len(history):03d}'
+            attempts.append({'call': i, 'status': 'accepted', 'candidate': cid, 'proposal': p})
+            state['pending'] = {'id': cid, 'delta': delta.tolist(), 'proposal': p}
             save()
+            ev = settle_pending()
             print('M9 result',cid, 'fit=',ev.get('fit_loss'),'task=',ev.get('task'),flush=True)
         chosen=best(history)
         state.setdefault('stop_reason','no_improvement_patience' if state['stale']>=CONFIG['patience'] else 'budget_exhausted');save()

@@ -43,7 +43,7 @@
 
 从 [第 4 次提案前的记忆](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/calls/003/memory.json)取 c000–c003 和前三条尝试。使用[保存的提案](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/calls/003/proposal.json)和 [c004 评价](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/candidates/c004/evaluation.json)。c004 有效，加入前后最佳候选均为 c003。人工设 `calls=3`、`stale=2`，停止阈值为 3。
 
-每组使用新的临时目录，预先放入相同评价。[测试](../../tests/test_astra_search_recovery.py#L54-L98)运行真实的 `search.run`，用替身隔离实验环境、展示、提案与物理执行。在[候选写回](../../ar2s/astra63/grasp_alignment/search.py#L42-L46)前或写回完成后抛出异常，先读取磁盘，再对同一目录重新调用 `run`。没有模拟文件写到一半的损坏或实际进程崩溃。
+每组使用新的临时目录，预先放入相同评价。R1 测试运行真实的 `search.run`，用替身隔离实验环境、展示、提案与物理执行。在旧版 `search.py` 第 42 行候选写回前或写回完成后抛出异常，先读取磁盘，再对同一目录重新调用 `run`。没有模拟文件写到一半的损坏或实际进程崩溃。
 
 | 场景 | 中断时磁盘上的候选 | 中断时 `pending` | 中断时 `calls / stale` |
 | --- | --- | --- | --- |
@@ -63,11 +63,11 @@ B、C 中断时均有完整的 `evaluation.json`。两组都已记入第 4 条�
 
 三组均为 c000–c004，c004 只有一条。四条 `attempts` 均为 `accepted`，索引 0–3 依次对应 c001–c004。`pending` 均已清除。测试逐项比对候选与尝试的完整内容。
 
-`calls` 是累计写入的计数，提案次数只统计本次对照，含恢复前后。[循环](../../ar2s/astra63/grasp_alignment/search.py#L50-L61)先进入 `propose`，返回或处理请求失败后才增加计数。B、C 的替身在第二次进入时就截停。三组真实模型请求、物理重跑、渲染均为零。无法据此判断历史实验发生过中断或产生了额外费用。
+`calls` 是累计写入的计数，提案次数只统计本次对照，含恢复前后。[循环](../../ar2s/astra63/grasp_alignment/search.py#L186-L196)先进入 `propose`，返回或处理请求失败后才增加计数。B、C 的替身在第二次进入时就截停。三组真实模型请求、物理重跑、渲染均为零。无法据此判断历史实验发生过中断或产生了额外费用。
 
 ### 复核
 
-在仓库根目录激活 CP2 环境，使用本项新增的测试文件。原对照 1 项和新增 [3 项测试](../../tests/test_astra_search_recovery.py#L100-L118)均通过，退出码 0。
+R1 当时在仓库根目录激活 CP2 环境。原对照 1 项和新增 3 项测试均通过，退出码 0。[R2](./changes/R02-search-recovery-fix.md) 已将相同命令下的断言改为检查正确的停止行为。再次运行会验证当前代码。
 
 ```bash
 MUJOCO_GL=egl python -B docs/pipeline-refactoring/check_extraction.py Extraction.test_interrupted_patience
@@ -75,3 +75,22 @@ MUJOCO_GL=egl python -B -m unittest discover -s tests -p 'test_astra_search_reco
 ```
 
 另从 `53eea87` 取相关源码、原检查和上述三份样例文件，加入新增测试，在临时目录用独立 HOME 和同一解释器复跑，两条命令均通过。工作区原有 9 项离线检查也全部通过。**这里的通过表示旧行为可以重复观察，修复验收见 [R2](./decisions.md#r2)。**
+
+<a name="compare-recovery"></a>
+
+### 怎样重新看到修复前的两个失败？
+
+R1 的三项原始测试保存在提交 `0f1310e`，业务代码与 `53eea87` 相同。R2 将它们改为回归测试。要复核旧行为，在仓库根目录激活 CP2 环境，确保本地 Git 有 `53eea87`，运行以下命令。
+
+```bash
+MUJOCO_GL=egl python -B docs/pipeline-refactoring/compare_search_recovery.py
+```
+
+[对照脚本](./compare_search_recovery.py)在临时目录导出旧版依赖和三份样例，用[同一组中断条件](../../tests/test_astra_search_recovery.py#L47-L108)先跑旧版，再只换入工作区的 `search.py`。C 按旧版写入顺序构造仍带 `pending` 的历史。两版分别启动独立 Python 进程，不切换工作区分支。
+
+| 2026-12-18 实测 | A 正常 | B 写回前恢复 | C 写回后恢复 |
+| --- | --- | --- | --- |
+| `53eea87` | `stale=3`，`[3]` | `stale=2`，`[3, 4]` | `stale=2`，`[3, 4]` |
+| 当前 `search.py` | `stale=3`，`[3]` | `stale=3`，`[3]` | `stale=3`，`[3]` |
+
+六行均为 `calls=4`。方括号是实际进入 `propose` 的索引。脚本退出码 0 表示旧版两处漏计均已复现，当前版三组都按预期停止。它没有重跑真实搜索，也没有绕过真实实验目录的版本检查。

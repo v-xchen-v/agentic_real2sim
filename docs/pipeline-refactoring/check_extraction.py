@@ -131,7 +131,7 @@ class Extraction(unittest.TestCase):
             self.assertEqual(saved["calls"], 8)
 
     def test_interrupted_patience(self):
-        # Characterization of 079bc54. A passing check reproduces a discrepancy.
+        # Interrupt before c004 reaches history. Recovery must preserve the stop decision.
         prior = read(ALIGN / "calls/003/memory.json")
         proposal = read(ALIGN / "calls/003/proposal.json")
         initial = dict(candidates=prior["candidates"], attempts=prior["attempts"], calls=3, stale=2)
@@ -141,7 +141,7 @@ class Extraction(unittest.TestCase):
             def save(path, value):
                 if path.name == "selected_alignment.json":
                     raise StopIteration  # Stop before holdout / rendering.
-                if (interrupt and path.name == "search_history.json" and value.get("pending")
+                if (interrupt and path.name == "search_history.json"
                         and value["candidates"][-1]["id"] == "c004"):
                     raise InterruptedError("evaluation saved")
                 write(path, value)
@@ -167,11 +167,11 @@ class Extraction(unittest.TestCase):
 
         normal, normal_calls = replay(False)
         resumed, resumed_calls = replay(True)
-        self.assertEqual(normal["candidates"], resumed["candidates"])
+        self.assertEqual(normal, resumed)
         self.assertEqual((normal["stale"], normal_calls, normal["stop_reason"]),
                          (3, 1, "no_improvement_patience"))
-        self.assertEqual((resumed["stale"], resumed_calls), (2, 2))
-        self.assertNotIn("stop_reason", resumed)
+        self.assertEqual(resumed_calls, 1)
+        self.assertNotIn("pending", resumed)
 
     def test_selection(self):
         rows = read(ALIGN / "search_history.json")["candidates"]

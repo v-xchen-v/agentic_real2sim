@@ -46,9 +46,10 @@
 
 ## 本轮进展
 
-- **问题**　同一份 c004 评价，正常搜索已满足停止条件，中断恢复后却还要再取一次提案。
-- **实测**　[R1 三组对照](./02-baseline.md#r1)中，正常路径的连续未改善次数为 3，在候选写回前后中断再恢复都只有 2。两个恢复路径均在第二次进入提案函数时被替身截停，真实模型请求和物理重跑均为零。
-- **下一步**　[R1 补证通过，待人工 Review](./changes/R01-search-recovery-baseline.md)。可发 `Review R1` 复核。两处中断的复现条件已经查清，[R2 修复](./decisions.md#next)尚未开始。
+- **问题**　[R1 补证](./changes/R01-search-recovery-baseline.md)发现，正常搜索会停止，候选写回前后中断再恢复都漏算一次未改善。
+- **结果**　[R2 修复](./03-workflow.md#r2)后，三组均以 `calls=4`、`stale=3` 停止，没有再次进入提案函数。[一条命令复核修复前后](./02-baseline.md#compare-recovery)。
+- **Review 后补充**　[R2.1](./changes/R02.1-candidate-identity.md) 拦截候选错配。[R2.2](./changes/R02.2-recovery-errors.md) 遇到损坏记录时保留现场，普通实验失败按原预算结算一次。
+- **下一步**　[45 项离线检查通过](./changes/R02-search-recovery-fix.md#checks)，待人工复核[恢复规则](./orchestration.md#recovery)。[下一项 R3](./decisions.md#next) 尚未开始。
 
 [整体计划与优先级](./decisions.md#backlog) · [七项判断](./decisions.md#questions) · [目标流程](./decisions.md#target) · [按阶段核对来源](./decisions.md#plan) · [固定回放独立验收](#fixed-verification)
 
@@ -56,7 +57,7 @@
 
 ### 按编号执行与 Review
 
-在本仓库的 **Codex 对话**里一次发一条。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
+以下用 R1、R2 举例。当前可发 **`Review R1、R2 和 R2.1、R2.2`** 复核补充内容。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
 
 | 指令 | 在这个项目中会做什么 |
 | --- | --- |
@@ -74,17 +75,15 @@
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
 <details>
-<summary>下一项 · 仅当决定执行 R2 时，复制这段到项目 Session</summary>
+<summary>下一项 · 仅在决定执行 R3 时使用</summary>
 
 ```text
-只做 Phase 3 的 R2 搜索恢复修复。按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”执行。
-先查 decisions.md 的 R2、changes/R01-search-recovery-baseline.md 和 02-baseline.md 的 R1 对照。
-复核原基线后，修复 ar2s/astra63/grasp_alignment/search.py 的候选结算。保留 R1 的两个中断状态，
-让三条路径都在 calls=4、stale=3 时以 no_improvement_patience 停止，c004 仅一条，
-清除 pending，不多进入 propose，不重跑物理。补测改善时清零和无效候选不改变计数。
-保留改前证据，将复现缺陷的测试转成回归检查。不改历史样例、排序、预算或固定回放，不用真实模型或仿真。
-若基线不符或出现额外行为变化，记录首个差异后停下。写 R2 变更记录，更新实际流程、计划和首页，
-给出审阅入口和验收结论，不自动推进其他编号。
+只做 R3 输入来源补证。按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”执行。
+读 decisions.md 的 R3 和各路径证据，核对 CP1 外观标注、CP2 粗细背景、CP3 工作摩擦和时间映射。
+按输入列出提供者、消费者、实际解析路径、版本和生成或领取方式。
+用临时目录和替身区分显式复用与意外读到旧输入。无法隔离就记录首个缺口后停止。
+不改业务逻辑、历史样例和固定回放，不调用模型、仿真或渲染。
+在 changes/ 写 R3 变更记录，回链证据并更新计划与首页，说明对 R4–R6 的影响，停在 R3。
 ```
 
 </details>
@@ -102,7 +101,7 @@
 | 问题 | 记录 | 证据来源 |
 | --- | --- | --- |
 | 罐子最后在碗里，为什么还会失败？ | [Workflow · 筛选候选与交付](./workflows.md) | 既有评价、离线重排、实跑 |
-| 中断恢复后，候选完全相同，为什么还要再问一次模型？ | [Orchestration · 持久化、预算和恢复](./orchestration.md#patience) | 新发现，受控中断对照 |
+| 恢复时怎样避免多进入一次提案函数？ | [Orchestration · 持久化、预算和恢复](./orchestration.md#patience) | R1 受控中断对照，R2 已修复 |
 | 模型调用 8 次，为什么仍是固定流程？ | [固定 LLM · 选场景与量尺寸](./fixed-llm-calls.md) | 历史回复、离线重算 |
 | 能修改什么，什么时候该放弃？ | [半 Agentic · 修碗和调整位移](./half-agentic.md) | 历史反馈、边界实验 |
 | 能自己选机位、看新图再决定吗？ | [Agentic · 自主取景](./agentic.md) | 原 AR2S 的另一条路径，工具替身实验 |
@@ -129,7 +128,7 @@ MUJOCO_GL=egl python -B docs/pipeline-refactoring/check_extraction.py Extraction
 - 提案与编排用 `test_proposal`、`test_rejection`、`test_recovery`、`test_interrupted_patience`。
 - 选取和工具边界用 `test_selection`、`test_views`。
 
-版本 `079bc54` 的 9 项检查均复现预期观察。部分检查专门复现缺口，通过不代表缺口已修复。模型请求、物理计算、LangGraph 调度与实际渲染不在这些检查内。
+R2 更新了 `test_interrupted_patience`，现在要求正常执行与中断恢复的完整历史一致。其他检查仍按原条件验证。[R1 与 R2 的完整对照和测试命令](./changes/R02-search-recovery-fix.md)。模型请求、物理计算、LangGraph 调度与实际渲染不在这些检查内。
 
 </details>
 
