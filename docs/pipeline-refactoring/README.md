@@ -46,10 +46,13 @@
 
 ## 本轮进展
 
-- **问题**　[R1 补证](./changes/R01-search-recovery-baseline.md)发现，正常搜索会停止，候选写回前后中断再恢复都漏算一次未改善。
-- **结果**　[R2 修复](./03-workflow.md#r2)后，三组均以 `calls=4`、`stale=3` 停止，没有再次进入提案函数。[一条命令复核修复前后](./02-baseline.md#compare-recovery)。
-- **Review 后补充**　[R2.1](./changes/R02.1-candidate-identity.md) 拦截候选错配。[R2.2](./changes/R02.2-recovery-errors.md) 遇到损坏记录时保留现场，普通实验失败按原预算结算一次。
-- **下一步**　[45 项离线检查通过](./changes/R02-search-recovery-fix.md#checks)，待人工复核[恢复规则](./orchestration.md#recovery)。[下一项 R3](./decisions.md#next) 尚未开始。
+**[R3 输入来源补证](./changes/R03-input-sources.md)复验通过，待人工 Review。** 新输出目录仍会读取历史工作摩擦、碗方案和展示背景。只把状态缓存换成另一候选的文件，程序就会把声明的 0.75 冻结成 0.50。
+
+- **看证据**　[两套目录对照](./02-baseline.md#r3) · [按阶段查输入版本](./02-baseline.md#r3-inputs) · [本机与干净检出的缺件](./02-baseline.md#r3-assets)。
+- **复核**　[Review 后补充的四项对照](./02-baseline.md#r3-review)已纳入[17 项 R3 检查和原有 45 项检查](./02-baseline.md#r3-checks)。全部通过，业务行为仍保持原样。
+- **下一步**　[计划 R4](./decisions.md#next) 处理工作摩擦交接，尚未开始。
+
+此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
 [整体计划与优先级](./decisions.md#backlog) · [七项判断](./decisions.md#questions) · [目标流程](./decisions.md#target) · [按阶段核对来源](./decisions.md#plan) · [固定回放独立验收](#fixed-verification)
 
@@ -57,7 +60,7 @@
 
 ### 按编号执行与 Review
 
-以下用 R1、R2 举例。当前可发 **`Review R1、R2 和 R2.1、R2.2`** 复核补充内容。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
+以下用 R1、R2 举例。当前可发 **`Review R3`** 核对输入来源。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
 
 | 指令 | 在这个项目中会做什么 |
 | --- | --- |
@@ -75,15 +78,17 @@
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
 <details>
-<summary>下一项 · 仅在决定执行 R3 时使用</summary>
+<summary>下一项 · 仅在决定执行 R4 时使用</summary>
 
 ```text
-只做 R3 输入来源补证。按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”执行。
-读 decisions.md 的 R3 和各路径证据，核对 CP1 外观标注、CP2 粗细背景、CP3 工作摩擦和时间映射。
-按输入列出提供者、消费者、实际解析路径、版本和生成或领取方式。
-用临时目录和替身区分显式复用与意外读到旧输入。无法隔离就记录首个缺口后停止。
-不改业务逻辑、历史样例和固定回放，不调用模型、仿真或渲染。
-在 changes/ 写 R3 变更记录，回链证据并更新计划与首页，说明对 R4–R6 的影响，停在 R3。
+只做 R4 工作摩擦交接。按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”执行。
+读 decisions.md 的 R4 和 02-baseline.md 的“CP3 的工作摩擦是谁交给搜索的？”。
+核对扫描与发布后的清单版本、报告和 working_friction.json 的消费方式。先查是否有可复用的生成入口。
+用同版报告定位拟合集选出的候选，补齐可重复的交接方法，保留 range_only，不用保留集重新挑选。
+核对候选 ID、倍率与五份文件的路径和摘要。正常样例 mu_0p75 应冻结 0.75。
+在临时目录复用 R3 的跨候选反例。只换成 mu_0p50 的有效 states 引用也要在冻结前停止，另测缺件与摘要错配。
+保留历史样例和固定回放。R6 的机位、采样和裁剪来源检查留待后续。
+记录 Before / After、验证证据及回退条件，更新计划和首页。停在 R4，不实施 R5、R6。
 ```
 
 </details>

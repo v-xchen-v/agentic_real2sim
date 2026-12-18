@@ -4,9 +4,11 @@
 
 | 任务 | 谁依次调用，传什么 | 失败或中断时 |
 | --- | --- | --- |
-| 重建 CP2 基线 | [`astra_sample.cp2`](../../scripts/astra_sample.py#L15-L31) 串起 8 个模块。输入 → 碰撞资产 → 场景 → 预检 → 动态回放 → 对照 → 彩色外观 → 粗背景。每步读本次上一步的清单。 | 子命令失败即停。入口要求新目录。精细 mask 绑定原粗背景，没有自动接到新基线。仅核对源码。 |
+| 重建 CP2 基线 | [`astra_sample.cp2`](../../scripts/astra_sample.py#L15-L31) 串起 8 个模块。输入 → 碰撞资产 → 场景 → 预检 → 动态回放 → 对照 → 彩色外观 → 粗背景。末步另传样例的粗标注、补充标注和标定。 | 子命令失败即停。入口要求新目录。精细 mask 绑定原粗背景，没有自动接到新基线。[R3 调度与摘要对照](./02-baseline.md#r3) |
 | 探索位移 | [`search.run`](../../ar2s/astra63/grasp_alignment/search.py#L86-L97) 先冻结配置和来源，再按 `search_history.json` 处理待完成候选和预算。 | [实验版本匹配](../../ar2s/astra63/grasp_alignment/experiment.py#L57-L73)才能续跑。先检查 `pending` 和候选目录，不能仅凭最后一个目录名判断是否完成。 |
 | 固定回放 | [`main`](../../scripts/astra_sample.py#L56-L83) 启动一次 [`alignment`](../../scripts/astra_replay_c008.py#L28-L70)，复用 c000、重算 c008，最后渲染和返回。 | 无搜索、续跑或隐式重试。保留失败记录，核实输入后换新输出目录。[实际结果](./02-baseline.md) |
+
+**新实验要先查来源。** [R3](./changes/R03-input-sources.md) 中，`Experiment.freeze` 把旧样例的路径和摘要如实写进了新输出。冻结能阻止同一实验中途换源，却无法判断第一次读取是否符合操作者意图。还要单独检查 [`Review` 选择的背景与时间轴](./02-baseline.md#r3-inputs)。
 
 ## 1. 搜索时，什么需要持久化？
 

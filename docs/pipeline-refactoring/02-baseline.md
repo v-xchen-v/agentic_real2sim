@@ -94,3 +94,113 @@ MUJOCO_GL=egl python -B docs/pipeline-refactoring/compare_search_recovery.py
 | 当前 `search.py` | `stale=3`，`[3]` | `stale=3`，`[3]` | `stale=3`，`[3]` |
 
 六行均为 `calls=4`。方括号是实际进入 `propose` 的索引。脚本退出码 0 表示旧版两处漏计均已复现，当前版三组都按预期停止。它没有重跑真实搜索，也没有绕过真实实验目录的版本检查。
+
+<a name="r3"></a>
+
+## R3 · 新输出 B 到底读了谁的输入？
+
+2026-12-18 · 业务代码 `ec8a032` · [计划 R3](./decisions.md#r3) · [变更记录](./changes/R03-input-sources.md) · [Review 后的反例](#r3-review) · [复核命令](#r3-checks)
+
+**新建输出目录不能切换整条 Pipeline 的输入。** 下表中 A 代表 `samples/droid_one_rpl/`，B 代表临时目录 `run-B/`。分别观察各入口，未把它们串成一次真实运行。
+
+| 给程序的输入 | 首次观察 | 判断 |
+| --- | --- | --- |
+| 指定 B 的 M4/M5 候选和区域 | 两者仍从 A 解析 M2 场景与 M3 标定。M5 省略区域参数也回到 A | 区域可显式指定，场景和标定另有默认来源 |
+| `astra_sample.py cp2 B` | 8 次调度。末步组合 B 的彩色前景和 A 的粗标注、补充标注及标定 | 脚本明确复用。止于 B 的粗背景 |
+| A 的精细标注配 B 的粗包 | 逐字节复制时通过绑定检查。只追加一个换行，报 `Wrong baseline/episode` | 同 episode 仍需匹配粗包摘要 |
+| 运动标注同时给 B 的 `--baseline` 与 `--background` | 标注收到 B 的精细背景，视频和时间映射仍取 A。扫描入口才接收 B 的基线。发布时省略背景会取 A | 参数按子命令生效，标注前可能混用 |
+| 直接给 `save_observations` 传 A 的观测和 B 的时间表路径 | 同一文件可进入视频核对。只追加换行，报 `Observation time alignment changed` | 单独测观测校验。完整入口若沿用旧清单，[加载回放输入](../../ar2s/astra63/replay_inputs.py#L227-L241)会先报 `Replay payload changed: time_alignment.json` |
+| `search.run(B/search)`，A、B 都有交接文件 | B 的 `experiment.json` 冻结了 A 的工作摩擦、零位移缓存和碗方案。移走 A 的交接文件，B 的副本仍在，报 `FileNotFoundError` | 搜索固定读 A，输出参数没有选择上游的作用 |
+| 给 `Review` 一个指向 B 的实验 | 取景装配收到 B 的场景和 A 的彩色资产、精细背景，时间轴也来自 A | 展示路径还会独立选源 |
+
+测试把 CLI 下游调用、昂贵的依赖加载、物理执行和渲染替换掉。粗包和时间映射的正例都在下一项检查入口截停。搜索用最小清单执行真实的 `Experiment` 初始化与 `freeze`，在 c000 执行入口截停。最后一行单独测构造函数。以上不证明真实混合运行一定能通过全部检查。
+
+<a name="r3-inputs"></a>
+
+### 输入从哪里来？
+
+以下路径相对 A，版本写作“最近修改该文件的提交 / SHA-256 前 12 位”。B 是路径对照，临时替身没有沿用历史数据的版本号。
+
+<details>
+<summary>CP1 外观与 CP2 的外部输入</summary>
+
+| 输入和历史版本 | 由谁提供、怎么取得 | 消费者与路径 |
+| --- | --- | --- |
+| [`cp1_m4_scene/appearance_m3_masks/region_inputs/regions.json`](../../samples/droid_one_rpl/cp1_m4_scene/appearance_m3_masks/README.md) · `2113c08 / 308586231ded` | 早期 M3 的 [`opencv-sgbm` 分支](../../ar2s/astra63/measurements.py#L319-L354)保留 Astra 物体轮廓。取 Git 中同目录的 `image_inputs.json` 和 `run.json`。默认 `astra-direct` 只做直接估尺，不能补出这份轮廓 | [M4](../../ar2s/astra63/colorize_scene.py#L66-L84) 显式传 `--measurement-regions`，继承 3 px 腐蚀。[M5](../../ar2s/astra63/refinement.py#L289-L305) 默认取这个路径。换帧会拒绝。`--regions-file` 使用另一套规则 |
+| `cp1_m2_scene_spec/scene_spec.json` · `f68e18e / 42d8a8fd23bf`。`cp1_m3_measurements/{rectified_stereo,measurements}.json` · `0040287 / da0790ca7474、885c8306749d` | M2 场景、M3 标定和估尺由样例提供。碗材质是另给的 [`cp1_m4_scene/appearance_materials.json`](../../samples/droid_one_rpl/cp1_m4_scene/appearance_materials.json) · `2113c08 / f4edf7d6640c` | [M4](../../ar2s/astra63/colorize_scene.py#L37-L43) 和 [M5](../../ar2s/astra63/refinement.py#L121-L126) 从工作目录下的 A 读取场景与标定，M5 另读尺寸。M4 通过 `--material-plan` 指定材质 |
+| [`cp1_m6_checkpoint/scene_package.json`](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md) · `36fa48f / b70897ea074b` | [M6 导出](../../ar2s/astra63/checkpoint.py#L101-L148)选定的外观与几何，连同 `validation_report.json`、网格和图片一起领取或重建 | [CP2-M1](../../ar2s/astra63/replay_inputs.py#L99-L118) 校验包与技术验证记录。[彩色回放](../../ar2s/astra63/textured_review/bundle.py#L48-L60)沿仿真场景引用取包内外观网格，无需重做区域标注 |
+| [`prepared_episode/SHA256SUMS`](../../samples/droid_one_rpl/prepared_episode/README.md) · `7c0c148 / 83c186650f4b`。`cp2_m1_replay_inputs/robot_manifest.json` · `14066a8 / b91444648dcf` | Git 提供双机位视频、时间戳、相机标定、`trajectory.h5`，以及仓库 `assets/robot/` 下 Panda 和 Robotiq 资产 | [M1](../../ar2s/astra63/replay_inputs.py#L41-L73)核对机器人文件。以场景起始时刻和记录的指令时钟生成 `B/m1/control_schedule.json`、`time_alignment.json` 和 `recorded_streams.npz` |
+
+</details>
+
+<details>
+<summary>CP2 粗背景、精细背景和 CP3 的两种时间对应关系</summary>
+
+| 输入和历史版本 | 由谁提供、怎么取得 | 消费者与路径 |
+| --- | --- | --- |
+| [`cp2_m7_static_background/annotations/`](../../samples/droid_one_rpl/cp2_m7_static_background/README.md) · `67cbbf2`。`annotations.json` 为 `c20417cb0968`，`supplemental/supplemental.json` 为 `dedd20060c84` | [粗标注入口](../../ar2s/astra63/static_background/observations.py#L71-L99)产生双机位各 8 帧标注。硬件遮罩来自另一次补充回答。复用时从 Git 取整个标注目录，包括配置和原回复 | [CP2 脚本](../../scripts/astra_sample.py#L16-L30)传两份路径，结合 `B/colored/textured_review.json` 构建 `B/m7/background_package.json`。构建循彩色前景的基线引用找视频，`--prepared` 在[新标注分支](../../ar2s/astra63/static_background/__main__.py#L18-L24)使用 |
+| `cp2_m7_static_background/background_package.json` · `67cbbf2 / 161e5823fb73`。`cp2_m7_static_background_fine_masks/annotations/annotations.json` · `67cbbf2 / c5bd0ccc48a2` | [精细标注](../../ar2s/astra63/static_background/fine_masks/observations.py#L101-L125)另行生成。可领取匹配的标注和粗包。变更基线后需重新取得匹配证据 | [精细构建](../../ar2s/astra63/static_background/fine_masks/bundle.py#L40-L54)核对 `baseline_sha256` 和 episode。默认 `--baseline` 是 A 的粗包，需显式指定才能用 B |
+| [`cp2_m7_static_background_fine_masks/background_package.json`](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/README.md) · `67cbbf2 / c998dc6f766f` | 单独用 `static_background.fine_masks` 构建，或按该版本清单恢复。沿 `sources.coarse_background` 回到粗包，再沿 `sources.colored_review` 回到 `cp2_m6_textured_review/textured_review.json` | [运动标注](../../ar2s/astra63/parameter_identification/observations.py#L55-L64)用精细轮廓裁剪。M8 发布可传 `--background`。[M9 Review](../../ar2s/astra63/grasp_alignment/review.py#L19-L31)自行从 A 找精细包及关联的 `visual/`、`appearance.json` |
+| **观测时间**　`cp2_m1_replay_inputs/time_alignment.json` · `14066a8 / f54bb052aa4a` → `cp2_m8_parameter_identification/real_observations/observations.json` · `660bad8 / 7ea7372ad449` | [CP2-M1](../../ar2s/astra63/replay_inputs.py#L139-L178)将每机位 284 帧对应到采集时刻。[M8 标注](../../ar2s/astra63/parameter_identification/__main__.py#L9-L24)固定从 A 取此表和视频，可复用已有观测目录避免请求 | [冻结观测校验](../../ar2s/astra63/parameter_identification/bundle.py#L34-L55)由 `replay_run.json → replay_inputs.json` 回查同目录时间表。实测两机位各 16 个最近帧、裁剪和分组均与 `real_motion.json` 一致。每机位 7 个拟合、9 个保留 |
+| **展示时间**　`cp2_m6_replay_review/timeline.json` · `77a35c2 / 03b71db13015` | [M6](../../ar2s/astra63/replay_review/bundle.py#L49-L66)从回放状态和 M1 时间表生成 616 帧时间轴。粗、精背景和 M8 清单里对应文件摘要相同 | [M9 发布](../../ar2s/astra63/grasp_alignment/review.py#L85-L101)使用精细背景目录的 `timeline.json` 和 M8 的 `render.json` 所指视频。[拟合证据图](../../ar2s/astra63/grasp_alignment/review.py#L51-L83)单独用观测采集时刻匹配状态 |
+
+</details>
+
+<a name="r3-friction"></a>
+
+### CP3 的工作摩擦是谁交给搜索的？
+
+**已找到历史交接文件，当前代码入口没有生成步骤。** CP3-M1 的实验包仍位于 `A/cp2_m8_parameter_identification/`，下文简称 M8。`cp3_m1_parameter_identification/` 只有导航说明。
+
+1. **原始基线**　[M8 清单](../../samples/droid_one_rpl/cp2_m8_parameter_identification/identification.json)的 `sources.baseline_run` 指向 `A/cp2_m5_dynamic_replay/replay_run.json`（`e972826 / 21d04377a2fd`），再指向 `A/cp2_m1_replay_inputs/replay_inputs.json`（`14066a8 / 7917c34890f0`）。
+2. **扫描与发布**　[`build`](../../ar2s/astra63/parameter_identification/bundle.py#L125-L144)写出 `identification_report.json` 和 `identification.json`。[`publish`](../../ar2s/astra63/parameter_identification/artifacts.py#L32-L51)另加展示材料并更新清单。历史版本 `660bad8` 的报告摘要为 `24d192bd84a2`，发布后清单为 `0986113eefac`。交接必须明确绑定哪一版清单。
+3. **另行交接**　同版 [`working_friction.json`](../../samples/droid_one_rpl/cp2_m8_parameter_identification/working_friction.json)（`e2045a9b9fee`）由 M8 的 `SHA256SUMS` 单独覆盖，未列入 `identification.json` 的 243 项资产。按[历史说明](../../samples/droid_one_rpl/cp2_m8_parameter_identification/README.md#给cp2-m9的工作摩擦)取同版文件。检索跟踪的 Python、Shell 和 Notebook，未找到独立写入入口，原操作者和生成命令未确认。
+4. **搜索消费**　[`Experiment`](../../ar2s/astra63/grasp_alignment/experiment.py#L29-L55)固定从 A 读取 M8 和 `cp1_m6_checkpoint/evidence/build_plan.json`（`36fa48f / 0b2d59558acd`）。核对清单、报告和 `config.json`（`52443272e37a`）后按 `role=working_candidate` 找候选。还读 `features.json`、`real_motion.json` 和同候选的 `observed_robot.json`。[零位移执行](../../ar2s/astra63/grasp_alignment/executor.py#L53-L59)另读 `execution.json` 并复用缓存。
+
+历史候选目录为 `M8/candidates/mu_0p75/`。交接的五份引用与清单逐项相符，本机文件摘要也相符。`override.json`（`6f27e1eab065`）、`score.json`（`110157157317`）在 Git 内。`cache/states.npz`（`ab711f8fa4a7`）、`cache/contacts.npz`（`9971ff3d442a`）和 `catalogue.json`（`ff741149d85b`）需配套缓存。[选择函数](../../ar2s/astra63/parameter_identification/scoring.py#L44-L66)用拟合集选候选，保留集参与后续诊断。0.75 是暂定工作倍率，0.5、0.75、2 在容差内近似等价，结论仍为 `range_only`。
+
+<a name="r3-assets"></a>
+
+### 本机有的文件，干净检出也有吗？
+
+[只读核对脚本](./check_input_assets.py)逐项比较清单的 SHA-256，并核对路径是否在 Git 的 `HEAD` 中。下表是 `ec8a032` 本机与临时干净检出的首次结果。两处已有文件均无摘要冲突，范围仅限列出的清单。
+
+| 清单 | 总项数 | 本机缺件 | 干净检出缺件 | 获取方式 |
+| --- | ---: | ---: | ---: | --- |
+| prepared / robot | 21 / 71 | 0 / 0 | 0 / 0 | 样例和仓库机器人目录 |
+| CP1 场景包 | 32 | 0 | 22 | 领取同版包，或按 [CP1 恢复说明](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)重建。首个缺件是 `assets/appearance/scene.blend` |
+| CP2-M1 | 5 | 0 | 1 | 从原轨迹重建 `recorded_streams.npz` |
+| 粗背景 / 精细背景 | 108 / 369 | 0 / 0 | 85 / 273 | 取匹配缓存，或在上游齐备后分别按[粗背景](../../samples/droid_one_rpl/cp2_m7_static_background/README.md)和[精细背景](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/README.md)说明恢复 |
+| CP3-M1 历史 M8 | 243 | 0 | 156 | 取匹配实验包，或按[恢复逻辑](../../ar2s/astra63/parameter_identification/artifacts.py#L54-L68)重跑冻结物理，含展示时还要重建展示材料 |
+
+<a name="r3-review"></a>
+
+### Review 补证 · 文件都能读，组合起来还对吗？
+
+**原始样例核对通过。** [样例检查](../../tests/test_astra_input_sources.py#L56-L117)现在从报告选中的候选目录核对五份引用，按机位和时间索引逐条核对 32 条观测。以下每组只改临时副本的一处输入，观察业务函数怎么处理。
+
+| 改动 | 正常输入 | 改动后的实际结果 | 后续 |
+| --- | --- | --- | --- |
+| [把工作候选的 states 引用换成另一候选的路径和摘要](../../tests/test_astra_input_sources.py#L318-L337) | 声明 `mu_0p75`，冻结倍率 0.75 | 声明和 override 引用仍为 0.75，冻结倍率变成 **0.50** | [R4](./decisions.md#r4) 核对五份文件是否属于同一候选 |
+| [删除 ext2](../../tests/test_astra_input_sources.py#L386-L390) | 双机位各 16 条 | 接受，仅写出 ext1 的 **16 条** | [R6](./decisions.md#r6) 核对声明的机位集合 |
+| [用首行覆盖 ext1 末行](../../tests/test_astra_input_sources.py#L392-L396) | 索引 0–15 | 拒绝，报 `Incomplete observation sampling` | R6 保留已有检查 |
+| [将 crop_source_sha256 置为 64 个零](../../tests/test_astra_input_sources.py#L398-L405) | 32 条，摘要指向历史精细背景 | 仍接受 32 条，前后 `real_motion.json` 的 SHA-256 均与历史版本一致（前缀 `31976fc79c75`） | R6 核对本次指定的裁剪来源 |
+
+**为什么会通过？** [Experiment](../../ar2s/astra63/grasp_alignment/experiment.py#L34-L55) 逐项校验摘要后，用 states 的上两级目录定位 `override.json`。两个候选都在同一清单内，单个文件的摘要都正确。测试用最小清单和缓存替身执行真实初始化与冻结，替换了上游加载，未执行动作。
+
+[运动标注](../../ar2s/astra63/parameter_identification/observations.py#L80-L92)写入裁剪来源摘要。[save_observations](../../ar2s/astra63/parameter_identification/bundle.py#L34-L63)只遍历传入的机位，逐机位检查采样、视频和请求图片，未比对这份摘要。后三组直接调用该函数。重复索引在读取视频前被拒，其余两组从历史视频重建图片并核对已保存的回复。仅修改摘要的实验未改变裁剪框或图片内容。以上结果只覆盖这两个消费入口。
+
+<a name="r3-checks"></a>
+
+### 如何复核 R3？
+
+在仓库根目录激活 CP2 环境，使用 Python 3.10。第一条只需跟踪文件，第二条只读检查本机缓存，缺件或摘要不符时退出码为 1。
+
+```bash
+MUJOCO_GL=egl python -B -m unittest discover -s tests -p 'test_astra_input_sources.py' -v
+python -B docs/pipeline-refactoring/check_input_assets.py
+```
+
+首批 8 项通过，补齐背景链、搜索与展示来源等对照后共 13 项通过。临时检出 `ec8a032`，只加入这两个检查文件，再跑 [5 项样例核对与 8 项隔离对照](../../tests/test_astra_input_sources.py)和[原有 45 项检查](./changes/R02-search-recovery-fix.md#checks)，共 58 项通过。缓存脚本本机退出 0，干净检出按上表退出 1。没有补件、调用模型、运行仿真或渲染。
+
+**Review 后复验**　同一基线，新增[四项对照](#r3-review)。本机及临时干净检出均通过 17 项 R3 检查，干净检出另过 45 项原有检查，共 62 项。缓存核对结果不变。第一条命令包含视频解码，无需模型请求、仿真或渲染。现状测试通过表示复现了表中行为，R4、R6 实施后要将相应断言改为验证拒绝错配。
