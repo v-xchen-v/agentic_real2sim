@@ -46,10 +46,9 @@
 
 ## 本轮进展
 
-**[R3 输入来源补证](./changes/R03-input-sources.md)复验通过，待人工 Review。** 新输出目录仍会读取历史工作摩擦、碗方案和展示背景。只把状态缓存换成另一候选的文件，程序就会把声明的 0.75 冻结成 0.50。
+**[R5 场景交接](./changes/R05-cp2-inputs.md)验证通过，待人工 Review。** 只检出 Git 时，CP1 场景还缺 22 份资产。CP2 入口现在会指出缺件和提供者。实测补齐后 M1 生成的控制计划和时间映射与历史样例一致。
 
-- **看证据**　[两套目录对照](./02-baseline.md#r3) · [按阶段查输入版本](./02-baseline.md#r3-inputs) · [本机与干净检出的缺件](./02-baseline.md#r3-assets)。
-- **复核**　[Review 后补充的四项对照](./02-baseline.md#r3-review)已纳入[17 项 R3 检查和原有 45 项检查](./02-baseline.md#r3-checks)。全部通过，业务行为仍保持原样。
+- **怎么用**　[准备 CP1 到 CP2 的输入](./03-workflow.md#r5)。M4 预检失败时停在第四步，未启动回放。[验证范围与替身说明](./changes/R05-cp2-inputs.md)。
 - **下一步**　[计划 R4](./decisions.md#next) 处理工作摩擦交接，尚未开始。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
@@ -60,7 +59,7 @@
 
 ### 按编号执行与 Review
 
-以下用 R1、R2 举例。当前可发 **`Review R3`** 核对输入来源。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
+以下用 R1、R2 举例。当前可发 **`Review R5`** 核对场景交接和预检失败路径。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
 
 | 指令 | 在这个项目中会做什么 |
 | --- | --- |

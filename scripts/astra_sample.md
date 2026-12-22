@@ -1,6 +1,8 @@
 # Astra 样例：几个固定命令
 
-在装好依赖的 Python 环境执行。本机环境是 `/Data/agentic_real2sim_xichen6/envs/cp2-sim/bin/python`。
+首次跑 CP2 请先看[场景、机器人、轨迹和标注的准备说明](../docs/pipeline-refactoring/03-workflow.md#r5)。脚本会在启动前提示缺少的场景资产、立体标定或粗标注。
+
+从仓库根目录，在装好依赖的 Python 环境执行。物理及渲染依赖见 [requirements-cp2-render.txt](../ar2s/astra63/requirements-cp2-render.txt)；它是附加依赖清单，不是整个数据准备、Blender、模型服务环境的完整锁定文件。
 
 ```bash
 # 从已有 CP1 场景重跑 CP2，直到粗静态背景合成

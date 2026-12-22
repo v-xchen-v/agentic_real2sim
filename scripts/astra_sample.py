@@ -3,6 +3,7 @@
 import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 import shlex
@@ -68,10 +69,12 @@ def main(argv=None):
                 subprocess.run(command, cwd=ROOT, env=env, check=True)
 
         if not args.dry_run:
-            output.parent.mkdir(parents=True, exist_ok=True)
+            if args.command == 'cp2':
+                check_cp2_inputs()
+                output.mkdir(parents=True)
+            else:
+                output.parent.mkdir(parents=True, exist_ok=True)
         if args.command == 'cp2':
-            if not args.dry_run:
-                output.mkdir()
             cp2(output, lambda module, *params: launch([sys.executable, '-m', 'ar2s.astra63.'+module, *params]))
         else:
             launch([sys.executable, ROOT/'scripts/astra_replay_c008.py', output])
@@ -81,6 +84,36 @@ def main(argv=None):
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
+
+
+def check_cp2_inputs():
+    """Check presence before replay. M1 and M7 still validate the actual contents."""
+    def need(path, provider):
+        if not path.is_file():
+            raise FileNotFoundError(f'Missing {path}. {provider} See docs/pipeline-refactoring/03-workflow.md#r5')
+
+    cp1 = SAMPLE / 'cp1_m6_checkpoint'
+    provider = 'Get the matching CP1-M6 package from the sample maintainer or rebuild it from M5.'
+    manifest = cp1 / 'scene_package.json'
+    need(manifest, provider)
+    need(cp1 / 'validation_report.json', provider)
+    try:
+        for item in json.loads(manifest.read_text())['assets']:
+            need(cp1 / item['path'], provider)
+    except (KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise ValueError(f'Invalid CP1-M6 inventory in {manifest}. {provider}') from exc
+
+    need(SAMPLE / 'cp1_m3_measurements/rectified_stereo.json', 'Restore the CP1-M3 calibration from Git.')
+    labels = SAMPLE / 'cp2_m7_static_background/annotations'
+    provider = 'Restore the CP2-M7 annotations directory from Git, including the saved replies.'
+    for name in ('annotations.json', 'config.json', 'supplemental/supplemental.json'):
+        need(labels / name, provider)
+    for group in ('ext1', 'ext2', 'supplemental'):
+        for name in ('request.json', 'request_transport.json', 'response.json'):
+            need(labels / group / name, provider)
+        if group != 'supplemental':
+            need(labels / group / 'annotations.json', provider)
+            need(labels / group / 'images.json', provider)
 
 
 if __name__ == '__main__':

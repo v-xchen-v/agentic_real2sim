@@ -1,5 +1,60 @@
 # 已实施的流程与交接
 
+<a name="r5"></a>
+
+## R5 · 从已有 CP1 场景启动 CP2
+
+**先确认拿到了完整场景包。** 当前样例沿用同一条 DROID 记录的动作和标注，运行到粗背景。无需重新调用模型。
+
+```text
+确认场景和末步输入在位
+  → M1 整理动作 → M2 碰撞资产 → M3 装配 → M4 预检
+                                          ├─ 未通过 → 停止，保留诊断
+                                          └─ 通过 → M5 回放 → M6 对照 → 彩色前景 → M7 粗背景
+```
+
+### 准备哪些材料？
+
+除机器人外，路径相对 `samples/droid_one_rpl/`。版本与来源见 [R3 输入对照](./02-baseline.md#r3-inputs)。
+
+| 输入 | 到哪里拿，缺了怎么处理 |
+| --- | --- |
+| CP1 场景 | [CP1-M6](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md) 提供 `scene_package.json`、`validation_report.json` 和清单中的 32 份资产。只检出 Git 还缺 22 份，见下方领取办法。 |
+| 机器人 | 从同版仓库取 `assets/robot/franka_emika_panda/` 和 `assets/robot/robotiq_2f85/`，含 XML、网格及许可证。 |
+| 动作与标定 | 从 Git 取完整 [prepared_episode/](../../samples/droid_one_rpl/prepared_episode/README.md)，包括 `trajectory.h5`、双机位视频、时间戳和相机内外参。M1 据此重建命令表、时间映射和 `recorded_streams.npz`。M7 另读 Git 中的 `cp1_m3_measurements/rectified_stereo.json`。 |
+| 区域标注 | 从 Git 取 [CP2-M7](../../samples/droid_one_rpl/cp2_m7_static_background/README.md) 的整个 `annotations/`，含 ext1、ext2、supplemental 的原回复、请求和配置。已有 CP1 包包含外观网格，仅重做外观时才需要 [CP1 区域轮廓](../../samples/droid_one_rpl/cp1_m4_scene/appearance_m3_masks/README.md)。 |
+
+**什么会调用模型？** 默认八步复用标注，M7 从视频重建配图。单独选择 [`--annotate-output`](../../ar2s/astra63/static_background/__main__.py#L18-L24) 才会新请求粗标注，补充遮罩还需另行取得。精细标注绑定原粗包，不会自动用于新输出。
+
+<details>
+<summary>只有 Git 文件，怎样补齐 22 份场景资产？</summary>
+
+向样例维护者领取与本版清单匹配的 CP1-M6 包，保留相对目录。已有[固定回放输入包](./README.md#独立复现入口)时，可以在干净检出里只取 CP1 部分。下面的 Bash 命令在仓库根目录运行，仅适用于缺少这 22 份文件的情况。包在仓库外时将 `C008_INPUTS` 设为绝对路径。
+
+```bash
+(
+  set -eu
+  pack=${C008_INPUTS:-"$PWD/outputs/pipeline-refactoring/fresh-20261218T075807Z/c008-inputs.tar"}
+  printf '%s  %s\n' 9750fc7ec43c1d78c1482e144be8ae18c2e32eebcdbb7d34f895b54d22975d6d "$pack" | sha256sum -c -
+  tar --keep-old-files -xf "$pack" --wildcards 'samples/droid_one_rpl/cp1_m6_checkpoint/*'
+)
+```
+
+没有同版包时，可按 [M6 恢复说明](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)从 M5 和 Blender 重新导出并验证。重建可能改变文件摘要，应保留整套新清单和验证报告。下面的入口使用样例目录，其他场景的整组选源留给 R6。
+
+</details>
+
+### 怎样运行？
+
+在仓库根目录使用 [CP2 环境](../../scripts/astra_sample.md)。预览只打印命令，不读资产。第二条命令会实际运行物理和渲染，需使用新输出目录。
+
+```bash
+python scripts/astra_sample.py cp2 outputs/my_cp2 --dry-run
+python scripts/astra_sample.py cp2 outputs/my_cp2
+```
+
+[入口](../../scripts/astra_sample.py#L71-L78)先检查场景资产和末步要用的标定、标注文件是否存在。缺件时按提示补齐即可重试。内容和来源仍由 [M1](../../ar2s/astra63/replay_inputs.py#L99-L139) 与 [M7](../../ar2s/astra63/static_background/bundle.py#L85-L123)核对。M4 返回 `blocked` 时，先读 `m4/preflight.json` 的失败项，修好后换新目录运行。正常结束检查 `m7/background_package.json` 和 `m7/index.html`。[本轮验证范围](./changes/R05-cp2-inputs.md)
+
 <a name="r2"></a>
 
 ## R2 · 正常执行和中断恢复共用候选结算
