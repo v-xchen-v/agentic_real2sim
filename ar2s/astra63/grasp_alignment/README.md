@@ -21,6 +21,8 @@ MUJOCO_GL=egl /Data/agentic_real2sim_xichen6/envs/cp2-sim/bin/python \
   -m ar2s.astra63.grasp_alignment --output outputs/astra63_droid_checkpoint3/m2_task_first
 ```
 
+默认读取历史 M8 样例。使用新发布结果时，在上述命令中增加 `--m8 <M8 发布目录>`，并将输出放在输入包和历史样例之外。程序直接读取该目录的 `working_friction.json`，核对本次使用的候选和元数据。所选候选缺件、清单版本不符或跨候选引用都会在写入 `experiment.json` 前停止。检查所有候选和视频时另用 M8 的 `--validate`。发布视频用于最终对比，当前流程要求它展示 0.75 倍候选，且基线和精细背景与样例相符。[文件用途和运行命令](../../../docs/pipeline-refactoring/03-workflow.md#r4)
+
 历史兼容默认输出（新实验请显式传 `--output outputs/astra63_droid_checkpoint3/<run_id>`）：`samples/droid_one_rpl/cp2_m9_grasp_alignment/`。可用 `--output` 指定新实验目录。相同输入和源码下重复命令可继续已保存搜索；冻结源码或配置变化会拒绝续跑。已有 `selected_alignment.json` 时不继续搜索，也不重新向模型提供最终验证。
 
 首版实现 Astra loop：最多 10 个配置（含复用零偏移）、12 次模型调用；每轴单步 ±10 mm、累计 ±50 mm；连续 3 个数值有效候选未改善“任务验收优先、再比较拟合”的排序时停止。失败执行保留并占名额；越界/重复提议消耗模型调用。surface sweep 和额外自由机位请求尚未实现，本实验额外机位预算为零。

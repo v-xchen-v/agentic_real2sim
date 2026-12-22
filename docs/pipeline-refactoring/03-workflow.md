@@ -55,11 +55,49 @@ python scripts/astra_sample.py cp2 outputs/my_cp2
 
 [入口](../../scripts/astra_sample.py#L71-L78)先检查场景资产和末步要用的标定、标注文件是否存在。缺件时按提示补齐即可重试。内容和来源仍由 [M1](../../ar2s/astra63/replay_inputs.py#L99-L139) 与 [M7](../../ar2s/astra63/static_background/bundle.py#L85-L123)核对。M4 返回 `blocked` 时，先读 `m4/preflight.json` 的失败项，修好后换新目录运行。正常结束检查 `m7/background_package.json` 和 `m7/index.html`。[本轮验证范围](./changes/R05-cp2-inputs.md)
 
+<a name="r4"></a>
+
+## R4 · 扫描写出工作摩擦，搜索直接读取
+
+**日常只要给 M9 一个 M8 发布目录。** [M8 扫描](../../ar2s/astra63/parameter_identification/bundle.py#L130-L146)自动写出 `working_friction.json`。[发布](../../ar2s/astra63/parameter_identification/artifacts.py#L45-L76)补充视频并更新交接文件。无需手工挑候选、复制文件或先跑整包校验。
+
+```text
+M8 选出 0.75 → M9 读取工作摩擦 → 复用零位移结果 c000 → 尝试新的位移
+```
+
+### 为什么要留这些文件？
+
+| 文件 | 在这次实验里起什么作用 |
+| --- | --- |
+| `working_friction.json` | 告诉搜索用哪组结果。本例是 `mu_0p75`。原结论 `range_only` 表示多个倍率表现接近，无法断定真实材料系数。 |
+| `cache/states.npz` 和 `cache/contacts.npz` | 保存物体和机器人的运动轨迹、接触记录。M8 已跑过 0.75 倍且场景没有平移的实验，M9 [直接复用](../../ar2s/astra63/grasp_alignment/executor.py#L52-L70)作为 c000。改变位移后要重新仿真。 |
+| `experiment.json` | [首次搜索记下输入和设置](../../ar2s/astra63/grasp_alignment/experiment.py#L83-L118)，这一步叫冻结。续跑时对照这份记录，避免用新参数接着算旧实验。 |
+
+初始化就是读入实验需要的资料。文件名相同，内容也可能不同，例如把 0.50 倍的接触记录复制到 0.75 倍目录。**摘要**是从文件内容算出的一小段值。程序对照 M8 清单里的摘要，就能发现文件被换过。启动搜索只核对当前候选的五份文件和必要的元数据，其他倍率的轨迹留到整包检查时再读。
+
+### 怎么运行？
+
+在仓库根目录的 CP2 环境运行。下面会启动真实搜索，可能调用模型和仿真。只想复核代码时用[离线测试](./changes/R04-working-friction.md#checks)。
+
+```bash
+export MUJOCO_GL=egl
+m8=samples/droid_one_rpl/cp2_m8_parameter_identification
+python -B -m ar2s.astra63.grasp_alignment --m8 "$m8" --output outputs/astra63_droid_checkpoint3/new_alignment
+```
+
+省略 `--m8` 时读取历史样例。两个入口都要求发布视频展示 0.75 倍候选，基线和精细背景与样例匹配。整组输入切换留给 [R6](./decisions.md#r6)。
+
+**交付或排查缺件时**，可单独核对全部候选、视频及上游来源。沿用上面的 `m8` 变量。
+
+```bash
+python -B -m ar2s.astra63.parameter_identification --validate "$m8/identification.json"
+```
+
 <a name="r2"></a>
 
 ## R2 · 正常执行和中断恢复共用候选结算
 
-同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L148-L177) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
+同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L153-L182) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
 
 ```text
 接受提案 → 先保存 calls、attempts、pending

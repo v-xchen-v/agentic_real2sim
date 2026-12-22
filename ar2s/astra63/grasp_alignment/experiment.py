@@ -1,10 +1,12 @@
 """Read and validate frozen upstream inputs; this module never edits them."""
+from os.path import relpath
 from pathlib import Path
 import mujoco
 import numpy as np
 import trimesh
 from scipy.spatial import ConvexHull
 from ..checkpoint_contract import load_json, local_file
+from ..parameter_identification.working_friction import FILENAME, FILES, check_assets, read_handoff
 from ..replay_inputs import check_reference, reference
 from ..replay_review.bundle import sources
 from ..scene_spec import require, sha256
@@ -27,18 +29,37 @@ def arrays(path):
 
 
 class Experiment:
-    def __init__(self):
-        self.m8=SAMPLE/'cp2_m8_parameter_identification'
-        self.handoff=load_json(self.m8/'working_friction.json')
-        manifest=load_json(self.m8/'identification.json')
-        for a in manifest['assets']:
-            require(sha256(self.m8/a['path'])==a['sha256'],'Changed M8 asset: '+a['path'])
-        for a in self.handoff['sources'].values():require(sha256(local_file(self.m8,a['path']))==a['sha256'],'Changed handoff source')
-        self.working=next(c for c in self.handoff['candidate_inputs'] if c['role']=='working_candidate')
-        for k in ('override','states','contacts','catalogue','score'):require(sha256(local_file(self.m8,self.working[k]['path']))==self.working[k]['sha256'],'Changed working source '+k)
-        self.zero=(self.m8/self.working['states']['path']).parent.parent
-        self.run_path=check_reference(manifest['sources']['baseline_run'],self.m8)
+    def __init__(self, *, m8=None, output=None):
+        self.m8 = (m8 or SAMPLE / 'cp2_m8_parameter_identification').resolve()
+        manifest = load_json(self.m8 / 'identification.json')
+        self.manifest = manifest
+        handoff = read_handoff(self.m8, manifest)
+        self.manifest_digest = handoff["sources"]["identification"]["sha256"]
+        require(handoff['status'] == 'provisional_working_candidate',
+                'No working friction: ' + handoff['original_identification_status'])
+        self.working, = handoff['candidate_inputs']
+        self.zero = self.m8 / 'candidates' / self.working['id']
+        require(self.working['multiplier'] == 0.75, 'This alignment recipe requires 0.75 working friction')
+        require(manifest.get('viewer') and 'background_review' in manifest['sources'],
+                'Use a published M8 directory with comparison videos')
+        render = load_json(self.m8 / 'render.json')
+        require(render['display_candidate'] == self.working['id'],
+                'M8 video does not show the working candidate')
+        baseline = manifest['sources']['baseline_run']
+        background = manifest['sources']['background_review']
+        self.run_path = check_reference(baseline, self.m8)
+        background_path = check_reference(background, self.m8)
+        for path, record, sample in (
+            (self.run_path, baseline, SAMPLE / 'cp2_m5_dynamic_replay/replay_run.json'),
+            (background_path, background, SAMPLE / 'cp2_m7_static_background_fine_masks/background_package.json'),
+        ):
+            require(path == sample.resolve() or record['sha256'] == sha256(sample),
+                    'M8 baseline or background differs from the fixed alignment recipe')
         self.run,_,_,self.scene,self.payload,self.replay,self.original,self.physics,self.paths,_=sources(self.run_path)
+        require(self.run['episode_uuid'] == manifest['episode_uuid'], 'M8 baseline episode mismatch')
+        for role in self.payload['cameras']:
+            require(role in render['videos'], f'Missing M8 comparison video: {role}')
+            local_file(self.m8, render['videos'][role]['path'])
         self.scene_path=local_file(self.paths['sim_scene'].parent,self.scene['scene'])
         self.m8config=load_json(self.m8/'config.json')
         self.replay_config=load_json(self.run_path.parent/'config.json')
@@ -54,19 +75,43 @@ class Experiment:
         self.observed=load_json(self.zero/'observed_robot.json')
         self.override=load_json(self.zero/'override.json')
 
-    def freeze(self,output):
-        output.mkdir(parents=True,exist_ok=True)
-        files=[self.m8/'working_friction.json',self.m8/'identification.json',self.m8/'real_motion.json',self.m8/'features.json',self.m8/'config.json',SAMPLE/'cp1_m6_checkpoint/evidence/build_plan.json',self.zero/'override.json',*self.paths.values()]
+        if output is None:  # Fixed c008 replay does not write a search record.
+            check_assets(self.m8, manifest)
+        else:
+            self.freeze(output)
+
+    def freeze(self, output):
+        # Check only what M9 consumes, once, immediately before recording this search.
+        folder = self.working['id']
+        names = ['identification_report.json', 'pre_search.json', 'render.json',
+                 'real_motion.json', 'features.json', 'config.json',
+                 f'candidates/{folder}/execution.json', f'candidates/{folder}/observed_robot.json',
+                 *(self.working[key]['path'] for key in FILES)]
+        assets = check_assets(self.m8, self.manifest, names)
+
+        def checked(name):
+            return {**assets[name], 'path': relpath(self.m8 / name, output)}
+
+        manifest = reference(self.m8 / 'identification.json', output)
+        require(manifest['sha256'] == self.manifest_digest, 'M8 manifest changed during setup')
+        inputs = [reference(self.m8 / FILENAME, output), manifest]
+        inputs.extend(checked(name) for name in ('real_motion.json', 'features.json', 'config.json',
+                                                  self.working['override']['path']))
+        inputs.append(reference(SAMPLE / 'cp1_m6_checkpoint/evidence/build_plan.json', output))
+        inputs.extend(reference(p, output) for p in self.paths.values())
         value={'schema_version':'ar2s.astra63.grasp_alignment.v1','config':CONFIG,
-               'episode_uuid':self.run['episode_uuid'],'sources':[reference(p,output) for p in files],
+               'episode_uuid':self.run['episode_uuid'],'sources':inputs,
                'source_code':{p.name:sha256(p) for p in sorted(Path(__file__).parent.glob('*.py'))},
                'selection_source':reference(Path(__file__).parents[1]/'grasp_alignment_review/selection.py',output),
-               'mujoco_version':mujoco.__version__,'zero_source':reference(self.zero/'cache/states.npz',output),
+               'mujoco_version':mujoco.__version__,'zero_source':checked(self.working['states']['path']),
+               'working_friction':{'id':self.working['id'], 'multiplier':self.working['multiplier'],
+                                   'identification_status':self.manifest['status']},
                'moving_bodies':['beverage_can','receiving_bowl',self.physics['support']['object_id']],
                'units':'absolute world metres relative to original M3; proposals incremental world millimetres',
                'fit_observations':self.fit,'holdout_excluded_from_agent':True,
                'friction':self.override,'frozen':'robot commands/base/controller/cameras/geometry/mass/inertia/friction',
                'implementation_scope':'Astra loop trial; surface sweep and extra-view actions not implemented in this first experiment'}
+        output.mkdir(parents=True, exist_ok=True)
         p=output/'experiment.json'
         if p.exists():require(load_json(p)==value,'Experiment or code changed; use new output or restore frozen code')
         else:write_json(p,value)

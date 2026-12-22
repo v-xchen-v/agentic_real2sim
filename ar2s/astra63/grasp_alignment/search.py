@@ -83,8 +83,13 @@ def _saved_result(folder, delta, recorded, history_path):
     return ev
 
 
-def run(output=DEFAULT_OUTPUT):
-    output=output.resolve();exp=Experiment();exp.freeze(output)
+def run(output=DEFAULT_OUTPUT, *, m8=None):
+    output = output.resolve()
+    if m8 is not None:
+        require(not output.is_relative_to(m8.resolve()) and not output.is_relative_to(DEFAULT_OUTPUT.parent),
+                'Use a search output outside the M8 input and frozen sample')
+    exp = Experiment(m8=m8, output=output)
+
     (output/'candidates').mkdir(exist_ok=True)
     history_path = output / 'search_history.json'
     state = _read_record(history_path) if history_path.exists() else dict(candidates=[], attempts=[], calls=0, stale=0)

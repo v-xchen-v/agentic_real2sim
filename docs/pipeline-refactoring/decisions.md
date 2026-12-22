@@ -1,8 +1,8 @@
 # Astra 从观测到交付 · 目标架构与重构计划
 
-[项目首页](./README.md) · [七项判断](#questions) · [目标流程](#target) · [实施顺序](#backlog) · [R1 与 R2 联合审阅](./changes/R02-search-recovery-fix.md) · [R3 输入来源](./changes/R03-input-sources.md) · [R5 场景交接](./changes/R05-cp2-inputs.md) · [下一项 R4](#next) · [固定回放原决策](#fixed)
+[项目首页](./README.md) · [七项判断](#questions) · [目标流程](#target) · [实施顺序](#backlog) · [R1 与 R2 联合审阅](./changes/R02-search-recovery-fix.md) · [R3 输入来源](./changes/R03-input-sources.md) · [R4 工作摩擦](./changes/R04-working-friction.md) · [R5 场景交接](./changes/R05-cp2-inputs.md) · [下一项 R6](#next) · [固定回放原决策](#fixed)
 
-**[R5 场景交接](./changes/R05-cp2-inputs.md)通过离线验证，待人工 Review。** 下一步处理工作摩擦交接。固定 c008 回放仍待新 Session 独立验收。
+**[R5 场景交接](./changes/R05-cp2-inputs.md)和 [R4 工作摩擦交接](./changes/R04-working-friction.md#review)通过离线验证，待人工 Review。** 下一项是 R6，验证输入来源能否一起切换。固定 c008 回放仍待新 Session 独立验收。
 
 **整条流程做到什么程度？** 给定这条 DROID 样例、声明的外部资产和运行方式，接手者能从指定检查点继续，知道每步读了哪次运行的结果。程序能拦住混用输入、漏检和重复操作，留下完成或失败的依据。技术交付、仿真任务成功、独立质量判断分别报告。
 
@@ -21,13 +21,13 @@
 | --- | --- | --- |
 | CP1 观测 → 场景包 | [观测导出](../../ar2s/astra63/observations.py#L224)核对采集时间和标定。[场景理解与估尺](./fixed-llm-calls.md)有保存的回复和离线检查。[建模](../../samples/droid_one_rpl/cp1_m4_scene/README.md)、[局部修正](./half-agentic.md#edit)和[导出](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)有历史记录。 | 新环境能否备齐 Blender、几何与外观所需的区域标注。碗高仍是建模假设，技术导出后 CP1 仍为 `not_accepted`。 |
 | CP2 场景包 → 原动作基线 | [`cp2`](../../scripts/astra_sample.py#L17-L31) 串联八个模块，依赖已有机器人、动作、标定和标注。[脚本测试](../../tests/test_astra_sample_scripts.py#L19-L27)检查参数传递。[历史首次回放](../../samples/droid_one_rpl/cp2_m5_dynamic_replay/README.md)执行完整，罐侧倒。 | 当前入口止于粗背景。尚未验证全新 CP2 输出与[单独制作的精细背景](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/README.md)如何配套。 |
-| CP3-M1 基线 → 工作摩擦 | [`build`](../../ar2s/astra63/parameter_identification/bundle.py#L66-L144)核对观测、重跑基线和预定网格。[历史交接文件](../../samples/droid_one_rpl/cp2_m8_parameter_identification/working_friction.json)把 0.75 倍列作工作值，结论仍为 `range_only`。 | `build` 写出 `identification.json`，在该入口未见生成 `working_friction.json` 的步骤。需要追溯[另行交接](../../samples/droid_one_rpl/cp2_m8_parameter_identification/README.md#给cp2-m9的工作摩擦)的生成办法及负责人。 |
+| CP3-M1 基线 → 工作摩擦 | [`build`](../../ar2s/astra63/parameter_identification/bundle.py#L67-L146)核对观测、重跑基线和预定网格。[R4 交接](./03-workflow.md#r4)直接写出工作候选。样例为 0.75 倍，保留 `range_only`。 | [历史交接文件](../../samples/droid_one_rpl/cp2_m8_parameter_identification/working_friction.json)的原生成命令未确认。新流程尚未做完整物理与渲染贯通。 |
 | CP3-M2 反馈搜索 → 选取 | [历史提案](./half-agentic.md#proposal)、[恢复对照](./orchestration.md#patience)和[人工改判](./human.md#selection)可查。V1 搜索后按 V2 完整任务标准重排，选择从 c009 变为 c008。 | 当前 V2 从头搜索会选谁仍未知。原 c009 的验证只属于 c009，[c008 保留集状态](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/validation.json)为 `not_evaluated`。 |
 | 已选 c008 → 固定交付 | [同机实跑](./03-workflow.md)使用匹配的外部输入包，复用 c000，只重算 c008。三次各 44 个文件一致，两路视频可播放。[缺件对照](./02-baseline.md)保留首次失败。 | 待新 Session 独立验收。没有重做候选搜索，画面质量和物理真实性仍需各自的证据。 |
 
 </details>
 
-**最容易误判的交接点**　给 [`grasp_alignment`](../../ar2s/astra63/grasp_alignment/__main__.py) 传入新的 `--output` 只会改变输出位置。[`Experiment`](../../ar2s/astra63/grasp_alignment/experiment.py#L29-L58)仍从样例目录取 M8 和 CP1 建模方案，[`Review`](../../ar2s/astra63/grasp_alignment/review.py#L19-L31)仍取历史精细背景。历史输入可以用于固定回放。若声称使用了本轮新基线，必须能沿引用逐项证明。
+**最容易误判的交接点**　给 [`grasp_alignment`](../../ar2s/astra63/grasp_alignment/__main__.py) 传入新的 `--output` 只会改变输出位置。[`Experiment`](../../ar2s/astra63/grasp_alignment/experiment.py#L31-L81) 允许用 `--m8` 选择匹配的发布包。CP1 碗方案与 [`Review` 精细背景](../../ar2s/astra63/grasp_alignment/review.py#L19-L31)仍来自样例，整条链的输入切换留给 R6。
 
 <a name="questions"></a>
 
@@ -37,16 +37,16 @@
 | --- | --- | --- |
 | 1. 哪些 Workflow 要显式化？ | **调整交接，保留检查。** 按 [CP1 导出](../../ar2s/astra63/checkpoint.py#L101)、[CP2 预检](../../tests/test_astra_preflight.py#L29-L36)、CP3 [选取](../../ar2s/astra63/grasp_alignment_review/selection.py#L17-L53)分别报告场景导出、回放基线、任务完成三种结果。失败保留原因。 | R3–R6、R10。预检失败不能进入动态回放。首次抓取失败仍可留下基线。只给 c009 只能返回诊断结果。 |
 | 2. 哪些 Orchestration 要统一？ | **调整。** 统一检查点之间的输入选择、来源校验和失败出口。保留已有 CP2 顺序。搜索循环自己管理恢复和预算（12 次调用、含零偏移在内共 10 个配置），[固定回放](../../scripts/astra_replay_c008.py#L28-L70)保持独立入口。 | R1–R6。新输出配旧来源要显式拒绝或明确声明复用。固定回放必须零模型调用，搜索恢复不能多发一次提案。 |
-| 3. 哪些 State 要持久化？ | **调整。** [R2 已统一候选与计数写回](../../ar2s/astra63/grasp_alignment/search.py#L148-L177)。同一条结果只结算一次，恢复前先核对提案与保存的结果。 | R1、R2。比较中断前后候选、`calls`、`stale`、`pending`、停止原因及后续调用。只比较最终候选会漏掉差异。 |
+| 3. 哪些 State 要持久化？ | **调整。** [R2 已统一候选与计数写回](../../ar2s/astra63/grasp_alignment/search.py#L153-L182)。同一条结果只结算一次，恢复前先核对提案与保存的结果。 | R1、R2。比较中断前后候选、`calls`、`stale`、`pending`、停止原因及后续调用。只比较最终候选会漏掉差异。 |
 | 4. 哪些固定 LLM 调用要规范化？ | **保留分工，补证记录。** [场景一次、尺寸逐组](./fixed-llm-calls.md)，[建模方案](../../ar2s/astra63/scene_builder.py#L266-L279)、[背景标注](../../ar2s/astra63/static_background/__main__.py)与[运动标注](../../ar2s/astra63/parameter_identification/observations.py#L80-L118)分别区分新请求和复用。逐调用核对图片身份、实际模型、Prompt、输出结构、超时、失败与重试来源。 | R7。错时刻引用应拒绝，尺寸证据不足保留未知。复用回复不应发新请求。历史模型参数不能用当前默认值补写。 |
 | 5. 哪些半 Agentic 决策要重设？ | **保留动作限制，澄清停止条件。** [修形](./half-agentic.md#edit)只允许局部编辑，程序复检各视角。搜索只允许按反馈选父候选、位移或停止。[校验](../../ar2s/astra63/grasp_alignment/proposer.py#L38-L49)接受部分非零停止值，调用者停止而不执行。 | R8。对比零值停止、合法非零停止、越界提案的调用与执行次数。优先保持已有合法停止行为，若改为拒绝须另评估预算变化。 |
-| 6. 哪里值得引入 Agent？ | **暂不引入。** [Astra 配置](../../ar2s/astra63/grasp_alignment/experiment.py#L14-L22)额外取景次数为 0。原 [AR2S 取景 Agent](./agentic.md)仅作对照。目前没有足够证据表明固定视角阻碍了这次决策。 | R11。若出现遮挡导致的诊断失败，再对照固定视角与最多三次只读渲染。限制成本，禁止改物理和评分，证据不足交给人。 |
+| 6. 哪里值得引入 Agent？ | **暂不引入。** [Astra 配置](../../ar2s/astra63/grasp_alignment/experiment.py#L16-L24)额外取景次数为 0。原 [AR2S 取景 Agent](./agentic.md)仅作对照。目前没有足够证据表明固定视角阻碍了这次决策。 | R11。若出现遮挡导致的诊断失败，再对照固定视角与最多三次只读渲染。限制成本，禁止改物理和评分，证据不足交给人。 |
 | 7. 哪些 Human 判断要保留？ | **保留。** 人决定是否接受几何假设、视觉对齐、释放与碰撞表现及标准变更。程序按[既定任务规则](./workflows.md)评分。复核者记录候选、状态版本、机位与时间窗。 | R9。按[人工复核办法](./human.md#review)通过则登记相应版本，退回则带证据定位，遮挡或无回复保留未复核，不升级质量结论。 |
 
 <details>
 <summary>State 的读写责任与失效条件</summary>
 
-- **来源**　各阶段发布时保留输入和输出清单、版本与摘要。下游启动前核对 episode、标定、时间、机器人指令和资产。场景、控制或冻结配置变化时重新取证。[`Experiment.freeze`](../../ar2s/astra63/grasp_alignment/experiment.py#L57-L73)已检查多项来源和代码变化。保留旧目录，新实验另开目录。
+- **来源**　各阶段发布时保留输入和输出清单、版本与摘要。下游启动前核对 episode、标定、时间、机器人指令和资产。场景、控制或冻结配置变化时重新取证。[`Experiment.freeze`](../../ar2s/astra63/grasp_alignment/experiment.py#L83-L118)已检查多项来源和代码变化。保留旧目录，新实验另开目录。
 - **搜索**　调用前保存模型当时看到的记忆与图像引用。接受提案后保存调用计数、尝试和 `pending`。评价后由同一处提交候选、更新连续未改善次数并清除 `pending`。恢复先读已提交状态和对应评价。来源冲突或文件损坏时停止并保留现场。`pending` 不能直接等同于“还没有执行”。
 - **可重算与临时状态**　最佳候选和剩余预算可从同版历史与规则推导。渲染器实例和进程内数组可重建。保留原始状态、接触、评价、已用回复和选择版本。重新评分时另存结论，旧候选的验证不随新选择迁移。
 
@@ -70,8 +70,9 @@ flowchart TD
     coarse -.-> bg["核对精细背景与本轮来源"]
     baseline --> grid["CP3 冻结观测并扫描摩擦"]
     bg -.->|新标注时使用| grid
-    grid -.-> handoff["交接工作摩擦与对应缓存"]
-    handoff -.-> search["受限提案、执行、评价"]
+    grid --> handoff["扫描与发布写出 working_friction.json"]
+    handoff -->|发布包校验通过| search["受限提案、执行、评价"]
+    handoff -->|候选或缓存错配| fail
     bg -.-> search
     search -.-> state["一次提交候选和计数"]
     state -.->|仍有预算且需要继续| search
@@ -86,13 +87,13 @@ flowchart TD
     review -->|缺件| fail
 ```
 
-[`parameter_identification`](../../ar2s/astra63/parameter_identification/__main__.py#L9-L26)的新标注需要背景和时间对应关系。使用冻结观测时，[`save_observations`](../../ar2s/astra63/parameter_identification/bundle.py#L34-L51)核对 episode、配置、视频和时间。背景服务于标注或展示，不能据此认定摩擦已经辨识。
+[`parameter_identification`](../../ar2s/astra63/parameter_identification/__main__.py#L9-L26)的新标注需要背景和时间对应关系。使用冻结观测时，[`save_observations`](../../ar2s/astra63/parameter_identification/bundle.py#L35-L52)核对 episode、配置、视频和时间。背景服务于标注或展示，不能据此认定摩擦已经辨识。
 
 <a name="backlog"></a>
 
 ### 实施顺序
 
-**建议顺序**　复核 R5，完成 R4 的工作摩擦交接后再做 R6。R7–R9 可分别验证。满足前置条件后再做 R10 的贯通验收。R11 只在出现明确的视角问题后评估。已有固定回放的 Phase 5 可以单独安排，任何一项都不能替它签收。
+**建议顺序**　复核 R5，接着做 R6。R7–R9 可分别验证。满足前置条件后再做 R10 的贯通验收。R11 只在出现明确的视角问题后评估。已有固定回放的 Phase 5 可以单独安排，任何一项都不能替它签收。
 
 P0 影响执行正确性或阻断新结果交接，P1 解决可复现性与维护问题，P2 是有条件的探索。每次核对当前版本和依赖，若已有能力满足条件就引用证据并取消对应改动。
 
@@ -101,13 +102,13 @@ P0 影响执行正确性或阻断新结果交接，P1 解决可复现性与维�
 | R1 补证 | P0，重启改变停止决定 | 无 | 用保存的 c004 评价对照正常执行和两个中断时点，仅增加测试证据 | 三组均能说明调用数、计数、候选唯一性和停止原因。全程零真实请求、零物理重跑 | [补证通过，人工待审](./changes/R01-search-recovery-baseline.md) · [两处均复现](./02-baseline.md#r1)<a name="r1"></a> |
 | R2 缺陷修复 | P0，避免多请求或重复结算 | R1 确认差异和复现条件 | 共用一次候选结算，保留正常路径、排序和预算 | 同一输入三条路径均 `stale=3`、`calls=4`，c004 仅一条，均以 `no_improvement_patience` 停止。改善时清零，无效候选不改变该计数 | [离线验收通过，人工待审](./changes/R02-search-recovery-fix.md) · [两项补充](#r2-review) · [恢复流程](./03-workflow.md#r2)<a name="r2"></a> |
 | R3 补证 | P0，新输出可能仍读历史输入 | 无 | 追溯 CP1 外观标注、CP2 粗细背景、CP3 工作摩擦及时间映射的提供者与消费者 | 给定一次新运行目录，列出每份输入的实际解析路径、来源版本、生成或领取方式。用替身记录混入旧来源时的现有行为，不写历史样例 | [复验通过，人工待审](./changes/R03-input-sources.md) · [输入版本与对照](./02-baseline.md#r3) · [Review 补证](./changes/R03-input-sources.md#review)<a name="r3"></a> |
-| R4 交接 | P0，参数扫描与搜索之间缺少明示步骤 | R3 查清工作摩擦的来源 | 复用或补齐从辨识报告交接工作候选的方法，保留原始结果 | 同版报告仅按拟合集选出 `mu_0p75`，倍率 0.75，保留 `range_only`。五份引用的路径与摘要同属该候选。缺件、摘要错配或混入另一候选的有效缓存均在冻结搜索前停止 | [来源已核对](./02-baseline.md#r3-friction) · [跨候选反例](./02-baseline.md#r3-review)，待实施<a name="r4"></a> |
+| R4 交接 | P0，参数扫描与搜索之间缺少明示步骤 | R3 查清工作摩擦的来源 | 复用或补齐从辨识报告交接工作候选的方法，保留原始结果 | 同版报告仅按拟合集选出 `mu_0p75`，倍率 0.75，保留 `range_only`。五份引用的路径与摘要同属该候选。缺件、摘要错配或混入另一候选的有效缓存均在冻结搜索前停止 | [精简后复验通过，人工待审](./changes/R04-working-friction.md#review) · [交接流程](./03-workflow.md#r4) · [原反例](./02-baseline.md#r3-review)<a name="r4"></a> |
 | R5 交接 | P0，明确 CP1 到 CP2 的可复现前提 | R3 列全外部依赖 | 提供当前样例的准备步骤，分清原始标注、可重建资产及新增模型调用 | 从声明材料能定位场景、机器人、命令、标定和区域标注。举一项缺件能定位提供者。检查相同输入仍走原八步，预检失败不回放 | [交接验证通过，人工待审](./changes/R05-cp2-inputs.md) · [准备与运行](./03-workflow.md#r5) · [缺件对照](./02-baseline.md#r3-assets)<a name="r5"></a> |
-| R6 编排接口 | P0，防止新旧基线混用 | R3 来源核清、R4 和 R5 交接核对通过 | 新实验可显式指定输入清单，使用新目录。保留原固定入口及校验 | 指定 B 只消费 B 及明示共享项。按时间表和配置核对机位与采样索引。在请求或仿真前拒绝缺机位、索引缺失或重复、输入摘要错配（含指定精细背景与裁剪来源）。原固定回放仍只接收 c008 | [三处选源](./02-baseline.md#r3) · [观测反例](./02-baseline.md#r3-review)，R5 已离线验证，仍待 R4<a name="r6"></a> |
+| R6 编排接口 | P0，防止新旧基线混用 | R3 来源核清、R4 和 R5 交接核对通过 | 新实验可显式指定输入清单，使用新目录。保留原固定入口及校验 | 指定 B 只消费 B 及明示共享项。按时间表和配置核对机位与采样索引。在请求或仿真前拒绝缺机位、索引缺失或重复、输入摘要错配（含指定精细背景与裁剪来源）。原固定回放仍只接收 c008 | [三处选源](./02-baseline.md#r3) · [观测反例](./02-baseline.md#r3-review)，R4、R5 已离线验证，待实施<a name="r6"></a> |
 | R7 补证 | P1，历史回复与当前配置有差异 | 无 | 从已有请求核对场景、尺寸、建模与标注的调用记录，缺项先列明 | 离线区分实际参数和默认值，错时刻引用被拒，证据不足不补造尺寸。失败回复可追溯，零新请求 | [部分有对照](./fixed-llm-calls.md)，其余待查<a name="r7"></a> |
 | R8 补证 | P1，停止含义影响预算 | 无 | 测试停止和拒绝的分支，暂不修改契约 | 已有合法父候选时，记录零与非零停止的返回值、停止原因和预算。11 mm 提案不执行，只扣调用。若要改变行为，另立决策 | [部分校验已测](./half-agentic.md#proposal)，外层对照待补<a name="r8"></a> |
 | R9 人工交接 | P1，避免画面与任务结论混用 | 无 | 对一份指定版本的双机位交付记录人工判断 | 在 7、16、19 秒附近记录机位、动作与证据。未复核、无法判断或冲突均不能标通过。不得改写历史验证归属 | [待实际复核](./human.md#review)<a name="r9"></a> |
-| R10 独立验收 | P1，确认新链路能交接 | R2、R4、R5、R6 已验证，R7 关键缺口已处理 | 新 Session 按选定运行方式走 CP1 → CP2 → CP3，先声明复用项和运行预算 | 每次交接可回查版本。无临时补步骤。失败停在对应模块，诊断候选不报成功。成功交付需报告、状态、视频和页面。另列人工状态，不预设赢家 | R2、R5 已离线验证，仍待 R4、R6、R7。现有 [c008 证据](./03-workflow.md)仅覆盖固定回放<a name="r10"></a> |
+| R10 独立验收 | P1，确认新链路能交接 | R2、R4、R5、R6 已验证，R7 关键缺口已处理 | 新 Session 按选定运行方式走 CP1 → CP2 → CP3，先声明复用项和运行预算 | 每次交接可回查版本。无临时补步骤。失败停在对应模块，诊断候选不报成功。成功交付需报告、状态、视频和页面。另列人工状态，不预设赢家 | R2、R4、R5 已离线验证，仍待 R6、R7。现有 [c008 证据](./03-workflow.md)仅覆盖固定回放<a name="r10"></a> |
 | R11 策略实验 | P2，取景收益未知 | 无，需已有遮挡失败样例和实验预算 | 原 AR2S 只作设计对照。先评估 Astra 是否需要局部取景 | 固定输入、后续模型和验收，比较有效诊断、任务结果、调用与耗时。越权或超预算停止，未见可复核收益则保持关闭 | [暂缓](./agentic.md)，尚缺对应失败样例<a name="r11"></a> |
 
 **更新规则**　[按编号执行与 Review](./README.md#work-item)，每次只推进一项。保留各行的固定锚点（如 `#r1`），在“状态与证据”链接对应的变更记录，分别标明验收和人工 Review 状态。依据结果更新受影响的后续项。改变验收标准要另记原标准、理由和适用版本。新路径无法说明数据来源时先补证，不得放宽已有的校验要求。
@@ -123,11 +124,11 @@ P0 影响执行正确性或阻断新结果交接，P1 解决可复现性与维�
 
 <a name="next"></a>
 
-### 下一项 R4 · 从扫描报告交接工作摩擦
+### 下一项 R6 · 新实验如何只使用选定的一组输入？
 
-**尚未开始。** [R3 的证据](./02-baseline.md#r3-friction)表明，发布展示材料会更新 `identification.json`，而历史交接文件独立于这份清单。先明确交接绑定的版本，再由同版报告核对候选 ID、倍率和 `range_only`。核对该候选目录下的 override、states、contacts、catalogue 和 score。用[只换 states 的反例](./02-baseline.md#r3-review)验证 [R4](#r4) 拒绝错配，并确认正常样例仍冻结 0.75。
+[R3](./02-baseline.md#r3-review) 已复现输入错配，[R4](#r4) 和 [R5](#r5) 已分别验证工作摩擦和场景交接。按 [R6](#r6) 用独立目录 B 对照样例 A，追踪标注、搜索和展示实际打开的路径。保持固定 c008 入口和校验不变。
 
-[R5](#r5) 已验证[初始场景与标注的交接](./03-workflow.md#r5)。后续 [R6](#r6) 核对标注时间表、裁剪来源与展示实际加载的背景。历史正例为 ext1、ext2 各 16 条，索引 0–15 各一次。将缺 ext2、重复索引和裁剪摘要置零分别作为拒绝用例。
+历史正例为 ext1、ext2 各 16 条，索引 0–15 各一次。用缺 ext2、重复索引和错误裁剪摘要作反例。若指定 B 后仍读取未声明的 A，或不匹配的输入触发请求或仿真，保留反例并回退本项改动。
 
 ### R1 与 R2 · 中断恢复
 
@@ -155,7 +156,11 @@ P0 影响执行正确性或阻断新结果交接，P1 解决可复现性与维�
 
 ### 决策变更记录
 
-2026-12-22 · [R5](./changes/R05-cp2-inputs.md) 复用了已有预检，只在启动前提示场景和末步输入缺件。
+2026-12-22 · [R5](./changes/R05-cp2-inputs.md) 复用了已有预检，只在启动前提示场景和末步输入缺件。R6 的两项交接依赖均已离线核对，验收条件不变。
+
+2026-12-22 · [R4 复验](./changes/R04-working-friction.md#review)将日常搜索与整包检查分开。启动搜索核对所选候选的五份文件与必要元数据。未选候选和展示资产的完整性由发布、`--validate` 和固定回放检查。保留原验收条件。
+
+2026-12-18 · [R4](./changes/R04-working-friction.md) 采用目录内直接写入、读取的交接方式。扫描和发布各自绑定最终清单，搜索在冻结前核对。R5 独立推进，R6 仍需两项交接都通过。
 
 2026-12-18 · [R3 Review 补证](./changes/R03-input-sources.md#review)后，R4 增加同一候选的五份引用核对，R6 增加机位、采样和裁剪来源检查。优先级、依赖和固定回放范围不变。
 

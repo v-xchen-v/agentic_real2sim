@@ -16,7 +16,7 @@ from ar2s.astra63.astra_client import write_json
 from ar2s.astra63.checkpoint_contract import load_json
 from ar2s.astra63.grasp_alignment import experiment, review, search
 from ar2s.astra63.parameter_identification import __main__ as identify
-from ar2s.astra63.parameter_identification import bundle, observations
+from ar2s.astra63.parameter_identification import artifacts, bundle, observations, working_friction
 from ar2s.astra63.replay_inputs import check_reference, reference
 from ar2s.astra63.scene_spec import sha256
 from ar2s.astra63.static_background import observations as coarse_labels
@@ -252,8 +252,8 @@ class InputSelection(unittest.TestCase):
                 bundle.save_observations(labels, self.b, *args)
             video.assert_called_once()
 
-    def make_search_inputs(self):
-        # Minimal files for the real Experiment constructor and freeze(). Stop before execution.
+    def make_search_inputs(self, *, published=True):
+        # Reuse the real frozen grid and scores. Tiny distinct files stand in for ignored caches.
         def put(name, data):
             path = self.a / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -261,34 +261,49 @@ class InputSelection(unittest.TestCase):
             return path
 
         m8 = self.a / M8
-        assets, candidates = [], []
-        for name, multiplier, role in (("mu_0p75", 0.75, "working_candidate"),
-                                       ("mu_0p50", 0.50, "friction_sensitivity_comparison")):
-            folder = Path(M8) / "candidates" / name
-            candidate = {"id": name, "multiplier": multiplier, "role": role}
+        m8.mkdir()
+        for name in ("config.json", "pre_search.json"):
+            shutil.copyfile(SAMPLE / M8 / name, m8 / name)
+        report = load_json(SAMPLE / M8 / "identification_report.json")
+        for candidate in report["candidates"]:
+            folder = Path(M8) / candidate["artifacts"]
             for key, filename in CANDIDATE_FILES.items():
-                path = put(folder / filename, {"multiplier": multiplier, "kind": key})
-                candidate[key] = reference(path, m8)
-                assets.append(candidate[key])
+                value = {"id": candidate["id"], "kind": key}
+                if key in ("override", "score"):
+                    value = load_json(SAMPLE / folder / filename)
+                put(folder / filename, value)
+            candidate["state_sha256"] = sha256(self.a / folder / "cache/states.npz")
             put(folder / "observed_robot.json", {})
-            candidates.append(candidate)
+            put(folder / "execution.json", {})
+        put(M8 + "/identification_report.json", report)
+        for filename in ("real_observations/observations.json", "search_history.json"):
+            put(M8 + "/" + filename, {})
+        shutil.copyfile(SAMPLE / M8 / "run.json", m8 / "run.json")
         put("cp1_m6_checkpoint/evidence/build_plan.json",
             {"objects": [{"object_id": "receiving_bowl", "source": "A"}]})
         put(M8 + "/features.json", {"local_features_m": {}})
         put(M8 + "/real_motion.json", {"observations": []})
-        put(M8 + "/config.json", {})
+        put(FINE + "/background_package.json", {"episode_uuid": "A"})
         put("cp2_m5_dynamic_replay/config.json", {})
         baseline = put("cp2_m5_dynamic_replay/replay_run.json", {"episode_uuid": "A"})
         scene = put("scene/sim_scene.json", {"scene": "mock.xml"})
         put("scene/mock.xml", {})
-        manifest = put(M8 + "/identification.json",
-                       {"assets": assets, "sources": {"baseline_run": reference(baseline, m8)}})
-        put(M8 + "/working_friction.json", {"candidate_inputs": candidates, "selected_candidate_id": "mu_0p75",
-                                           "selected_multiplier": 0.75,
-                                           "sources": {"identification": reference(manifest, m8)}})
+        manifest = {"schema_version": bundle.SCHEMA, "episode_uuid": "A", "status": report["status"],
+                    "report": "identification_report.json", "physics_rollouts": report["physics_rollouts"],
+                    "independent_physical_acceptance": False, "sources": {"baseline_run": reference(baseline, m8)}}
+        if published:
+            manifest['viewer'] = 'index.html'
+            manifest['sources']['background_review'] = reference(self.a / FINE / 'background_package.json', m8)
+            put(M8 + '/render.json', {'display_candidate': 'mu_0p75', 'videos': {}})
+        self.seal_scan(m8, manifest)
         shutil.copytree(self.a, self.b, dirs_exist_ok=True)
         return (load_json(baseline), None, None, load_json(scene), {"cameras": {}}, None, None,
                 {"objects": [], "support": {"object_id": "table"}}, {"sim_scene": scene}, [])
+
+    def seal_scan(self, root, manifest):
+        manifest["assets"] = [reference(p, root) for p in sorted(root.rglob("*"))
+                              if p.is_file() and p.name not in ("identification.json", "working_friction.json")]
+        working_friction.write_manifest(root, manifest)
 
     def test_new_search_output_still_freezes_sample_sources(self):
         inputs = self.make_search_inputs()
@@ -315,11 +330,11 @@ class InputSelection(unittest.TestCase):
             execute.assert_called_once()
             propose.assert_not_called()
 
-    def test_mixed_states_redirect_the_frozen_override_despite_valid_hashes(self):
+    def test_mixed_states_rejected_before_freeze_despite_valid_hashes(self):
         inputs = self.make_search_inputs()
         path = self.a / M8 / "working_friction.json"
         handoff = load_json(path)
-        working, other = handoff["candidate_inputs"]
+        working, = handoff["candidate_inputs"]
         with (patch.object(experiment, "SAMPLE", self.a),
               patch.object(experiment, "sources", return_value=inputs)):
             control = experiment.Experiment().freeze(self.b / "control")
@@ -327,14 +342,294 @@ class InputSelection(unittest.TestCase):
             self.assertEqual(check_reference(control["zero_source"], self.b / "control"),
                              path.parent / "candidates/mu_0p75/cache/states.npz")
             # Change only the states reference. Both caches belong to the same manifest.
-            working["states"] = other["states"]
+            other = path.parent / "candidates/mu_0p50/cache/states.npz"
+            working["states"] = {"path": str(other.relative_to(path.parent)), "sha256": sha256(other)}
             write_json(path, handoff)
-            mixed = experiment.Experiment().freeze(self.b / "mixed")
+            with self.assertRaisesRegex(ValueError, "states does not match mu_0p75"):
+                search.run(self.b / "mixed")
+            self.assertFalse((self.b / "mixed").exists())
+
+    def test_publication_rebinds_handoff_to_final_manifest_before_search(self):
+        inputs = self.make_search_inputs(published=False)
+        raw, published = self.a / M8, self.b / "published"
+        original = (raw / "working_friction.json").read_bytes()
+        background = self.a / FINE / "background_package.json"
+
+        def render(path, background_path, output):
+            write_json(output / "render.json", {"display_candidate": "mu_0p75", "videos": {}})
+
+        with (patch.object(artifacts, "render", side_effect=render),
+              patch.object(artifacts, "observation_page"),
+              patch.object(artifacts, "load_replay_run", return_value=(inputs[0], None, None))):
+            manifest = artifacts.publish(raw / "identification.json", published, background)
+        self.assertEqual((raw / "working_friction.json").read_bytes(), original)
+        self.assertNotIn("working_friction.json", [a["path"] for a in manifest["assets"]])
+        handoff = load_json(published / "working_friction.json")
+        self.assertEqual(handoff["sources"]["identification"]["sha256"], sha256(published / "identification.json"))
+        self.assertNotEqual(handoff["sources"]["identification"], json.loads(original)["sources"]["identification"])
+        self.assertEqual(handoff["candidate_inputs"], json.loads(original)["candidate_inputs"])
+
+        output = self.b / "search"
+        with (patch.object(experiment, "SAMPLE", self.a),
+              patch.object(experiment, "sources", return_value=inputs),
+              patch.object(search, "execute", side_effect=InterruptedError("before physics")) as execute):
+            with self.assertRaisesRegex(InterruptedError, "before physics"):
+                search.run(output, m8=published)
+            frozen = load_json(output / "experiment.json")
+            self.assertEqual(frozen["working_friction"], {"id": "mu_0p75", "multiplier": 0.75,
+                                                         "identification_status": "range_only"})
+            self.assertEqual(check_reference(frozen["zero_source"], output),
+                             published / "candidates/mu_0p75/cache/states.npz")
+            (published / "working_friction.json").write_bytes(original)
+            with self.assertRaisesRegex(ValueError, "mismatch in sources"):
+                search.run(self.b / "stale", m8=published)
+            self.assertFalse((self.b / "stale").exists())
+            execute.assert_called_once()
+
+    def test_handoff_ignores_display_and_better_holdout_for_another_candidate(self):
+        self.make_search_inputs()
+        root = self.a / M8
+        report = load_json(root / "identification_report.json")
+        other = next(c for c in report["candidates"] if c["id"] == "mu_0p50")
+        other["score"]["holdout"]["loss"] = 0
+        report["selection"]["display_candidate"] = other["id"]
+        write_json(root / "identification_report.json", report)
+        self.seal_scan(root, load_json(root / "identification.json"))
+        handoff = load_json(root / "working_friction.json")
         self.assertEqual(handoff["selected_candidate_id"], "mu_0p75")
-        self.assertEqual(load_json(check_reference(working["override"], path.parent))["multiplier"], 0.75)
-        self.assertEqual(check_reference(mixed["zero_source"], self.b / "mixed"),
-                         path.parent / "candidates/mu_0p50/cache/states.npz")
-        self.assertEqual(mixed["friction"]["multiplier"], 0.50)
+        self.assertEqual(handoff["original_identification_status"], "range_only")
+        self.assertEqual(handoff["near_equivalent_grid_multipliers"], [0.5, 0.75, 2])
+        self.assertFalse(handoff["real_material_coefficient_identified"])
+
+    def test_handoff_rejects_inconsistent_report_and_override(self):
+        self.make_search_inputs()
+        root = self.a / M8
+        manifest = load_json(root / "identification.json")
+        path = root / "identification_report.json"
+        report = load_json(path)
+        report["selection"]["selected_by_fit_only"] = "mu_0p50"
+        write_json(path, report)
+        with self.assertRaisesRegex(ValueError, "selected_by_fit_only"):
+            self.seal_scan(root, manifest)
+        report["selection"]["selected_by_fit_only"] = "mu_0p75"
+        write_json(path, report)
+        override = root / "candidates/mu_0p75/override.json"
+        changed = load_json(override)
+        changed["overrides"][0]["after"][0] = 0.35
+        write_json(override, changed)
+        with self.assertRaisesRegex(ValueError, "friction differs"):
+            self.seal_scan(root, manifest)
+
+    def test_handoff_rejects_mixed_references_identity_status_and_duplicate_role(self):
+        self.make_search_inputs()
+        root = self.a / M8
+        path = root / "working_friction.json"
+        original = path.read_bytes()
+        with patch.object(experiment, "SAMPLE", self.a), patch.object(experiment, "sources") as upstream:
+            for key, filename in CANDIDATE_FILES.items():
+                with self.subTest(key=key):
+                    data = json.loads(original)
+                    other = root / "candidates/mu_0p50" / filename
+                    data["candidate_inputs"][0][key] = {"path": str(other.relative_to(root)), "sha256": sha256(other)}
+                    write_json(path, data)
+                    with self.assertRaisesRegex(ValueError, f"{key} does not match"):
+                        experiment.Experiment()
+            for key, value in (("selected_candidate_id", "mu_0p50"), ("selected_multiplier", 0.5),
+                               ("original_identification_status", "conditional_fit"), ("episode_uuid", "B")):
+                with self.subTest(key=key):
+                    write_json(path, {**json.loads(original), key: value})
+                    with self.assertRaisesRegex(ValueError, key):
+                        experiment.Experiment()
+            data = json.loads(original)
+            data["candidate_inputs"] *= 2
+            write_json(path, data)
+            with self.assertRaisesRegex(ValueError, "candidate count"):
+                experiment.Experiment()
+            upstream.assert_not_called()
+
+    def test_handoff_missing_or_changed_cache_stops_before_freeze(self):
+        inputs = self.make_search_inputs()
+        cache = self.a / M8 / "candidates/mu_0p75/cache"
+        output = self.b / "aborted"
+        with (patch.object(experiment, "SAMPLE", self.a), patch.object(experiment, "sources", return_value=inputs),
+              patch.object(search, "execute") as execute, patch.object(search, "propose") as propose):
+            contacts = cache / "contacts.npz"
+            contacts.rename(cache / "held")
+            with self.assertRaisesRegex(ValueError, "Missing M8 asset: .*contacts.npz"):
+                search.run(output)
+            (cache / "held").rename(contacts)
+            payload = contacts.read_bytes()
+            contacts.write_bytes(b"!" + payload[1:])
+            with self.assertRaisesRegex(ValueError, "Changed M8 asset: .*contacts.npz"):
+                search.run(output)
+            execute.assert_not_called()
+            propose.assert_not_called()
+        self.assertFalse(output.exists())
+
+    def test_historical_handoff_allows_diagnostic_entries_without_switching_candidate(self):
+        inputs = self.make_search_inputs()
+        root = self.a / M8
+        manifest = load_json(root / "identification.json")
+        del manifest["working_friction"]
+        write_json(root / "identification.json", manifest)
+        saved = load_json(SAMPLE / M8 / "working_friction.json")
+        generated = load_json(root / "working_friction.json")
+        saved["episode_uuid"] = manifest["episode_uuid"]
+        saved["sources"] = generated["sources"]
+        saved["sources"]["identification"]["sha256"] = sha256(root / "identification.json")
+        for row in saved["candidate_inputs"]:
+            if row["role"] == "working_candidate":
+                row.update(generated["candidate_inputs"][0])
+        write_json(root / "working_friction.json", saved)
+        with patch.object(experiment, "SAMPLE", self.a), patch.object(experiment, "sources", return_value=inputs):
+            frozen = experiment.Experiment().freeze(self.b / "legacy")
+        self.assertEqual(frozen["working_friction"]["id"], "mu_0p75")
+
+    def test_blocked_scan_is_saved_but_cannot_start_search(self):
+        self.make_search_inputs()
+        root = self.a / M8
+        report = load_json(root / "identification_report.json")
+        pre = load_json(root / "pre_search.json")
+        pre["baseline_max_precontact_joint_rms_rad"] = 10
+        write_json(root / "pre_search.json", pre)
+        report["selection"] = bundle.select(report["candidates"], load_json(root / "config.json"), 10)
+        report["status"] = report["selection"]["status"]
+        write_json(root / "identification_report.json", report)
+        manifest = load_json(root / "identification.json")
+        manifest["status"] = report["status"]
+        self.seal_scan(root, manifest)
+        saved = load_json(root / "working_friction.json")
+        self.assertEqual(saved["candidate_inputs"], [])
+        self.assertEqual(saved["status"], "unavailable")
+        with (patch.object(experiment, "SAMPLE", self.a),
+              self.assertRaisesRegex(ValueError, "No working friction: blocked_by_geometry_or_control")):
+            search.run(self.b / "blocked")
+        self.assertFalse((self.b / "blocked").exists())
+
+    def test_legacy_restore_preserves_provenance_and_checks_rebuilt_assets(self):
+        self.make_search_inputs(published=False)
+        root = self.a / M8
+        path = root / "identification.json"
+        manifest = load_json(path)
+        del manifest["working_friction"]
+        write_json(path, manifest)
+        (root / "working_friction.json").unlink()  # old scan, before separate handoff
+        original = sha256(root / "run.json")
+        cache = Path("candidates/mu_0p75/cache/states.npz")
+        (root / cache).unlink()
+        changed = {"bundle.py": "new", "artifacts.py": "new", "working_friction.py": "added"}
+
+        def rebuild(baseline, observations, dest, config):
+            shutil.copytree(self.b / M8, dest)
+            run = load_json(dest / "run.json")
+            run["source_code"].update(changed)
+            write_json(dest / "run.json", run)
+
+        with (patch.object(artifacts, "build", side_effect=rebuild),
+              patch.object(artifacts, "load_replay_run", return_value=({"episode_uuid": "A"}, None, None))):
+            changed["scoring.py"] = "unexpected"
+            with self.assertRaisesRegex(ValueError, "run metadata differs"):
+                artifacts.restore_cache(path)
+            self.assertFalse((root / cache).exists())
+            del changed["scoring.py"]
+            self.assertEqual(artifacts.restore_cache(path), 1)
+            self.assertEqual(sha256(root / cache), sha256(self.b / M8 / cache))
+            self.assertEqual(sha256(root / "run.json"), original)
+            self.assertFalse((root / "working_friction.json").exists())
+            (self.b / M8 / cache).write_bytes(b"wrong")
+            with self.assertRaisesRegex(ValueError, "Rebuilt M8 differs: .*states.npz"):
+                artifacts.restore_cache(path)
+
+    def test_scan_requires_publication_for_m9_and_input_cannot_be_output(self):
+        self.make_search_inputs(published=False)
+        with patch.object(experiment, "SAMPLE", self.a):
+            with self.assertRaisesRegex(ValueError, "published M8"):
+                search.run(self.b / "raw")
+            with self.assertRaisesRegex(ValueError, "published M8"):
+                search.run(self.b / "raw", m8=self.a / M8)
+            with self.assertRaisesRegex(ValueError, "outside the M8 input"):
+                search.run(self.a / M8 / "other", m8=self.a / M8)
+            self.assertFalse((self.b / "raw").exists())
+            self.assertFalse((self.a / M8 / "other").exists())
+
+    def test_search_hashes_only_the_working_cache_once_and_full_audit_checks_the_rest(self):
+        inputs = self.make_search_inputs()
+        root = self.a / M8
+        other = root / "candidates/mu_0p50/cache/states.npz"
+        other.unlink()
+        with (patch.object(experiment, "SAMPLE", self.a), patch.object(experiment, "sources", return_value=inputs),
+              patch.object(working_friction, "sha256", wraps=sha256) as digest,
+              patch("ar2s.astra63.replay_inputs.sha256", digest),
+              patch.object(search, "execute", side_effect=InterruptedError("stop"))):
+            with self.assertRaises(InterruptedError):
+                search.run(self.b / "search", m8=root)
+            visited = [call.args[0] for call in digest.call_args_list]
+            for name in CANDIDATE_FILES.values():
+                self.assertEqual(visited.count(root / "candidates/mu_0p75" / name), 1)
+        with self.assertRaisesRegex(ValueError, "Missing M8 asset: .*mu_0p50"):
+            artifacts.validate(root / "identification.json")
+
+    def test_resume_keeps_the_original_settings_and_refuses_changed_config(self):
+        inputs = self.make_search_inputs()
+        output = self.b / "search"
+        with (patch.object(experiment, "SAMPLE", self.a),
+              patch.object(experiment, "sources", return_value=inputs),
+              patch.object(search, "execute", side_effect=InterruptedError("stop")) as execute):
+            for _ in range(2):
+                with self.assertRaises(InterruptedError):
+                    search.run(output)
+            saved = (output / "experiment.json").read_bytes()
+            with patch.dict(experiment.CONFIG, max_model_calls=1), self.assertRaisesRegex(ValueError, "changed"):
+                search.run(output)
+            self.assertEqual((output / "experiment.json").read_bytes(), saved)
+            self.assertEqual(execute.call_count, 2)
+
+    def test_swapped_cache_at_freeze_stops_before_output(self):
+        inputs = self.make_search_inputs()
+        root = self.a / M8
+        output = self.b / "search"
+        with patch.object(experiment, "SAMPLE", self.a), patch.object(experiment, "sources", return_value=inputs):
+            exp = experiment.Experiment()
+            for name in ("contacts.npz", "states.npz"):
+                target = exp.zero / "cache" / name
+                original = target.read_bytes()
+                shutil.copyfile(root / "candidates/mu_0p50/cache" / name, target)
+                with self.assertRaisesRegex(ValueError, "Changed M8 asset: .*" + name):
+                    exp.freeze(output)
+                self.assertFalse(output.exists())
+                target.write_bytes(original)
+
+    def test_publication_cannot_replace_a_scan_cache(self):
+        inputs = self.make_search_inputs(published=False)
+        root = self.a / M8
+        output = self.b / "published"
+
+        def render(path, background, dest):
+            shutil.copyfile(dest / "candidates/mu_0p50/cache/contacts.npz",
+                            dest / "candidates/mu_0p75/cache/contacts.npz")
+            write_json(dest / "render.json", {"display_candidate": "mu_0p75", "videos": {}})
+
+        with (patch.object(artifacts, "render", side_effect=render), patch.object(artifacts, "observation_page"),
+              patch.object(artifacts, "load_replay_run", return_value=(inputs[0], None, None)),
+              self.assertRaisesRegex(ValueError, "Changed M8 asset: .*contacts.npz")):
+            artifacts.publish(root / "identification.json", output, self.a / FINE / "background_package.json")
+        self.assertFalse(output.exists())
+
+    def test_bad_handoff_stops_before_restore(self):
+        self.make_search_inputs()
+        root = self.a / M8
+        cache = root / "candidates/mu_0p75/cache/contacts.npz"
+        cache.unlink()
+        path = root / "working_friction.json"
+        write_json(path, {**load_json(path), "selected_multiplier": 0.5})
+        with patch.object(artifacts, "build") as rebuild:
+            with self.assertRaisesRegex(ValueError, "selected_multiplier"):
+                artifacts.restore_cache(root / "identification.json")
+            path.unlink()
+            with self.assertRaises(FileNotFoundError):
+                artifacts.restore_cache(root / "identification.json")
+            rebuild.assert_not_called()
+        self.assertFalse(cache.exists())
 
     def test_review_uses_sample_background_even_when_experiment_points_elsewhere(self):
         for root in (self.a, self.b):

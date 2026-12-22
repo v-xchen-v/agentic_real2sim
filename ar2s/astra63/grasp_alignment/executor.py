@@ -55,10 +55,16 @@ def execute(exp,folder,delta,reuse_zero=False):
         for n in ('states.npz','contacts.npz'):shutil.copyfile(exp.zero/'cache'/n,cache/n)
         execution=__import__('json').loads((exp.zero/'execution.json').read_text())
         cat=__import__('json').loads((exp.zero/'catalogue.json').read_text())
-        require(sha256(cache/'states.npz')==exp.working['states']['sha256'],'Zero state hash mismatch')
     else:
         execution,_,_,cat,dispatch=run_once(model,payload,physics['objects'],physics['support']['object_id'],cache,exp.replay_config,lambda s:print(s,flush=True))
         write_json(cache/'dispatch.json',dispatch)
     write_json(folder/'execution.json',execution);write_json(folder/'catalogue.json',cat)
-    write_json(folder/'run.json',{'reuse_zero':reuse_zero,'physics_rollouts':0 if reuse_zero else 1,'states_sha256':sha256(cache/'states.npz'),'contacts_sha256':sha256(cache/'contacts.npz'),'model_sha256':sha256(cache/'scene.mjb')})
+    hashes = {key: sha256(cache / f'{key}.npz') for key in ('states', 'contacts')}
+    if reuse_zero:
+        for key, digest in hashes.items():
+            if digest != exp.working[key]['sha256']:
+                raise OSError(f'Changed M8 {key} during zero reuse')
+    write_json(folder/'run.json', {'reuse_zero': reuse_zero, 'physics_rollouts': 0 if reuse_zero else 1,
+               'states_sha256': hashes['states'], 'contacts_sha256': hashes['contacts'],
+               'model_sha256': sha256(cache/'scene.mjb')})
     return model,payload,physics,execution,arrays(cache/'states.npz'),arrays(cache/'contacts.npz'),cat

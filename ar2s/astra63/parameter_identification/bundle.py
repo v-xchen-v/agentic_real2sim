@@ -23,6 +23,7 @@ from .observations import CONFIG,make_images,validate_reply
 from .contacts import diagnose
 from .parameters import apply_friction
 from .scoring import score,select
+from .working_friction import write_manifest
 
 SCHEMA='ar2s.astra63.parameter_identification.v1'
 
@@ -140,5 +141,6 @@ def build(run_path,observation_path,output,config_path=CONFIG,progress=print):
         assets=[{'path':str(p.relative_to(work)),'bytes':p.stat().st_size,'sha256':sha256(p)} for p in sorted(work.rglob('*')) if p.is_file()]
         manifest={'schema_version':SCHEMA,'episode_uuid':run['episode_uuid'],'status':selection['status'],'sources':source_refs,'assets':assets,
                   'report':'identification_report.json','observations':'real_observations/observations.json','physics_rollouts':len(results),'independent_physical_acceptance':False}
-        write_json(work/'identification.json',manifest);work.rename(output)
+        write_manifest(work, manifest)
+        work.rename(output)
     return manifest

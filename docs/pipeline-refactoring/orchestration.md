@@ -5,10 +5,10 @@
 | 任务 | 谁依次调用，传什么 | 失败或中断时 |
 | --- | --- | --- |
 | 重建 CP2 基线 | [R5 核对场景和末步输入](./03-workflow.md#r5)后，[`astra_sample.cp2`](../../scripts/astra_sample.py#L17-L31) 串起 8 个模块。输入 → 碰撞资产 → 场景 → 预检 → 动态回放 → 对照 → 彩色外观 → 粗背景。末步另传样例的粗标注、补充标注和标定。 | 入口发现缺件时不建输出目录。M4 预检失败时保留诊断，不启动 M5。精细 mask 绑定原粗背景，没有自动接到新基线。[R3 调度与摘要对照](./02-baseline.md#r3) |
-| 探索位移 | [`search.run`](../../ar2s/astra63/grasp_alignment/search.py#L86-L97) 先冻结配置和来源，再按 `search_history.json` 处理待完成候选和预算。 | [实验版本匹配](../../ar2s/astra63/grasp_alignment/experiment.py#L57-L73)才能续跑。先检查 `pending` 和候选目录，不能仅凭最后一个目录名判断是否完成。 |
+| 探索位移 | [`search.run`](../../ar2s/astra63/grasp_alignment/search.py#L86-L102) 先冻结配置和来源，再按 `search_history.json` 处理待完成候选和预算。 | [实验版本匹配](../../ar2s/astra63/grasp_alignment/experiment.py#L83-L118)才能续跑。先检查 `pending` 和候选目录，不能仅凭最后一个目录名判断是否完成。 |
 | 固定回放 | [`main`](../../scripts/astra_sample.py#L58-L86) 启动一次 [`alignment`](../../scripts/astra_replay_c008.py#L28-L70)，复用 c000、重算 c008，最后渲染和返回。 | 无搜索、续跑或隐式重试。保留失败记录，核实输入后换新输出目录。[实际结果](./02-baseline.md) |
 
-**新实验要先查来源。** [R3](./changes/R03-input-sources.md) 中，`Experiment.freeze` 把旧样例的路径和摘要如实写进了新输出。冻结能阻止同一实验中途换源，却无法判断第一次读取是否符合操作者意图。还要单独检查 [`Review` 选择的背景与时间轴](./02-baseline.md#r3-inputs)。
+**先核对来源，再冻结。** [R3](./changes/R03-input-sources.md) 复现了新目录读取旧缓存。[R4](./03-workflow.md#r4) 由 M8 在扫描和发布时各写一份交接。M9 读取所选发布目录的文件，核对同版报告和五份候选引用，再写入 `experiment.json`。若清单版本不符，请回到对应发布目录核查，保留原包。[`Review` 的背景和时间轴](./02-baseline.md#r3-inputs)仍从样例读取。
 
 ## 1. 搜索时，什么需要持久化？
 
@@ -39,7 +39,7 @@
 
 ## 3. 恢复前先辨认落盘位置
 
-[`settle_pending`](../../ar2s/astra63/grasp_alignment/search.py#L148-L177) 在恢复时用加入该候选前的历史重算位移，核对 `pending`。随后按下表处理。读到损坏或冲突的证据就报错停止，保留原文件供排查。
+[`settle_pending`](../../ar2s/astra63/grasp_alignment/search.py#L153-L182) 在恢复时用加入该候选前的历史重算位移，核对 `pending`。随后按下表处理。读到损坏或冲突的证据就报错停止，保留原文件供排查。
 
 | 当前候选的证据 | 当前行为 | 覆盖情况 |
 | --- | --- | --- |

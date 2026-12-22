@@ -49,7 +49,8 @@
 **[R5 场景交接](./changes/R05-cp2-inputs.md)验证通过，待人工 Review。** 只检出 Git 时，CP1 场景还缺 22 份资产。CP2 入口现在会指出缺件和提供者。实测补齐后 M1 生成的控制计划和时间映射与历史样例一致。
 
 - **怎么用**　[准备 CP1 到 CP2 的输入](./03-workflow.md#r5)。M4 预检失败时停在第四步，未启动回放。[验证范围与替身说明](./changes/R05-cp2-inputs.md)。
-- **下一步**　[计划 R4](./decisions.md#next) 处理工作摩擦交接，尚未开始。
+- **上一项**　[R4 工作摩擦](./changes/R04-working-friction.md#review)已精简，日常搜索只核对当前候选和必要元数据。[运行命令](./03-workflow.md#r4)
+- **下一步**　复核 R5，再按[计划 R6](./decisions.md#next)检查整组输入的选择和匹配，避免新实验读到未声明的旧数据。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -70,24 +71,21 @@
 
 需要调整时可说“按 Review 意见调整 R1，复验并追加到原记录”。要查其他编号，从[计划表](./decisions.md#backlog)的“状态与证据”打开对应记录。固定回放的独立验收按[专用入口](#fixed-verification)另做。
 
-1. **动手前**　核对基线版本、依赖、允许差异和验收条件。按编号查找 `changes/` 中的记录，首次才新建，文件名如 `R01-search-recovery-baseline.md`。每项一份，复验保留首次结果。
+1. **动手前**　核对基线版本、依赖、允许差异和验收条件。每增加一个机制，都要能说明它解决了什么实际问题，以及去掉它会有什么具体后果。按编号查找 `changes/` 中的记录，首次才新建，文件名如 `R01-search-recovery-baseline.md`。每项一份，复验保留首次结果。
 2. **验证后**　用同一输入写 Before / After。补证写原来已知和本次新证据，修复写程序行为的实际差异。链接改动的函数、测试、复现命令和阶段证据，列出限制、回退条件、对后续项的影响和一个审阅问题。
 3. **交给人审阅**　记录回链计划的固定编号，计划行链接记录。分开写验收与人工 Review 状态。更新本页进展，给出下一项提示词后停下。若受阻，保留首个缺口。收到人工意见后再记决定和复验结果。
 
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
 <details>
-<summary>下一项 · 仅在决定执行 R4 时使用</summary>
+<summary>下一项 · 仅在决定执行 R6 时使用</summary>
 
 ```text
-只做 R4 工作摩擦交接。按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”执行。
-读 decisions.md 的 R4 和 02-baseline.md 的“CP3 的工作摩擦是谁交给搜索的？”。
-核对扫描与发布后的清单版本、报告和 working_friction.json 的消费方式。先查是否有可复用的生成入口。
-用同版报告定位拟合集选出的候选，补齐可重复的交接方法，保留 range_only，不用保留集重新挑选。
-核对候选 ID、倍率与五份文件的路径和摘要。正常样例 mu_0p75 应冻结 0.75。
-在临时目录复用 R3 的跨候选反例。只换成 mu_0p50 的有效 states 引用也要在冻结前停止，另测缺件与摘要错配。
-保留历史样例和固定回放。R6 的机位、采样和裁剪来源检查留待后续。
-记录 Before / After、验证证据及回退条件，更新计划和首页。停在 R4，不实施 R5、R6。
+只做 R6，按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”推进。
+读 decisions.md 的 R6、02-baseline.md 的 R3 反例和 R4、R5 的交接记录。先复核依赖。
+用临时目录 B 和替身确认标注、搜索、展示只消费 B 与明确共享的输入。保持原固定回放入口和校验。
+对照缺机位、缺失或重复时间索引、背景与裁剪来源错配，确保在模型请求或仿真前停止。
+新增机制时说明实际问题和去掉后的具体后果。记录 Before / After、验收与回退条件，更新计划和首页。停在 R6。
 ```
 
 </details>

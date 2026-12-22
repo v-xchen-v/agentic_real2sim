@@ -93,6 +93,10 @@ MUJOCO_GL=egl python -m ar2s.astra63.parameter_identification \
 
 ## 后续工作配置
 
+扫描和发布会分别在结果目录写出 `working_friction.json`。发布时会增加展示资产并更新 `identification.json`，请将整个发布目录传给 M9 的 `--m8`，无需手工复制工作摩擦文件。M9 复用所选候选的零位移轨迹和接触记录，日常启动无需先执行整包校验。[`--validate` 和使用示例](../../../docs/pipeline-refactoring/03-workflow.md#r4)
+
+文件记录拟合集选中的候选、倍率、原始辨识结论，以及同一候选的 override、states、contacts、catalogue 和 score。当前规则允许 `range_only` 或 `conditional_fit` 作为暂定工作值。其他结论会写出 `unavailable` 并保留报告，搜索会在冻结前停止。
+
 本例以[working_friction.json](../../../samples/droid_one_rpl/cp2_m8_parameter_identification/working_friction.json)将0.75倍交给CP3-M2，原1倍为历史基线，0.5/2倍为未平移敏感性对照。CP3-M1实验合同、原配置与`range_only`结论保留。
 
 CP3-M2已重设计为[grasp_alignment闭环](../../../notes/2026-12-16-astra63-droid-checkpoint3/checkpoint3-m2-grasp-alignment-plan.md)：每候选诊断、Astra loop/数值sweep、公共执行与评估、预算调度、一次保留验证和场景/回放交付。原`grasp_diagnostics`只是旧规划名，无已实现消费者需要兼容。平移后的候选必须从新初态重新运行物理；CP3-M2 已完成 9 次新回放，用户复查后正式选 c008；c008 无单独保留验证。
