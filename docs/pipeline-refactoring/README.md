@@ -46,11 +46,11 @@
 
 ## 本轮进展
 
-**[R5 场景交接](./changes/R05-cp2-inputs.md)验证通过，待人工 Review。** 只检出 Git 时，CP1 场景还缺 22 份资产。CP2 入口现在会指出缺件和提供者。实测补齐后 M1 生成的控制计划和时间映射与历史样例一致。
+**[R6.3 · 双目录隔离复验](./changes/R06.3-input-isolation.md#recheck)已离线通过。** 按用户要求跳过本次 Review，未作人工签收。移走历史样例 A 前后，新实验 B 在 8 项检查中读取的路径和次数一致。20 组对照全部符合预期。M9 遇到外部历史或断链会停下，保留候选状态。
 
-- **怎么用**　[准备 CP1 到 CP2 的输入](./03-workflow.md#r5)。M4 预检失败时停在第四步，未启动回放。[验证范围与替身说明](./changes/R05-cp2-inputs.md)。
-- **上一项**　[R4 工作摩擦](./changes/R04-working-friction.md#review)已精简，日常搜索只核对当前候选和必要元数据。[运行命令](./03-workflow.md#r4)
-- **下一步**　复核 R5，再按[计划 R6](./decisions.md#next)检查整组输入的选择和匹配，避免新实验读到未声明的旧数据。
+- **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
+- **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
+- **工程线下一步**　核对 [R7 固定调用记录](./decisions.md#r7)。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -60,7 +60,7 @@
 
 ### 按编号执行与 Review
 
-以下用 R1、R2 举例。当前可发 **`Review R5`** 核对场景交接和预检失败路径。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
+以下用 R1、R2 举例。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
 
 | 指令 | 在这个项目中会做什么 |
 | --- | --- |
@@ -78,14 +78,18 @@
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
 <details>
-<summary>下一项 · 仅在决定执行 R6 时使用</summary>
+<summary>修复后 · 复验 R6.3</summary>
 
 ```text
-只做 R6，按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”推进。
-读 decisions.md 的 R6、02-baseline.md 的 R3 反例和 R4、R5 的交接记录。先复核依赖。
-用临时目录 B 和替身确认标注、搜索、展示只消费 B 与明确共享的输入。保持原固定回放入口和校验。
-对照缺机位、缺失或重复时间索引、背景与裁剪来源错配，确保在模型请求或仿真前停止。
-新增机制时说明实际问题和去掉后的具体后果。记录 Before / After、验收与回退条件，更新计划和首页。停在 R6。
+只做 R6.3，按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”推进。
+先读 03-workflow.md 的 R6.2 操作说明，按声明准备临时 A、B 和单独共享目录。
+按 decisions.md 的 R6 总条件与 changes/R06.1-input-selection.md 的验收设计做独立对照。
+追踪实际读取，先保留首次结果，再查 R6.2 实现与测试。撤走未共享 A，B 的各阶段应仍可到达相同边界。
+用内容一致但路径错配的引用、缺机位、缺失或重复批次、错背景和裁剪来源做反例。
+复跑 check_input_isolation.py，核对本地历史、跨目录历史和断链三组续跑，保留首次失败记录。
+用替身统计模型、渲染、仿真与 c000 调用，确认在对应动作前停止。核对 R4、R5、固定 c008 拒绝其他候选。
+不修改历史样例，不发真实请求，不做完整仿真。记录证据与未验证项，更新 R6 和 R10 的依赖状态。
+如发现缺口，记录最小反例并交回修复。停在 R6.3，不代替人工签收或启动 R10。
 ```
 
 </details>
