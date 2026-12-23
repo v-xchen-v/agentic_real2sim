@@ -1,0 +1,19 @@
+# 精细背景候选
+
+在[逐帧对照](mask_comparison.html)切换机位、原始帧和图层。先看紧贴物体的轮廓，再看加入余量的实际排除区域。[动态对照](index.html)使用原有物理回放，背景变化不会改变动作或任务结果。
+
+## 标注与限制
+
+[标注索引](annotations/annotations.json)里的 `directory` 相对于 `annotations/`。每帧的 `images.json` 记录图片坐标系，`polygons.json` 是构建使用的完整轮廓。若该帧有 `repair_context.json`，按其中的 `prior_directory` 找到原回复，再对照该帧的 `response.json` 查看修正。修正回复可以只包含内孔补丁。
+
+[覆盖报告](background_report.json)和[面积差异](comparison.json)只能说明哪些像素被排除或恢复。几何校验通过仍需人工检查物体边界。一直被遮挡的背景缺少真值，图像填补可能失真。
+
+## 离线复现
+
+1. 按[清单](background_package.json)的 `sources.coarse_background.path` 从本目录找到粗背景清单，核对版本和上游资产。保留[运行记录](run.json)与整个 `annotations/` 目录。
+2. 在仓库根目录使用 CP2 环境，将 `coarse` 设为粗背景清单路径，`fine` 设为本目录路径，`out` 设为未占用的新目录。以下命令只重建背景和渲染，不发起新模型请求或物理回放。
+
+```bash
+MUJOCO_GL=egl python -m ar2s.astra63.static_background.fine_masks \
+  --baseline "${coarse:?}" --annotations "${fine:?}/annotations/annotations.json" --output "${out:?}"
+```

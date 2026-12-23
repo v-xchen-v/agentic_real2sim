@@ -1,15 +1,17 @@
 # R10 · 新 Session 能接手到哪一步？
 
-2026-12-23 · [计划 R10](../decisions.md#r10) · 首次 `08c9dc9` · [页面修复](#page-links) `66200ee` · **`reuse` 首次独立运行与技术交付通过，仿真任务成功，人工未复核**
+2026-12-23 · [计划 R10](../decisions.md#r10) · `reuse` 首次 `08c9dc9` · [页面修复](#page-links) `66200ee` · `rebuild` 首次 `959fe27`
 
-**[首次结果](#reuse-first)**　按授权接手同版 CP2 和冻结运动观测，在新目录重新扫描、发布与搜索。上游重新构建能力仍需 `rebuild` 单独验证。两种方式都从现成 CP1 场景开始，均不指定赢家。
+**[重建 CP2](#rebuild-first)**　八步完成，精细标注因内孔越界停止。技术交付未完成，CP3 任务未评估，人工未复核。
+
+**[复用 CP2](#reuse-first)**　接手同版 CP2 和冻结运动观测，在新目录重新扫描、发布与搜索。独立运行与技术交付通过，仿真任务成功，人工未复核。两次验收均从现成 CP1 场景开始，均未指定赢家。
 
 | 本次要验证的能力 | 固定调用上限 | 提案上限 | 新物理回放上限 |
 | --- | ---: | ---: | ---: |
 | `reuse` · 接手已有基线，重新执行 CP3 | 0 | 12 | 14 |
 | `rebuild` · 从 CP1 导出包重跑 CP2 和 CP3 | 24 | 12 | 15 |
 
-两项预算分别对应一次全新运行，不能在失败后自动换路。首次验收仅授权 `reuse`。**只把[接续指令](../README.md#r10-session)交给新 Session**，让它先读[独立复现入口](../R10-entry.md)，保存首次结果后再看本记录。
+两项预算分别对应一次全新运行，不能在失败后自动换路。首次验收仅授权 `reuse`，随后单独授权 `rebuild`。**只把[接续指令](../README.md#r10-session)交给新 Session**，让它先读[独立复现入口](../R10-entry.md)，保存首次结果后再看本记录。
 
 ## Before / After · 为什么不能只复制两份标注？
 
@@ -36,7 +38,7 @@
 | 运动观测 | [原观测](../../../samples/droid_one_rpl/cp2_m8_parameter_identification/real_observations/observations.json) `7ea7372ad449` 绑定时间表 `f54bb052aa4a` 和精细包 `c998dc6f766f` | 只复制原 `real_observations/` 或新做两机位各 4 批，均用 `motion/`。不复制历史 M8 结果和 M9 搜索 |
 | 新扫描 → 发布 → 搜索 | 只用本次输入与原机器人命令 | `scan/` → `published/` → `search/`。由 [M8](../../../ar2s/astra63/parameter_identification/working_friction.py#L49-L77) 产生工作候选。若不可用或倍率不满足[当前入口](../../../ar2s/astra63/grasp_alignment/experiment.py#L44-L53)的 0.75 要求，停止并保留结果 |
 
-**预算依据**　重建新增 [16 次精细标注](../../../ar2s/astra63/static_background/fine_masks/observations.py#L155-L184)和 [8 次运动观测](../../../ar2s/astra63/parameter_identification/observations.py#L169-L193)。[摩擦扫描](../../../ar2s/astra63/parameter_identification/config.json)跑 5 次，发布只渲染。搜索最多 [12 次提案、10 个配置](../../../ar2s/astra63/grasp_alignment/experiment.py#L19-L25)，其中零位移复用扫描结果，最多执行 9 个新配置。连续 3 次有效执行未改善时停止。[拒绝与停止](./R08-search-budget.md#comparison)也消耗提案机会。调用次数上限无法直接换算费用。
+**预算依据**　重建新增 [16 次精细标注](../../../ar2s/astra63/static_background/fine_masks/observations.py#L264-L292)和 [8 次运动观测](../../../ar2s/astra63/parameter_identification/observations.py#L169-L193)。[摩擦扫描](../../../ar2s/astra63/parameter_identification/config.json)跑 5 次，发布只渲染。搜索最多 [12 次提案、10 个配置](../../../ar2s/astra63/grasp_alignment/experiment.py#L19-L25)，其中零位移复用扫描结果，最多执行 9 个新配置。连续 3 次有效执行未改善时停止。[拒绝与停止](./R08-search-budget.md#comparison)也消耗提案机会。调用次数上限无法直接换算费用。
 
 **人工介入**　运行前选方式和预算。若回复缺失、精细标注几何校验失败或需要额外修正，先留证再决定是否追加。跑完按[双机位方法](../human.md#review)单独复核本次结果，不能套用固定回放的候选、页面或意见。
 
@@ -110,3 +112,40 @@ PYTHONPATH=tests python -B -m unittest \
 ```
 
 **版本与回退**　新验收入口对照 `66200ee`，每次另建目录。核对首次结果时使用 `08c9dc9` 的程序与原目录。若选取或交付内容出现预期外差异，保留两份结果，按各自版本核查来源。修复未改评分、搜索预算或历史视频。固定 c008 的独立验收与 CP2 重建另行记录。
+
+<a name="rebuild-first"></a>
+
+## 2026-12-23 · `rebuild` 首次独立验收
+
+**首次结果**　未继承原对话的执行者按[独立入口](../R10-entry.md)在本机运行，先保存 `outputs/r10-rebuild-VHLdux2a/first.md`，再查计划和历史。SHA-256 为 `7c56034398c0cde716214e15e2f0203c386b928f253fc81cac1ca2d66d5b8223`。以下阶段文件相对于该目录。
+
+此前只预览了八步。这次在 `959fe27` 上核对程序基线 `66200ee`，复用 CP1 包、录制、标定和粗标注（含 supplemental），重建至 M7 粗背景。CP1 技术包就绪，独立几何验收仍为 `not_accepted`。未复用精细标注或运动观测。
+
+| 结论 | 本次证据 |
+| --- | --- |
+| 独立运行受阻 | `commands.log` 记录准备和 CP2 各退出 0，精细标注退出 1。`masks.log` 首个错误为 `ValueError: Hole outside outer polygon`。未重试、补标、切换方式或追加步骤。 |
+| 技术交付未完成 | `masks/annotations.json` 绑定新粗包，`cameras` 为空。没有精细背景包、运动观测、扫描、发布或搜索结果。无页面、视频或交付清单可供 CP3 验收，也没有本次 `published/timeline.json` 可确认实拍覆盖范围。 |
+| CP3 仿真任务未评估 | `cp2/m5/replay_run.json` 标记完整回放 20.475 秒，数值诊断通过。`cp2/m6/replay_review.json` 的基线结果为 `can_tipped_and_not_in_bowl`。本次没有搜索候选。 |
+| 人工未复核 | 未收到本次视觉或物理质量意见。此前 `reuse` 的 c007 只属于那次运行。 |
+
+**预算**　`masks/` 两机位各 8 帧。精细标注请求 16/16，回复 16 份，有效请求证据 16 份。HTTP 200、完成状态、模型、用量、传输摘要和字节数均核对，自动重试 0 次。运动观测 0/8，固定请求共 16/24。搜索提案 0/12，无配置、回复或 `search_history.json`，`calls` 和 `stop_reason` 不适用。完整回放 1/15，只有基线。
+
+### 首次记录后追加的只读核对
+
+`preview.log` 与 `cp2.log` 的八步命令顺序、参数一致，CP2 清单内 1,930 条资产记录的大小和 SHA-256 均相符。**16 份回复中，13 份写出了 `polygons.json`。** [标注函数](../../../ar2s/astra63/static_background/fine_masks/observations.py#L358-L395)并发提交各帧，保存回复后才校验几何。单帧通过后写出多边形，主线程取回结果后才更新索引。因此，索引为空时仍需核对各帧实际请求与文件。
+
+把 16 份原始回复分别传给 [validate_reply](../../../ar2s/astra63/static_background/fine_masks/masks.py#L17-L50) 离线复验，13 份通过。没有写出多边形的三帧都在 `robot_detail` 裁剪图中出现内孔越界。下表序号从 0 开始，分母是该内孔的顶点数。日志未注明最先抛错的帧。
+
+| 原始回复 | 标签 | 内孔 | 外轮廓以外的顶点 |
+| --- | --- | --- | ---: |
+| `masks/ext1/000000/response.json` | gripper | `polygons[4].holes[0]` | 13/13 |
+| `masks/ext2/000200/response.json` | gripper | `polygons[6].holes[0]` | 4/10 |
+| `masks/ext2/000240/response.json` | robot | `polygons[2].holes[0]` | 4/4 |
+
+本机对照图位于仓库下的 `outputs/pipeline-refactoring/R10-rebuild-VHLdux2a-mask-check.png`。它使用当次原图与回复顶点绘制，保存在首次目录以外。
+
+**下一步建议**　[原命令续跑](../../../ar2s/astra63/static_background/fine_masks/observations.py#L293-L311)会先校验已有回复，遇到同一越界仍会停止。建议在副本中保留通过的 13 帧，只为失败的 3 帧申请补标预算，记录每帧原回复、失败位置和修订结果。沿用同一几何标准，全部通过后再构建精细背景。
+
+**审阅问题**　是否接受以三帧补标作为单独的恢复实验？本次只记录缺口，程序、样例与验收条件均未改动。保留原目录，后续另行授权的复验单独记录。本次停在 R10。
+
+**后续处理**　[R10.1](./R10.1-fine-mask-recovery.md) 已在另一目录复用 13 帧、修正 3 帧并构建精细包。原目录和首次结果保持不变。运动观测与 CP3 尚未接续。

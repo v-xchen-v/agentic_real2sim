@@ -1,6 +1,7 @@
 """R6.2. Real motion evidence, small CP2 bundles and stand-ins at expensive boundaries."""
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+import json
 import shutil
 import sys
 import unittest
@@ -301,6 +302,8 @@ class SelectedInputs(InputFixture, unittest.TestCase):
             write_json(output/'run.json', {**original, 'source_code': {**original['source_code'], **changes}})
 
         with patch.object(fine, 'build', side_effect=rebuild), patch.object(fine, 'validate'):
+            self.assertEqual(fine.restore_cache(self.inputs.background), 0)
+            changes['fine_masks/masks.py'] = sha256(detail.CONFIG.with_name('masks.py'))
             self.assertEqual(fine.restore_cache(self.inputs.background), 0)
             self.assertEqual(load_json(root/'run.json'), original)
             changes['fine_masks/masks.py'] = 'unexpected'
@@ -616,3 +619,193 @@ class SelectedInputs(InputFixture, unittest.TestCase):
                     self.assertFalse((out/'candidates').exists())
                 execute.assert_not_called()
                 write.assert_not_called()
+
+    def rejected_masks(self):
+        """Restore the rejected Git reply and the empty index seen after R10 stopped."""
+        out = self.b/'masks'
+        shutil.copytree(self.inputs.background.parent/'annotations', out)
+        frame = out/'ext2/000200'
+        shutil.rmtree(frame)
+        (out/'repair_history/ext2_000200').rename(frame)
+        write_json(out/'annotations.json', {**load_json(out/'annotations.json'), 'cameras': {}})
+        return out, frame
+
+    @staticmethod
+    def hole_response(points):
+        response = Mock(status_code=200)
+        edit = dict(polygon_index=6, hole_index=0, points=points, reason='Review the open gap')
+        part = dict(type='output_text', text=json.dumps(dict(corrections=[edit])))
+        response.json.return_value = dict(model=load_json(detail.CONFIG)['model'], status='completed',
+                                          output=[dict(type='message', content=[part])])
+        return response
+
+    def test_fine_repair_only_changes_rejected_hole_and_replays_without_new_calls(self):
+        out, frame = self.rejected_masks()
+        prior = (frame/'response.json').read_bytes()
+        original = json.loads(json.loads(prior)['text'])
+        good = {p: sha256(p) for p in out.glob('ext*/*/*.json') if p.parent != frame}
+        with (patch('ar2s.astra63.astra_client.requests.Session.post', return_value=self.hole_response([])) as post,
+              patch.object(sys, 'argv', ['fine', '--inputs', str(self.config), '--annotate-output', str(out),
+                                         '--repair-holes', '1']), redirect_stdout(StringIO())):
+            refine.main()
+            post.assert_called_once()
+            history = out/'repair_history/ext2_000200'
+            self.assertEqual((history/'response.json').read_bytes(), prior)
+            self.assertEqual(load_json(frame/'images.json'), load_json(history/'images.json'))
+            self.assertEqual({p: sha256(p) for p in good}, good)
+            prompt = json.loads(post.call_args.kwargs['data'])['input'][0]['content'][-1]['text']
+            self.assertIn('"outside_vertices": [1, 2, 3, 4]', prompt)
+            self.assertIn(json.dumps(original, ensure_ascii=False), prompt)
+            del original['polygons'][6]['holes'][0]
+            self.assertEqual(load_json(frame/'polygons.json'), original)
+            self.assertIn('corrections', json.loads(load_json(frame/'response.json')['text']))
+            manifest = load_json(out/'annotations.json')
+            self.assertEqual([len(c['frames']) for c in manifest['cameras'].values()], [8, 8])
+            (frame/'polygons.json').unlink()
+            self.assertEqual(detail.annotate(self.coarse, self.inputs.prepared, out), manifest)
+            self.assertEqual(load_json(frame/'polygons.json'), original)
+            self.assertEqual(detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=0), manifest)
+            # An equal-length change to either prompt must be detected even though the
+            # original images, response and transport metadata still agree.
+            for folder in (frame, history):
+                path = folder/'request.json'
+                saved = path.read_bytes()
+                changed = saved.replace(b'original frame 200', b'original frame 160', 1)
+                self.assertNotEqual(saved, changed)
+                path.write_bytes(changed)
+                with self.subTest(folder=folder), self.assertRaisesRegex(ValueError, 'Request payload differs'):
+                    detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=1)
+                path.write_bytes(saved)
+            (history/'response.json').write_bytes(prior + b' ')
+            with self.assertRaisesRegex(ValueError, 'Changed original annotation'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=1)
+            post.assert_called_once()
+
+    def test_fine_repair_preflight_rejects_insufficient_budget_or_missing_evidence(self):
+        out, frame = self.rejected_masks()
+        with patch.object(detail, 'request_json') as request, patch.object(detail, 'write_json') as write:
+            with self.assertRaisesRegex(ValueError, 'Hole outside outer polygon'):
+                detail.annotate(self.coarse, self.inputs.prepared, out)
+            with self.assertRaisesRegex(ValueError, 'budget 0 insufficient.*ext2/000200'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=0)
+            (out/'ext2/000283/response.json').unlink()
+            with self.assertRaisesRegex(ValueError, 'missing original response'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=1)
+            self.assertTrue((frame/'response.json').exists())
+            write.assert_not_called()
+            request.assert_not_called()
+
+    def test_fine_repair_rejects_foreign_response_and_transport_before_reindexing(self):
+        out, frame = self.rejected_masks()
+        # No index or polygons exist for frame 200. The two foreign files agree with
+        # each other but belong to the images and prompt of frame 160.
+        for name in ('response.json', 'request_transport.json'):
+            shutil.copyfile(out/'ext2/000160'/name, frame/name)
+        with (patch.object(detail, 'request_json') as request, patch.object(detail, 'write_json') as write,
+              self.assertRaisesRegex(ValueError, 'payload.*ext2/000200')):
+            detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=1)
+        write.assert_not_called()
+        request.assert_not_called()
+        self.assertEqual(load_json(out/'annotations.json')['cameras'], {})
+        self.assertFalse((frame/'polygons.json').exists())
+
+    def test_fine_repair_rejects_other_geometry_errors_in_either_order(self):
+        out, frame = self.rejected_masks()
+        raw = load_json(frame/'response.json')
+        reply = json.loads(raw['text'])
+        bowl = next(p for p in reply['polygons'] if p['label'] == 'bowl')
+        bowl['holes'] = [[[1, 1], [6, 1], [6, 6]]]
+        with patch.object(detail, 'request_json') as request, patch.object(detail, 'write_json') as write:
+            for first in (False, True):
+                if first:
+                    reply['polygons'].remove(bowl)
+                    reply['polygons'].insert(0, bowl)
+                write_json(frame/'response.json', {**raw, 'text': json.dumps(reply)})
+                with self.subTest(bowl_first=first), self.assertRaisesRegex(ValueError, 'Transparent bowl'):
+                    detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=0)
+            write.assert_not_called()
+            request.assert_not_called()
+        self.assertFalse((out/'repair_history/ext2_000200').exists())
+
+    def test_fine_failed_repair_stops_for_manual_review_even_on_restart(self):
+        out, frame = self.rejected_masks()
+        bad = json.loads(load_json(frame/'response.json')['text'])['polygons'][6]['holes'][0]
+        # A second rejected frame succeeds after the first fails. It must still reach the index.
+        later = out/'ext2/000283'
+        raw = load_json(later/'response.json')
+        reply = json.loads(raw['text'])
+        reply['polygons'][6]['holes'][0] = [[0, 0], [0, 8], [8, 0]]
+        write_json(later/'response.json', {**raw, 'text': json.dumps(reply)})
+        (later/'polygons.json').unlink()
+        with (patch('ar2s.astra63.astra_client.requests.Session.post',
+                    side_effect=[self.hole_response(bad), self.hole_response([])]) as post,
+              redirect_stdout(StringIO())):
+            for budget in (2, 3, None):
+                with self.assertRaisesRegex(ValueError, 'manual review required'):
+                    detail.annotate(self.coarse, self.inputs.prepared, out, workers=1, repair_holes=budget)
+            self.assertFalse((frame/'polygons.json').exists())
+            self.assertTrue((frame/'repair_context.json').exists())
+            cameras = load_json(out/'annotations.json')['cameras']
+            self.assertEqual(sum(len(c['frames']) for c in cameras.values()), 15)
+            self.assertEqual(cameras['ext2']['frames'][-1]['reply_sha256'], sha256(later/'polygons.json'))
+            (frame/'response.json').unlink()
+            with self.assertRaisesRegex(ValueError, 'repair already started'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=1)
+            self.assertEqual(post.call_count, 2)
+
+    def test_fine_patch_cannot_replace_a_valid_sibling_hole_or_outer_ring(self):
+        good = [[1, 1], [1, 4], [4, 4]]
+        bad = [[8, 9], [8, 14], [14, 14]]
+        outer = [[0, 0], [0, 10], [10, 10], [10, 0]]
+        robot = dict(label='robot', image_id='full', uncertainty='low', points=outer, holes=[bad, good, bad])
+        bowl = dict(robot, label='bowl', holes=[])
+        original = dict(polygons=[robot, bowl])
+        errors = detail.hole_errors(original, [dict(id='full', sent_size=[20, 20])])
+        edit = dict(polygon_index=0, hole_index=0, points=[], reason='open')
+        inner = [[6, 6], [6, 8], [8, 8]]
+        other = dict(edit, hole_index=2, points=inner)
+        repaired = detail._apply_corrections(original, errors, dict(corrections=[edit, other]))
+        self.assertEqual(repaired, dict(polygons=[dict(robot, holes=[good, inner]), bowl]))
+        self.assertEqual(original['polygons'][0]['holes'], [bad, good, bad])
+        for changed in (dict(edit, hole_index=1), dict(edit, outer=[]), dict(edit, points=None),
+                        dict(edit, polygon_index=1), dict(edit, reason='')):
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, 'Expected correction'):
+                detail._apply_corrections(original, errors, dict(corrections=[changed, other]))
+
+    def test_fine_repair_rejects_another_answer_to_the_same_request(self):
+        out, frame = self.rejected_masks()
+        with (patch('ar2s.astra63.astra_client.requests.Session.post', return_value=self.hole_response([])),
+              redirect_stdout(StringIO())):
+            manifest = detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=1)
+        # Same request and bad hole, different original answer. Keep the correction
+        # request, transport and response together, as in a mix-up between runs.
+        history = out/'repair_history/ext2_000200/response.json'
+        raw = load_json(history)
+        original = json.loads(raw['text'])
+        original['polygons'][0]['notes'] += ' (another run)'
+        write_json(history, {**raw, 'text': json.dumps(original)})
+        context = frame/'repair_context.json'
+        write_json(context, {**load_json(context), 'prior_response_sha256': sha256(history)})
+        (frame/'polygons.json').unlink()
+        manifest['cameras']['ext2']['frames'] = [
+            row for row in manifest['cameras']['ext2']['frames'] if row['directory'] != 'ext2/000200']
+        write_json(out/'annotations.json', manifest)
+        with (patch.object(detail, 'request_json') as request, patch.object(detail, 'write_json') as write,
+              patch.object(detail, '_apply_corrections', wraps=detail._apply_corrections) as merge):
+            with self.assertRaisesRegex(ValueError, 'ext2/000200: manual review required: Repair prior'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, repair_holes=0)
+            merge.assert_not_called()
+            write.assert_not_called()
+            request.assert_not_called()
+
+    def test_fine_repair_prior_allows_formatting_but_requires_complete_json(self):
+        original = dict(polygons=[], notes='Prior JSON: inside a note')
+        def check(text):
+            request = {'input': [{'content': [{'text': text}]}]}
+            detail.check_repair_prior(request, original, 'ext2/000200')
+
+        data = json.dumps(original, sort_keys=True, indent=2)
+        check('Instructions. Prior JSON:\n' + data)
+        for text in (data, 'No original', 'Prior JSON: {', 'Prior JSON: {"polygons": []}'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Repair prior .*ext2/000200'):
+                check(text)

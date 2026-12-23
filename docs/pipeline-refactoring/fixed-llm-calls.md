@@ -71,7 +71,7 @@
 
 ### 跟一帧看完拒绝、修正和采用
 
-1. 打开 [ext2 第 200 帧原回复](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/repair_history/ext2_000200/response.json)。HTTP 200，状态 `completed`，JSON Schema 合法。第 7 个轮廓是夹爪，孔洞顶点越过外圈。[`validate_reply`](../../ar2s/astra63/static_background/fine_masks/masks.py#L17-L38) 拒绝，报 `Hole outside outer polygon`。
+1. 打开 [ext2 第 200 帧原回复](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/repair_history/ext2_000200/response.json)。HTTP 200，状态 `completed`，JSON Schema 合法。第 7 个轮廓是夹爪，孔洞顶点越过外圈。[`validate_reply`](../../ar2s/astra63/static_background/fine_masks/masks.py#L17-L50) 拒绝，报 `Hole outside outer polygon`。
 2. [修正说明](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/ext2/000200/repair_context.json)指回原回复和下标 6。另一次请求带着[相同的五张图](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/ext2/000200/images.json)和原 JSON，只允许改指定的 `holes`。两次请求的自动重试数都是 0。
 3. [最终 18 个轮廓](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/ext2/000200/polygons.json)仅删除该孔，通过校验并被[标注清单](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/annotations.json)引用。记录只支持这一次显式修正，无法据此认定模型有权自行追加请求。
 4. [ext2 背景筛查](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/review/ext2/review.json)仍指出碗原位置补洞失真。轮廓合法和画面可接受要分别判断。

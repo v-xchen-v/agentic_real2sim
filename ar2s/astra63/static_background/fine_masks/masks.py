@@ -14,7 +14,8 @@ def to_source(points, image):
     return (p + .5) * [crop_width / width, crop_height / height] - .5 + [x, y]
 
 
-def validate_reply(reply, images):
+def hole_errors(reply, images):
+    """Reject every other geometry error before reporting repairable containment errors."""
     require(isinstance(reply.get('polygons'), list), 'Missing polygons')
     mapping = {image['id']: image for image in images}
     labels = set()
@@ -30,11 +31,22 @@ def validate_reply(reply, images):
             require((a >= 0).all() and (a[:, 0] < width).all() and (a[:, 1] < height).all(), 'Polygon outside referenced image')
             require(abs(cv2.contourArea(a.astype(np.float32))) > 1, 'Degenerate polygon')
         require(polygon['label'] != 'bowl' or not polygon['holes'], 'Transparent bowl must exclude its whole silhouette')
-        outer = np.asarray(polygon['points'], np.float32)
-        for hole in polygon['holes']:
-            require(all(cv2.pointPolygonTest(outer, tuple(map(float, p)), False) >= 0 for p in hole), 'Hole outside outer polygon')
         labels.add(polygon['label'])
     require('robot' in labels and 'bowl' in labels, 'Robot and stationary transparent bowl must be excluded')
+
+    errors = []
+    for i, polygon in enumerate(reply['polygons']):
+        outer = np.asarray(polygon['points'], np.float32)
+        for j, ring in enumerate(polygon['holes']):
+            outside = [k for k, p in enumerate(ring)
+                       if cv2.pointPolygonTest(outer, tuple(map(float, p)), False) < 0]
+            if outside:
+                errors.append(dict(polygon_index=i, hole_index=j, outside_vertices=outside))
+    return errors
+
+
+def validate_reply(reply, images):
+    require(not hole_errors(reply, images), 'Hole outside outer polygon')
     return reply
 
 

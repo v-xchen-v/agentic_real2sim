@@ -26,8 +26,8 @@ def asset(root, manifest, name):
     return check_reference(records[0], root)
 
 
-def saved_reply(root, name, model, filename, recorded):
-    """Check a completed model call before recovering any missing derived files."""
+def saved_response(root, name, model):
+    """Read a completed model call, keeping its actual response separate from derived data."""
     response = load_json(local_file(root, f'{name}/response.json'))
     transport = load_json(local_file(root, f'{name}/request_transport.json'))
     require(response['success'] and response['model'] == model, f'Failed or wrong model call: {name}')
@@ -36,7 +36,10 @@ def saved_reply(root, name, model, filename, recorded):
             ('request_payload_sha256' not in response or
              response['request_payload_sha256'] == transport['payload_sha256']),
             f'Response belongs to a different request: {name}')
-    reply = json.loads(response['text'])
+    return json.loads(response['text'])
+
+
+def checked_result(root, name, filename, recorded, reply):
     relative = f'{name}/{filename}'
     if (root/relative).exists():
         path = local_file(root, relative)
@@ -47,6 +50,10 @@ def saved_reply(root, name, model, filename, recorded):
     if recorded is not None:
         require(recorded['reply_sha256'] == digest, f'Recorded reply changed: {name}')
     return reply, digest
+
+
+def saved_reply(root, name, model, filename, recorded):
+    return checked_result(root, name, filename, recorded, saved_response(root, name, model))
 
 
 def recording(baseline):

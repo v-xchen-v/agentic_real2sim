@@ -8,7 +8,6 @@ import mujoco
 import numpy as np
 from ...astra_client import write_json
 from ...checkpoint_contract import load_json, local_file
-from ...pipeline_sources import saved_reply
 from ...replay_inputs import check_reference, reference
 from ...replay_review.bundle import sources
 from ...replay_review.render import check_video
@@ -20,7 +19,7 @@ from ..reconstruction import cross_view_check
 from ..model import make_model
 from ..render import render_videos
 from .masks import raster_masks
-from .observations import sent_images
+from .observations import saved_frame, sent_images
 from .pipeline import reconstruct
 from .page import write_pages
 
@@ -83,18 +82,17 @@ def build(baseline_path, annotations_path, output, progress=print):
             for j, record in enumerate(a['frames']):
                 index = record['frame_index']; directory = local_file(annotations_path.parent, record['directory'] + '/polygons.json').parent
                 require(record['directory'] == f'{role}/{index:06d}', 'Wrong fine-mask frame directory')
-                reply, _ = saved_reply(annotations_path.parent, record['directory'], ann['model'], 'polygons.json', record)
                 records = load_json(directory / 'images.json')
                 dest = work / 'annotations' / role / f'{index:06d}'; dest.mkdir(parents=True)
+                specs = [{k: r[k] for k in ('id', 'crop_xywh', 'sent_size')} for r in records]
+                regenerated, images = sent_images(native[index][0], specs, dest / 'images', mask_config)
+                require(regenerated == records, 'Detailed image regeneration differs')
+                reply, _ = saved_frame(annotations_path.parent, record['directory'], ann['model'], records,
+                                       record, images=images)
                 for name in ('polygons.json', 'response.json', 'request.json', 'request_transport.json', 'images.json'):
                     shutil.copyfile(directory / name, dest / name)
                 if (directory / 'repair_context.json').exists():
                     shutil.copyfile(directory / 'repair_context.json', dest / 'repair_context.json')
-                regenerated, _ = sent_images(native[index][0], [{k: r[k] for k in ('id', 'crop_xywh', 'sent_size')} for r in records], dest / 'images', mask_config)
-                require(regenerated == records, 'Detailed image regeneration differs')
-                request = load_json(dest / 'request.json')
-                sent = [p['image_url']['sha256'] for p in request['input'][0]['content'] if p['type'] == 'input_image']
-                require(sent == [r['sha256'] for r in records], 'Actual model images differ')
                 layers = raster_masks(reply, records, mask_config); masks.append(layers['reconstruction'])
                 prefix = f'{role}_{index:06d}'
                 for kind in ('tight', 'shadows', 'exclusion'):
@@ -162,6 +160,7 @@ def build(baseline_path, annotations_path, output, progress=print):
                                load_json(colored_path.parent / 'render.json'), model.body(physics['support']['object_id']).id, progress)
         write_json(work / 'render.json', render); write_pages(work, timeline, events, traces, render, run, report, comparison)
         source_root = Path(__file__).parent
+        shutil.copyfile(source_root / 'package.md.in', work / 'README.md')
         source_files = sorted([*source_root.glob('*.py'), *source_root.glob('*.json'), *source_root.parent.glob('*.py')])
         write_json(work / 'run.json', {'python': platform.python_version(), 'numpy': np.__version__, 'opencv': cv2.__version__, 'mujoco': mujoco.__version__,
                                      'source_code': {str(p.relative_to(source_root.parent)): sha256(p) for p in source_files},
@@ -220,6 +219,13 @@ def restore_cache(path):
                 original, rebuilt = load_json(target), load_json(source)
                 old, new = original['source_code'], rebuilt['source_code']
                 changed = {name for name in old.keys() | new.keys() if old.get(name) != new.get(name)}
+                # R10.1 only reordered validation. Keep the algorithm lock for every
+                # other masks.py revision and still verify each regenerated asset.
+                masks = 'fine_masks/masks.py'
+                if (old.get(masks), new.get(masks)) == (
+                        'ff36aa846e6d0bb136f9e744fd8e9311de259d18bbb86953de4b482651d1912d',
+                        'c71280d9cc615d6bd10ee22ede92ceab8c793c0fd93876480b37c8e8215f71c7'):
+                    changed.discard(masks)
                 require(changed <= {'fine_masks/__main__.py', 'fine_masks/bundle.py', 'fine_masks/observations.py'} and
                         {**rebuilt, 'source_code': old} == original, 'Rebuilt fine-mask run metadata differs')
                 source = target

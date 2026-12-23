@@ -46,7 +46,11 @@
 
 ## 本轮进展
 
-**[R10 · `reuse` 首次独立运行与技术交付通过](./changes/R10-independent-handoff.md#reuse-first)，仿真任务成功，人工未复核。** 复用同版 CP2 和冻结运动观测，重新扫描、发布与搜索，自动选中 `c007`。新增固定请求 0 次、提案 9 次、完整回放 14 次。[Review 发现的两处链接问题已修复并离线复验](./changes/R10-independent-handoff.md#page-links)。未执行 `rebuild`。[独立复现入口](./R10-entry.md)
+**[R10.1 · 精细标注恢复](./changes/R10.1-fine-mask-recovery.md)技术检查通过，可以接续运动观测。** 在重建副本中复用 13 帧，另 3 帧各请求一次，只移除越界内孔。两轮补修已拦截[跨帧回复、混合几何错误](./changes/R10.1-fine-mask-recovery.md#review-fix)及[同帧不同批次的补丁](./changes/R10.1-fine-mask-recovery.md#review-prior)。16 帧重新校验通过，补修未增加请求。[三帧视觉抽查](./changes/R10.1-fine-mask-recovery.md#review)可选。运动观测与 CP3 尚未执行。
+
+**[R10 · `rebuild` 首次独立运行受阻](./changes/R10-independent-handoff.md#rebuild-first)。** CP2 八步完成。16 份精细标注回复中，3 帧的内孔顶点落在外轮廓之外。精细标注退出 1，完整回放 1 次，未启动运动观测或 CP3。技术交付未完成，CP3 任务未评估，人工未复核。
+
+**[R10 · `reuse` 首次独立运行与技术交付通过](./changes/R10-independent-handoff.md#reuse-first)，仿真任务成功，人工未复核。** 复用同版 CP2 和冻结运动观测，重新扫描、发布与搜索，自动选中 `c007`。新增固定请求 0 次、提案 9 次、完整回放 14 次。[Review 发现的两处链接问题已修复并离线复验](./changes/R10-independent-handoff.md#page-links)。[独立复现入口](./R10-entry.md)
 
 **查看 c007**　在本机打开 `outputs/r10-reuse-cTBy3o0e/search/index.html`。两路视频从左到右依次是实拍、零位移和 **c007**。从 16 秒看释放和入碗，实拍只对照到展示帧 606。[复核时刻与证据](./changes/R10-independent-handoff.md#c007)
 
@@ -62,7 +66,7 @@
 
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
 - **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
-- **工程线下一步**　[复核 c007 的双机位画面](./changes/R10-independent-handoff.md#c007)。若要验证从 CP1 导出包重建 CP2，按 [R10 接续指令](#r10-session) 选择 `rebuild`，单独记录预算和首次结果。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
+- **工程线下一步**　从 [R10.1 恢复副本](./changes/R10.1-fine-mask-recovery.md#handoff)接续 M8 运动观测，两机位各 4 批，预计 8 次模型请求。沿用该副本的精细包，无需逐帧批准。CP3 预算另定。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -91,11 +95,31 @@
 
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
+<a name="r10-1-next"></a>
+
+### R10.1 · 接续指令
+
+只接续运动观测时可用以下指令。
+
+```text
+从 outputs/r10.1-repair-SiLYnOIh/ 接续 M8 运动观测。复用本次 inputs.json 和 fine/，最多 8 次模型请求。
+保留首次 rebuild 记录，不重跑前序步骤。核对 8 批共 32 条观测及来源，失败时记录现场并停止。暂不启动扫描、搜索或物理回放。
+```
+
+如需单独复查恢复逻辑，可用以下只读指令。
+
+```text
+Review R10.1。只读核对两轮补修，确认跨帧错配、同帧不同批次的修正、两种排列的混合错误都在续跑写入和请求前停止。
+核对三帧的原回复、错误位置、补丁和合成结果，检查合法孔和外轮廓是否保留。
+核对精细包来源、重复运行零请求及修正失败转人工的证据。视觉抽查可选，未抽查时保留未确认状态。
+保留首次 rebuild 结果，不发新请求，不启动运动观测或 CP3。
+```
+
 <a name="r10-session"></a>
 
 ### R10 · 新 Session 的接续指令
 
-`reuse` 的[首次结果](./changes/R10-independent-handoff.md#reuse-first)已保存，`rebuild` 只做过输入准备和预览。下列指令供另行授权的独立运行使用。另开 Session，工作目录选本仓库，确认当次请求与物理回放预算后只发一段。上方固定回放的独立入口另有用途。
+[`reuse` 首次结果](./changes/R10-independent-handoff.md#reuse-first)和 [`rebuild` 首次失败](./changes/R10-independent-handoff.md#rebuild-first)均已保存。下列指令供另行授权的独立运行使用。另开 Session，工作目录选本仓库，确认当次请求与物理回放预算后只发一段。上方固定回放的独立入口另有用途。
 
 <details>
 <summary>复用已有 CP2，重跑 CP3 · 最多 12 次模型请求</summary>

@@ -33,6 +33,37 @@ MUJOCO_GL=egl python -m ar2s.astra63.static_background.fine_masks \
 
 标注阶段保留16次请求/响应及每张发送图片的尺寸、裁剪坐标、文件哈希。重复使用同一标注目录时校验配置/图片/响应，复用成功调用；不会自动重试失败调用、修改原回答或改用其他模型。新实验使用新目录。
 
+### 已收到完整回复，但出现 `Hole outside outer polygon`
+
+普通续跑会再次校验原回复。先保留失败目录，另建同深度的工作副本，确保输入清单里的相对路径仍有效。以下示例适用于已有 `inputs.json`、`cp2/`、`masks/` 的 R10 重建目录。在仓库根目录用 CP2 环境执行，先把 `src` 设为该目录。
+
+```bash
+b=$(mktemp -d outputs/fine-recovery-XXXXXXXX) &&
+cp -a "${src:?}"/{inputs.json,cp2,masks} "$b/" &&
+echo "$b" &&
+python -m ar2s.astra63.static_background.fine_masks \
+  --inputs "$b/inputs.json" --annotate-output "$b/masks" --repair-holes 0
+```
+
+**先用 0 检查预算。** 若存在可修正帧，程序会列出帧名并以非零状态停止，模型请求为 0。记录上方输出的副本目录。确认预算后，仍用同一副本执行下面的命令。例中上限为 3 帧，每帧只追加一次请求。若失败帧超过上限、原回复缺失或存在其他校验错误，程序在发请求前停止。
+
+若看到 `Request payload differs`，先找回同一帧的 `request.json`、`request_transport.json` 和 `response.json`。程序会从原视频还原发送的图片，连同提示词和返回格式核对整份请求。换用其他帧的回复和传输记录会被拒绝。若一帧同时有越界孔和其他错误（如透明碗带孔），先交人工处理。增加预算无法解决这两种问题。
+
+若看到 `Repair prior`，检查修正请求末尾的 `Prior JSON:` 与 `repair_history` 中原回复的 `text`。同一帧用相同图片请求两次，得到的轮廓也可能不同。程序在合并前比较完整 JSON，缺失、解析失败或不一致都会停止。保留现场，找回同一次运行的修正记录和原回复，不要拼接不同批次的文件。
+
+```bash
+python -m ar2s.astra63.static_background.fine_masks \
+  --inputs "${b:?}/inputs.json" --annotate-output "$b/masks" --repair-holes 3 &&
+MUJOCO_GL=egl python -m ar2s.astra63.static_background.fine_masks \
+  --inputs "$b/inputs.json" --annotations "$b/masks/annotations.json" --output "$b/fine"
+```
+
+程序按原图和原回答定位越界顶点。模型只能给指定内孔返回新顶点，或用 `points=[]` 和理由明确建议去掉这个孔。程序保留外轮廓、其他内孔和全部其他标注，重新校验完整几何。全部帧通过后才可构建。若修正仍失败或中途断开，保留现场交人工核对，不要换副本反复请求。
+
+在 `masks/repair_history/<机位>_<帧号>/` 查原回复。当前帧目录下的 `repair_context.json` 记录失败位置和原回复来源，`response.json` 保留真实补丁，`polygons.json` 是合成后的整帧。后续构建会重新合成并核对。修正通过后再次运行标注命令不增加调用。已生成的精细包使用下方缓存恢复命令，构建命令只接受新目录。
+
+### 构建与复核
+
 构建和缓存恢复只复用保存回答，新增模型调用及物理rollout均为0。默认输入为已有M7粗背景合同，逐层验证M1～M6源资产。背景图像、网格、视频和HTML均为可恢复缓存；物理不变量、原M5状态及M6时间轴/事件保持一致。
 
 ```bash

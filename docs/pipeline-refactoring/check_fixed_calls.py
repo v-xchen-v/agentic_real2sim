@@ -204,8 +204,7 @@ def check_correction(check, folder, rows, labels, prompt):
         require(str(error) == context["error"] == "Hole outside outer polygon", str(error))
     else:
         raise AssertionError("Rejected mask unexpectedly passed")
-    instruction = read(folder / "request.json")["input"][0]["content"][-1]["text"]
-    require(json.loads(instruction.split("Prior JSON:")[-1]) == old, "Correction did not include the rejected reply")
+    fine.check_repair_prior(read(folder / "request.json"), old, folder)
     new = check(folder, "cp2_fine_mask_hole_correction", rows, "polygons.json", labels=labels,
                 prompt=fine.PROMPT, schema=fine.schema())
     masks.validate_reply(new, rows)
