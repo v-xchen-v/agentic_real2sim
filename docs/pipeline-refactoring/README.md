@@ -46,6 +46,8 @@
 
 ## 本轮进展
 
+**2026-12-23：新增独立步骤 [R12 · Workflow发现](./workflow-discovery.md)。** 从历史Agent探索中提取可复用步骤和条件分支，已列出W1–W6六项候选及W4“抓取失败后的诊断与受限调整”初稿。区分开发时Codex、运行时Astra、程序与人的决定，并映射到现有R工作项。发现工作先做 R12.1 原始证据核验，再逐项形成合同和实施计划。工程线与发现线分别推进。
+
 **[R6.3 · 双目录隔离复验](./changes/R06.3-input-isolation.md#recheck)已离线通过。** 按用户要求跳过本次 Review，未作人工签收。移走历史样例 A 前后，新实验 B 在 8 项检查中读取的路径和次数一致。20 组对照全部符合预期。M9 遇到外部历史或断链会停下，保留候选状态。
 
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
@@ -55,6 +57,8 @@
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
 [整体计划与优先级](./decisions.md#backlog) · [七项判断](./decisions.md#questions) · [目标流程](./decisions.md#target) · [按阶段核对来源](./decisions.md#plan) · [固定回放独立验收](#fixed-verification)
+
+**发现线的下一步：`执行 R12.1`。** [任务拆分和接续指令](./workflow-discovery.md)已落盘。发现记录先回答“哪些决策可以重复”，各R工作项再负责实现与验收。已有实现满足合同就保留；c008、0.75及最终位移仅作为样例结果，不当成通用规则。
 
 <a name="work-item"></a>
 
@@ -101,6 +105,8 @@
 [固定路径与入口](./01-as-is.md) · [运行对照](./02-baseline.md) · [交接材料与同机验证](./03-workflow.md) · [原决策](./decisions.md#fixed) · 本机页面 `outputs/c008-zBXzboMz/result/index.html`
 
 ## 六类记录怎么读？
+
+要从探索中发现下一项可复用能力，先读 [R12发现清单](./workflow-discovery.md)；以下六类记录提供已有证据与分工说明。
 
 **想读懂一次决定**，沿着“提出 c008 → 判断是否成功 → 看视频后修订标准”读。**想自己动手**，从下表任选一个问题，运行对应检查。
 
