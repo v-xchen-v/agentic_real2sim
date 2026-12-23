@@ -206,3 +206,96 @@ python -B docs/pipeline-refactoring/check_input_assets.py
 首批 8 项通过，补齐背景链、搜索与展示来源等对照后共 13 项通过。临时检出 `ec8a032`，只加入这两个检查文件，再跑 [5 项样例核对与 8 项隔离对照](../../tests/test_astra_input_sources.py)和[原有 45 项检查](./changes/R02-search-recovery-fix.md#checks)，共 58 项通过。缓存脚本本机退出 0，干净检出按上表退出 1。没有补件、调用模型、运行仿真或渲染。
 
 **Review 后复验**　同一基线，新增[四项对照](#r3-review)。本机及临时干净检出均通过 17 项 R3 检查，干净检出另过 45 项原有检查，共 62 项。缓存核对结果不变。第一条命令包含视频解码，无需模型请求、仿真或渲染。这是 `5737047` 的测试数。当前检查范围见 [R4 复核命令](./changes/R04-working-friction.md#checks)。
+
+<a name="r6-1"></a>
+
+## R6.1 · 指定 B 的 M8 以后，还会读 A 吗？
+
+2026-12-22 · 代码 `5458e08` · [接口设计](./changes/R06.1-input-selection.md) · [计划](./decisions.md#r6-1) · [R6.2 修复后的结果](./changes/R06.2-pipeline-inputs.md)
+
+**会。** R4 已让工作摩擦和零位移缓存跟随指定的发布包。下表前两行使用两套临时目录，保留真实的 [Experiment 初始化与冻结](../../ar2s/astra63/grasp_alignment/experiment.py#L31-L118)，替代上游场景加载和执行。后四行独立调用 [save_observations](../../ar2s/astra63/parameter_identification/bundle.py#L35-L64)，用 Git 中的视频、请求和回复重建图片，每次从全新观测副本开始。
+
+| 对照 | `5458e08` 的实际结果 |
+| --- | --- |
+| A、B 的基线与背景分别逐字节相同，显式传入 B 的 M8 | 上游加载收到 B 的回放。`experiment.json` 中交接文件和零位移缓存来自 B，碗方案仍来自 A |
+| 只移走临时 A 的 `replay_run.json`，仍传 B 的 M8 | 在[与历史样例比较](../../ar2s/astra63/grasp_alignment/experiment.py#L48-L57)时找不到 A 的基线，未进入执行 |
+| 原始观测 | 32 条，32 个不同的 `(camera, time_index)` |
+| 只把 ext1 的序列号写成 ext2 的 | 接受 32 条。视频本身没换 |
+| ext1 第 0 项的请求时间从 0 改为 15 秒，同步修改批次映射，保留原帧与采集时间 | 接受 32 条。总表与批次一致，但与配置的采样时刻不符 |
+| 将 ext1 首批文件复制到末批并同步回复摘要，总表不变 | 接受 32 条，只有 **28 个不同组合**。索引 0–3 各两次，12–15 缺失 |
+
+最后一例能通过，因为程序[逐行检查批次能否在总表中找到，再比较总数](../../ar2s/astra63/parameter_identification/bundle.py#L49-L58)。[R3 重复总表索引](#r3-review)仍会被拒，两种输入不同。这里只验证读取与冻结边界，没有执行搜索、仿真、渲染或模型请求，不能据此推断历史样例存在这些错误。
+
+<details>
+<summary>如何复现这六个结果？</summary>
+
+在 `5458e08` 的仓库根目录，使用 CP2 Python 环境。第一条命令的 35 项测试通过，包含 R3 已记录的标注路径、Review 选源和缺机位对照。第二条复用测试中的临时目录，验证上表。后续修复后应在该版本回看旧行为。
+
+```bash
+export MUJOCO_GL=egl PYTHONPATH="$PWD:$PWD/tests"
+python -B -m unittest test_astra_input_sources test_astra_sample_scripts
+python -B - <<'PY'
+from collections import Counter
+from unittest.mock import patch
+from test_astra_input_sources import (
+    InputSelection, ObservationConsumption, M8, experiment, search,
+    check_reference, load_json, write_json, shutil,
+)
+
+case = InputSelection()
+try:
+    case.setUp()
+    inputs = case.make_search_inputs()
+    inputs[-2]["sim_scene"] = case.b / "scene/sim_scene.json"
+    out = case.b / "search"
+    with (patch.object(experiment, "SAMPLE", case.a),
+          patch.object(experiment, "sources", return_value=inputs) as sources,
+          patch.object(search, "execute", side_effect=InterruptedError("stop")) as execute,
+          patch.object(search, "propose") as propose):
+        with case.assertRaisesRegex(InterruptedError, "stop"):
+            search.run(out, m8=case.b / M8)
+        baseline = "cp2_m5_dynamic_replay/replay_run.json"
+        sources.assert_called_once_with(case.b / baseline)
+        frozen = load_json(out / "experiment.json")
+        paths = [check_reference(ref, out) for ref in frozen["sources"]]
+        assert case.a / "cp1_m6_checkpoint/evidence/build_plan.json" in paths
+        assert case.b / M8 / "working_friction.json" in paths
+        assert check_reference(frozen["zero_source"], out).is_relative_to(case.b / M8)
+        (case.a / baseline).rename(case.a / "held")
+        with case.assertRaises(FileNotFoundError) as error:
+            search.run(case.b / "retry", m8=case.b / M8)
+        assert error.exception.filename == str(case.a / baseline)
+        execute.assert_called_once()
+        propose.assert_not_called()
+        print("B baseline + B M8 + A bowl. Removing A baseline blocks retry.")
+finally:
+    case.doCleanups()
+
+for mode in ("control", "serial", "time", "batch"):
+    case = ObservationConsumption()
+    try:
+        case.setUp()
+        cameras = case.labels["cameras"]
+        camera = cameras["ext1"]
+        first, *_, last = camera["batches"]
+        folder = case.source.parent / first["directory"]
+        if mode == "serial":
+            camera["serial"] = cameras["ext2"]["serial"]
+        if mode == "time":
+            path = folder / "mapping.json"
+            records = load_json(path)
+            records[0]["requested_time_s"] = camera["mapping"][0]["requested_time_s"] = 15
+            write_json(path, records)
+        if mode == "batch":
+            shutil.copytree(folder, case.source.parent / last["directory"], dirs_exist_ok=True)
+            last["reply_sha256"] = first["reply_sha256"]
+        rows = case.consume(mode)
+        keys = Counter((r["camera"], r["time_index"]) for r in rows)
+        print(mode, len(rows), len(keys))
+        assert len(rows) == 32 and len(keys) == (28 if mode == "batch" else 32)
+    finally:
+        case.doCleanups()
+PY
+```
+
+</details>
