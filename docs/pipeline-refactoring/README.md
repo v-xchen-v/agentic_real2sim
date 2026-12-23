@@ -46,13 +46,15 @@
 
 ## 本轮进展
 
+**[R7 · 固定 LLM 调用](./changes/R07-fixed-llm-calls.md)已离线核对，待人工复核。** 核对 44 份历史请求和回复，未发新请求。先看[调用清单](./fixed-llm-calls.md#inventory)，再跟一帧看[为什么 HTTP 200 仍被拒绝](./fixed-llm-calls.md#repair)。
+
 **2026-12-23：新增独立步骤 [R12 · Workflow发现](./workflow-discovery.md)。** 从历史Agent探索中提取可复用步骤和条件分支，已列出W1–W6六项候选及W4“抓取失败后的诊断与受限调整”初稿。区分开发时Codex、运行时Astra、程序与人的决定，并映射到现有R工作项。发现工作先做 R12.1 原始证据核验，再逐项形成合同和实施计划。工程线与发现线分别推进。
 
 **[R6.3 · 双目录隔离复验](./changes/R06.3-input-isolation.md#recheck)已离线通过。** 按用户要求跳过本次 Review，未作人工签收。移走历史样例 A 前后，新实验 B 在 8 项检查中读取的路径和次数一致。20 组对照全部符合预期。M9 遇到外部历史或断链会停下，保留候选状态。
 
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
 - **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
-- **工程线下一步**　核对 [R7 固定调用记录](./decisions.md#r7)。
+- **工程线下一步**　可发 **`执行 R8`**，核对模型要求停止时程序如何计数。[R10](./changes/R07-fixed-llm-calls.md#r10) 先选复用或新请求范围，核对输入和预算。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -64,7 +66,7 @@
 
 ### 按编号执行与 Review
 
-以下用 R1、R2 举例。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
+以下用 R1、R2 举例。当前可发 **`Review R7`** 核对证据，或 **`执行 R8`** 继续下一项。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
 
 | 指令 | 在这个项目中会做什么 |
 | --- | --- |
@@ -80,6 +82,19 @@
 3. **交给人审阅**　记录回链计划的固定编号，计划行链接记录。分开写验收与人工 Review 状态。更新本页进展，给出下一项提示词后停下。若受阻，保留首个缺口。收到人工意见后再记决定和复验结果。
 
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
+
+<details>
+<summary>工程线下一项 · R8 停止与拒绝的预算对照</summary>
+
+```text
+只执行 R8，按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”推进。
+读 decisions.md 的 R8 行和 half-agentic.md 的提案部分。固定相同的合法父候选和历史，
+用替身分别返回零位移停止、合法非零位移停止和 11 mm 越界提案。沿真实校验与外层循环
+核对返回值、停止或拒绝原因、调用数、已执行配置数和剩余预算。区分本次提案和后续循环。
+不改行为契约，不发真实请求，不做仿真，不改历史样例。更新变更记录和计划，停在 R8。
+```
+
+</details>
 
 <details>
 <summary>修复后 · 复验 R6.3</summary>
@@ -114,7 +129,7 @@
 | --- | --- | --- |
 | 罐子最后在碗里，为什么还会失败？ | [Workflow · 筛选候选与交付](./workflows.md) | 既有评价、离线重排、实跑 |
 | 恢复时怎样避免多进入一次提案函数？ | [Orchestration · 持久化、预算和恢复](./orchestration.md#patience) | R1 受控中断对照，R2 已修复 |
-| 模型调用 8 次，为什么仍是固定流程？ | [固定 LLM · 选场景与量尺寸](./fixed-llm-calls.md) | 历史回复、离线重算 |
+| 模型调用 8 次，为什么仍是固定流程？ | [固定 LLM · 场景、尺寸、建模与标注](./fixed-llm-calls.md) | [44 份调用核对与错误复验](./changes/R07-fixed-llm-calls.md#checks) |
 | 能修改什么，什么时候该放弃？ | [半 Agentic · 修碗和调整位移](./half-agentic.md) | 历史反馈、边界实验 |
 | 能自己选机位、看新图再决定吗？ | [Agentic · 自主取景](./agentic.md) | 原 AR2S 的另一条路径，工具替身实验 |
 | 用户看到了评分漏掉的什么现象？ | [Human · 改判与复核方法](./human.md) | 历史用户复核，新增复核方法 |

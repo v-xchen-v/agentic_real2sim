@@ -1,10 +1,16 @@
 """M4 geometry contracts: preserve metric evidence and coordinate conventions."""
 from collections import Counter
 from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
+from ar2s.astra63 import scene_builder
 from ar2s.astra63.scene_geometry import (blender_camera_transform, place_object, project,
                                        revolution_mesh, validate_plan)
 
@@ -29,6 +35,24 @@ def fixture():
 
 
 class SceneBuilderTests(unittest.TestCase):
+    def test_saved_plan_reaches_compilation_without_calling_model(self):
+        sample = Path(__file__).resolve().parents[1] / "samples/droid_one_rpl"
+        m3 = sample / "cp1_m3_measurements"
+        plan = sample / "cp1_m4_scene/build_plan.json"
+        # Use a discoverable executable for preflight. Stop before any Blender work.
+        with (TemporaryDirectory() as tmp,
+              patch.object(scene_builder, "request_json", side_effect=AssertionError) as ask,
+              patch.object(scene_builder, "compile_scene", side_effect=StopIteration) as compile_scene):
+            output = Path(tmp) / "replay"
+            with self.assertRaises(StopIteration):
+                scene_builder.run(sample / "cp1_m2_scene_spec/scene_spec.json", m3 / "measurements.json",
+                                  m3 / "rectified_stereo.json", output, plan_file=plan,
+                                  blender=sys.executable, base_url="", model="gpt-6.3-astra")
+            ask.assert_not_called()
+            compile_scene.assert_called_once()
+            self.assertEqual(compile_scene.call_args.args[0], json.loads(plan.read_text()))
+            self.assertEqual(json.loads((output / "plan_source.json").read_text())["model_calls"], 0)
+
     def test_known_sizes_locked_unknowns_cannot_be_promoted(self):
         plan, spec, measured, images = fixture()
         self.assertEqual(validate_plan(plan, spec, measured, images), plan)
