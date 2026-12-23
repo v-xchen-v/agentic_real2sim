@@ -83,6 +83,7 @@ python -m ar2s.astra63.grasp_alignment --inputs "$inputs" --m8 "$b/published" --
 | 运动标注的回复都已返回，清单没写完 | 保留 `motion/observations.json` 及各批次文件，用下方收尾命令补缺项。若有回复缺失或错位，先恢复该批文件。 |
 | 标定不一致 | 按报错的机位核对 CP1 场景包与 M3 的 `cameras.json`，包括 `K_left`、`T_left_camera_from_world` 和 `eye_size`。恢复同版场景或从选定的 CP1 重新构建。 |
 | 搜索目录已有候选或历史 | 续跑要保留匹配的 `search/experiment.json`、输入和代码。记录丢失时从同一次运行的备份恢复，或换一个空目录重新开始。不要给旧候选补写当前实验的来源。 |
+| 搜索已记录 `astra_stop`，但缺少 `selected_alignment.json` | 使用包含 [R8 修复](./changes/R08-search-budget.md#resume)的同版代码和输入重跑搜索命令，程序会从已有候选中补选。若停止记录与 `pending` 等状态冲突，保留现场、核对同版备份。旧版目录请勿修改版本记录强行续跑。 |
 | 输出位置与输入冲突 | 将输出放在 B 下的独立目录，例如 `$b/search`。避免写到 M1–M7、彩色前景等上游包内，包括它们的子目录。 |
 | 视频机位不匹配 | 检查精细背景和发布包的 `render.json`，保留各机位原始文件名。恢复同版包或重建，避免手改路径或摘要。 |
 
@@ -189,7 +190,7 @@ python -B -m ar2s.astra63.parameter_identification --validate "$m8/identificatio
 
 ## R2 · 正常执行和中断恢复共用候选结算
 
-同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L157-L186) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
+同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L156-L185) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
 
 ```text
 接受提案 → 先保存 calls、attempts、pending

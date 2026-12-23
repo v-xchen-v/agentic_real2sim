@@ -20,9 +20,10 @@
 
 ```text
 读历史 → 校验提案 ── 拒绝 → 记 attempts、扣一次调用 → 再判断预算
-              ├── 主动停止 → 记停止原因 → 从已有候选中选择
+              ├── 合法停止 → 扣一次调用、记停止原因 → 从已有候选中选择
               └── 接受 → 先存 pending → 结算候选，更新 stale，清 pending → 保存
 重启读到 pending ────────────────────────↑
+重启读到 astra_stop → 跳过提案 → 补写或沿用选择结果
 ```
 
 - **还原模型当时所见**　读 `calls/007/memory.json`、`images.json` 和 `proposal.json`。[前后状态](./half-agentic.md#proposal)解释为什么不能用最新历史重验旧动作。
@@ -36,7 +37,9 @@
 | 情形 | 剩余调用 / 配置 | 下一步与证据 |
 | --- | --- | --- |
 | 原提案沿 X 增加 0.5 mm | 4 / 1 | 保存 c008 的评价，[下一轮记忆](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/calls/008/memory.json)已包含它。历史观察。 |
-| 把这一次改成 11 mm | 4 / 2 | 校验拒绝，`execute` 调用 0 次，外层再次请求提案。用替身截停第二次请求。[test_rejection](./README.md#checks) |
+| 改为 `stop`，增量为 0 或 +0.5 mm | 4 / 2 | 两者均以 `astra_stop` 结束，未执行新位移，仍选 c007。[R8](./changes/R08-search-budget.md#comparison) |
+| 把这一次改成 11 mm | 4 / 2 | 即使写着 `stop` 也会先拒绝，继续下一轮。若下一轮合法停止，剩余 3 / 2。[两次调用的落盘对照](./changes/R08-search-budget.md#comparison) |
+| 连续五次提交 11 mm | 0 / 2 | 没有执行新配置，耗尽提案预算，以 `budget_exhausted` 结束。[R8 测试](../../tests/test_astra_search_budget.py#L108-L111) |
 | 已存 c008 的评价，尚未追加历史就中断 | 4 / 1 | 恢复后 c008 在历史中只有一条，清除 `pending`，未再次执行物理。[test_recovery](./README.md#checks) |
 
 历史最终用掉 9 次提案和 10 个配置，停止原因是 `budget_exhausted`。此时还剩 3 次调用，耗尽的是配置。见[搜索历史](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/search_history.json)。
@@ -47,7 +50,9 @@
 
 **先核对历史文件本身。** [首次验收](./changes/R06.3-input-isolation.md#resume)中，外部历史让 M9 跳过 c000，断链又让它重新进入 c000。[修复后](./changes/R06.2-pipeline-inputs.md#resume-fix)，M9 先核对实验版本，再确认历史链接指向本次搜索目录内的有效文件。外部链接或断链都会在读取历史、写候选状态之前停止。
 
-[`settle_pending`](../../ar2s/astra63/grasp_alignment/search.py#L157-L186) 在恢复时用加入该候选前的历史重算位移，核对 `pending`。随后按下表处理。读到损坏或冲突的证据就报错停止，保留原文件供排查。
+**停止决定何时生效？** `search_history.json` 保存 `astra_stop` 后，搜索已结束。即使还剩提案预算、`selected_alignment.json` 尚未写入，重启也只从已有候选中选择。若同时有 `pending`、没有候选或最后一次尝试与停止决定不符，先报错并保留历史。[R8 两个中断点的对照](./changes/R08-search-budget.md#resume)。
+
+[`settle_pending`](../../ar2s/astra63/grasp_alignment/search.py#L156-L185) 在恢复时用加入该候选前的历史重算位移，核对 `pending`。随后按下表处理。读到损坏或冲突的证据就报错停止，保留原文件供排查。
 
 | 当前候选的证据 | 当前行为 | 覆盖情况 |
 | --- | --- | --- |

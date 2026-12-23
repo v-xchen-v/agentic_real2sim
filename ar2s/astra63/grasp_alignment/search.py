@@ -103,7 +103,6 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
                 f"{history_path}: invalid {key}")
     history = state['candidates']
     attempts = state['attempts']
-    (output/'candidates').mkdir(exist_ok=True)
 
     def save():
         write_json(history_path, state)
@@ -185,6 +184,12 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
         save()
         return ev
 
+    # A stop is saved before selection. A restart in that gap must not spend another call.
+    resuming_stop = state.get('stop_reason') == 'astra_stop'
+    if resuming_stop:
+        require(history and 'pending' not in state and attempts and attempts[-1].get('status') == 'stop',
+                f"{history_path}: inconsistent astra_stop record")
+    (output/'candidates').mkdir(exist_ok=True)
     if 'pending' in state:
         settle_pending(recovering=True)
     if not history:
@@ -192,7 +197,8 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
         save()
     review=Review(exp)
     if not (output/'selected_alignment.json').exists():
-        while len(history)<CONFIG['max_configurations'] and state['calls']<CONFIG['max_model_calls'] and state['stale']<CONFIG['patience']:
+        while (not resuming_stop and len(history) < CONFIG['max_configurations']
+               and state['calls'] < CONFIG['max_model_calls'] and state['stale'] < CONFIG['patience']):
             i = state['calls']
             current = best(history)
             print(f'M9 Astra call {i+1}, best={current["id"]}, rank={rank(current)}',flush=True)
@@ -203,7 +209,11 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
                 attempts.append({'call':i,'status':'rejected_or_call_failed','reason':str(e)})
                 state['calls']+=1;save();continue
             state['calls']+=1
-            if p['decision']=='stop':attempts.append({'call':i,'status':'stop','proposal':p});state['stop_reason']='astra_stop';save();break
+            if p['decision'] == 'stop':
+                attempts.append({'call': i, 'status': 'stop', 'proposal': p})
+                state['stop_reason'] = 'astra_stop'
+                save()
+                break
             cid = f'c{len(history):03d}'
             attempts.append({'call': i, 'status': 'accepted', 'candidate': cid, 'proposal': p})
             state['pending'] = {'id': cid, 'delta': delta.tolist(), 'proposal': p}
@@ -211,7 +221,9 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
             ev = settle_pending()
             print('M9 result',cid, 'fit=',ev.get('fit_loss'),'task=',ev.get('task'),flush=True)
         chosen=best(history)
-        state.setdefault('stop_reason','no_improvement_patience' if state['stale']>=CONFIG['patience'] else 'budget_exhausted');save()
+        if 'stop_reason' not in state:
+            state['stop_reason'] = 'no_improvement_patience' if state['stale'] >= CONFIG['patience'] else 'budget_exhausted'
+            save()
         write_json(output/'selected_alignment.json',{'candidate_id':chosen['id'],'translation_world_m':chosen['translation_world_m'],'locked_before_validation':True,'selection_rule':CONFIG['selection_policy'],'status':select(history)['status'],'stop_reason':state['stop_reason']})
     selected=load_json(output/'selected_alignment.json');chosen=next(r for r in history if r['id']==selected['candidate_id'])
     if not (output/'validation.json').exists():

@@ -33,7 +33,8 @@
 ## 程序真正拦住了哪些动作？
 
 - **硬约束**　父候选必须有效，比较对象必须存在。增量每轴最多 10 mm，绝对平移每轴最多 50 mm，必须有限。`propose` 不得重复已有候选的坐标。11 mm 会被拒绝，[只消耗调用机会](./orchestration.md)。
-- **Prompt 约定**　停止时应填零增量。保持原提案非零位移，只把 `decision` 改为 `stop`，当前校验仍返回位移。外层先判断停止，随后跳出循环，这个位移不会被执行。若以后把校验函数单独复用，应连同决定类型一起处理。
+- **Prompt 约定**　停止时应填零增量。把上例的 `decision` 改为 `stop`，保留 +0.5 mm。校验仍返回 `[-7, -7, 3] mm`，[外层循环](../../ar2s/astra63/grasp_alignment/search.py#L199-L227)在创建候选前停止，选中原来的 c007，X 仍为 −7.5 mm。
+- **谁有权停止**　程序先校验整条回复。即使写着 `stop`，+11 mm 也会先被拒绝。只要还有预算，程序就会再问一次。单独复用校验函数时，应同时检查决定类型。[R8 的逐轮对照](./changes/R08-search-budget.md#comparison)
 - **版本差异**　[当时的 Prompt](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/selection_v1/source_code/proposer.py)按拟合损失找最佳方案。[当前 Prompt](../../ar2s/astra63/grasp_alignment/proposer.py)要求完整任务优先。用新规则重排旧结果不能推断模型按新规则会提出相同方案。
 
 [复核 test_proposal](./README.md#checks) · [中断恢复](./orchestration.md) · [为什么最终选择 c008](./human.md#selection) · [可自主选择工具的另一条路径](./agentic.md)
