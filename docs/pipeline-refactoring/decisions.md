@@ -2,6 +2,8 @@
 
 [项目首页](./README.md) · [七项判断](#questions) · [目标流程](#target) · [实施顺序](#backlog) · [R1 与 R2 联合审阅](./changes/R02-search-recovery-fix.md) · [R3 输入来源](./changes/R03-input-sources.md) · [R4 工作摩擦](./changes/R04-working-friction.md) · [R5 场景交接](./changes/R05-cp2-inputs.md) · [R6 分工与进展](#next) · [固定回放原决策](#fixed)
 
+**[R10 · `reuse` 首次验收](./changes/R10-independent-handoff.md#reuse-first)独立运行与技术交付通过，仿真任务成功，人工未复核。** 接手同版 CP2 后重新扫描、发布并搜索，选中 [c007](./changes/R10-independent-handoff.md#c007)。[两处链接修复已通过离线复验](./changes/R10-independent-handoff.md#page-links)。未执行 `rebuild`。
+
 **[R9 双机位交接](./changes/R09-visual-review.md)已核对版本，人工未复核。** 旧版 ext2 能通过规格检查，R9 对照已有清单拦截了错版。实拍只对照到第 606 展示帧。
 
 **[R8 停止后续跑修复](./changes/R08-search-budget.md#resume)已离线通过，待人工复核。** 选择结果写入前后中断，重启均沿用已保存的停止决定。越界拒绝仍按剩余预算继续。
@@ -29,8 +31,8 @@
 | --- | --- | --- |
 | CP1 观测 → 场景包 | [观测导出](../../ar2s/astra63/observations.py#L224)核对采集时间和标定。[场景理解与估尺](./fixed-llm-calls.md)有保存的回复和离线检查。[建模](../../samples/droid_one_rpl/cp1_m4_scene/README.md)、[局部修正](./half-agentic.md#edit)和[导出](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)有历史记录。 | 新环境能否备齐 Blender、几何与外观所需的区域标注。碗高仍是建模假设，技术导出后 CP1 仍为 `not_accepted`。 |
 | CP2 场景包 → 原动作基线 | [`cp2`](../../scripts/astra_sample.py#L17-L31) 串联八个模块，依赖已有机器人、动作、标定和标注。[脚本测试](../../tests/test_astra_sample_scripts.py#L19-L27)检查参数传递。[历史首次回放](../../samples/droid_one_rpl/cp2_m5_dynamic_replay/README.md)执行完整，罐侧倒。 | 当前入口止于粗背景。尚未验证全新 CP2 输出与[单独制作的精细背景](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/README.md)如何配套。 |
-| CP3-M1 基线 → 工作摩擦 | [`build`](../../ar2s/astra63/parameter_identification/bundle.py#L67-L146)核对观测、重跑基线和预定网格。[R4 交接](./03-workflow.md#r4)直接写出工作候选。样例为 0.75 倍，保留 `range_only`。 | [历史交接文件](../../samples/droid_one_rpl/cp2_m8_parameter_identification/working_friction.json)的原生成命令未确认。新流程尚未做完整物理与渲染贯通。 |
-| CP3-M2 反馈搜索 → 选取 | [历史提案](./half-agentic.md#proposal)、[恢复对照](./orchestration.md#patience)和[人工改判](./human.md#selection)可查。V1 搜索后按 V2 完整任务标准重排，选择从 c009 变为 c008。 | 当前 V2 从头搜索会选谁仍未知。原 c009 的验证只属于 c009，[c008 保留集状态](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/validation.json)为 `not_evaluated`。 |
+| CP3-M1 基线 → 工作摩擦 | [`build`](../../ar2s/astra63/parameter_identification/bundle.py#L67-L146)核对观测、重跑基线和预定网格。[R4 交接](./03-workflow.md#r4)直接写出工作候选。[R10](#r10) 五档扫描与渲染贯通，自动发布 0.75 倍，保留 `range_only`。 | [历史交接文件](../../samples/droid_one_rpl/cp2_m8_parameter_identification/working_friction.json)的原生成命令未确认，真实材料系数未辨识。 |
+| CP3-M2 反馈搜索 → 选取 | [历史提案](./half-agentic.md#proposal)、[恢复对照](./orchestration.md#patience)和[人工改判](./human.md#selection)可查。V1 搜索后按 V2 完整任务标准重排，选择从 c009 变为 c008。[R10](#r10) 本次 V2 从头搜索选中 c007。 | 本次保留点来自同一 episode，未验证泛化。原 c009 的验证只属于 c009，[c008 保留集状态](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/validation.json)为 `not_evaluated`。 |
 | 已选 c008 → 固定交付 | [同机实跑](./03-workflow.md)使用匹配的外部输入包，复用 c000，只重算 c008。三次各 44 个文件一致，两路视频可播放。[缺件对照](./02-baseline.md)保留首次失败。 | 待新 Session 独立验收。没有重做候选搜索，画面质量和物理真实性仍需各自的证据。 |
 
 </details>
@@ -101,7 +103,7 @@ flowchart TD
 
 ### 实施顺序
 
-**建议顺序**　[R9](#r9) 已备好复核材料，待记录意见。可并行准备 [R10](#r10) 的复用清单和请求预算，满足前置条件后再做新 Session 贯通验收。R11 只在出现明确的视角问题后评估。已有固定回放的 Phase 5 可以单独安排，任何一项都不能替它签收。
+**建议顺序**　[R9](#r9) 已备好复核材料，待记录意见。[R10](#r10) 的 `reuse` 已贯通，待复核本次 c007。R11 只在出现明确的视角问题后评估。已有固定回放的 Phase 5 可以单独安排，任何一项都不能替它签收。
 
 另设发现线R12：先核W4历史决策链，再逐个判断已有实现、缺失合同和所需反例；在提出新的Workflow自动化改动前完成该项发现。R12不阻塞已知R6缺陷修复、不要求重做R1–R11，也不自动启动策略实验。发现后优先复用现有R项，只有独立缺口才新增实施编号。
 
@@ -118,7 +120,7 @@ P0 影响执行正确性或阻断新结果交接，P1 解决可复现性与维�
 | R7 补证 | P1，历史回复与当前配置有差异 | 无 | 从已有请求核对场景、尺寸、建模与标注的调用记录，缺项先列明 | 离线区分实际参数和默认值，错时刻引用被拒，证据不足不补造尺寸。失败回复可追溯，零新请求 | [离线通过，待人工复核](./changes/R07-fixed-llm-calls.md) · [调用清单](./fixed-llm-calls.md#inventory)<a name="r7"></a> |
 | R8 补证与恢复修复 | P1，停止含义影响预算 | 无 | 保留原提案契约，修复已停止的搜索在重启后再次提案的问题 | 已有合法父候选时，记录零与非零停止的返回值、停止原因和预算。11 mm 提案不执行，只扣调用。保存停止后，在选择写入前后中断，恢复均不新增提案或配置 | [预算对照](./changes/R08-search-budget.md#comparison) · [补修通过，待人工复核](./changes/R08-search-budget.md#resume)<a name="r8"></a> |
 | R9 人工交接 | P1，避免画面与任务结论混用 | 无 | 对一份指定版本的双机位交付记录人工判断 | 在 7、16、19 秒附近记录机位、动作与证据。未复核、无法判断或冲突均不能标通过。不得改写历史验证归属 | [双机位版本核对通过，人工未复核](./changes/R09-visual-review.md#observations) · [错版对照](./changes/R09-visual-review.md#checks)<a name="r9"></a> |
-| R10 独立验收 | P1，确认新链路能交接 | R2、R4、R5、R6 已验证，R7 关键缺口已处理 | 新 Session 按选定运行方式走 CP1 → CP2 → CP3，先声明复用项和运行预算 | 每次交接可回查版本。无临时补步骤。失败停在对应模块，诊断候选不报成功。成功交付需报告、状态、视频和页面。另列人工状态，不预设赢家 | R2、R4、R5、[R6](#r6-3) 已离线验证。[R7](./changes/R07-fixed-llm-calls.md#r10) 已核对旧回复。待明确复用范围、匹配的包与新请求预算，暂不启动。现有 [c008 证据](./03-workflow.md)仅覆盖固定回放<a name="r10"></a> |
+| R10 独立验收 | P1，确认新链路能交接 | R2、R4、R5、R6 已验证，R7 关键缺口已处理 | 新 Session 按选定运行方式走 CP1 → CP2 → CP3，先声明复用项和运行预算 | 每次交接可回查版本。无临时补步骤。失败停在对应模块，诊断候选不报成功。成功交付需报告、状态、视频和页面。另列人工状态，不预设赢家 | [`reuse` 独立运行与技术交付通过](./changes/R10-independent-handoff.md#reuse-first)，仿真任务成功，人工未复核。[页面修复通过](./changes/R10-independent-handoff.md#page-links) · CP2 重建未验证 · [独立入口](./R10-entry.md)<a name="r10"></a> |
 | R11 策略实验 | P2，取景收益未知 | 无，需已有遮挡失败样例和实验预算 | 原 AR2S 只作设计对照。先评估 Astra 是否需要局部取景 | 固定输入、后续模型和验收，比较有效诊断、任务结果、调用与耗时。越权或超预算停止，未见可复核收益则保持关闭 | [暂缓](./agentic.md)，尚缺对应失败样例<a name="r11"></a> |
 | R12 Workflow发现 | P1，避免只固化成功答案、遗漏决策过程 | 已有探索记录；不等待昂贵运行 | 按观察→决策→动作→结果提取W1–W6，区分开发时Codex、运行时模型、程序和人；逐项关联既有实现与缺口，不引入框架 | 成功与失败／人工介入均有证据；每项输入、触发、规则、输出、异常／停止、适用范围和验证方法明确；缺证据不伪造规则，满足合同的实现保留 | [WFD1初稿](./workflow-discovery.md)，R12.1逐项原始证据核验待执行；R12.2合同核验及R12.3实施拆分未完成<a name="r12"></a> |
 
@@ -170,6 +172,12 @@ P0 影响执行正确性或阻断新结果交接，P1 解决可复现性与维�
 </details>
 
 ### 决策变更记录
+
+2026-12-23 · [R10 Review 补修](./changes/R10-independent-handoff.md#page-links)。摩擦发布包补齐说明，失败的搜索候选链接到实际记录。新验收基线更新为 `66200ee`，增加中间页面、失败候选链接和实拍覆盖范围核对。保留首次目录及原程序版本，人工意见另记。
+
+2026-12-23 · [R10 首次独立验收](./changes/R10-independent-handoff.md#reuse-first)。用户选定 `reuse`。本机记录 `outputs/r10-reuse-cTBy3o0e/first.md`。新增固定请求 0 次、搜索提案 9/12 次、完整物理回放 14/14 次。含复用零位移在内共 10 个配置，按 `budget_exhausted` 停止。保留 CP1 几何未验收和人工未复核状态。
+
+2026-12-23 · [R10 准备](./changes/R10-independent-handoff.md)。新粗包的路径引用会改变标注所绑定的摘要。保留 [R6.3](#r6-3) 的来源检查和 [R7](./changes/R07-fixed-llm-calls.md#r10) 的复用要求，分为复用同版 CP2 与从 CP1 包重建 CP2 两种验收范围。两者都重新扫描和搜索。当时只核对准备步骤，尚未执行独立验收。
 
 2026-12-23 · [R9 双机位交接](./changes/R09-visual-review.md#checks)。只换成 V1 c009 的 ext2，原交付检查仍通过。为固定复核页复用 V2 清单核对视频与状态。展示帧 520、521 各机位复用同一张实拍，607–615 缺实拍。保留未复核，不改评分或历史验证归属。R10 需另记当次交付和意见。
 
