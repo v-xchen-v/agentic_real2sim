@@ -42,6 +42,35 @@ class SampleScriptsTests(unittest.TestCase):
         shutil.copytree(script.SAMPLE / labels, sample / labels, ignore=shutil.ignore_patterns('images'))
         return sample
 
+    def test_cp2_checks_and_dispatches_the_declared_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shared = self.cp2_fixture(Path(tmp))
+            b = Path(tmp) / 'B'
+            b.mkdir()
+            config = b / 'inputs.json'
+            config.write_text(json.dumps(dict(cp1_package='../sample/cp1_m6_checkpoint/scene_package.json',
+                stereo='../sample/cp1_m3_measurements/rectified_stereo.json', prepared='../sample/prepared_episode',
+                coarse_annotations='../sample/cp2_m7_static_background/annotations',
+                baseline='cp2/m5/replay_run.json', background='fine/background_package.json')))
+            args = ['cp2', str(b/'cp2'), '--inputs', str(config)]
+            with (patch.object(script.subprocess, 'run') as launch,
+                  contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO())):
+                self.assertEqual(script.main(['cp2', str(b/'other'), '--inputs', str(config)]), 1)
+                missing = shared / 'cp2_m7_static_background/annotations/ext2/response.json'
+                missing.rename(shared/'held')
+                self.assertEqual(script.main(args), 1)
+                launch.assert_not_called()
+                self.assertFalse((b/'cp2').exists())
+                (shared/'held').rename(missing)
+                self.assertEqual(script.main(args), 0)
+                self.assertEqual(launch.call_count, 8)
+                first, last = launch.call_args_list[0].args[0], launch.call_args_list[-1].args[0]
+                self.assertIn(str(shared/'cp1_m6_checkpoint/scene_package.json'), first)
+                self.assertIn(str(shared/'prepared_episode'), first)
+                self.assertIn(str(shared/'prepared_episode'), last)
+                self.assertIn(str(shared/'cp1_m3_measurements/rectified_stereo.json'), last)
+                self.assertIn(str(missing.parent.parent/'supplemental/supplemental.json'), last)
+
     def test_missing_input_names_provider_before_launch_or_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             sample = self.cp2_fixture(Path(tmp))

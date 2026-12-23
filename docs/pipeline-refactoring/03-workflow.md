@@ -1,5 +1,97 @@
 # 已实施的流程与交接
 
+<a name="r6-2"></a>
+
+## R6.2 · 新实验如何指定输入？
+
+**A 是历史样例 `samples/droid_one_rpl/`，B 是自己的实验目录。** 本例用 `outputs/B/`。如果只想重放已选 c008，走[固定入口](./README.md#独立复现入口)。如果要换一套输入做新实验，按下面三步走。
+
+### 1. 给 B 写一份清单
+
+在仓库根目录使用 [CP2 环境](../../scripts/astra_sample.md)。将下面的 JSON 保存为 `outputs/B/inputs.json`。清单内的相对路径从该文件所在目录算起。本例显式共享 A 的四份输入，材料清单和缺件处理见 [R5](#r5)。
+
+```json
+{
+  "cp1_package": "../../samples/droid_one_rpl/cp1_m6_checkpoint/scene_package.json",
+  "prepared": "../../samples/droid_one_rpl/prepared_episode",
+  "stereo": "../../samples/droid_one_rpl/cp1_m3_measurements/rectified_stereo.json",
+  "coarse_annotations": "../../samples/droid_one_rpl/cp2_m7_static_background/annotations",
+  "baseline": "cp2/m5/replay_run.json",
+  "background": "fine/background_package.json"
+}
+```
+
+前四项可改成其他匹配的来源。共享 CP1 包时也共享包内的碗方案。最后两项是 B 的回放和精细背景，启动 CP2 时可以尚未生成。机器人和默认配置取当前仓库。除明示共享的输入和显式传入且匹配的冻结标注外，实验产物都放在 B 内。
+
+### 2. 先预览，再按需运行
+
+以下命令在同一 Bash 终端使用。**只看参数时，运行到 `--dry-run` 即可**，它会解析清单并打印 8 条命令，不创建实验产物。
+
+```bash
+export MUJOCO_GL=egl
+b=outputs/B
+inputs="$b/inputs.json"
+python scripts/astra_sample.py cp2 "$b/cp2" --inputs "$inputs" --dry-run
+```
+
+实际重建会运行物理和渲染。CP2 走原八步，止于粗背景。M4 未通过就读 `$b/cp2/m4/preflight.json`，先解决失败原因。
+
+```bash
+python scripts/astra_sample.py cp2 "$b/cp2" --inputs "$inputs"
+```
+
+**需要新标注时才执行对应的 `--annotate-output` 命令，会请求模型。** 两种标注分别决定是否复用。已有匹配标注时跳过相应请求，将后续命令中的 `--annotations` 或 `--observations` 改为实际路径。已有 B 的精细包时也跳过构建。
+
+```bash
+# 可选，向模型请求精细标注
+python -m ar2s.astra63.static_background.fine_masks --inputs "$inputs" --annotate-output "$b/masks"
+
+# 用冻结标注构建精细背景，不请求模型
+python -m ar2s.astra63.static_background.fine_masks --inputs "$inputs" --annotations "$b/masks/annotations.json" --output "$b/fine"
+
+# 可选，向模型请求运动观测
+python -m ar2s.astra63.parameter_identification --inputs "$inputs" --annotate-output "$b/motion"
+```
+
+精细背景默认取 `$b/cp2/m7/background_package.json`。目录布局不同时，该模块可以用 `--baseline` 点名 B 内的**粗包**，视频仍取清单。M8 的 `--baseline` 指 **M5 回放**，与 `--inputs` 同传会报错。精细标注绑定粗包，运动观测绑定精细包。即使是同一条视频，换包后也要核对标注来源，不能直接改摘要复用。
+
+### 3. 扫描、发布、搜索
+
+扫描会执行物理，发布会渲染，最后一条搜索可能发起模型请求并运行仿真。逐条检查上一步的结果。输出使用新目录，续跑同一搜索时保留原目录和输入。
+
+**续跑时保留同一次搜索的历史和代码。** [M9 现在会检查](./changes/R06.2-pipeline-inputs.md#resume-fix) `$b/search/search_history.json` 的软链接。目标在搜索目录外或已经丢失时，程序会保留现场并停止。请找回同一次搜索的备份。若使用本次修复后的代码接手旧版实验，改用新的空目录，例如把下方最后一条命令的 `--output` 改为 `"$b/search-new"`。保留原 `experiment.json`，不要改写版本记录。
+
+```bash
+python -m ar2s.astra63.parameter_identification --inputs "$inputs" --observations "$b/motion/observations.json" --output "$b/scan"
+python -m ar2s.astra63.parameter_identification --inputs "$inputs" --publish-from "$b/scan/identification.json" --output "$b/published"
+python -m ar2s.astra63.grasp_alignment --inputs "$inputs" --m8 "$b/published" --output "$b/search"
+```
+
+| 要确认什么 | 先看哪里 |
+| --- | --- |
+| 观测是否完整 | `motion/observations.json` 和各批 `mapping.json`。本例每个机位应有 16 个不同索引，7 个拟合、9 个保留。 |
+| 这次用了哪份回放和精细背景 | `published/identification.json` 的 `sources`。引用路径相对各自清单目录。 |
+| 搜索实际用了什么 | `search/experiment.json` 的 `sources`、`zero_source`、`working_friction`。核对碗方案、外观、时间轴及 [R4 候选](#r4)。 |
+
+单独传 `--m8` 会沿用历史样例模式。切换实验时要在各步都传 `--inputs`。
+
+**中断后怎么继续？** 保留旧目录，先看下面的文件。[第一次复验](./changes/R06.2-pipeline-inputs.md#review)说明如何确认目录来源，[第二次复验](./changes/R06.2-pipeline-inputs.md#review-2)说明如何识别放错机位的回复。
+
+| 遇到的情况 | 怎么处理 |
+| --- | --- |
+| 精细标注只完成了一部分 | 保留 `masks/annotations.json`、`config.json` 和各帧目录，重跑原精细标注命令。已有成功回复会被核对和复用，缺回复的帧可能发起新请求。若回复与旧轮廓冲突，先找回同版备份。 |
+| 运动标注的回复都已返回，清单没写完 | 保留 `motion/observations.json` 及各批次文件，用下方收尾命令补缺项。若有回复缺失或错位，先恢复该批文件。 |
+| 标定不一致 | 按报错的机位核对 CP1 场景包与 M3 的 `cameras.json`，包括 `K_left`、`T_left_camera_from_world` 和 `eye_size`。恢复同版场景或从选定的 CP1 重新构建。 |
+| 搜索目录已有候选或历史 | 续跑要保留匹配的 `search/experiment.json`、输入和代码。记录丢失时从同一次运行的备份恢复，或换一个空目录重新开始。不要给旧候选补写当前实验的来源。 |
+| 输出位置与输入冲突 | 将输出放在 B 下的独立目录，例如 `$b/search`。避免写到 M1–M7、彩色前景等上游包内，包括它们的子目录。 |
+| 视频机位不匹配 | 检查精细背景和发布包的 `render.json`，保留各机位原始文件名。恢复同版包或重建，避免手改路径或摘要。 |
+
+下面的 M8 命令只在标注目录内校验并补齐记录，不使用 `--inputs`，不请求模型。之后按第 3 步带上原清单执行扫描。
+
+```bash
+python -m ar2s.astra63.parameter_identification --finalize-observations "$b/motion"
+```
+
 <a name="r5"></a>
 
 ## R5 · 从已有 CP1 场景启动 CP2
@@ -40,7 +132,7 @@
 )
 ```
 
-没有同版包时，可按 [M6 恢复说明](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)从 M5 和 Blender 重新导出并验证。重建可能改变文件摘要，应保留整套新清单和验证报告。下面的入口使用样例目录，其他场景的整组选源留给 R6。
+没有同版包时，可按 [M6 恢复说明](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)从 M5 和 Blender 重新导出并验证。重建可能改变文件摘要，应保留整套新清单和验证报告。下面的入口使用样例目录，新实验按 [R6.2](#r6-2) 指定清单。
 
 </details>
 
@@ -53,7 +145,7 @@ python scripts/astra_sample.py cp2 outputs/my_cp2 --dry-run
 python scripts/astra_sample.py cp2 outputs/my_cp2
 ```
 
-[入口](../../scripts/astra_sample.py#L71-L78)先检查场景资产和末步要用的标定、标注文件是否存在。缺件时按提示补齐即可重试。内容和来源仍由 [M1](../../ar2s/astra63/replay_inputs.py#L99-L139) 与 [M7](../../ar2s/astra63/static_background/bundle.py#L85-L123)核对。M4 返回 `blocked` 时，先读 `m4/preflight.json` 的失败项，修好后换新目录运行。正常结束检查 `m7/background_package.json` 和 `m7/index.html`。[本轮验证范围](./changes/R05-cp2-inputs.md)
+[入口](../../scripts/astra_sample.py#L83-L89)先检查场景资产和末步要用的标定、标注文件是否存在。缺件时按提示补齐即可重试。内容和来源仍由 [M1](../../ar2s/astra63/replay_inputs.py#L99-L139) 与 [M7](../../ar2s/astra63/static_background/bundle.py#L85-L123)核对。M4 返回 `blocked` 时，先读 `m4/preflight.json` 的失败项，修好后换新目录运行。正常结束检查 `m7/background_package.json` 和 `m7/index.html`。[本轮验证范围](./changes/R05-cp2-inputs.md)
 
 <a name="r4"></a>
 
@@ -85,7 +177,7 @@ m8=samples/droid_one_rpl/cp2_m8_parameter_identification
 python -B -m ar2s.astra63.grasp_alignment --m8 "$m8" --output outputs/astra63_droid_checkpoint3/new_alignment
 ```
 
-省略 `--m8` 时读取历史样例。两个入口都要求发布视频展示 0.75 倍候选，基线和精细背景与样例匹配。整组输入切换留给 [R6](./decisions.md#r6)。
+省略 `--m8` 时读取历史样例。两个入口都要求发布视频展示 0.75 倍候选，基线和精细背景与样例匹配。切换整组输入时，请同时传 [`--inputs`](#r6-2)。
 
 **交付或排查缺件时**，可单独核对全部候选、视频及上游来源。沿用上面的 `m8` 变量。
 
@@ -97,7 +189,7 @@ python -B -m ar2s.astra63.parameter_identification --validate "$m8/identificatio
 
 ## R2 · 正常执行和中断恢复共用候选结算
 
-同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L153-L182) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
+同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L157-L186) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
 
 ```text
 接受提案 → 先保存 calls、attempts、pending

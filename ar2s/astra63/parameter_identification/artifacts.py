@@ -9,7 +9,7 @@ from ..replay_inputs import check_reference,reference
 from ..scene_spec import require,sha256
 from ..dynamic_replay.bundle import load_replay_run
 from ..replay_review.render import check_video
-from .bundle import SCHEMA,build
+from .bundle import SCHEMA, build, check_scan
 from .review import render,observation_page
 from .working_friction import FILENAME, check_assets, read_handoff, write_manifest
 
@@ -25,7 +25,7 @@ def validate(path, verify_sources=True, *, source_root=None):
     require(report['physics_rollouts']==len(report['candidates'])<=load_json(root/'config.json')['max_rollouts'],'Experimental budget exceeded')
     if m.get('viewer'):
         videos=load_json(root/'render.json')['videos']
-        for record in videos.values():check_video(root/record['path'],616,1920,424,30)
+        for record in videos.values():check_video(local_file(root,record['path']),616,1920,424,30)
     if verify_sources:
         # Published references are relative to the final directory, even while staging.
         base = source_root or root
@@ -61,8 +61,20 @@ def seal_review(root, background_path, *, output=None):
     return manifest
 
 
-def publish(source,output,background_path):
-    source=source.resolve();output=output.resolve();m=validate(source)
+def publish(source, output, background_path, *, inputs=None):
+    source, output = source.resolve(), output.resolve()
+    if inputs:
+        require(background_path.resolve() == inputs.background, 'Unexpected publication background')
+        upstream = check_scan(inputs, source)
+        inputs.output(output, source.parent, *upstream.cp2_dirs)
+        # Publication copies the whole scan, including files outside its inventory.
+        for path in source.parent.rglob('*'):
+            if path.is_symlink():
+                require(path.resolve().is_relative_to(source.parent), f'Escaping scan member: {path}')
+    m = validate(source)
+    if 'background_review' in m['sources']:
+        require(check_reference(m['sources']['background_review'], source.parent) == background_path.resolve(),
+                'Publication background differs from scan')
     require(not output.exists() and not output.is_relative_to(source.parent),'Use a fresh independent publication directory')
     output.parent.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(prefix='.cp2-m8-publish-',dir=output.parent) as tmp:
@@ -84,8 +96,13 @@ def restore_cache(path):
     baseline=check_reference(stored['sources']['baseline_run'],root)
     # Full restore deliberately repeats the frozen physical experiments, never a model call.
     with tempfile.TemporaryDirectory(prefix='.cp2-m8-restore-',dir=root.parent) as tmp:
-        dest=Path(tmp)/'bundle';build(baseline,root/'real_observations/observations.json',dest,root/'config.json')
-        if stored.get('viewer'):seal_review(dest,check_reference(stored['sources']['background_review'],root))
+        dest = Path(tmp)/'bundle'
+        kwargs = {}
+        if 'background_review' in stored['sources']:
+            kwargs['background_path'] = check_reference(stored['sources']['background_review'], root)
+        build(baseline, root/'real_observations/observations.json', dest, root/'config.json', **kwargs)
+        if stored.get('viewer'):
+            seal_review(dest, kwargs['background_path'])
         copies=[]
         for item in stored['assets']:
             rel=Path(item['path']);target=(root/rel).resolve();require(not rel.is_absolute() and '..' not in rel.parts and target.is_relative_to(root),'Unsafe restore path')
@@ -95,7 +112,7 @@ def restore_cache(path):
                 original, rebuilt = load_json(target), load_json(source)
                 old, new = original['source_code'], rebuilt['source_code']
                 changed = {name for name in old.keys() | new.keys() if old.get(name) != new.get(name)}
-                require(changed <= {'artifacts.py', 'bundle.py', 'working_friction.py'} and
+                require(changed <= {'artifacts.py', 'bundle.py', 'working_friction.py', '__main__.py', 'observations.py'} and
                         {**rebuilt, 'source_code': old} == original,
                         'Rebuilt M8 run metadata differs')
                 source = target

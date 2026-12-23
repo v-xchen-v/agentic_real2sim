@@ -18,17 +18,23 @@ from .executor import translate
 
 class Review:
     def __init__(self,exp):
-        self.exp=exp;self.background=SAMPLE/'cp2_m7_static_background_fine_masks'
-        manifest=load_json(self.background/'static_background.json') if (self.background/'static_background.json').exists() else None
-        if manifest is None:
-            # Fine-mask bundle contract uses a separate manifest name.
-            candidates=[p for p in self.background.glob('*.json') if 'sources' in load_json(p) and 'coarse_background' in load_json(p).get('sources',{})]
-            require(len(candidates)==1,'Cannot identify fine-mask manifest');manifest=load_json(candidates[0])
-        coarse=check_reference(manifest['sources']['coarse_background'],self.background)
-        colored=check_reference(load_json(coarse)['sources']['colored_review'],coarse.parent)
+        self.exp = exp
+        if getattr(exp, 'review_sources', None):
+            self.background = exp.background_path.parent
+            colored = exp.review_sources.colored
+            self.timeline = load_json(exp.m8/'timeline.json')
+        else:
+            self.background = SAMPLE/'cp2_m7_static_background_fine_masks'
+            manifest=load_json(self.background/'static_background.json') if (self.background/'static_background.json').exists() else None
+            if manifest is None:
+                # Fine-mask bundle contract uses a separate manifest name.
+                candidates=[p for p in self.background.glob('*.json') if 'sources' in load_json(p) and 'coarse_background' in load_json(p).get('sources',{})]
+                require(len(candidates)==1,'Cannot identify fine-mask manifest');manifest=load_json(candidates[0])
+            coarse=check_reference(manifest['sources']['coarse_background'],self.background)
+            colored=check_reference(load_json(coarse)['sources']['colored_review'],coarse.parent)
+            self.timeline = load_json(self.background/'timeline.json')
         self.model,_=make_model(exp.scene_path,colored.parent/'visual',load_json(colored.parent/'appearance.json'),self.background,exp.payload['cameras'])
         self.original_support=self.model.body(exp.physics['support']['object_id']).pos.copy()
-        self.timeline=load_json(self.background/'timeline.json')
 
     def set_shift(self,delta):
         # Objects use recorded qpos; only static support needs explicit movement in renderer.

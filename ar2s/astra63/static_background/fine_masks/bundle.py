@@ -1,5 +1,4 @@
 """Independent fine-mask candidate; frozen coarse package and physics remain intact."""
-import json
 import platform
 import shutil
 import tempfile
@@ -9,6 +8,7 @@ import mujoco
 import numpy as np
 from ...astra_client import write_json
 from ...checkpoint_contract import load_json, local_file
+from ...pipeline_sources import saved_reply
 from ...replay_inputs import check_reference, reference
 from ...replay_review.bundle import sources
 from ...replay_review.render import check_video
@@ -82,9 +82,8 @@ def build(baseline_path, annotations_path, output, progress=print):
             masks, frame_reports = [], []
             for j, record in enumerate(a['frames']):
                 index = record['frame_index']; directory = local_file(annotations_path.parent, record['directory'] + '/polygons.json').parent
-                reply = load_json(directory / 'polygons.json'); response = load_json(directory / 'response.json')
-                require(sha256(directory / 'polygons.json') == record['reply_sha256'], 'Changed fine reply')
-                require(response['success'] and response['model'] == ann['model'] and json.loads(response['text']) == reply, 'Edited/failed model reply')
+                require(record['directory'] == f'{role}/{index:06d}', 'Wrong fine-mask frame directory')
+                reply, _ = saved_reply(annotations_path.parent, record['directory'], ann['model'], 'polygons.json', record)
                 records = load_json(directory / 'images.json')
                 dest = work / 'annotations' / role / f'{index:06d}'; dest.mkdir(parents=True)
                 for name in ('polygons.json', 'response.json', 'request.json', 'request_transport.json', 'images.json'):
@@ -192,9 +191,12 @@ def validate(path, verify_sources=True):
     require(m['physics_steps'] == 0 and not m['physical_fidelity_accepted'] and m['visual_acceptance'] == 'pending', 'Unsupported fidelity claim')
     require(load_json(root / 'physics_invariants.json')['passed'], 'Physical invariants failed')
     timeline = load_json(root / 'timeline.json'); render = load_json(root / 'render.json')
-    for variant in render['variants'].values():
-        for record in variant.values():
+    for mode, variant in render['variants'].items():
+        require(variant.keys() == {'ext1', 'ext2'}, f'Wrong fine-mask video cameras for {mode}')
+        for role, record in variant.items():
+            require(record['path'] == f'videos/{role}_{mode}.mp4', f'Wrong fine-mask video for {role} ({mode})')
             p = record['probe']; check_video(local_file(root, record['path']), len(timeline['frames']), p['width'], p['height'], timeline['fps'])
+    require(render['videos'] == render['variants'].get('filled'), 'Fine-mask viewer and baseline videos differ')
     if verify_sources:
         source = check_reference(m['sources']['coarse_background'], root); old = validate_baseline(source)
         require(old['episode_uuid'] == m['episode_uuid'] and old['simulated_task_outcome'] == m['simulated_task_outcome'], 'Changed baseline identity')
@@ -211,9 +213,17 @@ def restore_cache(path):
         dest = Path(tmp) / 'bundle'; build(baseline, root / stored['annotation_manifest'], dest); copies = []
         for item in stored['assets']:
             source = local_file(dest, item['path'])
-            require(source.stat().st_size == item['bytes'] and sha256(source) == item['sha256'], 'Regenerated fine-mask asset differs: ' + item['path'])
             rel = Path(item['path']); target = (root / rel).resolve()
             require(not rel.is_absolute() and '..' not in rel.parts and target.is_relative_to(root), 'Unsafe restore path')
+            if item['path'] == 'run.json' and target.exists():
+                # Keep the original provenance across input selection and annotation resume changes.
+                original, rebuilt = load_json(target), load_json(source)
+                old, new = original['source_code'], rebuilt['source_code']
+                changed = {name for name in old.keys() | new.keys() if old.get(name) != new.get(name)}
+                require(changed <= {'fine_masks/__main__.py', 'fine_masks/bundle.py', 'fine_masks/observations.py'} and
+                        {**rebuilt, 'source_code': old} == original, 'Rebuilt fine-mask run metadata differs')
+                source = target
+            require(source.stat().st_size == item['bytes'] and sha256(source) == item['sha256'], 'Regenerated fine-mask asset differs: ' + item['path'])
             if target.exists(): require(sha256(target) == item['sha256'], 'Refusing to overwrite modified artifact')
             else: copies.append((source, target))
         for source, target in copies:

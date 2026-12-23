@@ -80,7 +80,7 @@ def _expected(root, manifest):
     for key, filename in FILES.items():
         working[key] = ref(f"{folder}/{filename}")
     require(working["states"]["sha256"] == candidate["state_sha256"], "M8 report state digest mismatch")
-    override = load_json(root / working["override"]["path"])
+    override = load_json(local_file(root, working["override"]["path"]))
     require(override["multiplier"] == multiplier, f"{cid}: override multiplier mismatch")
     require([p["geom"] for p in override["overrides"]] == config["pad_geom_names"],
             f"{cid}: unexpected pad geometry")
@@ -88,7 +88,7 @@ def _expected(root, manifest):
         sliding, torsion, rolling = pad["before"]
         require(pad["after"] == [sliding * multiplier, torsion, rolling],
                 f"{cid}: friction differs from multiplier for {pad['geom']}")
-    require(load_json(root / working["score"]["path"])["summary"] == candidate["score"],
+    require(load_json(local_file(root, working["score"]["path"]))["summary"] == candidate["score"],
             f"{cid}: score differs from report")
     result.update(selected_candidate_id=cid, selected_multiplier=multiplier, candidate_inputs=[working])
     return result

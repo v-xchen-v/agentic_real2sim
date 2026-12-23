@@ -1,12 +1,12 @@
 """Freeze real-image measurements before fitting; no simulated images enter model calls."""
 import base64
-import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import cv2
 import numpy as np
 from ..astra_client import request_json, write_json
-from ..checkpoint_contract import load_json
+from ..checkpoint_contract import load_json, local_file
+from ..pipeline_sources import asset, saved_reply
 from ..scene_spec import require, sha256
 from ..static_background.observations import extract_frames
 from ..static_background.fine_masks.masks import to_source
@@ -52,8 +52,10 @@ def validate_reply(reply,indices):
     return reply
 
 
-def crop_for_frame(fine_root,role,index):
-    folders=sorted((fine_root/'annotations'/role).glob('[0-9]*'))
+def crop_for_frame(fine_root, role, index, folders=None):
+    if folders is None:
+        frames = load_json(fine_root/'annotations/annotations.json')['cameras'][role]['frames']
+        folders = [fine_root/'annotations'/role/f"{f['frame_index']:06d}" for f in frames]
     near=sorted(folders,key=lambda p:abs(int(p.name)-index))[:2];points=[]
     for p in near:
         images={x['id']:x for x in load_json(p/'images.json')}
@@ -62,6 +64,84 @@ def crop_for_frame(fine_root,role,index):
     require(len(points)>0,'No real can crop seed')
     p=np.asarray(points);lo=np.maximum(0,np.floor(p.min(0)-96)).astype(int);hi=np.minimum([1280,720],np.ceil(p.max(0)+97)).astype(int)
     return [int(lo[0]),int(lo[1]),int(hi[0]-lo[0]),int(hi[1]-lo[1])]
+
+
+def sampling_plan(alignment, fine_path, config):
+    """Derive the same records for new calls, frozen batches and published motion."""
+    fine = load_json(fine_path)
+    root = fine_path.parent
+    labels = load_json(asset(root, fine, fine['annotation_manifest']))
+    require(labels['episode_uuid'] == fine['episode_uuid'] and
+            labels['baseline_sha256'] == fine['sources']['coarse_background']['sha256'],
+            'Wrong fine-mask baseline/episode')
+    cameras = alignment['cameras']
+    require(cameras.keys() == labels['cameras'].keys() == {'ext1', 'ext2'}, 'Missing crop camera')
+    times = config['observation_times_s']
+    require(times and sorted(config['fit_time_indices'] + config['holdout_time_indices']) == list(range(len(times))),
+            'Invalid fit/holdout partition')
+    plan = {}
+    for role, camera in cameras.items():
+        seeds = labels['cameras'][role]
+        require(seeds['serial'] == camera['serial'] and camera['video_source_key'] == camera['serial'] + '-stereo.mp4',
+                f'Wrong crop camera: {role}')
+        indices = [r['frame_index'] for r in seeds['frames']]
+        require(indices == labels['frame_indices'] == sorted(set(indices)), f'Wrong crop frames: {role}')
+        folders = []
+        for seed in seeds['frames']:
+            folder = f"{role}/{seed['frame_index']:06d}"
+            require(seed['directory'] == folder, f'Wrong crop directory: {role}')
+            polygons = asset(root, fine, f'annotations/{folder}/polygons.json')
+            asset(root, fine, f'annotations/{folder}/images.json')
+            require(sha256(polygons) == seed['reply_sha256'], 'Wrong crop polygons')
+            folders.append(polygons.parent)
+        mapping = []
+        for i, t in enumerate(times):
+            frame = min(camera['frames'], key=lambda f: abs(f['capture_time_s'] - t))
+            mapping.append(dict(time_index=i, requested_time_s=t, frame_index=frame['frame_index'],
+                                capture_time_s=frame['capture_time_s'],
+                                split='fit' if i in config['fit_time_indices'] else 'holdout',
+                                crop_xywh=crop_for_frame(root, role, frame['frame_index'], folders)))
+        plan[role] = dict(serial=camera['serial'], video_sha256=seeds['video_sha256'], mapping=mapping)
+    return plan
+
+
+def _read_batch(root, name, model, records, recorded):
+    require(load_json(local_file(root, name + '/mapping.json')) == records, f'Batch mapping differs: {name}')
+    reply, digest = saved_reply(root, name, model, 'observations.json', recorded)
+    validate_reply(reply, [r['time_index'] for r in records])
+    return reply, digest
+
+
+def frozen_batches(source, config, alignment_path, fine_path, episode):
+    """Reconstruct all observations from the actual replies before consuming them."""
+    root = source.parent
+    manifest = load_json(source)
+    require(manifest['schema_version'] == 'ar2s.astra63.real_motion_observations.v1'
+            and manifest['episode_uuid'] == episode == load_json(fine_path)['episode_uuid'],
+            'Real-observation identity mismatch')
+    require(load_json(root/'config.json') == config and sha256(root/'config.json') == manifest['config_sha256'],
+            'Observation/search config changed after labeling')
+    require(sha256(alignment_path) == manifest['alignment_sha256'], 'Observation time alignment changed')
+    require(sha256(fine_path) == manifest['crop_source_sha256'], 'Observation crop source changed')
+    plan = sampling_plan(load_json(alignment_path), fine_path, config)
+    require(manifest['cameras'].keys() == plan.keys(), 'Missing or extra observation camera')
+    batches = {}
+    for role, camera in manifest['cameras'].items():
+        expected = plan[role]
+        require(camera['serial'] == expected['serial'] and camera['video_sha256'] == expected['video_sha256'],
+                f'Observation camera/video changed: {role}')
+        mapping = expected['mapping']
+        require(camera['mapping'] == mapping, f'Incomplete observation sampling or changed mapping: {role}')
+        require(len(camera['batches']) == (len(mapping) + 3) // 4, 'Batch coverage mismatch')
+        for j, batch in enumerate(camera['batches']):
+            name = f'{role}/batch_{j:02d}'
+            require(batch['batch'] == j and batch['directory'] == name, f'Batch identity mismatch: {name}')
+            local_file(root, name + '/observations.json')
+            records = mapping[4*j:4*j+4]
+            reply, _ = _read_batch(root, name, manifest['model'], records, batch)
+            batches[name] = [{**frame, **row, 'camera': role, 'evidence_directory': 'real_observations/' + name}
+                             for frame, row in zip(reply['frames'], records)]
+    return manifest, batches
 
 
 def make_images(native,records,directory):
@@ -79,19 +159,22 @@ def make_images(native,records,directory):
 
 def annotate(prepared,alignment_path,fine_path,output,config_path=CONFIG):
     output=output.resolve();require(not output.exists(),'Use a new real-observation directory')
-    config=load_json(config_path);alignment=load_json(alignment_path);fine=load_json(fine_path);output.mkdir(parents=True)
-    write_json(output/'config.json',config)
-    manifest={'schema_version':'ar2s.astra63.real_motion_observations.v1','episode_uuid':fine['episode_uuid'],'config_sha256':sha256(output/'config.json'),
+    config = load_json(config_path)
+    alignment = load_json(alignment_path)
+    plan = sampling_plan(alignment, fine_path, config)
+    for role, camera in plan.items():
+        video = local_file(prepared, alignment['cameras'][role]['video_source_key'])
+        require(sha256(video) == camera['video_sha256'], f'Wrong crop video: {role}')
+    output.mkdir(parents=True)
+    write_json(output/'config.json', config)
+    manifest={'schema_version':'ar2s.astra63.real_motion_observations.v1','episode_uuid':load_json(fine_path)['episode_uuid'],'config_sha256':sha256(output/'config.json'),
               'alignment_sha256':sha256(alignment_path),'crop_source_sha256':sha256(fine_path),'model':'gpt-6.3-astra','independent_acceptance':False,'cameras':{}}
     jobs=[]
-    for role,camera in alignment['cameras'].items():
-        mapping=[]
-        for i,t in enumerate(config['observation_times_s']):
-            source=min(camera['frames'],key=lambda f:abs(f['capture_time_s']-t))
-            mapping.append({'time_index':i,'requested_time_s':t,'frame_index':source['frame_index'],'capture_time_s':source['capture_time_s'],
-                            'split':'fit' if i in config['fit_time_indices'] else 'holdout','crop_xywh':crop_for_frame(fine_path.parent,role,source['frame_index'])})
-        video=prepared/(camera['serial']+'-stereo.mp4');native=extract_frames(video,sorted(set(r['frame_index'] for r in mapping)),1280)
-        manifest['cameras'][role]={'serial':camera['serial'],'video_sha256':sha256(video),'mapping':mapping,'batches':[]}
+    for role, camera in plan.items():
+        mapping = camera['mapping']
+        video = prepared / alignment['cameras'][role]['video_source_key']
+        native = extract_frames(video, sorted(set(r['frame_index'] for r in mapping)), 1280)
+        manifest['cameras'][role] = {**camera, 'batches': []}
         for j in range(0,len(mapping),4):
             directory=output/role/f'batch_{j//4:02d}';directory.mkdir(parents=True);records=mapping[j:j+4]
             inventory,images=make_images(native,records,directory);write_json(directory/'images.json',inventory);write_json(directory/'mapping.json',records)
@@ -102,6 +185,8 @@ def annotate(prepared,alignment_path,fine_path,output,config_path=CONFIG):
                            schema_name='cp2_real_motion_observations',timeout=300,max_output_tokens=128000)
         validate_reply(reply,[r['time_index'] for r in records]);write_json(directory/'observations.json',reply)
         return role,{'batch':batch,'directory':str(directory.relative_to(output)),'reply_sha256':sha256(directory/'observations.json')}
+    # Keep the sampling plan even if interrupted before the first completed batch is indexed.
+    write_json(output/'observations.json', manifest)
     with ThreadPoolExecutor(max_workers=2) as pool:
         for future in as_completed([pool.submit(call,j) for j in jobs]):
             role,record=future.result();manifest['cameras'][role]['batches'].append(record);manifest['cameras'][role]['batches'].sort(key=lambda x:x['batch']);write_json(output/'observations.json',manifest)
@@ -109,15 +194,40 @@ def annotate(prepared,alignment_path,fine_path,output,config_path=CONFIG):
 
 
 def finalize(output):
-    """Validate already completed calls and finish the manifest without any new request."""
-    manifest=load_json(output/'observations.json')
-    for role,camera in manifest['cameras'].items():
-        batches=[]
-        for directory in sorted((output/role).glob('batch_*')):
-            response=load_json(directory/'response.json');require(response['success'] and response['model']==manifest['model'],'Incomplete model call')
-            reply=json.loads(response['text']);records=load_json(directory/'mapping.json')
-            validate_reply(reply,[r['time_index'] for r in records]);write_json(directory/'observations.json',reply)
-            batches.append({'batch':int(directory.name.split('_')[1]),'directory':str(directory.relative_to(output)),'reply_sha256':sha256(directory/'observations.json')})
-        require(len(batches)==4,'Incomplete camera batches');camera['batches']=batches
-    write_json(output/'observations.json',manifest)
+    """Check all calls before filling gaps. Never re-sign an already indexed reply."""
+    path = local_file(output, 'observations.json')
+    manifest = load_json(path)
+    require(manifest['cameras'].keys() == {'ext1', 'ext2'}, 'Missing or extra observation camera')
+    config = local_file(output, 'config.json')
+    require(sha256(config) == manifest['config_sha256'], 'Observation config changed')
+    times = load_json(config)['observation_times_s']
+    missing = {}
+    changed = False
+    for role, camera in manifest['cameras'].items():
+        mapping = camera['mapping']
+        require([(r['time_index'], r['requested_time_s']) for r in mapping] == list(enumerate(times)),
+                f'Incomplete observation mapping: {role}')
+        count = (len(mapping) + 3) // 4
+        saved = {b['batch']: b for b in camera['batches']}
+        require(len(saved) == len(camera['batches']) and saved.keys() <= set(range(count)),
+                f'Invalid recorded batches: {role}')
+        require({p.name for p in (output/role).glob('batch_*')} == {f'batch_{i:02d}' for i in range(count)},
+                f'Incomplete camera batches: {role}')
+        for i in range(count):
+            name = f'{role}/batch_{i:02d}'
+            require(i not in saved or saved[i]['directory'] == name, f'Batch identity mismatch: {name}')
+            reply, digest = _read_batch(output, name, manifest['model'], mapping[4*i:4*i+4], saved.get(i))
+            target = output/name/'observations.json'
+            if not target.exists():
+                missing[target] = reply
+            if i not in saved:
+                saved[i] = dict(batch=i, directory=name, reply_sha256=digest)
+        ordered = [saved[i] for i in range(count)]
+        if camera['batches'] != ordered:
+            camera['batches'] = ordered
+            changed = True
+    for target, reply in missing.items():
+        write_json(target, reply)
+    if changed:
+        write_json(path, manifest)
     return manifest

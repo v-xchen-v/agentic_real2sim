@@ -83,15 +83,18 @@ def _saved_result(folder, delta, recorded, history_path):
     return ev
 
 
-def run(output=DEFAULT_OUTPUT, *, m8=None):
+def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
     output = output.resolve()
     if m8 is not None:
         require(not output.is_relative_to(m8.resolve()) and not output.is_relative_to(DEFAULT_OUTPUT.parent),
                 'Use a search output outside the M8 input and frozen sample')
-    exp = Experiment(m8=m8, output=output)
+    exp = Experiment(m8=m8, output=output, inputs=inputs)
 
-    (output/'candidates').mkdir(exist_ok=True)
     history_path = output / 'search_history.json'
+    # A dangling link is a failed resume, even though exists() returns False.
+    if history_path.is_symlink():
+        require(history_path.is_file() and history_path.resolve().is_relative_to(output),
+                f'{history_path}: link must point to a file inside this search directory')
     state = _read_record(history_path) if history_path.exists() else dict(candidates=[], attempts=[], calls=0, stale=0)
     for key in ('calls', 'stale'):
         require(type(state.get(key)) is int and state[key] >= 0, f"{history_path}: invalid {key}")
@@ -100,6 +103,7 @@ def run(output=DEFAULT_OUTPUT, *, m8=None):
                 f"{history_path}: invalid {key}")
     history = state['candidates']
     attempts = state['attempts']
+    (output/'candidates').mkdir(exist_ok=True)
 
     def save():
         write_json(history_path, state)

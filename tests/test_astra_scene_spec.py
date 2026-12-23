@@ -217,6 +217,8 @@ class ResponsesTests(unittest.TestCase):
                 self.assertFalse(session.trust_env)
                 record = json.loads((Path(tmp) / "response.json").read_text())
                 self.assertEqual(record["success"], case == "success")
+                transport = json.loads((Path(tmp) / "request_transport.json").read_text())
+                self.assertEqual(record["request_payload_sha256"], transport["payload_sha256"])
                 logs = "".join(p.read_text() for p in Path(tmp).iterdir())
                 self.assertNotIn("secret-test-key", logs)
                 self.assertNotIn("secret gateway error", logs)

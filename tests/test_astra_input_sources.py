@@ -146,7 +146,7 @@ class RecordedInputs(unittest.TestCase):
         self.assertEqual(json.loads(response["text"]), load_json(folder / "supplemental/supplemental.json"))
 
 
-class InputSelection(unittest.TestCase):
+class InputFixture:
     """A is the historical sample. B is a separate run under the same temporary root."""
 
     def setUp(self):
@@ -166,6 +166,61 @@ class InputSelection(unittest.TestCase):
         receiver.assert_called_once()
         return receiver.call_args
 
+    def make_search_inputs(self, *, published=True):
+        # Reuse the real frozen grid and scores. Tiny distinct files stand in for ignored caches.
+        def put(name, data):
+            path = self.a / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            write_json(path, data)
+            return path
+
+        m8 = self.a / M8
+        m8.mkdir()
+        for name in ("config.json", "pre_search.json"):
+            shutil.copyfile(SAMPLE / M8 / name, m8 / name)
+        report = load_json(SAMPLE / M8 / "identification_report.json")
+        for candidate in report["candidates"]:
+            folder = Path(M8) / candidate["artifacts"]
+            for key, filename in CANDIDATE_FILES.items():
+                value = {"id": candidate["id"], "kind": key}
+                if key in ("override", "score"):
+                    value = load_json(SAMPLE / folder / filename)
+                put(folder / filename, value)
+            candidate["state_sha256"] = sha256(self.a / folder / "cache/states.npz")
+            put(folder / "observed_robot.json", {})
+            put(folder / "execution.json", {})
+        put(M8 + "/identification_report.json", report)
+        for filename in ("real_observations/observations.json", "search_history.json"):
+            put(M8 + "/" + filename, {})
+        shutil.copyfile(SAMPLE / M8 / "run.json", m8 / "run.json")
+        put("cp1_m6_checkpoint/evidence/build_plan.json",
+            {"objects": [{"object_id": "receiving_bowl", "source": "A"}]})
+        put(M8 + "/features.json", {"local_features_m": {}})
+        put(M8 + "/real_motion.json", {"observations": []})
+        put(FINE + "/background_package.json", {"episode_uuid": "A"})
+        put("cp2_m5_dynamic_replay/config.json", {})
+        baseline = put("cp2_m5_dynamic_replay/replay_run.json", {"episode_uuid": "A"})
+        scene = put("scene/sim_scene.json", {"scene": "mock.xml"})
+        put("scene/mock.xml", {})
+        manifest = {"schema_version": bundle.SCHEMA, "episode_uuid": "A", "status": report["status"],
+                    "report": "identification_report.json", "physics_rollouts": report["physics_rollouts"],
+                    "independent_physical_acceptance": False, "sources": {"baseline_run": reference(baseline, m8)}}
+        if published:
+            manifest['viewer'] = 'index.html'
+            manifest['sources']['background_review'] = reference(self.a / FINE / 'background_package.json', m8)
+            put(M8 + '/render.json', {'display_candidate': 'mu_0p75', 'videos': {}})
+        self.seal_scan(m8, manifest)
+        shutil.copytree(self.a, self.b, dirs_exist_ok=True)
+        return (load_json(baseline), None, None, load_json(scene), {"cameras": {}}, None, None,
+                {"objects": [], "support": {"object_id": "table"}}, {"sim_scene": scene}, [])
+
+    def seal_scan(self, root, manifest):
+        manifest["assets"] = [reference(p, root) for p in sorted(root.rglob("*"))
+                              if p.is_file() and p.name not in ("identification.json", "working_friction.json")]
+        working_friction.write_manifest(root, manifest)
+
+
+class InputSelection(InputFixture, unittest.TestCase):
     def test_m4_explicit_regions_and_m5_default(self):
         regions = self.b / "regions.json"
         args = ("--output", self.b / "colored", "--measurement-regions", regions)
@@ -221,14 +276,25 @@ class InputSelection(unittest.TestCase):
             next_source.assert_called_once()
         self.assertFalse((self.b / "fine").exists())
 
-    def test_m8_annotation_ignores_baseline_but_build_uses_it(self):
+    def test_m8_annotation_and_build_follow_explicit_baseline(self):
         baseline = self.b / "m5/replay_run.json"
         background = self.b / "fine/background_package.json"
+        video = self.b / "prepared/video.mp4"
+        video.parent.mkdir()
+        video.touch()
+        alignment = self.b / ALIGNMENT
+        alignment.parent.mkdir()
+        write_json(alignment, {"cameras": {"ext1": {"video_source_key": video.name}}})
+        replay = alignment.parent / "replay_inputs.json"
+        write_json(replay, {"sources": {"prepared": {video.name: reference(video, replay.parent)}},
+                            "payloads": {alignment.name: reference(alignment, replay.parent)}})
+        baseline.parent.mkdir()
+        write_json(baseline, {"sources": {"replay_inputs": reference(replay, baseline.parent)}})
         labels = self.b / "labels"
         call = self.cli(identify, "annotate", "--baseline", baseline, "--background", background,
                         "--annotate-output", labels)
         self.assertEqual([p.resolve() for p in call.args[:4]],
-                         [self.a / "prepared_episode", self.a / ALIGNMENT, background, labels])
+                         [video.parent, alignment, background, labels])
         source = labels / "observations.json"
         result = self.cli(identify, "build", "--baseline", baseline, "--observations", source,
                           "--output", self.b / "m8")
@@ -251,59 +317,6 @@ class InputSelection(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Observation time alignment changed"):
                 bundle.save_observations(labels, self.b, *args)
             video.assert_called_once()
-
-    def make_search_inputs(self, *, published=True):
-        # Reuse the real frozen grid and scores. Tiny distinct files stand in for ignored caches.
-        def put(name, data):
-            path = self.a / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            write_json(path, data)
-            return path
-
-        m8 = self.a / M8
-        m8.mkdir()
-        for name in ("config.json", "pre_search.json"):
-            shutil.copyfile(SAMPLE / M8 / name, m8 / name)
-        report = load_json(SAMPLE / M8 / "identification_report.json")
-        for candidate in report["candidates"]:
-            folder = Path(M8) / candidate["artifacts"]
-            for key, filename in CANDIDATE_FILES.items():
-                value = {"id": candidate["id"], "kind": key}
-                if key in ("override", "score"):
-                    value = load_json(SAMPLE / folder / filename)
-                put(folder / filename, value)
-            candidate["state_sha256"] = sha256(self.a / folder / "cache/states.npz")
-            put(folder / "observed_robot.json", {})
-            put(folder / "execution.json", {})
-        put(M8 + "/identification_report.json", report)
-        for filename in ("real_observations/observations.json", "search_history.json"):
-            put(M8 + "/" + filename, {})
-        shutil.copyfile(SAMPLE / M8 / "run.json", m8 / "run.json")
-        put("cp1_m6_checkpoint/evidence/build_plan.json",
-            {"objects": [{"object_id": "receiving_bowl", "source": "A"}]})
-        put(M8 + "/features.json", {"local_features_m": {}})
-        put(M8 + "/real_motion.json", {"observations": []})
-        put(FINE + "/background_package.json", {"episode_uuid": "A"})
-        put("cp2_m5_dynamic_replay/config.json", {})
-        baseline = put("cp2_m5_dynamic_replay/replay_run.json", {"episode_uuid": "A"})
-        scene = put("scene/sim_scene.json", {"scene": "mock.xml"})
-        put("scene/mock.xml", {})
-        manifest = {"schema_version": bundle.SCHEMA, "episode_uuid": "A", "status": report["status"],
-                    "report": "identification_report.json", "physics_rollouts": report["physics_rollouts"],
-                    "independent_physical_acceptance": False, "sources": {"baseline_run": reference(baseline, m8)}}
-        if published:
-            manifest['viewer'] = 'index.html'
-            manifest['sources']['background_review'] = reference(self.a / FINE / 'background_package.json', m8)
-            put(M8 + '/render.json', {'display_candidate': 'mu_0p75', 'videos': {}})
-        self.seal_scan(m8, manifest)
-        shutil.copytree(self.a, self.b, dirs_exist_ok=True)
-        return (load_json(baseline), None, None, load_json(scene), {"cameras": {}}, None, None,
-                {"objects": [], "support": {"object_id": "table"}}, {"sim_scene": scene}, [])
-
-    def seal_scan(self, root, manifest):
-        manifest["assets"] = [reference(p, root) for p in sorted(root.rglob("*"))
-                              if p.is_file() and p.name not in ("identification.json", "working_friction.json")]
-        working_friction.write_manifest(root, manifest)
 
     def test_new_search_output_still_freezes_sample_sources(self):
         inputs = self.make_search_inputs()
@@ -643,7 +656,7 @@ class InputSelection(unittest.TestCase):
             write_json(coarse, {"sources": {"colored_review": reference(colored, coarse.parent)}})
             write_json(background, {"sources": {"coarse_background": reference(coarse, background.parent)}})
             write_json(background.parent / "timeline.json", {"root": root.name})
-        exp = Mock(m8=self.b / M8, scene_path=self.b / "scene.xml", payload={"cameras": {}},
+        exp = Mock(review_sources=None, m8=self.b / M8, scene_path=self.b / "scene.xml", payload={"cameras": {}},
                    physics={"support": {"object_id": "table"}})
         with (patch.object(review, "SAMPLE", self.a),
               patch.object(review, "make_model", return_value=(Mock(), {})) as make_model):
@@ -678,11 +691,10 @@ class ObservationConsumption(unittest.TestCase):
         write_json(self.source, self.labels)
         return bundle.save_observations(self.source, output, **self.inputs)
 
-    def test_missing_camera_is_accepted_with_only_16_observations(self):
+    def test_missing_camera_is_rejected(self):
         del self.labels["cameras"]["ext2"]
-        rows = self.consume("single")
-        self.assertCountEqual([(r["camera"], r["time_index"]) for r in rows],
-                              [("ext1", i) for i in range(16)])
+        with self.assertRaisesRegex(ValueError, "camera"):
+            self.consume("single")
 
     def test_duplicate_time_index_is_rejected(self):
         mapping = self.labels["cameras"]["ext1"]["mapping"]
@@ -690,11 +702,33 @@ class ObservationConsumption(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete observation sampling"):
             self.consume("duplicate")
 
-    def test_changed_crop_digest_still_produces_identical_motion(self):
+    def test_original_motion_is_identical_but_wrong_crop_digest_is_rejected(self):
         self.assertEqual(len(self.consume("control")), 32)
         expected = sha256(SAMPLE / M8 / "real_motion.json")
         self.assertEqual(sha256(self.root / "control/real_motion.json"), expected)
         self.assertEqual(self.labels["crop_source_sha256"], sha256(SAMPLE / FINE / "background_package.json"))
         self.labels["crop_source_sha256"] = "0" * 64
-        self.assertEqual(len(self.consume("changed")), 32)
-        self.assertEqual(sha256(self.root / "changed/real_motion.json"), expected)
+        with self.assertRaisesRegex(ValueError, "crop source"):
+            self.consume("changed")
+
+    def test_wrong_serial_or_rewritten_mapping_is_rejected(self):
+        camera = self.labels["cameras"]["ext1"]
+        other = self.labels["cameras"]["ext2"]
+        for key, value in (("serial", other["serial"]), ("requested_time_s", 15),
+                           ("frame_index", 1), ("capture_time_s", 0.5), ("split", "holdout"),
+                           ("crop_xywh", [0, 0, 1280, 720])):
+            with self.subTest(key=key):
+                row = camera if key == "serial" else camera["mapping"][0]
+                original, row[key] = row[key], value
+                write_json(self.source.parent / "ext1/batch_00/mapping.json", camera["mapping"][:4])
+                with self.assertRaises(ValueError):
+                    self.consume("wrong-" + key)
+                row[key] = original
+
+    def test_repeated_batch_is_rejected_even_when_count_and_digests_match(self):
+        first, *_, last = self.labels["cameras"]["ext1"]["batches"]
+        shutil.copytree(self.source.parent / first["directory"], self.source.parent / last["directory"],
+                        dirs_exist_ok=True)
+        last["reply_sha256"] = first["reply_sha256"]
+        with self.assertRaisesRegex(ValueError, "Batch"):
+            self.consume("repeated")

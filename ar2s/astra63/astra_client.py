@@ -12,8 +12,12 @@ from urllib.parse import urlsplit
 import requests
 
 
+def json_text(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+
+
 def write_json(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    path.write_text(json_text(value))
 
 
 def summarize_request(value: object) -> object:
@@ -49,16 +53,18 @@ def request_json(*, base_url: str, model: str, content: list[dict], schema: dict
     # The local Copilot proxy strips early images above its 5 MB wire ceiling.
     # Fail locally rather than silently accepting a different visual input set.
     encoded = json.dumps(payload, allow_nan=False).encode("utf-8")
+    payload_sha256 = hashlib.sha256(encoded).hexdigest()
     write_json(output / "request_transport.json", {
         "bytes": len(encoded), "max_request_bytes": max_request_bytes,
         "image_count": sum(part.get("type") == "input_image" for part in content),
-        "payload_sha256": hashlib.sha256(encoded).hexdigest(),
+        "payload_sha256": payload_sha256,
         "under_limit": len(encoded) <= max_request_bytes,
     })
     if len(encoded) > max_request_bytes:
         raise ValueError(f"Request has {len(encoded)} bytes, exceeding local budget {max_request_bytes}; compress or batch images explicitly")
     record = {"requested_model": model, "endpoint": base_url.rstrip("/") + "/responses",
-              "automatic_retries": 0, "success": False, "request_bytes": len(encoded)}
+              "automatic_retries": 0, "success": False, "request_bytes": len(encoded),
+              "request_payload_sha256": payload_sha256}
     start = time.monotonic()
     try:
         with requests.Session() as session:

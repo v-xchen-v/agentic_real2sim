@@ -11,13 +11,16 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLE = ROOT / 'samples/droid_one_rpl'
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
+from ar2s.astra63.pipeline_inputs import PipelineInputs, SAMPLE
 
 
-def cp2(output, run):
+def cp2(output, run, inputs=None):
     """Each command reads the previous command's new output. No model calls."""
-    run('replay_inputs', '--cp1-package', SAMPLE/'cp1_m6_checkpoint/scene_package.json',
-        '--prepared', SAMPLE/'prepared_episode', '--output', output/'m1')
+    inputs = inputs or PipelineInputs.sample(SAMPLE)
+    run('replay_inputs', '--cp1-package', inputs.cp1_package,
+        '--prepared', inputs.prepared, '--output', output/'m1')
     run('physics_assets', '--replay-inputs', output/'m1/replay_inputs.json', '--output', output/'m2')
     run('sim_scene', '--physics-assets', output/'m2/physics_assets.json', '--output', output/'m3')
     run('preflight', '--scene', output/'m3/sim_scene.json', '--output', output/'m4')
@@ -25,10 +28,10 @@ def cp2(output, run):
     run('replay_review', '--replay-run', output/'m5/replay_run.json', '--output', output/'m6')
     run('textured_review', '--review', output/'m6/replay_review.json', '--output', output/'colored')
     run('static_background', '--colored-review', output/'colored/textured_review.json',
-        '--annotations', SAMPLE/'cp2_m7_static_background/annotations/annotations.json',
-        '--supplemental-masks', SAMPLE/'cp2_m7_static_background/annotations/supplemental/supplemental.json',
-        '--prepared', SAMPLE/'prepared_episode',
-        '--stereo', SAMPLE/'cp1_m3_measurements/rectified_stereo.json', '--output', output/'m7')
+        '--annotations', inputs.coarse_annotations/'annotations.json',
+        '--supplemental-masks', inputs.coarse_annotations/'supplemental/supplemental.json',
+        '--prepared', inputs.prepared,
+        '--stereo', inputs.stereo, '--output', output/'m7')
 
 
 def main(argv=None):
@@ -38,6 +41,8 @@ def main(argv=None):
                             ('c008', 'Replay the fixed c008 translation, without a new search')]:
         p = commands.add_parser(name, help=help_text)
         p.add_argument('output', type=Path, help='New directory; relative paths are relative to the repo')
+        if name == 'cp2':
+            p.add_argument('--inputs', type=Path, help='Experiment inputs.json (relative to repo)')
         p.add_argument('--dry-run', action='store_true', help='Print commands without running or creating files')
     p = commands.add_parser('view', help='Serve a result folder or the original cp1/cp2/cp3/demo viewer')
     p.add_argument('folder', nargs='?', default='cp3')
@@ -58,6 +63,12 @@ def main(argv=None):
         output = (ROOT/args.output).resolve()
         if output.exists() or output.is_relative_to(SAMPLE.resolve()):
             raise ValueError('Choose a new directory outside samples/droid_one_rpl')
+        if args.command == 'cp2':
+            inputs = PipelineInputs.load(ROOT/args.inputs) if args.inputs else PipelineInputs.sample(SAMPLE)
+            if args.inputs:
+                inputs.output(output)
+                if inputs.baseline != output/'m5/replay_run.json':
+                    raise ValueError('inputs.json baseline must match the CP2 output m5/replay_run.json')
         env = dict(os.environ)
         env.setdefault('MUJOCO_GL', 'egl')
         env['PYTHONUNBUFFERED'] = '1'
@@ -70,12 +81,12 @@ def main(argv=None):
 
         if not args.dry_run:
             if args.command == 'cp2':
-                check_cp2_inputs()
+                check_cp2_inputs(inputs)
                 output.mkdir(parents=True)
             else:
                 output.parent.mkdir(parents=True, exist_ok=True)
         if args.command == 'cp2':
-            cp2(output, lambda module, *params: launch([sys.executable, '-m', 'ar2s.astra63.'+module, *params]))
+            cp2(output, lambda module, *params: launch([sys.executable, '-m', 'ar2s.astra63.'+module, *params]), inputs)
         else:
             launch([sys.executable, ROOT/'scripts/astra_replay_c008.py', output])
         return 0
@@ -86,15 +97,16 @@ def main(argv=None):
         return 1
 
 
-def check_cp2_inputs():
+def check_cp2_inputs(inputs=None):
     """Check presence before replay. M1 and M7 still validate the actual contents."""
     def need(path, provider):
         if not path.is_file():
             raise FileNotFoundError(f'Missing {path}. {provider} See docs/pipeline-refactoring/03-workflow.md#r5')
 
-    cp1 = SAMPLE / 'cp1_m6_checkpoint'
+    inputs = inputs or PipelineInputs.sample(SAMPLE)
+    cp1 = inputs.cp1_package.parent
     provider = 'Get the matching CP1-M6 package from the sample maintainer or rebuild it from M5.'
-    manifest = cp1 / 'scene_package.json'
+    manifest = inputs.cp1_package
     need(manifest, provider)
     need(cp1 / 'validation_report.json', provider)
     try:
@@ -103,8 +115,8 @@ def check_cp2_inputs():
     except (KeyError, TypeError, json.JSONDecodeError) as exc:
         raise ValueError(f'Invalid CP1-M6 inventory in {manifest}. {provider}') from exc
 
-    need(SAMPLE / 'cp1_m3_measurements/rectified_stereo.json', 'Restore the CP1-M3 calibration from Git.')
-    labels = SAMPLE / 'cp2_m7_static_background/annotations'
+    need(inputs.stereo, 'Restore the CP1-M3 calibration from Git.')
+    labels = inputs.coarse_annotations
     provider = 'Restore the CP2-M7 annotations directory from Git, including the saved replies.'
     for name in ('annotations.json', 'config.json', 'supplemental/supplemental.json'):
         need(labels / name, provider)

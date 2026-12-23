@@ -6,6 +6,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import ConvexHull
 from ..checkpoint_contract import load_json, local_file
+from ..parameter_identification.bundle import check_scan
 from ..parameter_identification.working_friction import FILENAME, FILES, check_assets, read_handoff
 from ..replay_inputs import check_reference, reference
 from ..replay_review.bundle import sources
@@ -29,7 +30,16 @@ def arrays(path):
 
 
 class Experiment:
-    def __init__(self, *, m8=None, output=None):
+    def __init__(self, *, m8=None, output=None, inputs=None):
+        self.review_sources = None
+        if inputs:
+            require(m8 is not None and output is not None, 'Select M8 and search output')
+            self.review_sources = check_scan(inputs, m8/'identification.json', published=True)
+            inputs.output(output, m8, *self.review_sources.cp2_dirs)
+            self.background_path = inputs.background
+            self.plan_path = self.review_sources.bowl_plan
+        else:
+            self.plan_path = SAMPLE/'cp1_m6_checkpoint/evidence/build_plan.json'
         self.m8 = (m8 or SAMPLE / 'cp2_m8_parameter_identification').resolve()
         manifest = load_json(self.m8 / 'identification.json')
         self.manifest = manifest
@@ -47,14 +57,17 @@ class Experiment:
                 'M8 video does not show the working candidate')
         baseline = manifest['sources']['baseline_run']
         background = manifest['sources']['background_review']
-        self.run_path = check_reference(baseline, self.m8)
-        background_path = check_reference(background, self.m8)
-        for path, record, sample in (
-            (self.run_path, baseline, SAMPLE / 'cp2_m5_dynamic_replay/replay_run.json'),
-            (background_path, background, SAMPLE / 'cp2_m7_static_background_fine_masks/background_package.json'),
-        ):
-            require(path == sample.resolve() or record['sha256'] == sha256(sample),
-                    'M8 baseline or background differs from the fixed alignment recipe')
+        if inputs:
+            self.run_path = inputs.baseline
+        else:
+            self.run_path = check_reference(baseline, self.m8)
+            background_path = check_reference(background, self.m8)
+            for path, record, sample in (
+                (self.run_path, baseline, SAMPLE / 'cp2_m5_dynamic_replay/replay_run.json'),
+                (background_path, background, SAMPLE / 'cp2_m7_static_background_fine_masks/background_package.json'),
+            ):
+                require(path == sample.resolve() or record['sha256'] == sha256(sample),
+                        'M8 baseline or background differs from the fixed alignment recipe')
         self.run,_,_,self.scene,self.payload,self.replay,self.original,self.physics,self.paths,_=sources(self.run_path)
         require(self.run['episode_uuid'] == manifest['episode_uuid'], 'M8 baseline episode mismatch')
         for role in self.payload['cameras']:
@@ -67,12 +80,12 @@ class Experiment:
         self.features=load_json(self.m8/'features.json')['local_features_m']
         self.observations=load_json(self.m8/'real_motion.json')['observations']
         self.fit=[r for r in self.observations if r['split']=='fit']
-        self.bowl_plan=next(o for o in load_json(SAMPLE/'cp1_m6_checkpoint/evidence/build_plan.json')['objects'] if o['object_id']=='receiving_bowl')
+        self.bowl_plan=next(o for o in load_json(self.plan_path)['objects'] if o['object_id']=='receiving_bowl')
         self.vertices={}
         for o in self.physics['objects']:
             mesh=trimesh.load(check_reference(o['geometry_source'],self.paths['physics_assets'].parent),force='mesh',process=False)
             v=np.asarray(mesh.vertices);self.vertices[o['object_id']]=v[ConvexHull(v).vertices]
-        self.observed=load_json(self.zero/'observed_robot.json')
+        self.observed = load_json(local_file(self.m8, f"candidates/{self.working['id']}/observed_robot.json"))
         self.override=load_json(self.zero/'override.json')
 
         if output is None:  # Fixed c008 replay does not write a search record.
@@ -97,7 +110,10 @@ class Experiment:
         inputs = [reference(self.m8 / FILENAME, output), manifest]
         inputs.extend(checked(name) for name in ('real_motion.json', 'features.json', 'config.json',
                                                   self.working['override']['path']))
-        inputs.append(reference(SAMPLE / 'cp1_m6_checkpoint/evidence/build_plan.json', output))
+        inputs.append(reference(self.plan_path, output))
+        if self.review_sources:
+            inputs.extend(reference(p, output) for p in (self.background_path, self.review_sources.colored,
+                          self.review_sources.alignment, self.m8/'timeline.json'))
         inputs.extend(reference(p, output) for p in self.paths.values())
         value={'schema_version':'ar2s.astra63.grasp_alignment.v1','config':CONFIG,
                'episode_uuid':self.run['episode_uuid'],'sources':inputs,
@@ -112,7 +128,12 @@ class Experiment:
                'friction':self.override,'frozen':'robot commands/base/controller/cameras/geometry/mass/inertia/friction',
                'implementation_scope':'Astra loop trial; surface sweep and extra-view actions not implemented in this first experiment'}
         output.mkdir(parents=True, exist_ok=True)
-        p=output/'experiment.json'
-        if p.exists():require(load_json(p)==value,'Experiment or code changed; use new output or restore frozen code')
-        else:write_json(p,value)
+        path = output/'experiment.json'
+        if path.exists():
+            require(load_json(local_file(output, path.name)) == value,
+                    'Experiment or code changed; use new output or restore frozen code')
+        else:
+            require(not any(output.iterdir()),
+                    'Nonempty search directory without experiment.json; use a new directory')
+            write_json(path, value)
         return value
