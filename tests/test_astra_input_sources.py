@@ -377,6 +377,9 @@ class InputSelection(InputFixture, unittest.TestCase):
             manifest = artifacts.publish(raw / "identification.json", published, background)
         self.assertEqual((raw / "working_friction.json").read_bytes(), original)
         self.assertNotIn("working_friction.json", [a["path"] for a in manifest["assets"]])
+        self.assertFalse((raw / "README.md").exists())
+        self.assertIn("README.md", [a["path"] for a in manifest["assets"]])
+        self.assertIn("identification_report.json", (published / "README.md").read_text())
         handoff = load_json(published / "working_friction.json")
         self.assertEqual(handoff["sources"]["identification"]["sha256"], sha256(published / "identification.json"))
         self.assertNotEqual(handoff["sources"]["identification"], json.loads(original)["sources"]["identification"])
@@ -643,6 +646,23 @@ class InputSelection(InputFixture, unittest.TestCase):
                 artifacts.restore_cache(root / "identification.json")
             rebuild.assert_not_called()
         self.assertFalse(cache.exists())
+
+    def test_search_page_links_each_candidate_to_its_saved_result(self):
+        chosen = {"id": "c000", "translation_world_m": [0, 0, 0], "fit_loss": 2.0}
+        failed = {"translation_world_m": [0.001, 0, 0], "fit_loss": None, "failure": "incomplete"}
+        history = [chosen, dict(failed, id="c001"), dict(failed, id="c002")]
+        # Incomplete evaluations keep evaluation.json. Exceptions produce failure.json.
+        for row, name in zip(history, ("evaluation.json", "evaluation.json", "failure.json")):
+            folder = self.b / "candidates" / row["id"]
+            folder.mkdir(parents=True)
+            write_json(folder / name, row)
+        review.Review.write_page(self.b, history, chosen, {})
+        page = (self.b / "index.html").read_text()
+        self.assertIn('href="candidates/c000/evaluation.json"', page)
+        self.assertIn('href="candidates/c001/evaluation.json"', page)
+        self.assertIn('href="candidates/c002/failure.json"', page)
+        self.assertNotIn('href="candidates/c002/evaluation.json"', page)
+        self.assertEqual(page.count("执行失败"), 2)
 
     def test_review_uses_sample_background_even_when_experiment_points_elsewhere(self):
         for root in (self.a, self.b):

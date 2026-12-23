@@ -113,11 +113,18 @@ class Review:
             finally:decoder.release();encoder.close()
             videos[role]={'path':str(path.relative_to(output)),'probe':check_video(path,616,1920,424,30)}
         write_json(output/'render.json',{'videos':videos,'physics_steps':0,'source_M8_display_candidate':'mu_0p75','support_outline':'cyan; moved physical support, background/cameras fixed'})
+        self.write_page(output, history, selected, videos)
+
+    @staticmethod
+    def write_page(output, history, selected, videos):
         rows=[]
         for r in history:
             if 'fit_loss' not in r:continue
             task=r.get('task',{});loss=r['fit_loss']
-            rows.append(f'<tr><td><a href="candidates/{r["id"]}/evaluation.json">{r["id"]}</a></td><td>{html.escape(str(np.round(np.array(r["translation_world_m"])*1000,3).tolist()))}</td><td>{loss}</td><td>{r.get("eligible")}</td><td>{task.get("max_mesh_bottom_clearance_mm")}</td><td>{task.get("lift_and_hold")}</td><td>{task.get("outcome")}</td></tr>')
+            folder = output / 'candidates' / r['id']
+            result = 'failure.json' if (folder / 'failure.json').is_file() else 'evaluation.json'
+            outcome = '执行失败' if 'failure' in r else task.get('outcome')
+            rows.append(f'<tr><td><a href="candidates/{r["id"]}/{result}">{r["id"]}</a></td><td>{html.escape(str(np.round(np.array(r["translation_world_m"])*1000,3).tolist()))}</td><td>{loss}</td><td>{r.get("eligible")}</td><td>{task.get("max_mesh_bottom_clearance_mm")}</td><td>{task.get("lift_and_hold")}</td><td>{outcome}</td></tr>')
         page='''<!doctype html><meta charset="utf-8"><title>CP2-M9 Astra 抓取对齐</title><style>body{font:16px/1.6 system-ui;margin:28px;background:#f4f6f7;color:#18232c}video,img{width:100%;max-width:1600px}table{border-collapse:collapse}td,th{padding:9px;border:1px solid #bbb}button{padding:10px;margin:6px}</style><h1>CP2-M9：历史驱动的 Astra 场景对齐</h1><p>左：实拍；中：0.75 倍工作摩擦、零偏移；右：同摩擦选定平移。蓝线显示有限物理支撑范围。场景整体移动，机器人命令不变。</p>'''
         page+=f'<p>选定：{selected["id"]}。抓起证据：{selected.get("task",{}).get("lift_and_hold")}；结果：{selected.get("task",{}).get("outcome")}。数值拟合改善不等于任务成功或真实参数恢复。</p>'
         for role,v in videos.items():page+=f'<h2>{role}</h2><video controls preload="metadata" src="{v["path"]}"></video>'

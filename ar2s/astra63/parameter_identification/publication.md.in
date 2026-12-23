@@ -1,0 +1,15 @@
+# 工作摩擦试验
+
+在 [对比页](index.html) 切换机位。左栏是实拍，中栏是原始基线，右栏是本次扫描的展示候选。可在 [观测页](observations.html) 查看实拍标注。
+
+## 方法和限制
+
+保持场景、控制器和动作指令不变，按 [配置](config.json) 逐档调整夹爪垫片的滑动摩擦。程序用拟合点选取候选，再用同一段录制中的保留点检查改善幅度。完整结果和近似等效的倍率见 [辨识报告](identification_report.json)。
+
+展示候选可能只供诊断。请先核对 [交接文件](working_friction.json) 的 `status`。只有 `provisional_working_candidate` 可供后续实验使用。该倍率无法证明真实材料系数或抓取成功。
+
+## 复现说明
+
+1. 按 [清单](identification.json) 的 `sources` 找到同版基线与背景。保留 [运行版本](run.json)、[配置](config.json) 和整个 `real_observations/` 目录。
+2. 在仓库根目录使用 CP2 环境，运行 `python -m ar2s.astra63.parameter_identification --validate <发布目录>/identification.json` 核对交付。此命令只检查已有文件。
+3. 如需重新扫描，使用原实验的输入清单和冻结观测，另选空目录。先核对倍率 1 的基线回放，再比较候选评分。重新扫描会执行物理回放。

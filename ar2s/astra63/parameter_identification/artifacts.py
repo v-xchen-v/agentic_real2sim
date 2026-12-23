@@ -47,6 +47,9 @@ def seal_review(root, background_path, *, output=None):
     manifest = load_json(path)
     render(path, background_path, root)
     observation_page(root)
+    # Both the inherited viewer and the friction panel link to this local guide.
+    if not (root / 'README.md').exists():
+        shutil.copyfile(Path(__file__).with_name('publication.md.in'), root / 'README.md')
     base = output or root
     manifest['sources'] = _relative_sources(manifest['sources'], root, base)
     manifest['sources']['background_review'] = reference(background_path.resolve(), base)
