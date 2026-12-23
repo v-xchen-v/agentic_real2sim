@@ -46,6 +46,8 @@
 
 ## 本轮进展
 
+**[R9 · 双机位交接](./changes/R09-visual-review.md#observations)已核对版本，人工未复核。** 在本机打开 `outputs/pipeline-refactoring/R09-c008-zBXzboMz.html`。点 **16 s 入碗** 慢放，暂停后可逐帧对照。两路实拍均止于第 606 展示帧。[如何重新生成](./changes/R09-visual-review.md#checks)
+
 **[R8 · 停止后续跑修复](./changes/R08-search-budget.md#resume)已离线通过，待人工复核。** 搜索已经保存 `astra_stop` 时，即使还没写出选择结果，重启也不会再提案。零增量和 +0.5 mm 停止均保持原预算。[正常停止与越界拒绝对照](./changes/R08-search-budget.md#comparison)。
 
 **[R7 · 固定 LLM 调用](./changes/R07-fixed-llm-calls.md)已离线核对，待人工复核。** 核对 44 份历史请求和回复，未发新请求。先看[调用清单](./fixed-llm-calls.md#inventory)，再跟一帧看[为什么 HTTP 200 仍被拒绝](./fixed-llm-calls.md#repair)。
@@ -56,7 +58,7 @@
 
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
 - **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
-- **工程线下一步**　[R9 人工交接](./human.md#review)需要一份指定版本的双机位交付。准备 [R10](./changes/R07-fixed-llm-calls.md#r10) 时，先选复用范围，分别列出提案次数和可执行配置数。
+- **工程线下一步**　[记录 R9 人工意见](./changes/R09-visual-review.md#observations)。[R10](./changes/R07-fixed-llm-calls.md#r10) 可独立准备，先核对复用包和新请求预算，分别列出提案次数和可执行配置数。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -68,7 +70,7 @@
 
 ### 按编号执行与 Review
 
-以下用 R1、R2 举例。当前可发 **`Review R8`** 复核停止后的中断恢复，或 **`执行 R9`** 准备人工复核。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
+以下用 R1、R2 举例。当前可发 **`Review R9`** 核对双机位版本、时间和意见归属。人工看完视频后可按[记录格式](./changes/R09-visual-review.md#observations)回复。包括 `git commit R1` 在内，下面四条都是发给 Codex 的消息，请勿直接粘贴到终端。
 
 | 指令 | 在这个项目中会做什么 |
 | --- | --- |
@@ -86,14 +88,19 @@
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
 <details>
-<summary>工程线下一项 · R9 双机位人工交接</summary>
+<summary>工程线下一步 · 复核 R9 与准备 R10</summary>
 
 ```text
-只执行 R9，按 docs/pipeline-refactoring/README.md 的“按编号执行与 Review”推进。
-读 decisions.md 的 R9 行和 human.md 的视觉复核方法。先确认本次交付的目录、候选、
-状态版本及双机位视频。按 7、16、19 秒附近的动作准备对照，记录机位、时刻与证据。
-区分程序结果和人工意见。缺少意见保留未复核，遮挡或意见冲突单独记录，不代签。
-保留历史验证归属，不改评分和样例。更新变更记录与计划，停在 R9。
+Review R9。对照 decisions.md 的 R9 行、changes/R09-visual-review.md 和 review_c008.py，
+核对同版状态和两路视频。复查旧版 ext2 混入、实拍重复和尾段缺帧。
+分别报告程序结果与人工意见，无意见不签收。只读，停在 R9。
+```
+
+```text
+准备 R10，先读 decisions.md 的 R10 行、R6.3 复验和 R7 的运行选择。
+列出 CP1 包、粗细标注、运动观测的实际来源与复用范围，核对每一步的输入和输出目录。
+分别列出拟新增的固定调用、搜索提案、可执行配置和人工介入。标出未决项与首个缺口，
+整理给新 Session 的独立验收指令。此步只做准备，不发起请求或运行验收。
 ```
 
 </details>
@@ -134,7 +141,7 @@
 | 模型调用 8 次，为什么仍是固定流程？ | [固定 LLM · 场景、尺寸、建模与标注](./fixed-llm-calls.md) | [44 份调用核对与错误复验](./changes/R07-fixed-llm-calls.md#checks) |
 | 能修改什么，什么时候该放弃？ | [半 Agentic · 修碗和调整位移](./half-agentic.md) | 历史反馈、边界实验 |
 | 能自己选机位、看新图再决定吗？ | [Agentic · 自主取景](./agentic.md) | 原 AR2S 的另一条路径，工具替身实验 |
-| 用户看到了评分漏掉的什么现象？ | [Human · 改判与复核方法](./human.md) | 历史用户复核，新增复核方法 |
+| 用户看到了评分漏掉的什么现象？ | [Human · 改判与复核方法](./human.md) | 历史用户复核、[R9 双机位记录](./changes/R09-visual-review.md) |
 
 **范围**　当前独立验收只针对固定回放。上游场景理解和抓取搜索用于解释结果来源，没有重新请求模型。CP3-M1 工作摩擦与 CP3-M2 抓取对齐仍使用历史目录名 `cp2_m8`、`cp2_m9`。
 
