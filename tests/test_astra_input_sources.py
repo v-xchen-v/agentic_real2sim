@@ -832,6 +832,16 @@ class WorkingFrictionSearch(InputFixture, unittest.TestCase):
             experiment.Experiment(m8=self.root, output=out)
         self.assertEqual((out / "experiment.json").read_bytes(), before)
 
+    def test_sweep_uses_the_rebuilt_order_and_freezes_its_budget(self):
+        from ar2s.astra63.grasp_alignment.friction_sweep import alternatives
+        self.select_two()
+        out = self.b / 'sweep'
+        exp = experiment.Experiment(m8=self.root, output=out, friction_sweep=2)
+        self.assertEqual([row['multiplier'] for row in alternatives(exp)], [0.75, 0.5])
+        with self.assertRaisesRegex(ValueError, 'Experiment or code changed'):
+            experiment.Experiment(m8=self.root, output=out, friction_sweep=3)
+        self.assertEqual(load_json(out / 'experiment.json')['friction_sweep_budget'], 2)
+
     def test_mismatched_display_candidate_stops_before_freeze(self):
         self.select_two(update_video=False)
         out = self.b / "mismatch"

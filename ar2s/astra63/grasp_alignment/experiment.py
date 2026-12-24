@@ -30,7 +30,9 @@ def arrays(path):
 
 
 class Experiment:
-    def __init__(self, *, m8=None, output=None, inputs=None):
+    def __init__(self, *, m8=None, output=None, inputs=None, friction_sweep=0):
+        require(type(friction_sweep) is int and friction_sweep >= 0, 'Expected a nonnegative friction sweep budget')
+        self.friction_sweep = friction_sweep
         self.review_sources = None
         if inputs:
             require(m8 is not None and output is not None, 'Select M8 and search output')
@@ -48,6 +50,7 @@ class Experiment:
         require(handoff['status'] == 'provisional_working_candidate',
                 'No working friction: ' + handoff['original_identification_status'])
         self.working, = handoff['candidate_inputs']
+        self.near_multipliers = handoff['near_equivalent_grid_multipliers']
         self.zero = self.m8 / 'candidates' / self.working['id']
         self.working_friction = dict(id=self.working['id'], multiplier=self.working['multiplier'],
                                      identification_status=handoff['original_identification_status'])
@@ -125,6 +128,7 @@ class Experiment:
                'selection_source':reference(Path(__file__).parents[1]/'grasp_alignment_review/selection.py',output),
                'mujoco_version':mujoco.__version__,'zero_source':checked(self.working['states']['path']),
                'working_friction':self.working_friction,
+               'friction_sweep_budget':self.friction_sweep,
                'moving_bodies':['beverage_can','receiving_bowl',self.physics['support']['object_id']],
                'units':'absolute world metres relative to original M3; proposals incremental world millimetres',
                'fit_observations':self.fit,'holdout_excluded_from_agent':True,

@@ -163,8 +163,8 @@ M8 选出工作候选 → M9 验证交接 → 复用同一候选作为 c000 → 
 | 文件 | 在这次实验里起什么作用 |
 | --- | --- |
 | `working_friction.json` | M8 声明工作候选。历史样例选出 `mu_0p75`，[重建副本](./changes/R10.3-friction-scan.md)选出 `mu_2p00`。两者均为 `range_only`，多个倍率表现接近，真实材料系数仍未知。 |
-| `cache/states.npz` 和 `cache/contacts.npz` | M9 [复用](../../ar2s/astra63/grasp_alignment/executor.py#L52-L70)所选倍率下的零位移状态和接触记录作为 c000。改变位移后，使用同一候选的垫片参数重新仿真。 |
-| `experiment.json` | [首次搜索记下输入和设置](../../ar2s/astra63/grasp_alignment/experiment.py#L98-L142)，这一步叫冻结。续跑时对照这份记录。更换 M8 包或源码版本请使用新输出目录。 |
+| `cache/states.npz` 和 `cache/contacts.npz` | M9 [复用](../../ar2s/astra63/grasp_alignment/executor.py#L55-L73)所选倍率下的零位移状态和接触记录作为 c000。改变位移后，使用同一候选的垫片参数重新仿真。 |
+| `experiment.json` | [首次搜索记下输入和设置](../../ar2s/astra63/grasp_alignment/experiment.py#L101-L146)，这一步叫冻结。续跑时对照这份记录。更换 M8 包或源码版本请使用新输出目录。 |
 | `alignment_report.json` 和 `render.json` | 报告中的 `working_friction` 与实验记录一致。`source_M8_display_candidate` 指向对比视频中间一栏的来源。 |
 
 初始化就是读入实验需要的资料。文件名相同，内容也可能不同，例如把 0.50 倍的接触记录复制到 0.75 倍目录。**摘要**是从文件内容算出的一小段值。程序对照 M8 清单里的摘要，就能发现文件被换过。启动搜索只核对当前候选的五份文件和必要的元数据，其他倍率的轨迹留到整包检查时再读。
@@ -181,6 +181,8 @@ python -B -m ar2s.astra63.grasp_alignment --m8 "$m8" --output outputs/astra63_dr
 
 省略 `--m8` 时读取历史样例。仅传 `--m8` 时基线和精细背景仍须与样例匹配。切换整组输入时，请同时传 [`--inputs`](#r6-2)。发布视频必须展示交接文件指定的候选。[R10.4](./changes/R10.4-working-friction.md) 允许新搜索使用 M8 选定的倍率，固定 c008 回放仍使用历史 0.75 倍。
 
+**可选补试**　新搜索加 `--friction-sweep 2`，只在整轮任务未成功时固定最佳合格非零位移，按 M8 拟合顺序最多再试两档，成功即停。[何时补试与何时停止](./orchestration.md#friction-sweep) · [结果与预算](./changes/R10.5-friction-sweep.md)
+
 **交付或排查缺件时**，可单独核对全部候选、视频及上游来源。沿用上面的 `m8` 变量。
 
 ```bash
@@ -191,7 +193,7 @@ python -B -m ar2s.astra63.parameter_identification --validate "$m8/identificatio
 
 ## R2 · 正常执行和中断恢复共用候选结算
 
-同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L170-L199) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
+同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L171-L200) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
 
 ```text
 接受提案 → 先保存 calls、attempts、pending

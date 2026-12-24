@@ -99,7 +99,7 @@
 | 修复前 | 修复后 · `66200ee` |
 | --- | --- |
 | 首次运行的 `published/index.html` 中“方法和限制”“复现说明”都指向缺失的 `README.md` | [发布时](../../../ar2s/astra63/parameter_identification/artifacts.py#L45-L61)补齐[随包说明](../../../ar2s/astra63/parameter_identification/publication.md.in)，一并纳入清单。保留已有说明，扫描目录不变 |
-| 模拟执行异常时只有 `failure.json`，搜索页仍链接 `evaluation.json`。首次实跑未触发 | [搜索页](../../../ar2s/astra63/grasp_alignment/review.py#L122-L130)链接实际失败文件。未完成但已写评价的候选仍可查看 `evaluation.json` |
+| 模拟执行异常时只有 `failure.json`，搜索页仍链接 `evaluation.json`。首次实跑未触发 | [搜索页](../../../ar2s/astra63/grasp_alignment/review.py#L152-L160)链接实际失败文件。未完成但已写评价的候选仍可查看 `evaluation.json` |
 
 **离线复验**　在临时目录复用本次扫描、视频和帧数据，重新生成页面并校验清单。摩擦页 15 处、观测页 65 处、说明 8 处引用均可打开。清单仅多出 `README.md`，交接候选不变。重新生成的搜索页与首次页面逐字节一致，35 处引用可用。未新增模型请求或完整物理回放。
 
@@ -148,4 +148,4 @@ PYTHONPATH=tests python -B -m unittest \
 
 **审阅问题**　是否接受以三帧补标作为单独的恢复实验？本次只记录缺口，程序、样例与验收条件均未改动。保留原目录，后续另行授权的复验单独记录。本次停在 R10。
 
-**后续处理**　[R10.1](./R10.1-fine-mask-recovery.md) 已在另一目录复用 13 帧、修正 3 帧并构建精细包。原目录和首次结果保持不变。[R10.2](./R10.2-motion-observation-recovery.md)已离线恢复 8 批运动观测。[R10.3](./R10.3-friction-scan.md)完成五档扫描，选出 2 倍。[R10.4](./R10.4-working-friction.md)已生成本机 M8 发布包并离线核对 M9 交接。
+**后续处理**　[R10.1](./R10.1-fine-mask-recovery.md) 已在另一目录复用 13 帧、修正 3 帧并构建精细包。原目录和首次结果保持不变。[R10.2](./R10.2-motion-observation-recovery.md)已离线恢复 8 批运动观测。[R10.3](./R10.3-friction-scan.md)完成五档扫描，选出 2 倍。[R10.4](./R10.4-working-friction.md)已生成本机 M8 发布包并离线核对 M9 交接。[R10.5](./R10.5-friction-sweep.md#run) 从该发布包完成 2 倍搜索，c009 通过仿真验收，技术交付通过，未触发换档。接续记录见本机 `outputs/r10.2-recovery-FjMQtPcT/r10.5-check-o0GVHOSx/first.md`。首次独立重建仍记为受阻。

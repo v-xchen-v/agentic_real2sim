@@ -100,10 +100,13 @@ class SearchIntegrity(unittest.TestCase):
 
     def test_reject_conflicting_scores(self):
         self.state["candidates"].append(dict(self.ev, proposal=self.proposal))
-        for changes in (dict(fit_loss=1.0), dict(eligible=False), dict(task={})):
+        for changes in (dict(fit_loss=1.0), dict(eligible=False),
+                        dict(task=dict(self.ev['task'], lift_and_hold=False))):
             with self.subTest(changes=changes):
                 write_json(self.file, dict(self.ev, **changes))
                 self.check_blocked(r"c004.*evaluation.json.*history")
+        write_json(self.file, dict(self.ev, task={}))
+        self.check_blocked(r"c004.*evaluation.json.*task evidence")
 
     def test_reject_truncated_history(self):
         self.check_blocked(r"search_history.json", broken_history=True)
@@ -152,6 +155,12 @@ class SearchIntegrity(unittest.TestCase):
         self.check_blocked(r"c004.*override.json.*friction")
         self.state["candidates"].append(dict(self.ev, proposal=self.proposal))
         self.check_blocked(r"c004.*override.json.*friction")
+
+    def test_default_resume_rejects_committed_history_with_wrong_friction(self):
+        del self.state['pending']
+        other = SAMPLE.parent / 'cp2_m8_parameter_identification/candidates/mu_2p00/override.json'
+        self.exp.override = load_json(other)
+        self.check_blocked(r'c000.*override.json.*friction')
 
     def test_zero_cache_mismatch_blocks_saved_execution_and_evaluation(self):
         folder = self.output / 'candidates/c000'

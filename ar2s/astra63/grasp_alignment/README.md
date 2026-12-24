@@ -34,6 +34,18 @@ M9 在写入 `experiment.json` 前核对 `working_friction.json`、辨识报告�
 
 在 `experiment.json` 和 `alignment_report.json` 中查看 `working_friction`。例如历史样例为 `mu_0p75`，重建副本为 `mu_2p00`。两者的 `range_only` 均表示多个倍率表现接近，真实材料参数仍未知。[固定 c008 回放](../../../scripts/astra_replay_c008.py)继续要求历史 0.75 倍。[交接与复核](../../../docs/pipeline-refactoring/03-workflow.md#r4)
 
+### 只在整轮未成功时换倍率
+
+开始新搜索时可在上述命令末尾加 `--friction-sweep 2`，允许最多两次额外物理回放。默认 0 次，续跑保持相同设置。主搜索仍按原预算在同一倍率下探索位移。
+
+- 全部历史中只要有一个候选通过完整任务验收，就跳过补试。
+- 否则取数值有效且通过实拍对齐的最佳非零位移。按 M8 拟合损失依次试近似等效的其他倍率，只改变垫片滑动摩擦。每次从头回放，首次通过即停，不再请求模型。没有合格位移或备选倍率就停止。
+- 查看 `alignment_report.json` 的 `friction_sweep` 和页面的“摩擦补试”。每档证据在 `friction_sweep/<倍率候选 ID>/`。主搜索的选择、视频和保留集验证保持原归属。若补试成功，使用 `friction_sweep.source_candidate` 的位移和 `friction_sweep.selected_multiplier` 查找成功组合。[分支与证据](../../../docs/pipeline-refactoring/orchestration.md#friction-sweep)
+
+### 续跑和结果解读
+
+恢复时，历史中的每个候选都要有对应的评价或失败文件。有效回放如果缺少抓取、释放或放置判断，程序会停止。补试目录只复用本次报告已登记的尝试。页面丢失时，先用原交付清单核对两路视频。首次交付前中断则用 `render.json` 中的候选和视频摘要。遇到缺件或错配，保留现场并核对原文件。[恢复反例与复验方法](../../../docs/pipeline-refactoring/changes/R10.5-friction-sweep.md#review-2)
+
 历史兼容默认输出（新实验请显式传 `--output outputs/astra63_droid_checkpoint3/<run_id>`）：`samples/droid_one_rpl/cp2_m9_grasp_alignment/`。可用 `--output` 指定新实验目录。相同输入和源码下重复命令可继续已保存搜索；冻结源码或配置变化会拒绝续跑。已有 `selected_alignment.json` 时不继续搜索，也不重新向模型提供最终验证。
 
 首版实现 Astra loop：最多 10 个配置（含复用零偏移）、12 次模型调用；每轴单步 ±10 mm、累计 ±50 mm；连续 3 个数值有效候选未改善“任务验收优先、再比较拟合”的排序时停止。失败执行保留并占名额；越界/重复提议消耗模型调用。surface sweep 和额外自由机位请求尚未实现，本实验额外机位预算为零。

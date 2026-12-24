@@ -53,6 +53,9 @@ def compare():
         (work / "tests").mkdir()
         shutil.copy(ROOT / "tests/test_astra_search_recovery.py", work / "tests")
         shutil.copy(ROOT / "tests/astra_history_fixture.py", work / "tests")
+        # Keep the shared evaluation checks identical for both search implementations.
+        evaluator = Path(SEARCH).with_name("evaluator.py")
+        shutil.copy(ROOT / evaluator, work / evaluator)
         for version in (BASE[:7], "current"):
             if version == "current":
                 shutil.copy(ROOT / SEARCH, work / SEARCH)

@@ -27,19 +27,22 @@ def translate(model,payload,physics,delta):
     return payload,physics
 
 
-def model_for(exp,delta):
+def model_for(exp,delta,*,override=None):
     model=mujoco.MjModel.from_xml_path(str(exp.scene_path))
-    for o in exp.override['overrides']:
+    friction = exp.override if override is None else override
+    for o in friction['overrides']:
         require(np.array_equal(model.geom(o['geom']).friction,o['before']),'Friction source changed')
         model.geom(o['geom']).friction[:]=o['after']
     payload,physics=translate(model,exp.payload,exp.physics,delta)
     return model,payload,physics
 
 
-def execute(exp,folder,delta,reuse_zero=False):
+def execute(exp,folder,delta,reuse_zero=False,*,override=None):
+    require(not reuse_zero or override is None, 'Only the M8 working candidate can reuse zero states')
     folder.mkdir(parents=True,exist_ok=True);cache=folder/'cache';cache.mkdir(exist_ok=True)
-    model,payload,physics=model_for(exp,delta)
-    write_json(folder/'override.json',{'translation_world_m':list(delta),'friction':exp.override})
+    friction = exp.override if override is None else override
+    model,payload,physics=model_for(exp,delta,override=friction)
+    write_json(folder/'override.json',{'translation_world_m':list(delta),'friction':friction})
     write_json(folder/'initial_state.json',payload['initial_state'])
     data=reset_scene(model,payload['initial_state'])
     deepest=float(np.min(data.contact.dist[:data.ncon],initial=0))

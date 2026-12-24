@@ -11,7 +11,7 @@ from ..parameter_identification.scoring import score
 from ..scene_spec import sha256,require
 from .experiment import Experiment,CONFIG,DEFAULT_OUTPUT,arrays
 from .executor import execute,model_for
-from .evaluator import evaluate
+from .evaluator import check_evidence, evaluate
 from .proposer import best,memory,propose,validate
 from .review import Review
 from ..grasp_alignment_review.selection import rank,select,accepted
@@ -47,16 +47,7 @@ def _check_translation(record, cid, delta, source):
 def _check_evaluation(ev, cid, delta, source):
     require(ev.get('id') == cid, f"{source}: expected candidate id {cid}")
     _check_translation(ev, cid, delta, source)
-    require(type(ev.get('valid')) is bool and type(ev.get('eligible')) is bool,
-            f"{source}: invalid valid/eligible flags")
-    require(not ev['eligible'] or ev['valid'], f"{source}: invalid candidate cannot be eligible")
-    task = ev.get('task', {})
-    require(isinstance(task, dict) and isinstance(task.get('containment', {}), dict),
-            f"{source}: invalid task evidence")
-    loss = ev.get('fit_loss')
-    require(('fit_loss' in ev and loss is None and not ev['eligible']) or
-            (type(loss) in (int, float) and math.isfinite(loss)),
-            f"{source}: invalid fit_loss")
+    check_evidence(ev, source)
 
 
 def _saved_result(folder, delta, recorded, history_path):
@@ -70,7 +61,8 @@ def _saved_result(folder, delta, recorded, history_path):
         require(not saved.exists(), f"{folder}: both evaluation.json and failure.json exist")
         saved = failure
     if not saved.exists():
-        return recorded
+        require(recorded is None, f"{saved}: missing saved outcome for {cid} in search history")
+        return None
     ev = _read_record(saved)
     _check_evaluation(ev, cid, delta, saved)
     if saved == failure:
@@ -96,12 +88,12 @@ def _check_saved_parameters(exp, folder, delta):
                     f"{cache}: zero cache differs from the M8 working candidate")
 
 
-def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
+def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None, friction_sweep=0):
     output = output.resolve()
     if m8 is not None:
         require(not output.is_relative_to(m8.resolve()) and not output.is_relative_to(DEFAULT_OUTPUT.parent),
                 'Use a search output outside the M8 input and frozen sample')
-    exp = Experiment(m8=m8, output=output, inputs=inputs)
+    exp = Experiment(m8=m8, output=output, inputs=inputs, friction_sweep=friction_sweep)
 
     history_path = output / 'search_history.json'
     # A dangling link is a failed resume, even though exists() returns False.
@@ -116,6 +108,15 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
                 f"{history_path}: invalid {key}")
     history = state['candidates']
     attempts = state['attempts']
+    # The pending candidate is checked against its proposal by settle_pending below.
+    pending = state.get('pending')
+    for row in history:
+        if isinstance(pending, dict) and row.get('id') == pending.get('id'):
+            continue
+        folder = output / 'candidates' / row['id']
+        _saved_result(folder, row['translation_world_m'], row, history_path)
+        if row.get('valid'):  # Even a non-winning valid row can be a proposal parent.
+            _check_saved_parameters(exp, folder, row['translation_world_m'])
 
     def save():
         write_json(history_path, state)
@@ -240,6 +241,14 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
             save()
         write_json(output/'selected_alignment.json',{'candidate_id':chosen['id'],'translation_world_m':chosen['translation_world_m'],'locked_before_validation':True,'selection_rule':CONFIG['selection_policy'],'status':select(history)['status'],'stop_reason':state['stop_reason']})
     selected=load_json(output/'selected_alignment.json');chosen=next(r for r in history if r['id']==selected['candidate_id'])
+    if friction_sweep:
+        from .friction_sweep import sweep
+        require(state.get('stop_reason') in ('astra_stop', 'budget_exhausted', 'no_improvement_patience')
+                and 'pending' not in state and selected['stop_reason'] == state['stop_reason']
+                and selected['translation_world_m'] == chosen['translation_world_m']
+                and selected['candidate_id'] == best(history)['id']
+                and selected['status'] == select(history)['status'], 'Incomplete or conflicting primary selection')
+        supplement = sweep(exp, output, history)
     if not (output/'validation.json').exists():
         folder=output/'candidates'/chosen['id'];states=arrays(folder/'cache/states.npz');cat=load_json(folder/'catalogue.json')
         held=[r for r in exp.observations if r['split']=='holdout'];validation=score(states,cat,exp.payload['cameras'],exp.features,held,exp.m8config)
@@ -252,11 +261,14 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
             'selection_policy':CONFIG['selection_policy'],'selection_status':select(history)['status'],'task_success_demonstrated':accepted(chosen),
             'working_friction':exp.working_friction,
             'limitations':[f'Only whole-scene translation under fixed pad friction x{exp.working_friction["multiplier"]:g}. No hardware/control correction.','Real annotations and same-episode validation reused from M8; not independent truth.','Surface sweep and extra-view actions deferred.']}
+    if friction_sweep:
+        report['friction_sweep'] = supplement
+        report['total_physics_attempts'] = report['physics_attempts'] + len(supplement['attempts'])
     write_json(output/'alignment_report.json',report)
     for r in history:
         if r.get('valid'):review.sheet(output/'candidates'/r['id'],r['translation_world_m'])
     review.real_sheet(output)
-    if not (output/'render.json').exists():review.publish(output,history,chosen)
+    review.publish(output,history,chosen,sweep=report.get('friction_sweep'))
     assets=[{'path':str(p.relative_to(output)),'bytes':p.stat().st_size,'sha256':sha256(p)} for p in sorted(output.rglob('*')) if p.is_file() and p.name!='alignment_package.json']
     write_json(output/'alignment_package.json',{'schema_version':'ar2s.astra63.grasp_alignment.v1','selected_candidate':chosen['id'],'loadable_scene':f'candidates/{chosen["id"]}/cache/scene.mjb','viewer':'index.html','assets':assets,'report':'alignment_report.json'})
     print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)

@@ -334,6 +334,12 @@ def worker(mode):
         history = B/'search/search_history.json'
         other = A/'partial-history.json'
         first = read(A/M9/'search_history.json')['candidates'][0]
+        zero = B/'search/candidates/c000'
+        source = B/M8/'candidates/mu_0p75'
+        shutil.copytree(source/'cache', zero/'cache')
+        write(zero/'override.json', dict(translation_world_m=first['translation_world_m'],
+                                         friction=read(source/'override.json')))
+        write(zero/'evaluation.json', first)
         write(other, dict(candidates=[first], attempts=[], calls=0, stale=0))
         shutil.copyfile(other, history)
         with patch.object(search, 'Review'):

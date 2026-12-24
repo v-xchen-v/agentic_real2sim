@@ -46,7 +46,11 @@
 
 ## 本轮进展
 
-**[R10.4 · M9 从 M8 读取工作摩擦](./changes/R10.4-working-friction.md)。** 0.75 和 2 倍交接均通过离线验证。模型只提议位移，主搜索期间固定倍率。历史固定 c008 继续使用 0.75 倍。
+**[R10.5 · 重建副本已完成 M9 搜索与技术交付](./changes/R10.5-friction-sweep.md#run)**　2 倍下 9 次新回放有 8 次通过仿真验收，选中 c009，整体平移 `[-7.5, 0, 0] mm`。[条件补试](./orchestration.md#friction-sweep)跳过，额外回放 0 次。换档效果未实测，人工未复核。打开本机 `outputs/r10.2-recovery-FjMQtPcT/search/index.html` 查看双机位对照。
+
+[第二轮恢复修复](./changes/R10.5-friction-sweep.md#review-2)已通过离线复验。缺失任务证据、未登记的补试目录和丢失的主搜索评价都会阻止继续补试。恢复页面会先核对两路视频，避免用旧实验画面覆盖本次交付。
+
+**[R10.4 · M9 从 M8 读取工作摩擦](./changes/R10.4-working-friction.md)。** 0.75 和 2 倍交接均通过离线验证。模型只提议位移，主搜索期间固定倍率。历史固定 c008 继续使用 0.75 倍。[续跑时核对已结算候选](./changes/R10.5-friction-sweep.md#review)也适用于关闭补试的实验。
 
 **[R10.3 · 五档摩擦扫描通过](./changes/R10.3-friction-scan.md)。** 5 次回放全部完成，零新增模型请求。本次按拟合损失选出 2 倍，原 M9 入口只接受 0.75 倍。[对照实验](./changes/R10.3-friction-scan.md#comparison)表明，只改变观测的不确定度就足以交换两档的名次。两次结论均为 `range_only`。
 
@@ -72,7 +76,7 @@
 
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
 - **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
-- **工程线下一步**　[Review R10.4](#r10-4-next)。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
+- **工程线下一步**　[Review R10.5](#r10-5-next)，核对恢复修复、c009 的选择和补试跳过依据。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -100,6 +104,12 @@
 3. **交给人审阅**　记录回链计划的固定编号，计划行链接记录。分开写验收与人工 Review 状态。更新本页进展，给出下一项提示词后停下。若受阻，保留首个缺口。收到人工意见后再记决定和复验结果。
 
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
+
+<a name="r10-5-next"></a>
+
+### R10.5 · 摩擦补试
+
+> Review R10.5。按[第二轮修复](./changes/R10.5-friction-sweep.md#review-2)检查任务证据缺失、未登记目录、主搜索评价丢失和视频错配能否被拦截。复核[第一轮恢复规则](./changes/R10.5-friction-sweep.md#review)，并按[实跑记录](./changes/R10.5-friction-sweep.md#run)核对 2 倍 c009、9 次回放和补试 0 次。区分原版本交付与新版离线复验。只读，不启动搜索或回放。
 
 <a name="r10-4-next"></a>
 

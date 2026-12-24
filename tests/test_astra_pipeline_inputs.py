@@ -605,6 +605,12 @@ class SelectedInputs(InputFixture, unittest.TestCase):
                     history.symlink_to(target)
 
                 if case in ('local', 'local-link'):
+                    zero = out / 'candidates/c000'
+                    source = self.m8 / 'candidates/mu_0p75'
+                    shutil.copytree(source / 'cache', zero / 'cache')
+                    write_json(zero / 'override.json', dict(translation_world_m=first['translation_world_m'],
+                                                           friction=load_json(source / 'override.json')))
+                    write_json(zero / 'evaluation.json', first)
                     with self.assertRaises(InterruptedError):
                         search.run(out, m8=self.m8, inputs=self.inputs)
                     propose.assert_called_once()

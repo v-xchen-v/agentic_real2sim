@@ -1,4 +1,5 @@
 """Numerical, contact, relative-pose and closure evidence for every candidate."""
+import math
 import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -8,7 +9,29 @@ from ..parameter_identification.contacts import diagnose
 from ..parameter_identification.scoring import score
 from ..replay_review.events import analyze
 from ..replay_review.render import set_recorded_state
+from ..scene_spec import require
 from .experiment import CONFIG
+
+
+def check_evidence(ev, source):
+    """Distinguish a negative task verdict from a missing one before ranking or retrying."""
+    require(isinstance(ev, dict) and type(ev.get('valid')) is bool and type(ev.get('eligible')) is bool,
+            f"{source}: invalid valid/eligible flags")
+    require(not ev['eligible'] or ev['valid'], f"{source}: invalid candidate cannot be eligible")
+    loss = ev.get('fit_loss')
+    require(('fit_loss' in ev and loss is None and not ev['eligible']) or
+            (type(loss) in (int, float) and math.isfinite(loss)),
+            f"{source}: invalid fit_loss")
+    task = ev.get('task', {})
+    require(isinstance(task, dict) and isinstance(task.get('containment', {}), dict),
+            f"{source}: invalid task evidence")
+    if ev['valid']:
+        containment = task.get('containment', {})
+        flags = (task.get('lift_and_hold'), task.get('placement_success'),
+                 containment.get('final_settled_in_assumed_bowl'), containment.get('contained_all_tail_samples'),
+                 containment.get('rest_all_tail_samples'), containment.get('bowl_contact_all_tail_samples'),
+                 containment.get('gripper_released'))
+        require(all(type(flag) is bool for flag in flags), f"{source}: incomplete task evidence")
 
 
 def closure_trace(model,states,cat,payload,observed):

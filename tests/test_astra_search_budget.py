@@ -11,6 +11,7 @@ import numpy as np
 from ar2s.astra63.astra_client import write_json
 from ar2s.astra63.checkpoint_contract import load_json
 from ar2s.astra63.grasp_alignment import search
+from astra_history_fixture import seed_history
 
 
 CALL = Path(__file__).resolve().parents[1] / "samples/droid_one_rpl/cp2_m9_grasp_alignment/calls/007"
@@ -60,7 +61,7 @@ class SearchBudget(unittest.TestCase):
 
             with (
                 redirect_stdout(StringIO()),
-                patch.object(search, "Experiment"),
+                patch.object(search, "Experiment", return_value=seed_history(output, self.initial['candidates'])),
                 patch.object(search, "Review"),
                 patch.object(search, "propose", side_effect=propose) as ask,
                 patch.object(search, "execute") as execute,
@@ -120,12 +121,13 @@ class SearchBudget(unittest.TestCase):
         with (
             TemporaryDirectory() as tmp,
             redirect_stdout(StringIO()),
-            patch.object(search, "Experiment"),
+            patch.object(search, "Experiment") as experiment,
             patch.object(search, "Review"),
             patch.object(search, "execute") as execute,
             patch.object(search, "arrays", side_effect=BeforeHoldout),
         ):
             output = Path(tmp).resolve()
+            experiment.return_value = seed_history(output, self.initial['candidates'])
             history = output / "search_history.json"
             selection = output / "selected_alignment.json"
             write_json(history, self.initial)
@@ -166,10 +168,11 @@ class SearchBudget(unittest.TestCase):
         stop = dict(call=7, status="stop", proposal=self.zero)
         stopped = dict(self.initial, calls=8, attempts=self.initial["attempts"] + [stop], stop_reason="astra_stop")
         pending = dict(id="c008", delta=[-0.007, -0.007, 0.003], proposal=self.proposal)
-        with (TemporaryDirectory() as tmp, patch.object(search, "Experiment"),
+        with (TemporaryDirectory() as tmp, patch.object(search, "Experiment") as experiment,
               patch.object(search, "Review"), patch.object(search, "propose", side_effect=AssertionError) as ask,
               patch.object(search, "execute") as execute):
             output = Path(tmp)
+            experiment.return_value = seed_history(output, self.initial['candidates'])
             history = output / "search_history.json"
             for changes in (dict(pending=pending), dict(candidates=[]), dict(attempts=self.initial["attempts"])):
                 with self.subTest(conflict=next(iter(changes))):

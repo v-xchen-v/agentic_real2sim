@@ -32,7 +32,7 @@
 | 末段静止在假设的碗内 | 是 | 是 |
 | 完整任务 | 通过 | 未通过 |
 
-[`evaluate`](../../ar2s/astra63/grasp_alignment/evaluator.py#L91-L102) 生成证据。[`select`](../../ar2s/astra63/grasp_alignment_review/selection.py) 按以下次序消费证据。
+[`evaluate`](../../ar2s/astra63/grasp_alignment/evaluator.py#L114-L125) 生成证据。[`select`](../../ar2s/astra63/grasp_alignment_review/selection.py) 按以下次序消费证据。
 
 1. 先排除数值无效、拟合损失非有限值或对齐不合格的候选。当前配置要求接触前罐子和静态碗的两项中位误差各不超过 20 px。
 2. 再查稳定抓起、释放、末段持续在碗内并静止等证据。只看最后一帧会放过 c009。

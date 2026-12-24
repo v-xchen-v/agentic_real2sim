@@ -6,7 +6,7 @@ from pathlib import Path
 import cv2
 import mujoco
 import numpy as np
-from ..checkpoint_contract import load_json
+from ..checkpoint_contract import load_json, local_file
 from ..replay_inputs import check_reference
 from ..replay_review.render import set_recorded_state,Encoder,check_video
 from ..static_background.model import make_model,set_background_mode,scene_options,hide_support
@@ -88,7 +88,37 @@ class Review:
             panels.append(np.hstack(tiles))
         require(cv2.imwrite(str(path),np.vstack(panels),[cv2.IMWRITE_JPEG_QUALITY,90]),'Cannot write real sheet');return path
 
-    def publish(self,output,history,selected):
+    def publish(self,output,history,selected,*,sweep=None):
+        working = self.exp.working_friction
+        if (output / 'render.json').exists():
+            rendered = load_json(local_file(output, 'render.json'))
+            require(rendered['source_M8_display_candidate'] == working['id'], 'Saved M9 video source changed')
+            videos = rendered['videos']
+            require(set(videos) == set(self.exp.payload['cameras']), 'Saved M9 camera set changed')
+            # Prefer the published inventory. Before the first publication only render.json exists.
+            if (output / 'alignment_package.json').exists():
+                package = load_json(local_file(output, 'alignment_package.json'))
+                require(package['selected_candidate'] == selected['id'], 'Published M9 candidate changed')
+                assets = {item['path']: item['sha256'] for item in package['assets']}
+                hashes = {role: assets.get(f'videos/{role}.mp4') for role in videos}
+            else:
+                require(rendered.get('selected_candidate') == selected['id'], 'Saved M9 candidate changed')
+                hashes = rendered.get('video_sha256', {})
+            for role, video in videos.items():
+                name = f'videos/{role}.mp4'
+                require(video['path'] == name and sha256(local_file(output, name)) == hashes.get(role),
+                        f'{name}: saved M9 video changed')
+        else:
+            videos = self.render_videos(output, selected)
+            write_json(output / 'render.json', dict(
+                videos=videos, physics_steps=0, source_M8_display_candidate=working['id'],
+                selected_candidate=selected['id'],
+                video_sha256={role: sha256(output / v['path']) for role, v in videos.items()},
+                support_outline='cyan; moved physical support, background/cameras fixed'))
+        # Rendering can finish before the page is written. Rebuild the cheap page on resume.
+        self.write_page(output, history, selected, videos, multiplier=working['multiplier'], sweep=sweep)
+
+    def render_videos(self, output, selected):
         folder=output/'candidates'/selected['id'];states=arrays(folder/'cache/states.npz');cat=load_json(folder/'catalogue.json')
         self.set_shift(selected['translation_world_m'])
         (output/'videos').mkdir(exist_ok=True);data=mujoco.MjData(self.model);videos={}
@@ -116,11 +146,10 @@ class Review:
                         if f['frame_index']%150==0:print(f'M9 video {role}: {f["frame_index"]}/616',flush=True)
             finally:decoder.release();encoder.close()
             videos[role]={'path':str(path.relative_to(output)),'probe':check_video(path,616,1920,424,30)}
-        write_json(output/'render.json',{'videos':videos,'physics_steps':0,'source_M8_display_candidate':working['id'],'support_outline':'cyan; moved physical support, background/cameras fixed'})
-        self.write_page(output, history, selected, videos, multiplier=working['multiplier'])
+        return videos
 
     @staticmethod
-    def write_page(output, history, selected, videos, *, multiplier):
+    def write_page(output, history, selected, videos, *, multiplier, sweep=None):
         rows=[]
         for r in history:
             if 'fit_loss' not in r:continue
@@ -135,6 +164,13 @@ class Review:
         for role,v in videos.items():page+=f'<h2>{role}</h2><video controls preload="metadata" src="{v["path"]}"></video>'
         page+='<p><button onclick="document.querySelectorAll(\'video\').forEach(v=>{v.currentTime=7;v.play()})">从抓取前 7s 播放</button><button onclick="document.querySelectorAll(\'video\').forEach(v=>v.pause())">暂停全部</button></p><table><tr><th>候选</th><th>绝对平移 mm</th><th>拟合损失</th><th>通过对齐门槛</th><th>最大底部离桌 mm</th><th>持续抓起</th><th>末态判断</th></tr>'+''.join(rows)+'</table>'
         page+='<p><a href="alignment_report.json">报告</a> · <a href="search_memory.json">尝试历史</a> · <a href="validation.json">锁定后的复查</a></p>'
+        if sweep and sweep['attempts']:
+            page += (f'<h2>摩擦补试</h2><p>固定主搜索 {sweep["source_candidate"]} 的位移。'
+                     '上方视频和保留集复查仅对应主搜索。</p><ul>')
+            for attempt in sweep['attempts']:
+                outcome = '未通过' if attempt['rejection_reasons'] else '通过任务验收'
+                page += f'<li><a href="{attempt["evaluation"]}">{attempt["multiplier"]:g} 倍</a> · {outcome}</li>'
+            page += f'</ul><p>停止原因 {sweep["stop_reason"]}</p>'
         for r in history:
             p=output/'candidates'/r['id']/'cache/evidence.jpg'
             if p.exists():page+=f'<details><summary>{r["id"]} 拟合时刻对照</summary><img src="real_fit.jpg"><img src="{p.relative_to(output)}"></details>'
