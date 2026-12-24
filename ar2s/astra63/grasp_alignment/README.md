@@ -2,7 +2,7 @@
 
 当前归属 **CP3-M2**。旧实验中的 CP2-M9 编号、schema 和缓存路径保留；[检查点映射](../../../docs/astra-checkpoints.md)说明新边界。
 
-在原机器人命令、控制器、质量/惯量、几何和 0.75 倍工作摩擦固定时，Astra 根据已执行候选、接触点、实际闭合和 real/sim 证据，提议罐子、碗和有限支撑的整体世界坐标平移。每条新候选都从 t=0 运行完整 20.475 秒。原 AR2S 和 CP2-M1～M7 和 CP3-M1 不被修改。
+每次搜索先读取 M8 发布包选出的工作摩擦倍率。搜索期间倍率、机器人命令、控制器、质量、惯量和几何保持不变。Astra 根据已执行候选、接触点、实际闭合和实拍与仿真对照，提议罐子、碗和有限支撑的整体世界坐标平移。每个新候选都从 t=0 运行完整 20.475 秒。
 
 ```text
 CP3-M1 工作摩擦 + CP2-M3 场景 + CP2-M1 命令/标定 + CP3-M1 真实标注
@@ -21,7 +21,18 @@ MUJOCO_GL=egl /Data/agentic_real2sim_xichen6/envs/cp2-sim/bin/python \
   -m ar2s.astra63.grasp_alignment --output outputs/astra63_droid_checkpoint3/m2_task_first
 ```
 
-默认读取历史 M8 样例。使用新发布结果时，在上述命令中增加 `--m8 <M8 发布目录>`，并将输出放在输入包和历史样例之外。程序直接读取该目录的 `working_friction.json`，核对本次使用的候选和元数据。所选候选缺件、清单版本不符或跨候选引用都会在写入 `experiment.json` 前停止。检查所有候选和视频时另用 M8 的 `--validate`。发布视频用于最终对比，当前流程要求它展示 0.75 倍候选，且基线和精细背景与样例相符。[文件用途和运行命令](../../../docs/pipeline-refactoring/03-workflow.md#r4)
+默认读取历史 M8 样例。改变工作倍率时，直接传入对应的 M8 发布包。使用自己的基线和精细背景时还要指定同一实验的输入清单。以下命令会启动真实搜索，可能消耗模型调用和物理回放预算。
+
+```bash
+b=outputs/B
+MUJOCO_GL=egl /Data/agentic_real2sim_xichen6/envs/cp2-sim/bin/python \
+  -m ar2s.astra63.grasp_alignment --inputs "$b/inputs.json" \
+  --m8 "$b/published" --output "$b/search"
+```
+
+M9 在写入 `experiment.json` 前核对 `working_friction.json`、辨识报告、候选文件和视频中的展示候选。仅接收 `provisional_working_candidate`。缺件、跨候选引用、来源或视频候选错配均会停止。仅传 `--m8` 时基线与精细背景仍须匹配历史样例。核对完整包和所有视频可使用 M8 的 `--validate`。
+
+在 `experiment.json` 和 `alignment_report.json` 中查看 `working_friction`。例如历史样例为 `mu_0p75`，重建副本为 `mu_2p00`。两者的 `range_only` 均表示多个倍率表现接近，真实材料参数仍未知。[固定 c008 回放](../../../scripts/astra_replay_c008.py)继续要求历史 0.75 倍。[交接与复核](../../../docs/pipeline-refactoring/03-workflow.md#r4)
 
 历史兼容默认输出（新实验请显式传 `--output outputs/astra63_droid_checkpoint3/<run_id>`）：`samples/droid_one_rpl/cp2_m9_grasp_alignment/`。可用 `--output` 指定新实验目录。相同输入和源码下重复命令可继续已保存搜索；冻结源码或配置变化会拒绝续跑。已有 `selected_alignment.json` 时不继续搜索，也不重新向模型提供最终验证。
 

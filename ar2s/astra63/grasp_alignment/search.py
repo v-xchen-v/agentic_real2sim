@@ -83,6 +83,19 @@ def _saved_result(folder, delta, recorded, history_path):
     return ev
 
 
+def _check_saved_parameters(exp, folder, delta):
+    path = folder / 'override.json'
+    saved = _read_record(path)
+    _check_translation(saved, folder.name, delta, path)
+    require(saved.get('friction') == exp.override,
+            f"{path}: saved friction differs from the M8 working candidate")
+    if folder.name == 'c000':
+        for key in ('states', 'contacts'):
+            cache = folder / 'cache' / f'{key}.npz'
+            require(cache.is_file() and sha256(cache) == exp.working[key]['sha256'],
+                    f"{cache}: zero cache differs from the M8 working candidate")
+
+
 def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
     output = output.resolve()
     if m8 is not None:
@@ -110,6 +123,8 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
     def candidate(cid, delta, proposal=None, reuse=False, recorded=None):
         folder = output / 'candidates' / cid
         ev = _saved_result(folder, delta, recorded, history_path)
+        if ev is not None and not (folder / 'failure.json').exists():
+            _check_saved_parameters(exp, folder, delta)
         if recorded is not None:
             return ev
         if ev is not None and (folder / 'failure.json').exists():
@@ -120,8 +135,7 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
         states_path = folder / 'cache/states.npz'
         if ev is None and execution_path.exists():
             execution = _read_record(execution_path)
-            override = folder / 'override.json'
-            _check_translation(_read_record(override), cid, delta, override)
+            _check_saved_parameters(exp, folder, delta)
             catalogue = _read_record(folder / 'catalogue.json')
             states = _read_cache(states_path)
             contacts = _read_cache(folder / 'cache/contacts.npz')
@@ -236,7 +250,8 @@ def run(output=DEFAULT_OUTPUT, *, m8=None, inputs=None):
             'physics_attempts':len(history)-1,'zero_reused':True,'proposal_attempts':state['calls'],'model_calls':len(list((output/'calls').glob('*/response.json'))),'stop_reason':state['stop_reason'],
             'configurations':len(history),'history_adaptation_used':True,'history_benefit_comparatively_validated':False,
             'selection_policy':CONFIG['selection_policy'],'selection_status':select(history)['status'],'task_success_demonstrated':accepted(chosen),
-            'limitations':['Only whole-scene translation under fixed .75 friction; no hardware/control correction.','Real annotations and same-episode validation reused from M8; not independent truth.','Surface sweep and extra-view actions deferred.']}
+            'working_friction':exp.working_friction,
+            'limitations':[f'Only whole-scene translation under fixed pad friction x{exp.working_friction["multiplier"]:g}. No hardware/control correction.','Real annotations and same-episode validation reused from M8; not independent truth.','Surface sweep and extra-view actions deferred.']}
     write_json(output/'alignment_report.json',report)
     for r in history:
         if r.get('valid'):review.sheet(output/'candidates'/r['id'],r['translation_world_m'])

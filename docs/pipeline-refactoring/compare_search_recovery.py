@@ -43,7 +43,7 @@ def compare():
         "ar2s/__init__.py", "ar2s/astra63", "ar2s/droid_sim/__init__.py",
         "ar2s/droid_sim/scene/__init__.py", "ar2s/droid_sim/scene/robot_profile.py",
         f"{SAMPLE}/calls/003/memory.json", f"{SAMPLE}/calls/003/proposal.json",
-        f"{SAMPLE}/candidates/c004/evaluation.json",
+        f"{SAMPLE}/candidates/c004/evaluation.json", f"{SAMPLE}/candidates/c004/override.json",
     ]
     archive = subprocess.check_output(["git", "archive", "--format=zip", BASE, "--", *files], cwd=ROOT)
     with TemporaryDirectory() as tmp:
@@ -52,6 +52,7 @@ def compare():
             package.extractall(work)
         (work / "tests").mkdir()
         shutil.copy(ROOT / "tests/test_astra_search_recovery.py", work / "tests")
+        shutil.copy(ROOT / "tests/astra_history_fixture.py", work / "tests")
         for version in (BASE[:7], "current"):
             if version == "current":
                 shutil.copy(ROOT / SEARCH, work / SEARCH)

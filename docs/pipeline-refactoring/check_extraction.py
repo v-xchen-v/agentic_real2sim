@@ -15,6 +15,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'tests'))
+from astra_history_fixture import seed_history
 from ar2s.astra63 import scene_spec
 from ar2s.astra63.dimension_consensus import aggregate_dimensions
 from ar2s.astra63.grasp_alignment import proposer, search
@@ -97,9 +99,10 @@ class Extraction(unittest.TestCase):
         prior = read(ALIGN / "calls/007/memory.json")
         bad = dict(read(ALIGN / "calls/007/proposal.json"), delta_world_mm=[11, 0, 0])
         state = dict(candidates=prior["candidates"], attempts=prior["attempts"], calls=7, stale=0)
-        with TemporaryDirectory() as tmp, patch.object(search, "Experiment"), patch.object(search, "Review"), \
+        with TemporaryDirectory() as tmp, patch.object(search, "Experiment") as experiment, patch.object(search, "Review"), \
              patch.object(search, "execute") as run, patch.object(search, "propose", side_effect=[bad, StopIteration]) as ask:
             path = Path(tmp) / "search_history.json"
+            experiment.return_value = seed_history(path.parent, state['candidates'])
             path.write_text(json.dumps(state))
             with redirect_stdout(StringIO()), self.assertRaises(StopIteration):
                 search.run(Path(tmp))
@@ -115,11 +118,14 @@ class Extraction(unittest.TestCase):
         ev = read(ALIGN / "candidates/c008/evaluation.json")
         state = dict(candidates=memory["candidates"], calls=8, attempts=memory["attempts"], stale=0,
                      pending=dict(id="c008", delta=ev["translation_world_m"], proposal=proposal))
-        with TemporaryDirectory() as tmp, patch.object(search, "Experiment"), \
+        with TemporaryDirectory() as tmp, patch.object(search, "Experiment") as experiment, \
              patch.object(search, "execute") as run, patch.object(search, "Review", side_effect=StopIteration):
             folder = Path(tmp) / "candidates/c008"
             folder.mkdir(parents=True)
             (folder / "evaluation.json").write_text(json.dumps(ev))
+            override = read(ALIGN / "candidates/c008/override.json")
+            search.write_json(folder / "override.json", override)
+            experiment.return_value = seed_history(Path(tmp), state['candidates'])
             path = Path(tmp) / "search_history.json"
             path.write_text(json.dumps(state))
             with self.assertRaises(StopIteration):  # Stop after pending recovery.
@@ -147,7 +153,7 @@ class Extraction(unittest.TestCase):
                 write(path, value)
 
             with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), \
-                 patch.object(search, "Experiment"), patch.object(search, "Review"), \
+                 patch.object(search, "Experiment") as experiment, patch.object(search, "Review"), \
                  patch.object(search, "write_json", side_effect=save), patch.object(search, "execute") as run, \
                  patch.object(search, "propose", side_effect=[proposal, StopIteration]) as ask:
                 path = Path(tmp) / "search_history.json"
@@ -155,6 +161,9 @@ class Extraction(unittest.TestCase):
                 folder = path.parent / "candidates/c004"
                 folder.mkdir(parents=True)
                 write(folder / "evaluation.json", read(ALIGN / "candidates/c004/evaluation.json"))
+                override = read(ALIGN / "candidates/c004/override.json")
+                write(folder / "override.json", override)
+                experiment.return_value = seed_history(path.parent, initial['candidates'])
                 if interrupt:
                     with self.assertRaises(InterruptedError):
                         search.run(path.parent)

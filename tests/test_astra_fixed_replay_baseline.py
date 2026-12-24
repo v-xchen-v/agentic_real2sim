@@ -67,7 +67,7 @@ def retain(case_id, evidence):
 
 class FixedReplayBaselineTests(unittest.TestCase):
     def run_case(self, *, missing_review=False, task_failed=False,
-                 changed_states=False, corrupt_source=False):
+                 changed_states=False, corrupt_source=False, multiplier=0.75):
         outer = load_script('astra_sample')
         replay = load_script('astra_replay_c008')
         selected = read(HISTORY / 'selected_alignment.json')
@@ -95,7 +95,7 @@ class FixedReplayBaselineTests(unittest.TestCase):
 
             def experiment():
                 trace.append('experiment')
-                return object()
+                return types.SimpleNamespace(working={'multiplier': multiplier})
 
             def execute(exp, folder, delta, reuse):
                 trace.append('execute:' + folder.name)
@@ -229,6 +229,13 @@ class FixedReplayBaselineTests(unittest.TestCase):
         self.assertTrue(e['page_labeled_fixed'])
         self.assertFalse(e['stderr_nonempty'])
         retain('B1-sim', e)
+
+    def test_fixed_c008_refuses_another_working_multiplier_before_execution(self):
+        e = self.run_case(multiplier=2)
+        self.assertEqual(e['return_code'], 1)
+        self.assertIn('requires 0.75 working friction', e['child_failure'][0]['message'])
+        self.assertFalse(e['output_exists'])
+        self.assertFalse(any(item.startswith('execute:') for item in e['trace']))
 
     def test_missing_review_assets_currently_fail_after_execution(self):
         e = self.run_case(missing_review=True)

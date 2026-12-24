@@ -152,19 +152,20 @@ python scripts/astra_sample.py cp2 outputs/my_cp2
 
 ## R4 · 扫描写出工作摩擦，搜索直接读取
 
-**日常只要给 M9 一个 M8 发布目录。** [M8 扫描](../../ar2s/astra63/parameter_identification/bundle.py#L130-L146)自动写出 `working_friction.json`。[发布](../../ar2s/astra63/parameter_identification/artifacts.py#L45-L76)补充视频并更新交接文件。无需手工挑候选、复制文件或先跑整包校验。
+**给 M9 指定 M8 发布目录即可传递工作倍率。** [M8 扫描](../../ar2s/astra63/parameter_identification/bundle.py#L168-L183)自动写出 `working_friction.json`。[发布](../../ar2s/astra63/parameter_identification/artifacts.py#L45-L92)补充视频并更新交接文件。无需手工挑候选、复制文件或先跑整包校验。
 
 ```text
-M8 选出 0.75 → M9 读取工作摩擦 → 复用零位移结果 c000 → 尝试新的位移
+M8 选出工作候选 → M9 验证交接 → 复用同一候选作为 c000 → 固定倍率，只搜索位移
 ```
 
 ### 为什么要留这些文件？
 
 | 文件 | 在这次实验里起什么作用 |
 | --- | --- |
-| `working_friction.json` | 告诉搜索用哪组结果。本例是 `mu_0p75`。原结论 `range_only` 表示多个倍率表现接近，无法断定真实材料系数。 |
-| `cache/states.npz` 和 `cache/contacts.npz` | 保存物体和机器人的运动轨迹、接触记录。M8 已跑过 0.75 倍且场景没有平移的实验，M9 [直接复用](../../ar2s/astra63/grasp_alignment/executor.py#L52-L70)作为 c000。改变位移后要重新仿真。 |
-| `experiment.json` | [首次搜索记下输入和设置](../../ar2s/astra63/grasp_alignment/experiment.py#L83-L118)，这一步叫冻结。续跑时对照这份记录，避免用新参数接着算旧实验。 |
+| `working_friction.json` | M8 声明工作候选。历史样例选出 `mu_0p75`，[重建副本](./changes/R10.3-friction-scan.md)选出 `mu_2p00`。两者均为 `range_only`，多个倍率表现接近，真实材料系数仍未知。 |
+| `cache/states.npz` 和 `cache/contacts.npz` | M9 [复用](../../ar2s/astra63/grasp_alignment/executor.py#L52-L70)所选倍率下的零位移状态和接触记录作为 c000。改变位移后，使用同一候选的垫片参数重新仿真。 |
+| `experiment.json` | [首次搜索记下输入和设置](../../ar2s/astra63/grasp_alignment/experiment.py#L98-L142)，这一步叫冻结。续跑时对照这份记录。更换 M8 包或源码版本请使用新输出目录。 |
+| `alignment_report.json` 和 `render.json` | 报告中的 `working_friction` 与实验记录一致。`source_M8_display_candidate` 指向对比视频中间一栏的来源。 |
 
 初始化就是读入实验需要的资料。文件名相同，内容也可能不同，例如把 0.50 倍的接触记录复制到 0.75 倍目录。**摘要**是从文件内容算出的一小段值。程序对照 M8 清单里的摘要，就能发现文件被换过。启动搜索只核对当前候选的五份文件和必要的元数据，其他倍率的轨迹留到整包检查时再读。
 
@@ -178,7 +179,7 @@ m8=samples/droid_one_rpl/cp2_m8_parameter_identification
 python -B -m ar2s.astra63.grasp_alignment --m8 "$m8" --output outputs/astra63_droid_checkpoint3/new_alignment
 ```
 
-省略 `--m8` 时读取历史样例。两个入口都要求发布视频展示 0.75 倍候选，基线和精细背景与样例匹配。切换整组输入时，请同时传 [`--inputs`](#r6-2)。
+省略 `--m8` 时读取历史样例。仅传 `--m8` 时基线和精细背景仍须与样例匹配。切换整组输入时，请同时传 [`--inputs`](#r6-2)。发布视频必须展示交接文件指定的候选。[R10.4](./changes/R10.4-working-friction.md) 允许新搜索使用 M8 选定的倍率，固定 c008 回放仍使用历史 0.75 倍。
 
 **交付或排查缺件时**，可单独核对全部候选、视频及上游来源。沿用上面的 `m8` 变量。
 
@@ -190,7 +191,7 @@ python -B -m ar2s.astra63.parameter_identification --validate "$m8/identificatio
 
 ## R2 · 正常执行和中断恢复共用候选结算
 
-同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L156-L185) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
+同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L170-L199) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
 
 ```text
 接受提案 → 先保存 calls、attempts、pending

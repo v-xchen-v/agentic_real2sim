@@ -46,6 +46,8 @@
 
 ## 本轮进展
 
+**[R10.4 · M9 从 M8 读取工作摩擦](./changes/R10.4-working-friction.md)。** 0.75 和 2 倍交接均通过离线验证。模型只提议位移，主搜索期间固定倍率。历史固定 c008 继续使用 0.75 倍。
+
 **[R10.3 · 五档摩擦扫描通过](./changes/R10.3-friction-scan.md)。** 5 次回放全部完成，零新增模型请求。本次按拟合损失选出 2 倍，原 M9 入口只接受 0.75 倍。[对照实验](./changes/R10.3-friction-scan.md#comparison)表明，只改变观测的不确定度就足以交换两档的名次。两次结论均为 `range_only`。
 
 **[R10.2 · M8 运动观测已离线恢复](./changes/R10.2-motion-observation-recovery.md)。** 两机位 8 批共 32 条，4 个不可见的罐底点均不计分。恢复过程保留原回复，零新增请求和回放。[Review 发现请求文件错配风险](./changes/R10.2-motion-observation-recovery.md#review)，本次扫描前已逐批核对真实副本，通用校验待补。
@@ -70,7 +72,7 @@
 
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
 - **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
-- **工程线下一步**　[Review R10.3](#r10-3-next)。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
+- **工程线下一步**　[Review R10.4](#r10-4-next)。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -98,6 +100,18 @@
 3. **交给人审阅**　记录回链计划的固定编号，计划行链接记录。分开写验收与人工 Review 状态。更新本页进展，给出下一项提示词后停下。若受阻，保留首个缺口。收到人工意见后再记决定和复验结果。
 
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
+
+<a name="r10-4-next"></a>
+
+### R10.4 · 工作倍率交接
+
+[变更和离线测试](./changes/R10.4-working-friction.md#checks) · [交接与使用方式](./03-workflow.md#r4)。重建副本使用 `outputs/r10.2-recovery-FjMQtPcT/` 下的 `inputs.json` 和 `published/`。
+
+```text
+Review R10.4。只读核对 0.75、2 倍发布包，查 M9 的零位移状态、垫片参数、提案、报告和视频标签是否同源。
+核对错配与续跑拒绝、固定 c008 仍只接受 0.75 倍。区分离线 stop 替身与真实模型回复。
+不发模型请求，不重跑物理，不启动真实搜索。
+```
 
 <a name="r10-3-next"></a>
 

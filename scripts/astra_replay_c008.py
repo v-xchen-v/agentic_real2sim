@@ -39,6 +39,7 @@ def alignment(output):
     if cid != 'c008':
         raise ValueError('The fixed sample recipe expects c008; review the recipe before changing it')
     exp = Experiment()
+    require(exp.working['multiplier'] == 0.75, 'The fixed c008 replay requires 0.75 working friction')
     output.mkdir(parents=True)
     history = []
     for name, delta, reuse in [('c000', [0., 0., 0.], True), (cid, selected['translation_world_m'], False)]:

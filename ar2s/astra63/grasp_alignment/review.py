@@ -90,9 +90,13 @@ class Review:
 
     def publish(self,output,history,selected):
         folder=output/'candidates'/selected['id'];states=arrays(folder/'cache/states.npz');cat=load_json(folder/'catalogue.json')
-        zero=arrays(output/'candidates/c000/cache/states.npz');self.set_shift(selected['translation_world_m'])
+        self.set_shift(selected['translation_world_m'])
         (output/'videos').mkdir(exist_ok=True);data=mujoco.MjData(self.model);videos={}
         m8render=load_json(self.exp.m8/'render.json')
+        working = self.exp.working_friction
+        require(m8render['display_candidate'] == working['id'], 'M8 display candidate changed during search')
+        friction = f'friction x{working["multiplier"]:g}'
+        labels = ('REAL', f'ZERO SHIFT / {friction}', f'SELECTED {selected["id"]} / {friction}')
         for role in self.exp.payload['cameras']:
             source=self.exp.m8/m8render['videos'][role]['path'];decoder=cv2.VideoCapture(str(source));require(decoder.isOpened(),'Missing M8 comparison video')
             path=output/'videos'/f'{role}.mp4';encoder=Encoder(path,1920,424,30,18)
@@ -100,23 +104,23 @@ class Review:
                 with mujoco.Renderer(self.model,720,1280) as renderer:
                     for f in self.timeline['frames']:
                         ok,base=decoder.read();require(ok,'M8 timeline ended early')
-                        # M8 right panel is exact .75 working baseline. Real is first panel.
+                        # M8's right panel shows the verified zero-shift candidate.
                         sim=self.render(renderer,data,states,cat,f['state_index'],role)
                         image=np.full((424,1920,3),24,np.uint8)
                         image[64:,:640]=base[64:,:640];image[64:,640:1280]=base[64:,1280:1920]
                         image[64:,1280:]=cv2.resize(sim,(640,360),interpolation=cv2.INTER_AREA)
-                        for j,label in enumerate(('REAL','ZERO SHIFT / friction x0.75',selected['id']+' / shifted / friction x0.75')):
+                        for j,label in enumerate(labels):
                             cv2.putText(image,label,(j*640+12,24),0,.56,(240,240,240),1,cv2.LINE_AA)
                             cv2.putText(image,f'{role} t={f["sim_time_s"]:.4f}s',(j*640+12,48),0,.48,(240,240,240),1,cv2.LINE_AA)
                         encoder.write(image)
                         if f['frame_index']%150==0:print(f'M9 video {role}: {f["frame_index"]}/616',flush=True)
             finally:decoder.release();encoder.close()
             videos[role]={'path':str(path.relative_to(output)),'probe':check_video(path,616,1920,424,30)}
-        write_json(output/'render.json',{'videos':videos,'physics_steps':0,'source_M8_display_candidate':'mu_0p75','support_outline':'cyan; moved physical support, background/cameras fixed'})
-        self.write_page(output, history, selected, videos)
+        write_json(output/'render.json',{'videos':videos,'physics_steps':0,'source_M8_display_candidate':working['id'],'support_outline':'cyan; moved physical support, background/cameras fixed'})
+        self.write_page(output, history, selected, videos, multiplier=working['multiplier'])
 
     @staticmethod
-    def write_page(output, history, selected, videos):
+    def write_page(output, history, selected, videos, *, multiplier):
         rows=[]
         for r in history:
             if 'fit_loss' not in r:continue
@@ -125,7 +129,8 @@ class Review:
             result = 'failure.json' if (folder / 'failure.json').is_file() else 'evaluation.json'
             outcome = '执行失败' if 'failure' in r else task.get('outcome')
             rows.append(f'<tr><td><a href="candidates/{r["id"]}/{result}">{r["id"]}</a></td><td>{html.escape(str(np.round(np.array(r["translation_world_m"])*1000,3).tolist()))}</td><td>{loss}</td><td>{r.get("eligible")}</td><td>{task.get("max_mesh_bottom_clearance_mm")}</td><td>{task.get("lift_and_hold")}</td><td>{outcome}</td></tr>')
-        page='''<!doctype html><meta charset="utf-8"><title>CP2-M9 Astra 抓取对齐</title><style>body{font:16px/1.6 system-ui;margin:28px;background:#f4f6f7;color:#18232c}video,img{width:100%;max-width:1600px}table{border-collapse:collapse}td,th{padding:9px;border:1px solid #bbb}button{padding:10px;margin:6px}</style><h1>CP2-M9：历史驱动的 Astra 场景对齐</h1><p>左：实拍；中：0.75 倍工作摩擦、零偏移；右：同摩擦选定平移。蓝线显示有限物理支撑范围。场景整体移动，机器人命令不变。</p>'''
+        page='''<!doctype html><meta charset="utf-8"><title>CP2-M9 Astra 抓取对齐</title><style>body{font:16px/1.6 system-ui;margin:28px;background:#f4f6f7;color:#18232c}video,img{width:100%;max-width:1600px}table{border-collapse:collapse}td,th{padding:9px;border:1px solid #bbb}button{padding:10px;margin:6px}</style><h1>CP2-M9：历史驱动的 Astra 场景对齐</h1>'''
+        page+=f'<p>从左到右依次为实拍、零偏移和选定平移。两组仿真均使用 {multiplier:g} 倍工作摩擦。蓝线显示有限物理支撑范围。场景整体移动，机器人命令不变。</p>'
         page+=f'<p>选定：{selected["id"]}。抓起证据：{selected.get("task",{}).get("lift_and_hold")}；结果：{selected.get("task",{}).get("outcome")}。数值拟合改善不等于任务成功或真实参数恢复。</p>'
         for role,v in videos.items():page+=f'<h2>{role}</h2><video controls preload="metadata" src="{v["path"]}"></video>'
         page+='<p><button onclick="document.querySelectorAll(\'video\').forEach(v=>{v.currentTime=7;v.play()})">从抓取前 7s 播放</button><button onclick="document.querySelectorAll(\'video\').forEach(v=>v.pause())">暂停全部</button></p><table><tr><th>候选</th><th>绝对平移 mm</th><th>拟合损失</th><th>通过对齐门槛</th><th>最大底部离桌 mm</th><th>持续抓起</th><th>末态判断</th></tr>'+''.join(rows)+'</table>'

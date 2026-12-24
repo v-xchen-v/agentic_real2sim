@@ -36,7 +36,7 @@
 | 回放和粗标注 | M5 `replay_run.json` 为 `21d04377a2fd`。M7 `cp2_m7_static_background/annotations/` 下主标注 `c20417cb0968`，补标 `dedd20060c84` | 复用时复制 M1–M7 含对照与彩色前景。重建时读取原粗标注及补标，写 `cp2/m1…m6`、`cp2/colored`、`cp2/m7`。M4 阻断则不进 M5 |
 | 精细背景 | `cp2_m7_static_background_fine_masks/annotations/annotations.json` 为 `c5bd0ccc48a2`，绑定上述粗包 | 复用整个精细包。重建时两个机位各 8 帧，新标注写 `masks/`，背景写 `fine/` |
 | 运动观测 | [原观测](../../../samples/droid_one_rpl/cp2_m8_parameter_identification/real_observations/observations.json) `7ea7372ad449` 绑定时间表 `f54bb052aa4a` 和精细包 `c998dc6f766f` | 只复制原 `real_observations/` 或新做两机位各 4 批，均用 `motion/`。不复制历史 M8 结果和 M9 搜索 |
-| 新扫描 → 发布 → 搜索 | 只用本次输入与原机器人命令 | `scan/` → `published/` → `search/`。由 [M8](../../../ar2s/astra63/parameter_identification/working_friction.py#L49-L77) 产生工作候选。若不可用或倍率不满足[当前入口](../../../ar2s/astra63/grasp_alignment/experiment.py#L44-L53)的 0.75 要求，停止并保留结果 |
+| 新扫描 → 发布 → 搜索 | 只用本次输入与原机器人命令 | `scan/` → `published/` → `search/`。由 [M8](../../../ar2s/astra63/parameter_identification/working_friction.py#L49-L77) 产生工作候选。原独立验收版本要求 0.75 倍，[R10.4](./R10.4-working-friction.md) 起新搜索使用 M8 已验证的倍率 |
 
 **预算依据**　重建新增 [16 次精细标注](../../../ar2s/astra63/static_background/fine_masks/observations.py#L264-L292)和 [8 次运动观测](../../../ar2s/astra63/parameter_identification/observations.py#L193-L217)。[摩擦扫描](../../../ar2s/astra63/parameter_identification/config.json)跑 5 次，发布只渲染。搜索最多 [12 次提案、10 个配置](../../../ar2s/astra63/grasp_alignment/experiment.py#L19-L25)，其中零位移复用扫描结果，最多执行 9 个新配置。连续 3 次有效执行未改善时停止。[拒绝与停止](./R08-search-budget.md#comparison)也消耗提案机会。调用次数上限无法直接换算费用。
 
@@ -99,7 +99,7 @@
 | 修复前 | 修复后 · `66200ee` |
 | --- | --- |
 | 首次运行的 `published/index.html` 中“方法和限制”“复现说明”都指向缺失的 `README.md` | [发布时](../../../ar2s/astra63/parameter_identification/artifacts.py#L45-L61)补齐[随包说明](../../../ar2s/astra63/parameter_identification/publication.md.in)，一并纳入清单。保留已有说明，扫描目录不变 |
-| 模拟执行异常时只有 `failure.json`，搜索页仍链接 `evaluation.json`。首次实跑未触发 | [搜索页](../../../ar2s/astra63/grasp_alignment/review.py#L116-L127)链接实际失败文件。未完成但已写评价的候选仍可查看 `evaluation.json` |
+| 模拟执行异常时只有 `failure.json`，搜索页仍链接 `evaluation.json`。首次实跑未触发 | [搜索页](../../../ar2s/astra63/grasp_alignment/review.py#L122-L130)链接实际失败文件。未完成但已写评价的候选仍可查看 `evaluation.json` |
 
 **离线复验**　在临时目录复用本次扫描、视频和帧数据，重新生成页面并校验清单。摩擦页 15 处、观测页 65 处、说明 8 处引用均可打开。清单仅多出 `README.md`，交接候选不变。重新生成的搜索页与首次页面逐字节一致，35 处引用可用。未新增模型请求或完整物理回放。
 
@@ -148,4 +148,4 @@ PYTHONPATH=tests python -B -m unittest \
 
 **审阅问题**　是否接受以三帧补标作为单独的恢复实验？本次只记录缺口，程序、样例与验收条件均未改动。保留原目录，后续另行授权的复验单独记录。本次停在 R10。
 
-**后续处理**　[R10.1](./R10.1-fine-mask-recovery.md) 已在另一目录复用 13 帧、修正 3 帧并构建精细包。原目录和首次结果保持不变。[R10.2](./R10.2-motion-observation-recovery.md)已离线恢复 8 批运动观测。[R10.3](./R10.3-friction-scan.md)完成五档扫描，选出 2 倍。
+**后续处理**　[R10.1](./R10.1-fine-mask-recovery.md) 已在另一目录复用 13 帧、修正 3 帧并构建精细包。原目录和首次结果保持不变。[R10.2](./R10.2-motion-observation-recovery.md)已离线恢复 8 批运动观测。[R10.3](./R10.3-friction-scan.md)完成五档扫描，选出 2 倍。[R10.4](./R10.4-working-friction.md)已生成本机 M8 发布包并离线核对 M9 交接。

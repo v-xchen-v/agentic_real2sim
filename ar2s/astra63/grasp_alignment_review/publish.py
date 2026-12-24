@@ -34,7 +34,8 @@ def page(root,folder,history,chosen,render,historical=False):
     else:
         s+='<p class="verdict">当前结果：<strong id="selected-candidate">'+chosen['id']+'</strong>。先通过数值有效、真实对齐、稳定抓起搬运及释放后在碗内静止的门槛，再按拟合误差排序。<a href="selection_v1/index.html#entry">查看历史 c009 入碗对照</a>。</p>'
         s+='<p>已按用户对完整视频的复查修正选择标准。原模型回答、回放、搜索历史和 c009 的旧验证保留。c008 尚无单独的保留复查；不会把 c009 的分数移给它。</p>'
-    s+='<p>左：实拍；中：0.75 倍工作摩擦零偏移；右：'+chosen['id']+'。彩色物体、透明碗和相机保持同一显示方法。蓝线为有限支撑范围。</p>'
+    multiplier = load_json(root/'experiment.json')['friction']['multiplier']
+    s+=f'<p>从左到右依次为实拍、零偏移和 {chosen["id"]}。两组仿真均使用 {multiplier:g} 倍工作摩擦。彩色物体、透明碗和相机保持同一显示方法。蓝线为有限支撑范围。</p>'
     s+='<p id="video-status">正在加载视频…</p><p><button id="grasp">从抓取前 7s 播放</button><button id="entry">入碗阶段（16s，0.25×）</button><button id="settled">末态检查（19s）</button><button id="pause">暂停全部</button><button id="normal">正常速度</button></p>'
     for role,v in render['videos'].items():s+=f'<h2>{role}</h2><video controls preload="auto" data-src="{html.escape(v["path"])}"></video>'
     s+='<p>入碗本身需要接触碗壁或碗底；验收关注异常碰撞后的漂移、反弹及最终稳定性，不要求完全无接触。入碗冲击的自动阈值尚未标定，当前慢放属于显式审阅步骤。</p>'

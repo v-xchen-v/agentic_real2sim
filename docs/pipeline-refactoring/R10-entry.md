@@ -53,7 +53,9 @@ fi
   --publish-from "$b/scan/identification.json" --output "$b/published" 2>&1 | tee "$b/published.log"
 ```
 
-先读 `published/identification.json` 的 `sources` 和 `published/working_friction.json`。基线与精细背景须匹配本次清单。若没有 `provisional_working_candidate`，或倍率不满足现有搜索入口要求的 0.75，保留扫描结论并停在交接处。不要手选倍率。满足条件后只启动一次搜索。
+先读 `published/identification.json` 的 `sources` 和 `published/working_friction.json`。基线与精细背景须匹配本次清单。若没有 `provisional_working_candidate`，或发布视频未展示该候选，保留扫描结论并停在交接处。不要手选倍率。满足条件后只启动一次搜索。
+
+**版本差异**　本页准备脚本锁定的历史基线 `66200ee` 另要求工作倍率为 0.75，否则停在交接处。R10.4 起的新搜索从 M8 读取倍率。接续已发布的新实验时，沿用该次清单和发布目录，跳过本页的历史基线准备步骤。
 
 ```bash
 "$py" -m ar2s.astra63.grasp_alignment --inputs "$inputs" \

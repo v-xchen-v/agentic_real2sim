@@ -9,6 +9,7 @@ from unittest.mock import patch
 from ar2s.astra63.astra_client import write_json
 from ar2s.astra63.checkpoint_contract import load_json
 from ar2s.astra63.grasp_alignment import search
+from astra_history_fixture import seed_history
 
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples/droid_one_rpl/cp2_m9_grasp_alignment"
@@ -52,6 +53,8 @@ class SearchRecovery(unittest.TestCase):
         evaluation = output / "candidates/c004/evaluation.json"
         evaluation.parent.mkdir(parents=True)
         write_json(evaluation, self.evaluation)
+        override = load_json(SAMPLE / "candidates/c004/override.json")
+        write_json(evaluation.parent / "override.json", override)
         completed = self.prior + [dict(self.evaluation, proposal=self.proposal)]
 
         def save(path, value):
@@ -70,12 +73,13 @@ class SearchRecovery(unittest.TestCase):
 
         with (
             redirect_stdout(StringIO()),
-            patch.object(search, "Experiment"),
+            patch.object(search, "Experiment") as experiment,
             patch.object(search, "Review"),
             patch.object(search, "execute") as execute,
             patch.object(search, "propose", side_effect=[self.proposal, NextProposal]) as propose,
             patch.object(search, "write_json", new=save),
         ):
+            experiment.return_value = seed_history(output, self.prior)
             if interrupt:
                 with self.assertRaises(HistoryInterrupted):
                     search.run(output)
@@ -152,16 +156,14 @@ class SearchRecovery(unittest.TestCase):
         with (
             TemporaryDirectory() as tmp,
             redirect_stdout(StringIO()),
-            patch.object(search, "Experiment"),
+            patch.object(search, "Experiment") as experiment,
             patch.object(search, "Review"),
             patch.object(search, "execute") as execute,
             patch.object(search, "propose", side_effect=NextProposal) as propose,
         ):
             output = Path(tmp)
-            folder = output / "candidates/c000"
-            folder.mkdir(parents=True)
             zero = load_json(SAMPLE / "candidates/c000/evaluation.json")
-            write_json(folder / "evaluation.json", zero)
+            experiment.return_value = seed_history(output, [zero])
             with self.assertRaises(NextProposal):
                 search.run(output)
             execute.assert_not_called()

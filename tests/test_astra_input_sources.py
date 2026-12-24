@@ -14,7 +14,7 @@ from scripts import astra_sample
 from ar2s.astra63 import appearance, colorize_scene, refinement
 from ar2s.astra63.astra_client import write_json
 from ar2s.astra63.checkpoint_contract import load_json
-from ar2s.astra63.grasp_alignment import experiment, review, search
+from ar2s.astra63.grasp_alignment import experiment, proposer, review, search
 from ar2s.astra63.parameter_identification import __main__ as identify
 from ar2s.astra63.parameter_identification import artifacts, bundle, observations, working_friction
 from ar2s.astra63.replay_inputs import check_reference, reference
@@ -656,8 +656,9 @@ class InputSelection(InputFixture, unittest.TestCase):
             folder = self.b / "candidates" / row["id"]
             folder.mkdir(parents=True)
             write_json(folder / name, row)
-        review.Review.write_page(self.b, history, chosen, {})
+        review.Review.write_page(self.b, history, chosen, {}, multiplier=2)
         page = (self.b / "index.html").read_text()
+        self.assertIn('2 倍工作摩擦', page)
         self.assertIn('href="candidates/c000/evaluation.json"', page)
         self.assertIn('href="candidates/c001/evaluation.json"', page)
         self.assertIn('href="candidates/c002/failure.json"', page)
@@ -752,3 +753,101 @@ class ObservationConsumption(unittest.TestCase):
         last["reply_sha256"] = first["reply_sha256"]
         with self.assertRaisesRegex(ValueError, "Batch"):
             self.consume("repeated")
+
+
+class WorkingFrictionSearch(InputFixture, unittest.TestCase):
+    """R10.4: exercise the real handoff, prompt and report without a model or rollout."""
+
+    def setUp(self):
+        super().setUp()
+        upstream = self.make_search_inputs()
+        self.root = self.a / M8
+        for stub in (patch.object(experiment, "SAMPLE", self.a),
+                     patch.object(experiment, "sources", return_value=upstream)):
+            stub.start()
+            self.addCleanup(stub.stop)
+
+    def select_two(self, *, update_video=True):
+        # Move 2x just ahead of 0.75x on fit only, then let M8 select and seal it.
+        root = self.root
+        report = load_json(root / "identification_report.json")
+        row = next(c for c in report["candidates"] if c["multiplier"] == 2)
+        row["score"]["fit"]["loss"] = 21.6
+        score = root / row["artifacts"] / "score.json"
+        write_json(score, {**load_json(score), "summary": row["score"]})
+        pre = load_json(root / "pre_search.json")
+        report["selection"] = bundle.select(report["candidates"], load_json(root / "config.json"),
+                                             pre["baseline_max_precontact_joint_rms_rad"])
+        self.assertEqual(report["selection"]["selected_by_fit_only"], "mu_2p00")
+        write_json(root / "identification_report.json", report)
+        if update_video:
+            write_json(root / "render.json", {"display_candidate": "mu_2p00", "videos": {}})
+        self.seal_scan(root, load_json(root / "identification.json"))
+
+    def test_selected_friction_reaches_zero_proposal_and_report(self):
+        for cid, multiplier in (("mu_0p75", 0.75), ("mu_2p00", 2)):
+            if multiplier == 2:
+                self.select_two()
+            out = self.b / cid
+            zero = dict(id="c000", valid=True, eligible=True, fit_loss=1., translation_world_m=[0, 0, 0])
+            stop = dict(decision="stop", parent_candidate_id="c000", delta_world_mm=[0, 0, 0],
+                        comparison_candidate_ids=["c000"])
+            with (self.subTest(cid=cid), redirect_stdout(StringIO()),
+                  patch.object(search, "execute") as execute,
+                  patch.object(search, "evaluate", return_value=zero),
+                  patch.object(search, "arrays"),
+                  patch.object(search, "score", return_value={}),
+                  patch.object(search, "Review") as viewer,
+                  patch.object(proposer, "request_json", return_value=stop) as ask):
+                image = out / "sheet.jpg"
+                viewer.return_value.real_sheet.return_value = viewer.return_value.sheet.return_value = image
+
+                def reuse(exp, folder, delta, reuse_zero):
+                    self.assertTrue(reuse_zero)
+                    self.assertEqual(exp.zero, self.root / "candidates" / cid)
+                    self.assertEqual(exp.override["multiplier"], multiplier)
+                    image.write_bytes(b"stand-in")
+                    write_json(folder / "catalogue.json", {})
+
+                execute.side_effect = reuse
+                report = search.run(out, m8=self.root)
+                execute.assert_called_once()
+                ask.assert_called_once()
+                prompt = ask.call_args.kwargs["content"][0]["text"]
+                self.assertIn(f"pad friction x{multiplier:g}", prompt)
+                frozen = load_json(out / "experiment.json")
+                self.assertEqual(frozen["working_friction"]["id"], cid)
+                self.assertEqual(frozen["working_friction"]["multiplier"], multiplier)
+                self.assertEqual(report["working_friction"], frozen["working_friction"])
+                self.assertIn(f"friction x{multiplier:g}", report["limitations"][0])
+                self.assertEqual(check_reference(frozen["zero_source"], out),
+                                 self.root / "candidates" / cid / "cache/states.npz")
+
+    def test_changed_multiplier_cannot_resume_a_frozen_search(self):
+        out = self.b / "same"
+        experiment.Experiment(m8=self.root, output=out)
+        before = (out / "experiment.json").read_bytes()
+        self.select_two()
+        with self.assertRaisesRegex(ValueError, "Experiment or code changed"):
+            experiment.Experiment(m8=self.root, output=out)
+        self.assertEqual((out / "experiment.json").read_bytes(), before)
+
+    def test_mismatched_display_candidate_stops_before_freeze(self):
+        self.select_two(update_video=False)
+        out = self.b / "mismatch"
+        with self.assertRaisesRegex(ValueError, "video does not show the working candidate"):
+            experiment.Experiment(m8=self.root, output=out)
+        self.assertFalse(out.exists())
+
+    def test_changed_video_stops_without_inputs_manifest(self):
+        experiment.sources.return_value[4]['cameras']['ext1'] = {}
+        video = 'videos/ext1_real_baseline_candidate.mp4'
+        (self.root / 'videos').mkdir()
+        (self.root / video).write_bytes(b'original')
+        write_json(self.root / 'render.json', dict(display_candidate='mu_0p75', videos={'ext1': {'path': video}}))
+        self.seal_scan(self.root, load_json(self.root / 'identification.json'))
+        (self.root / video).write_bytes(b'replaced')
+        out = self.b / 'wrong-video'
+        with self.assertRaisesRegex(ValueError, 'Changed M8 asset: videos'):
+            experiment.Experiment(m8=self.root, output=out)
+        self.assertFalse(out.exists())

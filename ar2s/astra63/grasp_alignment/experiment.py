@@ -49,7 +49,8 @@ class Experiment:
                 'No working friction: ' + handoff['original_identification_status'])
         self.working, = handoff['candidate_inputs']
         self.zero = self.m8 / 'candidates' / self.working['id']
-        require(self.working['multiplier'] == 0.75, 'This alignment recipe requires 0.75 working friction')
+        self.working_friction = dict(id=self.working['id'], multiplier=self.working['multiplier'],
+                                     identification_status=handoff['original_identification_status'])
         require(manifest.get('viewer') and 'background_review' in manifest['sources'],
                 'Use a published M8 directory with comparison videos')
         render = load_json(self.m8 / 'render.json')
@@ -72,7 +73,8 @@ class Experiment:
         require(self.run['episode_uuid'] == manifest['episode_uuid'], 'M8 baseline episode mismatch')
         for role in self.payload['cameras']:
             require(role in render['videos'], f'Missing M8 comparison video: {role}')
-            local_file(self.m8, render['videos'][role]['path'])
+            require(render['videos'][role]['path'] == f'videos/{role}_real_baseline_candidate.mp4',
+                    f'Wrong M8 comparison video for {role}')
         self.scene_path=local_file(self.paths['sim_scene'].parent,self.scene['scene'])
         self.m8config=load_json(self.m8/'config.json')
         self.replay_config=load_json(self.run_path.parent/'config.json')
@@ -100,6 +102,8 @@ class Experiment:
                  'real_motion.json', 'features.json', 'config.json',
                  f'candidates/{folder}/execution.json', f'candidates/{folder}/observed_robot.json',
                  *(self.working[key]['path'] for key in FILES)]
+        if self.review_sources is None:  # check_scan already verified the videos with --inputs.
+            names.extend(f'videos/{role}_real_baseline_candidate.mp4' for role in self.payload['cameras'])
         assets = check_assets(self.m8, self.manifest, names)
 
         def checked(name):
@@ -120,8 +124,7 @@ class Experiment:
                'source_code':{p.name:sha256(p) for p in sorted(Path(__file__).parent.glob('*.py'))},
                'selection_source':reference(Path(__file__).parents[1]/'grasp_alignment_review/selection.py',output),
                'mujoco_version':mujoco.__version__,'zero_source':checked(self.working['states']['path']),
-               'working_friction':{'id':self.working['id'], 'multiplier':self.working['multiplier'],
-                                   'identification_status':self.manifest['status']},
+               'working_friction':self.working_friction,
                'moving_bodies':['beverage_can','receiving_bowl',self.physics['support']['object_id']],
                'units':'absolute world metres relative to original M3; proposals incremental world millimetres',
                'fit_observations':self.fit,'holdout_excluded_from_agent':True,
