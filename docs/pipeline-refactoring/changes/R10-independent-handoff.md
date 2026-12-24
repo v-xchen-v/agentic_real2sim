@@ -148,4 +148,4 @@ PYTHONPATH=tests python -B -m unittest \
 
 **审阅问题**　是否接受以三帧补标作为单独的恢复实验？本次只记录缺口，程序、样例与验收条件均未改动。保留原目录，后续另行授权的复验单独记录。本次停在 R10。
 
-**后续处理**　[R10.1](./R10.1-fine-mask-recovery.md) 已在另一目录复用 13 帧、修正 3 帧并构建精细包。原目录和首次结果保持不变。[R10.2](./R10.2-motion-observation-recovery.md)已离线恢复 8 批运动观测。
+**后续处理**　[R10.1](./R10.1-fine-mask-recovery.md) 已在另一目录复用 13 帧、修正 3 帧并构建精细包。原目录和首次结果保持不变。[R10.2](./R10.2-motion-observation-recovery.md)已离线恢复 8 批运动观测。[R10.3](./R10.3-friction-scan.md)完成五档扫描，选出 2 倍。
