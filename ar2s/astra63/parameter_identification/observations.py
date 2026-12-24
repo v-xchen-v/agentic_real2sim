@@ -17,9 +17,11 @@ and a labelled crop. Return original FULL-frame pixel coordinates, NOT crop coor
 For the red beverage can, locate (1) geometric center of the TOP circular cap,
 (2) geometric center of the BOTTOM circular face. These are geometric cap centers,
 not the visible-pixel centroid, label center, highlight or pull tab. Use the same
-physical features over time. Give a rough one-sigma pixel uncertainty honestly.
-If a cap center is not reasonably constrained by visible contour, return xy=null
-and visibility=unobservable. Partial visibility may constrain an ellipse center,
+physical features over time. For every point (including the bowl), give a positive
+one-sigma pixel uncertainty (sigma_px > 0) when returning coordinates.
+If the visible contour does not constrain the center, return xy=null,
+visibility=unobservable and sigma_px=0. Zero is a placeholder for a missing
+measurement. Partial visibility may constrain an ellipse center,
 but increase uncertainty and explain. NEVER invent a precise hidden 3D pose.
 For the transparent bowl, locate its opening ellipse center if observable, as a
 STATIC alignment reference. Do not treat projection inside the bowl as proven
@@ -30,25 +32,44 @@ Chinese notes. These are model-proposed observations, not independent ground tru
 '''
 
 
-def schema():
-    point={'type':'object','additionalProperties':False,'required':['xy','sigma_px','visibility','notes'],
-           'properties':{'xy':{'anyOf':[{'type':'array','items':{'type':'number'},'minItems':2,'maxItems':2},{'type':'null'}]},
-                         'sigma_px':{'type':'number'},'visibility':{'type':'string','enum':['visible','partly_visible','unobservable']},'notes':{'type':'string'}}}
+def schema(*, legacy=False):
+    def point_fields(xy, sigma, visibility):
+        fields = dict(xy=xy, sigma_px=sigma, visibility={'type': 'string', 'enum': visibility}, notes={'type': 'string'})
+        return dict(type='object', additionalProperties=False, required=list(fields), properties=fields)
+
+    coords = {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}
+    visible = ['visible', 'partly_visible']
+    if legacy:
+        # Only used to recognize requests archived before the missing-point rule.
+        point = point_fields({'anyOf': [coords, {'type': 'null'}]}, {'type': 'number'}, visible + ['unobservable'])
+    else:
+        point = {'anyOf': [
+            point_fields(coords, {'type': 'number', 'exclusiveMinimum': 0}, visible),
+            point_fields({'type': 'null'}, {'type': 'number', 'enum': [0]}, ['unobservable']),
+        ]}
     frame={'type':'object','additionalProperties':False,'required':['time_index','can_top','can_bottom','bowl_opening','can_state','interaction_notes'],
            'properties':{'time_index':{'type':'integer'},'can_top':point,'can_bottom':point,'bowl_opening':point,
                          'can_state':{'type':'string','enum':['resting_on_table','visibly_clear_of_table','inside_bowl_projection','occluded_uncertain']},'interaction_notes':{'type':'string'}}}
     return {'type':'object','additionalProperties':False,'required':['frames','limitations'],'properties':{'frames':{'type':'array','items':frame},'limitations':{'type':'array','items':{'type':'string'}}}}
 
 
-def validate_reply(reply,indices):
+def validate_reply(reply, indices, *, legacy=False):
     require([f['time_index'] for f in reply['frames']]==indices,'Missing/reordered real observations')
     for f in reply['frames']:
         for key in ('can_top','can_bottom','bowl_opening'):
-            p=f[key];require(np.isfinite(p['sigma_px']) and p['sigma_px']>=0,'Invalid pixel uncertainty')
-            if p['xy'] is None:require(p['visibility']=='unobservable','Missing coordinates must be unobservable')
+            p = f[key]
+            sigma = p['sigma_px']
+            error = f"Invalid pixel uncertainty at time_index={f['time_index']} {key}: {sigma}"
+            require(type(sigma) is int or (type(sigma) is float and np.isfinite(sigma)), error)
+            if p['xy'] is None:
+                require(p['visibility'] == 'unobservable', 'Missing coordinates must be unobservable')
+                require(sigma == 0 or (legacy and sigma == -1), error)
             else:
-                x=np.asarray(p['xy'],float);require(x.shape==(2,) and np.isfinite(x).all() and (x>=0).all() and x[0]<1280 and x[1]<720,'Invalid native image coordinates')
-                require(p['visibility']!='unobservable' and p['sigma_px']>0,'Observed coordinates require positive uncertainty')
+                x = p['xy']
+                require(isinstance(x, list) and len(x) == 2 and all(type(v) in (int, float) for v in x)
+                        and 0 <= x[0] < 1280 and 0 <= x[1] < 720, 'Invalid native image coordinates')
+                require(p['visibility'] in ('visible', 'partly_visible'), 'Invalid visibility for observed coordinates')
+                require(sigma > 0, error)
     return reply
 
 
@@ -108,7 +129,10 @@ def sampling_plan(alignment, fine_path, config):
 def _read_batch(root, name, model, records, recorded):
     require(load_json(local_file(root, name + '/mapping.json')) == records, f'Batch mapping differs: {name}')
     reply, digest = saved_reply(root, name, model, 'observations.json', recorded)
-    validate_reply(reply, [r['time_index'] for r in records])
+    # Replaying a rejected new reply must not turn it into a legacy observation.
+    fmt = load_json(local_file(root, name + '/request.json'))['text']['format']
+    legacy = fmt == dict(type='json_schema', name='cp2_real_motion_observations', strict=True, schema=schema(legacy=True))
+    validate_reply(reply, [r['time_index'] for r in records], legacy=legacy)
     return reply, digest
 
 

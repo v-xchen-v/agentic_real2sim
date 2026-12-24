@@ -46,7 +46,9 @@
 
 ## 本轮进展
 
-**[R10.1 · 精细标注恢复](./changes/R10.1-fine-mask-recovery.md)技术检查通过，可以接续运动观测。** 在重建副本中复用 13 帧，另 3 帧各请求一次，只移除越界内孔。两轮补修已拦截[跨帧回复、混合几何错误](./changes/R10.1-fine-mask-recovery.md#review-fix)及[同帧不同批次的补丁](./changes/R10.1-fine-mask-recovery.md#review-prior)。16 帧重新校验通过，补修未增加请求。[三帧视觉抽查](./changes/R10.1-fine-mask-recovery.md#review)可选。运动观测与 CP3 尚未执行。
+**[R10.2 · M8 运动观测已离线恢复](./changes/R10.2-motion-observation-recovery.md)。** 两机位 8 批共 32 条，4 个不可见的罐底点均不计分。恢复过程保留原回复，零新增请求和回放。[Review 发现请求文件错配风险](./changes/R10.2-motion-observation-recovery.md#review)，本次扫描前已逐批核对真实副本，通用校验待补。
+
+**[R10.1 · 精细标注恢复](./changes/R10.1-fine-mask-recovery.md)技术检查通过，已提交 `ac56a1c`。** 在重建副本中复用 13 帧，另 3 帧各请求一次，只移除越界内孔。两轮补修已拦截[跨帧回复、混合几何错误](./changes/R10.1-fine-mask-recovery.md#review-fix)及[同帧不同批次的补丁](./changes/R10.1-fine-mask-recovery.md#review-prior)。16 帧重新校验通过，补修未增加请求。[三帧视觉抽查](./changes/R10.1-fine-mask-recovery.md#review)可选。
 
 **[R10 · `rebuild` 首次独立运行受阻](./changes/R10-independent-handoff.md#rebuild-first)。** CP2 八步完成。16 份精细标注回复中，3 帧的内孔顶点落在外轮廓之外。精细标注退出 1，完整回放 1 次，未启动运动观测或 CP3。技术交付未完成，CP3 任务未评估，人工未复核。
 
@@ -66,7 +68,7 @@
 
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
 - **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
-- **工程线下一步**　从 [R10.1 恢复副本](./changes/R10.1-fine-mask-recovery.md#handoff)接续 M8 运动观测，两机位各 4 批，预计 8 次模型请求。沿用该副本的精细包，无需逐帧批准。CP3 预算另定。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
+- **工程线下一步**　[Review R10.2](#r10-2-next)。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
@@ -95,18 +97,21 @@
 
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
-<a name="r10-1-next"></a>
+<a name="r10-2-next"></a>
 
-### R10.1 · 接续指令
+### R10.2 · M8 运动观测
 
-只接续运动观测时可用以下指令。
+[已核对的恢复副本](./changes/R10.2-motion-observation-recovery.md#review)为 `outputs/r10.2-recovery-FjMQtPcT/`。另有请求文件错配的反例，通用校验待补。
 
 ```text
-从 outputs/r10.1-repair-SiLYnOIh/ 接续 M8 运动观测。复用本次 inputs.json 和 fine/，最多 8 次模型请求。
-保留首次 rebuild 记录，不重跑前序步骤。核对 8 批共 32 条观测及来源，失败时记录现场并停止。暂不启动扫描、搜索或物理回放。
+Review R10.2。只读核对 8 批 32 条观测、原回复和输入来源，确认旧版缺失占位值仅用于不可见点。
+复核重复收尾零写入、4 个不可见罐底点不计分、新请求拒绝负数。
+不新增模型请求，不启动扫描、搜索或物理回放。
 ```
 
-如需单独复查恢复逻辑，可用以下只读指令。
+<a name="r10-1-next"></a>
+
+### R10.1 · 精细标注恢复
 
 ```text
 Review R10.1。只读核对两轮补修，确认跨帧错配、同帧不同批次的修正、两种排列的混合错误都在续跑写入和请求前停止。

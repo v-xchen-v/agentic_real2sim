@@ -7,8 +7,8 @@ import numpy as np
 import mujoco
 from ar2s.astra63.parameter_identification.contacts import utilization,relative_contact_velocity,longest_interval
 from ar2s.astra63.parameter_identification.parameters import apply_friction
-from ar2s.astra63.parameter_identification.scoring import select,project
-from ar2s.astra63.parameter_identification.observations import validate_reply
+from ar2s.astra63.parameter_identification.scoring import select,project,score
+from ar2s.astra63.parameter_identification.observations import PROMPT, schema, validate_reply
 
 CONFIG=json.loads(Path('ar2s/astra63/parameter_identification/config.json').read_text())
 
@@ -54,6 +54,49 @@ class ParameterIdentificationTests(unittest.TestCase):
         reply={'frames':[{'time_index':0,'can_top':copy.deepcopy(missing),'can_bottom':copy.deepcopy(missing),'bowl_opening':copy.deepcopy(missing)}]}
         validate_reply(reply,[0]);reply['frames'][0]['can_top'].update(xy=[5,5],visibility='visible')
         with self.assertRaises(ValueError):validate_reply(reply,[0])
+
+    def test_motion_request_separates_missing_points_from_measurements(self):
+        self.assertIn('sigma_px=0', PROMPT)
+        fields = schema()['properties']['frames']['items']['properties']
+        for key in ('can_top', 'can_bottom', 'bowl_opening'):
+            branches = {s['properties']['xy']['type']: s['properties'] for s in fields[key]['anyOf']}
+            self.assertEqual(branches['null']['visibility']['enum'], ['unobservable'])
+            self.assertEqual(branches['null']['sigma_px']['enum'], [0])
+            self.assertEqual(branches['array']['visibility']['enum'], ['visible', 'partly_visible'])
+            self.assertEqual(branches['array']['sigma_px']['exclusiveMinimum'], 0)
+
+    def test_motion_negative_placeholder_is_only_for_archived_unobservable_points(self):
+        hidden = dict(xy=None, visibility='unobservable', sigma_px=0, notes='hidden')
+        visible = dict(xy=[80, 60], visibility='partly_visible', sigma_px=3, notes='visible')
+        frame = dict(time_index=0, can_top=visible, can_bottom=hidden, bowl_opening=hidden)
+        validate_reply({'frames': [frame]}, [0])
+        bad = [dict(hidden, visibility='visible'), dict(hidden, sigma_px=1), dict(hidden, sigma_px=-2),
+               dict(hidden, sigma_px=False), dict(visible, visibility='unobservable'),
+               dict(visible, visibility='unknown'), dict(visible, sigma_px=-1), dict(visible, sigma_px=0),
+               dict(visible, sigma_px=float('inf')), dict(visible, sigma_px=True)]
+        for legacy in (False, True):
+            for point in bad + ([] if legacy else [dict(hidden, sigma_px=-1)]):
+                with self.subTest(point=point, legacy=legacy), self.assertRaises(ValueError):
+                    validate_reply({'frames': [dict(frame, can_bottom=point)]}, [0], legacy=legacy)
+
+    def test_motion_hidden_bottom_does_not_change_the_score(self):
+        missing = dict(xy=None, visibility='unobservable', sigma_px=0, notes='hidden')
+        top = dict(xy=[10, 10], visibility='visible', sigma_px=2, notes='cap')
+        frame = dict(time_index=0, camera='ext1', capture_time_s=0, frame_index=0, split='holdout',
+                     can_top=top, can_bottom=missing, bowl_opening=missing)
+        states = dict(time_s=np.array([0.]), object_pose_world_xyz_wxyz=np.array([[[0, 0, 1, 1, 0, 0, 0]]]))
+        camera = dict(T_left_camera_from_world=np.eye(4), K_left=np.eye(3))
+        def evaluate(sigma):
+            row = dict(frame, can_bottom=dict(missing, sigma_px=sigma))
+            validate_reply({'frames': [row]}, [0], legacy=True)
+            return score(states, {'objects': [CONFIG['target'], 'receiving_bowl']}, {'ext1': camera},
+                         {'can_top': [0, 0, 0]}, [row], CONFIG)
+
+        result = evaluate(-1)
+        self.assertEqual(result, evaluate(0))
+        self.assertEqual(result['summary']['holdout']['count'], 1)
+        self.assertEqual([p['feature'] for p in result['points'] if p['usable']], ['can_top'])
+        self.assertNotIn('loss', result['points'][1])
 
     def test_saved_contact_index_is_loaded_for_diagnostics(self):
         from test_astra_dynamic_replay import DynamicReplayTests

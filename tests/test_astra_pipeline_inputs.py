@@ -809,3 +809,42 @@ class SelectedInputs(InputFixture, unittest.TestCase):
         for text in (data, 'No original', 'Prior JSON: {', 'Prior JSON: {"polygons": []}'):
             with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Repair prior .*ext2/000200'):
                 check(text)
+
+    def test_finalize_preserves_legacy_motion_reply_and_reindexes_both_cameras(self):
+        root = self.labels.parent
+        manifest = load_json(self.labels)
+        batch = manifest['cameras']['ext1']['batches'].pop()
+        manifest['cameras']['ext2']['batches'] = []
+        write_json(self.labels, manifest)
+        folder = root/batch['directory']
+        raw = load_json(folder/'response.json')
+        reply = json.loads(raw['text'])
+        for frame in reply['frames'][-2:]:
+            self.assertIsNone(frame['can_bottom']['xy'])
+            frame['can_bottom']['sigma_px'] = -1
+        write_json(folder/'response.json', {**raw, 'text': json.dumps(reply)})
+        missing = folder/'observations.json'
+        missing.unlink()
+        before = {p: sha256(p) for p in root.rglob('*.json') if p != self.labels}
+
+        with (patch.object(observations, 'request_json') as request,
+              patch.object(observations, 'write_json', wraps=write_json) as write):
+            recovered = observations.finalize(root)
+            self.assertEqual([c.args[0] for c in write.call_args_list], [missing, self.labels])
+            self.assertEqual(load_json(missing), reply)
+            self.assertEqual({p: sha256(p) for p in before}, before)
+            self.assertEqual([len(c['batches']) for c in recovered['cameras'].values()], [4, 4])
+            write.reset_mock()
+            self.assertEqual(observations.finalize(root), recovered)
+            _, batches = observations.frozen_batches(self.labels, load_json(observations.CONFIG),
+                                                     self.alignment, self.inputs.background, self.episode)
+            self.assertEqual(sum(map(len, batches.values())), 32)
+            self.assertEqual(batches[batch['directory']][-1]['can_bottom']['sigma_px'], -1)
+            # An invalid reply from a new request must stay invalid on restart.
+            current = load_json(folder/'request.json')
+            current['text']['format']['schema'] = observations.schema()
+            write_json(folder/'request.json', current)
+            with self.assertRaisesRegex(ValueError, 'Invalid pixel uncertainty'):
+                observations.finalize(root)
+            request.assert_not_called()
+            write.assert_not_called()
