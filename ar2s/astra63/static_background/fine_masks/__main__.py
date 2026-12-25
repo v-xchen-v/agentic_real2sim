@@ -18,14 +18,19 @@ def main():
     parser.add_argument('--package', type=Path)
     parser.add_argument('--config', type=Path)
     parser.add_argument('--workers', type=int, default=2)
-    parser.add_argument('--repair-holes', type=int, metavar='MAX_FRAMES',
-                        help='Repair saved hole errors only, at most one new call per affected frame')
+    repair = parser.add_mutually_exclusive_group()
+    repair.add_argument('--repair-holes', type=int, metavar='MAX_FRAMES',
+                       help='Repair saved hole errors only, at most one new call per affected frame')
+    repair.add_argument('--mask-repair-budget', type=int, default=0, metavar='N',
+                       help='Annotate, then automatically correct rejected holes in up to N frames, once each')
     parser.add_argument('--base-url', default='http://127.0.0.1:4142/v1')
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--annotate-output', type=Path); group.add_argument('--output', type=Path); group.add_argument('--restore-cache', type=Path); group.add_argument('--review-output', type=Path)
     args = parser.parse_args()
     if args.repair_holes is not None and (not args.annotate_output or args.repair_holes < 0):
         parser.error('--repair-holes requires --annotate-output and a nonnegative frame budget')
+    if args.mask_repair_budget < 0 or (args.mask_repair_budget and not args.annotate_output):
+        parser.error('--mask-repair-budget requires --annotate-output and a nonnegative frame budget')
     if args.inputs:
         if args.prepared or args.restore_cache or args.review_output or args.package:
             parser.error('--inputs selects the prepared videos for fine-mask annotation or build only')
@@ -46,7 +51,7 @@ def main():
         args.prepared = args.prepared or Path('samples/droid_one_rpl/prepared_episode')
     if args.annotate_output:
         annotate(args.baseline, args.prepared, args.annotate_output, args.config or CONFIG,
-                 args.base_url, args.workers, repair_holes=args.repair_holes)
+                 args.base_url, args.workers, repair_holes=args.repair_holes, mask_repair_budget=args.mask_repair_budget)
     elif args.restore_cache:
         print('Restored', restore_cache(args.restore_cache), 'fine-mask cache files')
         review_root = args.restore_cache.parent / 'review'

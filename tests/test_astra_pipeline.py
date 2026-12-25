@@ -94,8 +94,43 @@ class PipelineTests(unittest.TestCase):
     def test_preview_runs_no_commands_and_does_not_reserve_outputs(self):
         preview = self.invoke('--dry-run')
         self.assertEqual(preview.count(' -m ar2s.astra63.'), 14)
+        self.assertNotIn('--mask-repair-budget', preview)
         self.assertEqual(list(self.root.iterdir()), [self.inputs])
         self.assertFalse(self.calls)
+
+    def test_mask_repair_budget_only_reaches_masks_and_is_fixed_across_resume(self):
+        budget = ('--mask-repair-budget', '3')
+        self.assertEqual(self.invoke(*budget, '--dry-run').count('--mask-repair-budget 3'), 1)
+        self.fail = 'masks'
+        self.invoke(*budget, '--until', 'fine', expected=1)
+        self.assertEqual(pipeline.read(self.progress)['config']['mask_repair_budget'], 3)
+        self.assertEqual(self.calls[-1][1][-2:], list(budget))
+        self.fail = None
+        for changed in ((), ('--mask-repair-budget', '4')):
+            self.assertIn('budget changed', self.invoke('--resume', *changed, expected=1))
+        self.invoke('--resume', *budget)
+        self.invoke('--resume', *budget)
+        self.assertEqual([name for name, _ in self.calls[8:]], ['masks', 'masks', 'fine'])
+        self.assertEqual([name for name, cmd in self.calls if budget[0] in cmd], ['masks', 'masks'])
+
+    def test_legacy_progress_allows_only_zero_mask_repair_budget(self):
+        self.invoke('--until', 'cp2')
+        state = pipeline.read(self.progress)
+        del state['config']['mask_repair_budget']
+        write(self.progress, state)
+        self.invoke('--resume', '--mask-repair-budget', '1', '--until', 'fine', expected=1)
+        self.invoke('--resume', '--until', 'masks')
+        self.assertEqual(len(self.calls), 9)
+        self.assertNotIn('--mask-repair-budget', self.calls[-1][1])
+
+    def test_negative_or_reuse_mask_budget_rejected_before_running(self):
+        for mode, value in (('rebuild', '-1'), ('reuse', '1')):
+            self.mode = mode
+            with self.assertRaises(SystemExit) as error:
+                self.invoke('--mask-repair-budget', value)
+            self.assertEqual(error.exception.code, 2)
+        self.assertFalse(self.calls)
+        self.assertFalse(self.progress.exists())
 
     def test_rebuild_wiring_and_separate_diagnostic_delivery(self):
         self.invoke('--friction-sweep', '2')

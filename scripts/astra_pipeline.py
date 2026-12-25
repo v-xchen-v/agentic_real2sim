@@ -17,7 +17,7 @@ from scripts.astra_sample import check_cp2_inputs, cp2
 from ar2s.astra63.pipeline_inputs import PipelineInputs
 
 
-def steps(inputs, manifest, mode, sweep):
+def steps(inputs, manifest, mode, sweep, mask_repair_budget=0):
     """Return ordered (stage, handoff file, command) tuples. Keep CP2 wiring in one place."""
     root = inputs.root
     plan = []
@@ -41,7 +41,8 @@ def steps(inputs, manifest, mode, sweep):
 
         cp2(root/'cp2', collect, inputs)
         masks = 'static_background.fine_masks'
-        add('masks', 'masks/annotations.json', masks, '--inputs', manifest, '--annotate-output', root/'masks')
+        repair = ['--mask-repair-budget', mask_repair_budget] if mask_repair_budget else []
+        add('masks', 'masks/annotations.json', masks, '--inputs', manifest, '--annotate-output', root/'masks', *repair)
         add('fine', inputs.background, masks, '--inputs', manifest, '--annotations',
             root/'masks/annotations.json', '--output', root/'fine')
         add('motion', 'motion/observations.json', 'parameter_identification',
@@ -100,16 +101,17 @@ def delivery(folder):
 def prepare(args, manifest, inputs):
     root = inputs.root
     progress = root/'pipeline.json'
-    plan = steps(inputs, manifest, args.mode, args.friction_sweep)
+    plan = steps(inputs, manifest, args.mode, args.friction_sweep, args.mask_repair_budget)
     names = [name for name, _, _ in plan]
-    config = dict(mode=args.mode, friction_sweep=args.friction_sweep,
+    config = dict(mode=args.mode, friction_sweep=args.friction_sweep, mask_repair_budget=args.mask_repair_budget,
                   inputs={k: str(v) for k, v in asdict(inputs).items()})
     if progress.is_symlink() or manifest == progress:
         raise ValueError(f'Expected a separate local progress file: {progress}')
     if args.resume:
         state = read(progress)
-        if state['config'] != config:
-            raise ValueError('Inputs, mode or friction sweep changed since the first run')
+        recorded = {'mask_repair_budget': 0, **state['config']}  # Original R13 runs authorized no repairs.
+        if recorded != config:
+            raise ValueError('Inputs, mode or budget changed since the first run')
     else:
         if progress.exists():
             raise ValueError(f'Run already exists. Use --resume with {manifest}')
@@ -203,11 +205,15 @@ def main(argv=None):
     parser.add_argument('--until', choices=('cp2', 'masks', 'fine', 'motion', 'scan', 'publish', 'search'),
                         help='Last stage (default search, resume keeps previous limit). Masks, motion and search call Astra.')
     parser.add_argument('--friction-sweep', type=int, default=0, metavar='N', help='Extra M9 replays, default 0')
+    parser.add_argument('--mask-repair-budget', type=int, default=0, metavar='N',
+                        help='Rebuild only: repair out-of-bounds holes in up to N frames, once each (default 0)')
     parser.add_argument('--dry-run', action='store_true', help='Show remaining commands without writes or requests')
     parser.add_argument('--resume', action='store_true', help='Continue the recorded run with the same inputs and budget')
     args = parser.parse_args(argv)
     if args.friction_sweep < 0:
         parser.error('--friction-sweep must be nonnegative')
+    if args.mask_repair_budget < 0 or (args.mask_repair_budget and args.mode != 'rebuild'):
+        parser.error('--mask-repair-budget must be nonnegative and is only available for rebuild')
     try:
         manifest = (ROOT/args.inputs).resolve()
         # Hold the directory during the child too. A second resume could duplicate paid requests.

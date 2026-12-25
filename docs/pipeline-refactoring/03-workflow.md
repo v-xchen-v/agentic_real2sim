@@ -9,7 +9,11 @@
 ```mermaid
 flowchart TD
     A["rebuild · CP1 场景包"] --> B["cp2 · 装配、回放和粗背景"]
-    B --> C["masks · 精细标注"] --> D["fine · 背景构建"] --> E["motion · 运动观测"]
+    B --> C["masks · 精细标注"] -->|全部通过| D["fine · 背景构建"] --> E["motion · 运动观测"]
+    C -->|仅内孔越界且整批预算充足| R["每个越界帧只修正一次"]
+    R -->|全批复检通过| D
+    C -->|其他错误或预算不足| S["停在 masks，保留现场"]
+    R -->|修正失败| S
     E --> F["scan · 五档摩擦回放"]
     U["reuse · 已有 CP2、精细背景和运动观测"] --> F
     F --> G["publish · 发布 M8 对照和工作倍率"]
@@ -40,10 +44,22 @@ python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json -
 
 | 方式 | 准备什么 | 首次尝试的上限 |
 |---|---|---|
-| `rebuild` | 清单里的回放和精细背景路径按示例填写，待程序生成 | 16 帧精细标注、8 批运动观测、12 次提案。1 次基线、5 次扫描、最多 9 次新位移回放 |
+| `rebuild` | 清单里的回放和精细背景路径按示例填写，待程序生成 | 16 帧精细标注、最多 N 次局部修正（默认 0）、8 批运动观测、12 次提案。1 次基线、5 次扫描、最多 9 次新位移回放 |
 | `reuse` | 同一实验目录内已有匹配的基线、精细背景及它们引用的完整上游文件，另有 `motion/observations.json` 及各批次记录 | 12 次提案。5 次扫描、最多 9 次新位移回放 |
 
-两种方式都要求新建的输出位置未被占用。`reuse` 用 `--mode reuse` 替换 `--mode rebuild`，从 `scan` 开始，不能把已经有 `scan/` 或 `search/` 的历史目录当作新实验。使用 `--until publish` 可先看工作倍率，`reuse` 到此为止不会请求模型。额外摩擦补试默认关闭，需在首次运行时显式指定 [`--friction-sweep N`](./orchestration.md#friction-sweep)，续跑保持相同预算。修正失败标注的额外请求不包含在上表内。
+两种方式都要求新建的输出位置未被占用。`reuse` 用 `--mode reuse` 替换 `--mode rebuild`，从 `scan` 开始，不能把已经有 `scan/` 或 `search/` 的历史目录当作新实验。使用 `--until publish` 可先看工作倍率，`reuse` 到此为止不会请求模型。额外摩擦补试默认关闭，需在首次运行时显式指定 [`--friction-sweep N`](./orchestration.md#friction-sweep)，续跑保持相同预算。
+
+<a name="mask-repair-budget"></a>
+
+**允许自动修正越界内孔**　仅适用于 `rebuild`。在新实验的启动命令中加 `--mask-repair-budget N`。默认 0，遇到越界即停。下面允许整次实验最多修正 3 帧，每帧最多追加一次模型调用。
+
+```bash
+python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json --mask-repair-budget 3
+```
+
+全部合法时额外调用 0 次。只有 1 帧越界时追加 1 次，复检通过后自动进入 `fine`。有 4 帧越界时预算不够，追加 0 次并列出这些帧。缺原回复、发现其他错误或修正仍失败时停止。模型只能改指定的孔，外轮廓和其余帧保持原样。[实测与限制](./changes/R13.1-mask-repair-budget.md)
+
+**续跑**　原命令加 `--resume`，保留相同的预算参数。`pipeline.json` 的 `config.mask_repair_budget` 是整次实验的上限，旧进度按 0 处理。已开始修正的帧在 `masks/repair_history/` 中各占一个名额，即使没有收到修正回复也不会再次调用。调整预算需另开实验，已有失败现场可另按 [R10.1](./changes/R10.1-fine-mask-recovery.md) 在副本处理。
 
 <details>
 <summary>本机示例 · 从已有实验准备 reuse 并预览</summary>
@@ -68,7 +84,7 @@ python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json -
 | 停在哪里 | 续跑行为 |
 |---|---|
 | CP2、背景构建、扫描或发布 | 跳过已经登记且仍有交接文件的步骤。当前步尚未留下正式输出目录时可再次启动，可能重新消耗该步的计算量。已有未登记的目录则保留现场并停止 |
-| `masks` | 原模块校验旧回复，可能请求缺失帧。遇到越界内孔时先按 [R10.1](./changes/R10.1-fine-mask-recovery.md) 单独处理，不自动追加修正请求 |
+| `masks` | 正常标注可请求缺失帧。进入[局部修正](#mask-repair-budget)后只检查已有回复并使用剩余名额，证据不完整时保留现场 |
 | `motion` | 已有目录时只执行离线收尾。缺回复或回复错配即停，详见[分步排查](#r6-2) |
 | `publish` 已结束但无工作倍率 | 保留 M8 诊断，不启动 M9。查看 `published/working_friction.json` |
 | `search` | M9 自行核对本次实验、候选、调用历史和预算，再决定能否继续。已交付后再次续跑只核对关键交付文件，不发起新搜索 |

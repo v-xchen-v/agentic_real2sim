@@ -633,6 +633,7 @@ class SelectedInputs(InputFixture, unittest.TestCase):
         frame = out/'ext2/000200'
         shutil.rmtree(frame)
         (out/'repair_history/ext2_000200').rename(frame)
+        (out/'repair_history').rmdir()
         write_json(out/'annotations.json', {**load_json(out/'annotations.json'), 'cameras': {}})
         return out, frame
 
@@ -644,6 +645,99 @@ class SelectedInputs(InputFixture, unittest.TestCase):
         response.json.return_value = dict(model=load_json(detail.CONFIG)['model'], status='completed',
                                           output=[dict(type='message', content=[part])])
         return response
+
+    def test_auto_repair_finishes_new_batch_then_only_patches_rejected_frame(self):
+        originals, rejected = self.rejected_masks()
+        out = self.b/'new_masks'
+
+        def respond(url, *, data, **kwargs):
+            body = json.loads(data)
+            prompt = body['input'][0]['content'][0]['text']
+            role, index = prompt.rsplit('Camera ', 1)[1].rstrip('.').split(', original frame ')
+            source = originals/role/f'{int(index):06d}'
+            if body['text']['format']['name'] == 'cp2_fine_mask_hole_patch':
+                self.assertEqual(source, rejected)
+                self.assertEqual(len(list(out.glob('ext?/*/response.json'))), 15)
+                self.assertTrue((out/'repair_history/ext2_000200/response.json').is_file())
+                return self.hole_response([])
+            answer = load_json(source/'response.json')['text']
+            response = Mock(status_code=200)
+            part = dict(type='output_text', text=answer)
+            response.json.return_value = dict(model=body['model'], status='completed',
+                                              output=[dict(type='message', content=[part])])
+            return response
+
+        with (patch('ar2s.astra63.astra_client.requests.Session.post', side_effect=respond) as post,
+              patch.object(sys, 'argv', ['fine', '--inputs', str(self.config), '--annotate-output', str(out),
+                                         '--mask-repair-budget', '1']), redirect_stdout(StringIO())):
+            refine.main()
+            expected = json.loads(load_json(rejected/'response.json')['text'])
+            del expected['polygons'][6]['holes'][0]
+            self.assertEqual(load_json(out/'ext2/000200/polygons.json'), expected)
+            manifest = load_json(out/'annotations.json')
+            self.assertEqual([len(c['frames']) for c in manifest['cameras'].values()], [8, 8])
+            refine.main()
+            self.assertEqual(post.call_count, 17)
+
+    def test_auto_repair_skips_valid_batch_and_does_not_retry_other_errors(self):
+        out, frame = self.rejected_masks()
+        raw = load_json(frame/'response.json')
+        reply = json.loads(raw['text'])
+        del reply['polygons'][6]['holes'][0]
+        with (patch.object(detail, 'request_json') as request, redirect_stdout(StringIO())):
+            invalid = dict(reply, polygons=[])
+            write_json(frame/'response.json', {**raw, 'text': json.dumps(invalid)})
+            with self.assertRaisesRegex(ValueError, 'Robot and stationary transparent bowl'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=3)
+            write_json(frame/'response.json', {**raw, 'text': json.dumps(reply)})
+            manifest = detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=3)
+            self.assertEqual([len(c['frames']) for c in manifest['cameras'].values()], [8, 8])
+            self.assertFalse((out/'repair_history').exists())
+            request.assert_not_called()
+
+    @staticmethod
+    def reject_later_frame(out):
+        later = out/'ext2/000283'
+        raw = load_json(later/'response.json')
+        reply = json.loads(raw['text'])
+        reply['polygons'][6]['holes'][0] = [[0, 0], [0, 8], [8, 0]]
+        write_json(later/'response.json', {**raw, 'text': json.dumps(reply)})
+        (later/'polygons.json').unlink()
+        return later
+
+    def test_auto_repair_requires_complete_batch_and_budget_before_any_patch(self):
+        out, frame = self.rejected_masks()
+        later = self.reject_later_frame(out)
+        with (patch.object(detail, 'request_json') as request, patch.object(detail, 'write_json') as write,
+              redirect_stdout(StringIO())):
+            with self.assertRaisesRegex(ValueError, 'budget 1 insufficient for 2 frames'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=1)
+            (later/'response.json').unlink()
+            with self.assertRaisesRegex(ValueError, 'missing original response'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=2)
+            self.assertTrue((frame/'response.json').is_file())
+            request.assert_not_called()
+            write.assert_not_called()
+
+    def test_auto_repair_resume_counts_earlier_patch_and_never_repeats_uncertain_call(self):
+        out, frame = self.rejected_masks()
+        with (patch('ar2s.astra63.astra_client.requests.Session.post', return_value=self.hole_response([])) as post,
+              redirect_stdout(StringIO())):
+            detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=1)
+            # Simulate a completed first patch and an unstarted second one.
+            later = self.reject_later_frame(out)
+            write_json(out/'annotations.json', {**load_json(out/'annotations.json'), 'cameras': {}})
+            with self.assertRaisesRegex(ValueError, 'budget 0 insufficient'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=1)
+            self.assertTrue((frame/'polygons.json').is_file())
+            with patch.object(detail, 'request_json', side_effect=InterruptedError) as interrupted:
+                with self.assertRaisesRegex(ValueError, 'manual review required'):
+                    detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=2)
+                self.assertFalse((later/'response.json').exists())
+                with self.assertRaisesRegex(ValueError, 'repair already started'):
+                    detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=2)
+                interrupted.assert_called_once()
+            post.assert_called_once()
 
     def test_fine_repair_only_changes_rejected_hole_and_replays_without_new_calls(self):
         out, frame = self.rejected_masks()
@@ -737,18 +831,15 @@ class SelectedInputs(InputFixture, unittest.TestCase):
         out, frame = self.rejected_masks()
         bad = json.loads(load_json(frame/'response.json')['text'])['polygons'][6]['holes'][0]
         # A second rejected frame succeeds after the first fails. It must still reach the index.
-        later = out/'ext2/000283'
-        raw = load_json(later/'response.json')
-        reply = json.loads(raw['text'])
-        reply['polygons'][6]['holes'][0] = [[0, 0], [0, 8], [8, 0]]
-        write_json(later/'response.json', {**raw, 'text': json.dumps(reply)})
-        (later/'polygons.json').unlink()
+        later = self.reject_later_frame(out)
         with (patch('ar2s.astra63.astra_client.requests.Session.post',
                     side_effect=[self.hole_response(bad), self.hole_response([])]) as post,
               redirect_stdout(StringIO())):
             for budget in (2, 3, None):
                 with self.assertRaisesRegex(ValueError, 'manual review required'):
                     detail.annotate(self.coarse, self.inputs.prepared, out, workers=1, repair_holes=budget)
+            with self.assertRaisesRegex(ValueError, 'manual review required'):
+                detail.annotate(self.coarse, self.inputs.prepared, out, mask_repair_budget=3)
             self.assertFalse((frame/'polygons.json').exists())
             self.assertTrue((frame/'repair_context.json').exists())
             cameras = load_json(out/'annotations.json')['cameras']

@@ -198,8 +198,39 @@ def saved_frame(root, name, model, records, prior, *, images=None):
     return checked_result(root, name, 'polygons.json', prior, reply)
 
 
+class _NeedsHoleRepair(Exception):
+    """Only the initial annotation pass may request a repair."""
+
+
+def _check_original(reply, records):
+    # The same geometry check used by validate_reply raises on all other errors.
+    if hole_errors(reply, records):
+        raise _NeedsHoleRepair
+
+
 def annotate(baseline, prepared, output, config_path=CONFIG, base_url='http://127.0.0.1:4142/v1',
-             workers=2, *, repair_holes=None):
+             workers=2, *, repair_holes=None, mask_repair_budget=0):
+    """Annotate normally, then optionally run one saved-reply-only correction pass."""
+    args = (baseline, prepared, output, config_path, base_url, workers)
+    if not mask_repair_budget:
+        return _annotate(*args, repair_holes=repair_holes)
+    require(mask_repair_budget > 0 and repair_holes is None, 'Choose one fine-mask repair mode')
+    history = output/'repair_history'
+    if not history.exists():
+        try:
+            return _annotate(*args, repair_holes=None, check=_check_original)
+        except _NeedsHoleRepair:
+            # The pool has joined. Recheck every saved reply before spending anything.
+            pass
+    # Each original is archived before its patch request. Even an interrupted
+    # request occupies its slot. Never restart full-frame calls after that point.
+    used = len(list(history.iterdir())) if history.exists() else 0
+    require(used <= mask_repair_budget, 'Saved repairs exceed the fine-mask budget')
+    print(f'Fine-mask repair: {used}/{mask_repair_budget} frame slots already used', flush=True)
+    return _annotate(*args, repair_holes=mask_repair_budget - used)
+
+
+def _annotate(baseline, prepared, output, config_path, base_url, workers, *, repair_holes, check=validate_reply):
     baseline, prepared, output = baseline.resolve(), prepared.resolve(), output.resolve()
     require(not output.is_relative_to(baseline.parent) and not output.is_relative_to(prepared), 'Output inside input bundle')
     require(workers in (1, 2), 'Use one or two explicit concurrent calls')
@@ -276,7 +307,7 @@ def annotate(baseline, prepared, output, config_path=CONFIG, base_url='http://12
                 if repair_holes is not None and not history.exists():
                     errors = hole_errors(reply, records)
                 else:
-                    validate_reply(reply, records)
+                    check(reply, records)
                     errors = []
             except (ValueError, KeyError) as exc:
                 if history.exists():
@@ -344,7 +375,7 @@ def annotate(baseline, prepared, output, config_path=CONFIG, base_url='http://12
         _check_request(directory, records, images, original=original_reply if name in repairs else None)
         if name in repairs:
             reply = _apply_corrections(original_reply, errors, reply)
-        validate_reply(reply, records)
+        check(reply, records)
         digest = hashlib.sha256(json_text(reply).encode('utf-8')).hexdigest()
         if name in previous:
             require(previous[name]['reply_sha256'] == digest, f'Recorded reply changed: {name}')
