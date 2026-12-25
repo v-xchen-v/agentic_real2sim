@@ -1,6 +1,6 @@
 # Astra 可选路径：CP1 场景、CP2 首次回放与 CP3 反馈校正
 
-固定操作入口：[样例脚本](../../scripts/astra_sample.md)：重跑 CP2、重放已选 c008、打开结果页。
+[新实验入口](../../docs/pipeline-refactoring/03-workflow.md#r13)从已有 CP1 重建或复用 CP2，接续摩擦扫描、发布与位移搜索。[固定样例脚本](../../scripts/astra_sample.md)可单独重跑 CP2、重放已选 c008 或打开结果页。
 
 检查点边界：[CP1 / CP2 / CP3](../../docs/astra-checkpoints.md)。CP2 截止 M7 静态背景；原 CP2-M8/M9 现归 CP3-M1/M2，历史实验包仍保留原路径与编号。
 

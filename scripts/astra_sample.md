@@ -1,5 +1,7 @@
 # Astra 样例：几个固定命令
 
+从准备好的 CP1 场景包开始新实验时，使用 [`astra_pipeline.py` 和输入清单](../docs/pipeline-refactoring/03-workflow.md#r13)。可先用 `--dry-run` 预览，或用 `--until cp2` 只跑基线。下方的固定命令继续单独使用。
+
 首次跑 CP2 请先看[场景、机器人、轨迹和标注的准备说明](../docs/pipeline-refactoring/03-workflow.md#r5)。脚本会在启动前提示缺少的场景资产、立体标定或粗标注。
 
 从仓库根目录，在装好依赖的 Python 环境执行。物理及渲染依赖见 [requirements-cp2-render.txt](../ar2s/astra63/requirements-cp2-render.txt)；它是附加依赖清单，不是整个数据准备、Blender、模型服务环境的完整锁定文件。
@@ -20,7 +22,7 @@ python scripts/astra_sample.py view outputs/my_cp2/m7 --port 8781
 
 CP2 脚本就是八条顺序调用：输入 → 碰撞 → 装配 → 预检查 → 回放 → 对照 → 彩色外观 → 粗背景。各步使用本次新输出；精细 mask 绑定原粗背景，因此不自动接到新基线。c008 脚本复用原工作摩擦和已有算法，报告状态是否与历史一致。两者都不新增 Astra 调用。
 
-其他操作直接使用现成入口，不再包一层调度器：
+以下单项操作仍使用各自的模块。
 
 ```bash
 # 恢复 M3 缺失缓存；不调用模型
@@ -35,7 +37,7 @@ node docs/astra-real2sim-demo/render_figure.cjs
 python docs/astra-real2sim-demo/build.py --package
 ```
 
-没有新的 registry、锁、全局 fingerprint 或自动续跑。需要单独运行某个模块时，复制脚本中的那条 `python -m ...` 命令即可；完整阶段说明见 [Astra 文档](../ar2s/astra63/README.md)。
+`astra_sample.py` 的固定命令不支持续跑。单独运行某个模块时，可复制脚本中的 `python -m ...` 命令。完整阶段说明见 [Astra 文档](../ar2s/astra63/README.md)。
 
 运行前需要已有 CP1 场景及其资产；c008 还依赖历史 CP2/CP3 状态、接触日志、背景和展示资产，并会校验 `alignment_package.json` 的全部成员。Git 中的小型清单不等于这些缓存已经存在。缺文件时按对应 sample README 恢复；上面的 M3/M5 恢复命令不覆盖所有依赖。当前没有经验证的全新 checkout 一键恢复流程。
 

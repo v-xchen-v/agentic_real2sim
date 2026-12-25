@@ -1,4 +1,6 @@
-# Astra Pipeline · 重构进展与固定 c008 回放
+# Astra Pipeline · 新实验与固定 c008 回放
+
+**要从 CP1 场景包重新实验，请打开 [R13 运行指南](./03-workflow.md#r13)。** `rebuild` 从基线开始，`reuse` 从已有 CP2 和运动观测开始。两个入口都能扫描、发布和搜索。下方固定 c008 的历史验收流程只重放已选结果。
 
 <details>
 <summary>只想复现时展开这里。先保存首次结果，再读后面的分析。</summary>
@@ -46,6 +48,8 @@
 
 ## 本轮进展
 
+**2026-12-25 · [R13 统一入口](./changes/R13-pipeline.md)**　CP2 重建与五档扫描分段实跑通过。已从扫描停止点接续发布，M9 可读取 2 倍工作摩擦。模型交接使用离线替身，尚未用在线模型全程验收。359 项测试与 9 项流程检查通过。
+
 **2026-12-25 · 六项 Workflow 已完成离线核对。** [合并复验](./changes/R12.3-priorities.md)通过 347 项测试和 9 项流程检查。想直接审阅代码，打开 [M9 评分](./changes/R12.4-ranking-evidence.md)和 [M8 旧请求](./changes/R10.2-motion-observation-recovery.md#request-check)的修复对照。
 
 | 关键问题 | 当前结论 |
@@ -89,7 +93,7 @@
 
 </details>
 
-- **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
+- **想运行**　用[统一入口](./03-workflow.md#r13)预览或启动新实验。单独排查某个模块时看[清单与分步命令](./03-workflow.md#r6-2)。
 - **想追溯输入**　[首次失败](./changes/R06.3-input-isolation.md#resume) · [R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix) · [复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
 - **想复核**　[M9 恢复评分](#r12-4-next)、[M8 旧版兼容](#r10-2-next)和[摩擦补试](#r10-5-next)都有离线对照。视觉意见可另记在 [c007](./changes/R10-independent-handoff.md#c007) 和 [c008](./changes/R09-visual-review.md#observations)。
 - **下一步**　[已处理的缺口与暂缓项](./changes/R12.3-priorities.md)。若要验证迁移，选择另一条有独立成功标准的录制，从 W1 检查输入，分开记录适配和任务结果。
