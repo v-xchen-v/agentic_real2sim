@@ -823,6 +823,7 @@ class SelectedInputs(InputFixture, unittest.TestCase):
         manifest['cameras']['ext2']['batches'] = []
         write_json(self.labels, manifest)
         folder = root/batch['directory']
+        self.motion_images(folder)
         raw = load_json(folder/'response.json')
         reply = json.loads(raw['text'])
         for frame in reply['frames'][-2:]:
@@ -854,3 +855,62 @@ class SelectedInputs(InputFixture, unittest.TestCase):
                 observations.finalize(root)
             request.assert_not_called()
             write.assert_not_called()
+
+    def motion_images(self, folder):
+        # These JPEGs are reproducible from the tracked recording, but not tracked themselves.
+        mapping = load_json(folder/'mapping.json')
+        video = load_json(self.alignment)['cameras'][folder.parent.name]['video_source_key']
+        indices = sorted({r['frame_index'] for r in mapping})
+        frames = observations.extract_frames(self.inputs.prepared/video, indices, 1280)
+        inventory, images = observations.make_images(frames, mapping, folder)
+        self.assertEqual(inventory, load_json(folder/'images.json'))
+        return images
+
+    def test_motion_swapped_legacy_request_stops_finalize_and_scan(self):
+        import hashlib
+        root = self.labels.parent
+        manifest = load_json(self.labels)
+        batch = manifest['cameras']['ext1']['batches'][-1]
+        folder = root/batch['directory']
+        images = self.motion_images(folder)
+        raw = load_json(folder/'response.json')
+        original = load_json(folder/'request_transport.json')
+        reply = json.loads(raw['text'])
+        reply['frames'][-1]['can_bottom']['sigma_px'] = -1
+        write_json(folder/'observations.json', reply)
+        batch['reply_sha256'] = sha256(folder/'observations.json')
+        write_json(self.labels, manifest)
+
+        # Keep the old request.json on disk, but the wire record and reply belong
+        # to the same images sent with the new schema or a same-length changed prompt.
+        for change in ('schema', 'prompt'):
+            with self.subTest(change=change):
+                sent = load_json(folder/'request.json')
+                parts = sent['input'][0]['content']
+                parts[1:] = images
+                if change == 'schema':
+                    sent['text']['format']['schema'] = observations.schema()
+                else:
+                    parts[0]['text'] = 'X' + parts[0]['text'][1:]
+                payload = json.dumps(sent).encode()
+                digest = hashlib.sha256(payload).hexdigest()
+                if change == 'prompt':
+                    self.assertEqual(len(payload), original['bytes'])
+                self.assertNotEqual(digest, original['payload_sha256'])
+                write_json(folder/'request_transport.json', dict(original, bytes=len(payload), payload_sha256=digest))
+                write_json(folder/'response.json', dict(raw, text=json.dumps(reply),
+                           request_bytes=len(payload), request_payload_sha256=digest))
+                missing = root/'ext1/batch_00/observations.json'
+                before = missing.read_bytes()
+                missing.unlink()
+                with patch.object(observations, 'write_json') as write:
+                    with self.assertRaisesRegex(ValueError, 'Request payload differs.*ext1/batch_03'):
+                        observations.finalize(root)
+                    write.assert_not_called()
+                missing.write_bytes(before)
+                with (patch.object(bundle, 'sources', return_value=self.upstream),
+                      patch.object(bundle, 'run_once', side_effect=AssertionError) as run,
+                      self.assertRaisesRegex(ValueError, 'Request payload differs.*ext1/batch_03')):
+                    bundle.build(self.inputs.baseline, self.labels, self.b/'scan', background_path=self.inputs.background)
+                run.assert_not_called()
+                self.assertFalse((self.b/'scan').exists())

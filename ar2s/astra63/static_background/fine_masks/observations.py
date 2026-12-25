@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from ...astra_client import json_text, request_json, write_json
 from ...checkpoint_contract import load_json, local_file
-from ...pipeline_sources import checked_result, saved_response
+from ...pipeline_sources import check_image_request, checked_result, saved_response
 from ...scene_spec import require, sha256
 from ..observations import extract_frames
 from .masks import LABELS, hole_errors, validate_reply
@@ -131,26 +131,7 @@ def _check_request(directory, records, images=None, schema_name=None, *, origina
     request = load_json(local_file(directory, 'request.json'))
     if schema_name:
         require(request['text']['format']['name'] == schema_name, f'Wrong annotation request: {directory}')
-    parts = [p for p in request['input'][0]['content'] if p['type'] == 'input_image']
-    require([p['image_url']['sha256'] for p in parts] == [r['sha256'] for r in records],
-            f'Actual sent inputs differ: {directory}')
-    # Resume and build regenerate these JPEGs from the selected video. A standalone
-    # replay can also use the JPEGs retained in a complete annotation directory.
-    if images is None:
-        urls = []
-        for record in records:
-            data = local_file(directory, record['path']).read_bytes()
-            require(hashlib.sha256(data).hexdigest() == record['sha256'], f'Changed image: {directory}')
-            urls.append('data:image/jpeg;base64,' + base64.b64encode(data).decode())
-    else:
-        urls = [p['image_url'] for p in images if p['type'] == 'input_image']
-    for part, url in zip(parts, urls, strict=True):
-        part['image_url'] = url
-    transport = load_json(local_file(directory, 'request_transport.json'))
-    payload = json.dumps(request, allow_nan=False).encode('utf-8')
-    require(transport['image_count'] == len(parts) and transport['bytes'] == len(payload)
-            and transport['payload_sha256'] == hashlib.sha256(payload).hexdigest(),
-            f'Request payload differs: {directory}')
+    check_image_request(directory, request, records, images)
     if original is not None:
         check_repair_prior(request, original, directory)
 

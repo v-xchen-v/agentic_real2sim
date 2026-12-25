@@ -43,7 +43,7 @@ flowchart TD
 | 能 | 原图坐标，`visible` 或 `partly_visible` | 必须为正。评分时下限 4 px，超过 25 px 不使用 |
 | 不能 | `xy=null` 且 `visibility=unobservable` | 新请求填 0 作为占位，不计分 |
 
-若旧批次因不可见点填了 `-1` 而中断，先复制原观测目录，再对副本执行 `--finalize-observations`。[R10.2](../../../docs/pipeline-refactoring/changes/R10.2-motion-observation-recovery.md#recovery) 只在归档的请求使用旧 schema、坐标为空且明确不可见时兼容该值。原回复保持不变。有坐标的点仍须满足正数要求。全部批次通过后才补写缺失的观测和索引。
+若旧批次因不可见点填了 `-1` 而中断，先复制原观测目录，再对副本执行 `--finalize-observations`。[R10.2](../../../docs/pipeline-refactoring/changes/R10.2-motion-observation-recovery.md#recovery) 只在归档的请求使用旧 schema、坐标为空且明确不可见时兼容该值。请保留涉及 `-1` 的批次目录中的 `images/`、`images.json`、`request.json` 与 `request_transport.json`。程序会[用该批原图核实请求版本](../../../docs/pipeline-refactoring/changes/R10.2-motion-observation-recovery.md#request-check)。若缺图，请从同次标注恢复原件。原回复保持不变。有坐标的点仍须满足正数要求。全部批次通过后才补写缺失的观测和索引。
 
 时间索引0/3/5/7/9/11/13用于拟合，其余用于保留验证，两机位使用同一划分。先冻结观测才执行扫描。像素误差使用原相机投影，按各点sigma归一化，以δ=2的Huber损失聚合。选择只看可用罐顶/罐底的拟合损失，碗口和预接触几何用于诊断；不使用全画面RGB相似度，不以“抓成功”作为唯一目标。保留时刻来自同一episode，不能作为外部sim2real验证。
 

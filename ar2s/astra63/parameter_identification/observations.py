@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 from ..astra_client import request_json, write_json
 from ..checkpoint_contract import load_json, local_file
-from ..pipeline_sources import asset, saved_reply
+from ..pipeline_sources import asset, check_image_request, saved_reply
 from ..scene_spec import require, sha256
 from ..static_background.observations import extract_frames
 from ..static_background.fine_masks.masks import to_source
@@ -130,9 +130,16 @@ def _read_batch(root, name, model, records, recorded):
     require(load_json(local_file(root, name + '/mapping.json')) == records, f'Batch mapping differs: {name}')
     reply, digest = saved_reply(root, name, model, 'observations.json', recorded)
     # Replaying a rejected new reply must not turn it into a legacy observation.
-    fmt = load_json(local_file(root, name + '/request.json'))['text']['format']
+    request = load_json(local_file(root, name + '/request.json'))
+    fmt = request['text']['format']
     legacy = fmt == dict(type='json_schema', name='cp2_real_motion_observations', strict=True, schema=schema(legacy=True))
     validate_reply(reply, [r['time_index'] for r in records], legacy=legacy)
+    # Only accepting -1 depends on the archived schema. A swapped request.json
+    # must not grant that exception to a reply from a different request.
+    if legacy and any(frame[key]['sigma_px'] == -1 for frame in reply['frames']
+                      for key in ('can_top', 'can_bottom', 'bowl_opening')):
+        images = load_json(local_file(root, name + '/images.json'))
+        check_image_request(root/name, request, images)
     return reply, digest
 
 
