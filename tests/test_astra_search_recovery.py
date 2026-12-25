@@ -9,7 +9,7 @@ from unittest.mock import patch
 from ar2s.astra63.astra_client import write_json
 from ar2s.astra63.checkpoint_contract import load_json
 from ar2s.astra63.grasp_alignment import search
-from astra_history_fixture import seed_history
+from astra_history_fixture import patience_history, seed_history
 
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples/droid_one_rpl/cp2_m9_grasp_alignment"
@@ -29,20 +29,19 @@ class SelectionReached(Exception):
 
 class SearchRecovery(unittest.TestCase):
     def setUp(self):
-        prior = load_json(SAMPLE / "calls/003/memory.json")
+        self.initial = patience_history(SAMPLE)
         self.proposal = load_json(SAMPLE / "calls/003/proposal.json")
         self.evaluation = load_json(SAMPLE / "candidates/c004/evaluation.json")
         self.assertEqual(search.CONFIG["patience"], 3)
         self.assertTrue(self.evaluation["valid"])
-        self.prior = prior["candidates"]
+        self.prior = self.initial["candidates"]
         self.assertEqual([row["id"] for row in self.prior], ["c000", "c001", "c002", "c003"])
         self.assertEqual(self.evaluation["id"], "c004")
-        self.assertEqual(search.best(self.prior)["id"], "c003")
-        self.assertEqual(search.best(self.prior + [self.evaluation])["id"], "c003")
-        self.attempts = prior["attempts"] + [
+        self.assertEqual(search.best(self.prior)["id"], "c001")
+        self.assertEqual(search.best(self.prior + [self.evaluation])["id"], "c001")
+        self.attempts = self.initial["attempts"] + [
             dict(call=3, status="accepted", candidate="c004", proposal=self.proposal)
         ]
-        self.initial = dict(candidates=self.prior, attempts=prior["attempts"], calls=3, stale=2)
 
     def replay(self, interrupt=None):
         tmp = TemporaryDirectory()
@@ -140,7 +139,7 @@ class SearchRecovery(unittest.TestCase):
                 self.assertNotIn("stop_reason", saved.keys())
 
     def test_improvement_resets_patience(self):
-        self.evaluation["fit_loss"] = 1.0
+        self.evaluation["fit_loss"] = self.evaluation["fit_components"]["fit"]["loss"] = 1.0
         self.assertEqual(search.best(self.prior + [self.evaluation])["id"], "c004")
         self.check_continues(expected_stale=0)
 
@@ -148,7 +147,14 @@ class SearchRecovery(unittest.TestCase):
         self.evaluation.update(valid=False, eligible=False, fit_loss=None)
         self.check_continues(expected_stale=2)
 
+    def test_valid_but_ineligible_candidate_consumes_patience(self):
+        self.evaluation.update(eligible=False, fit_loss=1.0)
+        self.evaluation["fit_components"]["fit"]["loss"] = 1.0
+        self.evaluation["fit_components"]["static_bowl_median_px"] = 21.
+        self.check_stopped("after")
+
     def test_non_improvement_below_threshold_counts_once(self):
+        self.prior[2].update(valid=False, eligible=False, fit_loss=None)
         self.initial["stale"] = 1
         self.check_continues(expected_stale=2)
 

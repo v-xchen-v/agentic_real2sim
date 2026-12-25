@@ -50,9 +50,11 @@ def validate(proposal,history):
 
 
 def propose(exp,review,output,history,attempts,call_index):
+    """Issue a fresh request. search.run handles saved calls before entering here."""
     folder=output/'calls'/f'{call_index:03d}';folder.mkdir(parents=True,exist_ok=True)
-    saved=folder/'proposal.json'
-    if saved.exists():return json.loads(saved.read_text())
+    for path in (folder / 'proposal.json', folder / 'response.json'):
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(f"Refusing to replace saved call: {path}")
     mem=memory(history,attempts,call_index)
     write_json(output/'search_memory.json',mem);write_json(folder/'memory.json',mem)
     images=[review.real_sheet(output)]
@@ -64,11 +66,6 @@ def propose(exp,review,output,history,attempts,call_index):
     prompt = PROMPT.format(**exp.working_friction)
     content=[{'type':'input_text','text':prompt+'\nFrozen configuration:\n'+json.dumps(CONFIG)+'\nHistory:\n'+json.dumps(mem,ensure_ascii=False)+'\nReal fit observations:\n'+json.dumps(exp.fit,ensure_ascii=False)}]
     for p in images:content.extend([{'type':'input_text','text':str(p.relative_to(output))},image_part(p)])
-    # Persisted successful response is recoverable even if interrupted before proposal write.
-    response=folder/'response.json'
-    if response.exists():
-        old=json.loads(response.read_text());require(old.get('success'),'Previous failed call is consumed; record failure before continuing')
-        reply=json.loads(old['text'])
-    else:
-        reply=request_json(base_url=CONFIG['base_url'],model=CONFIG['model'],content=content,schema=schema(),output=folder,timeout=600,max_output_tokens=CONFIG['max_output_tokens'],schema_name='cp2_m9_translation')
-    write_json(saved,reply);return reply
+    reply=request_json(base_url=CONFIG['base_url'],model=CONFIG['model'],content=content,schema=schema(),output=folder,timeout=600,max_output_tokens=CONFIG['max_output_tokens'],schema_name='cp2_m9_translation')
+    write_json(folder / 'proposal.json', reply)
+    return reply

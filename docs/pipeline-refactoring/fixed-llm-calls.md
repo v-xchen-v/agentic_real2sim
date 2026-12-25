@@ -63,7 +63,7 @@
 | [M7 精细标注](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/ext1/000000/request.json) | 8 × 4 和 8 × 5，整帧与局部裁剪 | `polygons`，16 份原回复中有 1 份被拒 | [样例配置 300](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/config.json) / [300](../../ar2s/astra63/static_background/fine_masks/config.json) |
 | [单帧修正](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/annotations/ext2/000200/request.json) | 1 × 5，同图和被拒原文 | 重新验证后写入该帧的最终轮廓 | 未知 / 未找到同名修正入口 |
 | [精细背景筛查](../../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/review/ext2/request.json) | 2 × 13，按机位对照 | `visual_screening_passed`，ext1 通过，ext2 未通过 | 未知 / [300](../../ar2s/astra63/static_background/fine_masks/review.py#L72-L78) |
-| [M8 运动标注](../../samples/droid_one_rpl/cp2_m8_parameter_identification/real_observations/ext1/batch_00/request.json) | 8 × 8，每批四时刻，每时刻整帧和裁剪 | `frames`，按映射核对时间索引、原图坐标和可见性 | 未知 / [300](../../ar2s/astra63/parameter_identification/observations.py#L171-L210) |
+| [M8 运动标注](../../samples/droid_one_rpl/cp2_m8_parameter_identification/real_observations/ext1/batch_00/request.json) | 8 × 8，每批四时刻，每时刻整帧和裁剪 | `frames`，按映射核对时间索引、原图坐标和可见性 | 未知 / [300](../../ar2s/astra63/parameter_identification/observations.py#L178-L217) |
 
 **同名输出仍可能改变含义。** [R10.2](./changes/R10.2-motion-observation-recovery.md#recovery) 更新 M8 的缺失点约束后，41 份可比较的历史请求中，33 份输出结构与当前 schema 一致，32 份首段匹配当前 Prompt 前缀。8 份运动标注使用旧提示词和旧 schema，另一处提示词差异在取色对照。旧请求要求避开金属罐盖和底部强反光，[当前模板](../../ar2s/astra63/appearance.py#L59-L77)要求保留完整可见轮廓，包括盖和边缘。复验原区域时直接读历史输出。换用新模板要记录为新实验。前缀相同也不能据此推断动态上下文或整份请求相同。
 

@@ -13,6 +13,7 @@ from ar2s.astra63.checkpoint_contract import load_json
 from ar2s.astra63.grasp_alignment import friction_sweep as fallback, search
 from ar2s.astra63.grasp_alignment.review import Review
 from ar2s.astra63.parameter_identification.working_friction import read_handoff
+from astra_history_fixture import seed_scene
 
 SAMPLE = Path(__file__).resolve().parents[1] / 'samples/droid_one_rpl'
 M8 = SAMPLE / 'cp2_m8_parameter_identification'
@@ -35,6 +36,10 @@ class FrictionSweep(unittest.TestCase):
         self.zero, self.success, self.failed = rows[0], rows[1], rows[2]
         self.source = rows[9]  # Low fit loss but failed sustained lift.
         self.history = [self.zero, self.failed, self.source]
+        # Replay just the two failed translations as proposals from zero.
+        for i, row in enumerate(self.history[1:], 1):
+            delta = [1000 * x for x in row['translation_world_m']]
+            row.update(id=f'c{i:03d}', proposal=dict(self.success['proposal'], delta_world_mm=delta))
         self.outcomes = []
         self.trials = []
         for name, effect in [('execute', self.execute), ('evaluate', self.evaluate)]:
@@ -155,8 +160,15 @@ class FrictionSweep(unittest.TestCase):
             fallback.sweep(self.exp, self.out, self.history)
         self.assertFalse(self.trials)
 
-    def prepare_search(self):
-        state = dict(candidates=self.history, attempts=[], calls=4, stale=3, stop_reason='no_improvement_patience')
+    def prepare_search(self, *, stopped=True):
+        attempts = [dict(call=i, status='accepted', candidate=row['id'], proposal=row['proposal'])
+                    for i, row in enumerate(self.history[1:])]
+        state = dict(candidates=self.history, attempts=attempts, stale=0)
+        if stopped:
+            stop = dict(self.source['proposal'], decision='stop', delta_world_mm=[0, 0, 0])
+            attempts.append(dict(call=len(attempts), status='stop', proposal=stop))
+            state['stop_reason'] = 'astra_stop'
+        state['calls'] = len(attempts)
         write_json(self.out / 'search_history.json', state)
         for row in self.history:
             folder = self.out / 'candidates' / row['id']
@@ -170,12 +182,13 @@ class FrictionSweep(unittest.TestCase):
         for key in ('states', 'contacts'):
             (cache / f'{key}.npz').write_bytes(key.encode())
             self.exp.working[key]['sha256'] = sha256(key.encode()).hexdigest()
+        seed_scene(self.out / 'candidates' / search.best(self.history)['id'])
         self.exp.working_friction = dict(id='mu_0p75', multiplier=0.75, identification_status='range_only')
         self.exp.observations, self.exp.features, self.exp.m8config = [], {}, {}
         self.exp.payload = {'cameras': {'ext1': {}, 'ext2': {}}}
         return state
 
-    def resume_search(self):
+    def resume_search(self, budget=2):
         viewer = Review.__new__(Review)
         viewer.exp = self.exp
         def render(output, chosen):
@@ -194,7 +207,7 @@ class FrictionSweep(unittest.TestCase):
               patch.object(search, 'execute', side_effect=AssertionError),
               patch.object(search, 'score', return_value={}), patch.object(search, 'arrays')):
             had_render = (self.out / 'render.json').exists()
-            report = search.run(self.out, friction_sweep=2)
+            report = search.run(self.out, friction_sweep=budget)
             self.assertEqual(renderer.call_count, int(not had_render))
             return report
 
@@ -305,3 +318,267 @@ class FrictionSweep(unittest.TestCase):
         self.assertEqual(self.resume_search(), result)
         self.assertEqual(package.read_bytes(), original)
         self.assertEqual(len(self.trials), 1)
+
+    def test_conflicting_verdict_cannot_spend_a_second_attempt(self):
+        self.outcomes = [self.success, self.failed]
+        result = fallback.sweep(self.exp, self.out, self.history)
+        path = self.out / result['attempts'][0]['evaluation']
+        report = self.out / 'alignment_report.json'
+        pending = report.read_bytes()
+        original = path.read_bytes()
+        for key in ('placement_success', 'lift_and_hold', 'task_success',
+                    'final_settled_in_assumed_bowl', 'gripper_released'):
+            with self.subTest(key=key):
+                ev = load_json(path)
+                task = ev['task']
+                owner = task if key in task else task['containment']
+                owner[key] = False
+                write_json(path, ev)
+                try:
+                    with self.assertRaisesRegex(ValueError, 'task evidence'):
+                        fallback.sweep(self.exp, self.out, self.history)
+                    self.assertEqual(report.read_bytes(), pending)
+                    self.assertEqual(len(self.trials), 1)
+                finally:
+                    path.write_bytes(original)
+        self.assertEqual(fallback.sweep(self.exp, self.out, self.history), result)
+        self.assertEqual(len(self.trials), 1)
+
+    def test_unearned_stop_blocks_sweep_before_and_after_selection(self):
+        state = self.prepare_search(stopped=False)
+        chosen = search.best(self.history)
+        selected = self.out / 'selected_alignment.json'
+        history = self.out / 'search_history.json'
+        self.outcomes = [self.success]
+        for reason in ('no_improvement_patience', 'budget_exhausted'):
+            write_json(history, dict(state, stop_reason=reason))
+            before = history.read_bytes()
+            for locked in (False, True):
+                with self.subTest(reason=reason, locked=locked):
+                    if locked:
+                        write_json(selected, dict(candidate_id=chosen['id'], stop_reason=reason,
+                                                  translation_world_m=chosen['translation_world_m'],
+                                                  status=search.select(self.history)['status'],
+                                                  locked_before_validation=True,
+                                                  selection_rule=search.CONFIG['selection_policy']))
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.resume_search()
+                    self.assertEqual(history.read_bytes(), before)
+                    self.assertEqual(selected.exists(), locked)
+                    self.assertFalse(self.trials)
+                    self.assertFalse((self.out / 'alignment_report.json').exists())
+            selected.unlink(missing_ok=True)
+
+    def test_recovery_cannot_reseal_wrong_holdout_or_broken_scene(self):
+        self.prepare_search()
+        self.outcomes = [self.success]
+        result = self.resume_search()
+        page = self.out / 'index.html'
+        package = self.out / 'alignment_package.json'
+        prior = package.read_bytes()
+        report = (self.out / 'alignment_report.json').read_bytes()
+        scene = self.out / load_json(package)['loadable_scene']
+        holdout = self.out / 'validation.json'
+        page.unlink()
+        for path, replacement in ((holdout, b'{"selected_candidate":"c007"}'),
+                                  (holdout, b'{"selected_candidate":"c002","loss":0}'),
+                                  (holdout, None), (scene, None), (scene, b'foreign scene')):
+            with self.subTest(path=path, replacement=replacement):
+                original = path.read_bytes()
+                if replacement is None:
+                    path.unlink()
+                else:
+                    path.write_bytes(replacement)
+                try:
+                    with self.assertRaisesRegex(ValueError, path.name):
+                        self.resume_search()
+                    self.assertFalse(page.exists())
+                    self.assertEqual(package.read_bytes(), prior)
+                    self.assertEqual((self.out / 'alignment_report.json').read_bytes(), report)
+                finally:
+                    path.write_bytes(original)
+        self.assertEqual(self.resume_search(), result)
+        self.assertEqual(package.read_bytes(), prior)
+        self.assertEqual(len(self.trials), 1)
+
+    def test_partial_delivery_checks_primary_inputs_before_sweep(self):
+        self.prepare_search()
+        self.outcomes = [self.success]
+        holdout = self.out / 'validation.json'
+        write_json(holdout, dict(selected_candidate='c007'))
+        with self.assertRaisesRegex(ValueError, 'validation.json'):
+            self.resume_search()
+        holdout.unlink()
+        scene = self.out / 'candidates' / self.source['id'] / 'cache/scene.mjb'
+        scene.write_bytes(b'foreign scene')
+        with self.assertRaisesRegex(ValueError, 'scene.mjb'):
+            self.resume_search()
+        self.assertFalse(self.trials)
+        self.assertFalse((self.out / 'alignment_report.json').exists())
+
+    def test_only_recorded_calls_exhaust_the_budget(self):
+        state = self.prepare_search(stopped=False)
+        history = self.out / 'search_history.json'
+        limit = search.CONFIG['max_model_calls']
+        attempts = state['attempts']
+        attempts.extend(dict(call=i, status='rejected_or_call_failed', reason='Increment exceeds bound')
+                        for i in range(len(attempts), limit))
+        state.update(calls=limit, stale=0, stop_reason='budget_exhausted')
+        write_json(history, dict(state, attempts=attempts[:-1]))
+        self.outcomes = [self.success]
+        with self.assertRaisesRegex(ValueError, 'budget_exhausted'):
+            self.resume_search()
+        self.assertFalse(self.trials)
+        write_json(history, dict(state, attempts=attempts))
+        self.assertEqual(self.resume_search()['stop_reason'], 'budget_exhausted')
+        self.assertEqual(len(self.trials), 1)
+
+    def test_no_sweep_still_protects_the_published_selection(self):
+        self.prepare_search()
+        report = self.resume_search(budget=0)
+        self.assertNotIn('friction_sweep', report)
+        self.assertEqual(self.resume_search(budget=0), report)
+        page = self.out / 'index.html'
+        page.unlink()
+        write_json(self.out / 'validation.json', dict(selected_candidate='c007'))
+        with self.assertRaisesRegex(ValueError, 'validation.json'):
+            self.resume_search(budget=0)
+        self.assertFalse(page.exists())
+        self.assertFalse(self.trials)
+
+    def test_false_patience_cannot_select_or_reserve_a_sweep(self):
+        state = self.prepare_search(stopped=False)
+        state['stale'] = search.CONFIG['patience']
+        self.assertIs(search.best(self.history), self.source)
+        self.outcomes = [self.success]
+        history = self.out / 'search_history.json'
+        for stopped in (False, True):
+            with self.subTest(saved_stop=stopped):
+                if stopped:
+                    state['stop_reason'] = 'no_improvement_patience'
+                write_json(history, state)
+                before = history.read_bytes()
+                with self.assertRaisesRegex(ValueError, 'search_history.json.*stale'):
+                    self.resume_search()
+                self.assertEqual(history.read_bytes(), before)
+                self.assertFalse(self.trials)
+                for name in ('selected_alignment.json', 'alignment_report.json', 'friction_sweep'):
+                    self.assertFalse((self.out / name).exists())
+
+    def check_rejected_history(self, state, message):
+        def snapshot():
+            return {p: p.read_bytes() for p in self.out.rglob('*') if p.is_file()}
+
+        write_json(self.out / 'search_history.json', state)
+        before = snapshot()
+        with (patch.object(fallback, 'sweep', side_effect=AssertionError('unexpected sweep')),
+              self.assertRaisesRegex(ValueError, 'search_history.json.*' + message)):
+            self.resume_search()
+        self.assertEqual(snapshot(), before)
+        self.assertFalse(self.trials)
+
+    def test_saved_stop_must_pass_the_live_validator_before_sweep(self):
+        state = self.prepare_search()
+        attempt = state['attempts'][-1]
+        original = attempt['proposal']
+        self.outcomes = [self.success]
+        for change in (dict(delta_world_mm=[11, 0, 0]), dict(parent_candidate_id='absent'),
+                       dict(comparison_candidate_ids=['unknown'])):
+            with self.subTest(change=change):
+                attempt['proposal'] = dict(original, **change)
+                self.check_rejected_history(state, 'stop')
+        attempt['proposal'] = dict(original, delta_world_mm=[0.5, 0, 0])
+        write_json(self.out / 'search_history.json', state)
+        self.assertEqual(self.resume_search()['stop_reason'], 'astra_stop')
+        self.assertEqual(len(self.trials), 1)
+
+    def test_invalid_attempts_cannot_exhaust_budget_and_start_sweep(self):
+        state = self.prepare_search(stopped=False)
+        attempts = state['attempts']
+        limit = search.CONFIG['max_model_calls']
+        attempts.extend(dict(call=i, status='rejected_or_call_failed', reason='failed')
+                        for i in range(len(attempts), limit))
+        state.update(calls=limit, stop_reason='budget_exhausted')
+        self.outcomes = [self.success]
+        stop = dict(self.source['proposal'], decision='stop', delta_world_mm=[0, 0, 0])
+        for replacement in (dict(call=2), dict(call=2, status='unknown'),
+                            dict(call=2, status='stop', proposal=stop)):
+            with self.subTest(status=replacement.get('status')):
+                self.check_rejected_history(dict(state, attempts=attempts[:2] + [replacement] + attempts[3:]),
+                                            'budget_exhausted')
+        extra = dict(attempts[-1], call=limit)
+        self.check_rejected_history(dict(state, calls=limit + 1, attempts=attempts + [extra]), 'budget_exhausted')
+
+    def test_sweep_cannot_use_a_move_that_differs_from_its_approval(self):
+        state = self.prepare_search()
+        move = dict(state['attempts'][1]['proposal'], delta_world_mm=[8, 1, 0])
+        state['attempts'][1]['proposal'] = move
+        self.check_rejected_history(state, 'c002.*proposal')
+        # Matching proposal copies still have to explain the evaluated displacement.
+        state['candidates'][2]['proposal'] = move
+        self.check_rejected_history(state, 'c002.*translation_world_m')
+
+    def test_saved_stop_cannot_disagree_with_the_call_file(self):
+        state = self.prepare_search()
+        saved = self.out / 'calls/002/proposal.json'
+        saved.parent.mkdir(parents=True)
+        write_json(saved, self.source['proposal'])
+        self.check_rejected_history(state, 'calls/002/proposal.json')
+
+    def test_corrupt_last_call_cannot_trigger_sweep_but_real_rejection_can(self):
+        state = self.prepare_search(stopped=False)
+        state['attempts'].extend(dict(call=i, status='rejected_or_call_failed', reason='failed')
+                                 for i in range(state['calls'], 11))
+        state['calls'] = 11
+        history = self.out / 'search_history.json'
+        write_json(history, state)
+        saved = self.out / 'calls/011/proposal.json'
+        saved.parent.mkdir(parents=True)
+        saved.write_text('{"decision":')
+        with self.assertRaisesRegex(ValueError, 'calls/011/proposal.json'):
+            self.resume_search()
+        self.assertEqual(load_json(history), state)
+        self.assertFalse(self.trials)
+        self.assertFalse((self.out / 'selected_alignment.json').exists())
+        self.assertFalse((self.out / 'alignment_report.json').exists())
+
+        write_json(saved, dict(self.source['proposal'], delta_world_mm=[11, 0, 0]))
+        self.outcomes = [self.success]
+        for _ in range(2):
+            self.assertEqual(self.resume_search()['stop_reason'], 'budget_exhausted')
+            self.assertEqual(load_json(history)['calls'], 12)
+            self.assertEqual(len(self.trials), 1)
+
+    def test_pending_sweep_rejects_inconsistent_fit_before_another_replay(self):
+        self.outcomes = [self.failed, self.success]
+        with patch.object(fallback, 'check_evidence', side_effect=InterruptedError), self.assertRaises(InterruptedError):
+            fallback.sweep(self.exp, self.out, self.history)
+        report = self.out / 'alignment_report.json'
+        first = load_json(report)['friction_sweep']['pending']
+        path = self.out / 'friction_sweep' / first / 'evaluation.json'
+        write_json(path, dict(load_json(path), fit_loss=0.))
+        before = report.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'fit_loss'):
+            fallback.sweep(self.exp, self.out, self.history)
+        self.assertEqual(report.read_bytes(), before)
+        self.assertEqual(len(self.trials), 1)
+
+    def test_three_non_improvements_release_one_sweep_after_restart(self):
+        # All four moves failed the task. The last three fit worse than c001.
+        self.history = [self.zero]
+        parts = self.failed['fit_components']
+        for i, x in enumerate((-7, -8, -9, -10), 1):
+            proposal = dict(self.success['proposal'], delta_world_mm=[x, -6, 0])
+            delta = search.validate(proposal, self.history).tolist()
+            scores = dict(parts, fit=dict(parts['fit'], loss=float(i)))
+            self.history.append(dict(self.failed, id=f'c{i:03d}', proposal=proposal, translation_world_m=delta,
+                                     fit_loss=float(i), fit_components=scores))
+        state = self.prepare_search(stopped=False)
+        state.update(stale=3, stop_reason='no_improvement_patience')
+        write_json(self.out / 'search_history.json', state)
+        self.outcomes = [self.success]
+        for _ in range(2):
+            report = self.resume_search()
+            self.assertEqual(report['stop_reason'], 'no_improvement_patience')
+            self.assertEqual(report['friction_sweep']['source_candidate'], 'c001')
+            self.assertEqual(len(self.trials), 1)

@@ -2,7 +2,7 @@
 
 [计划 R2](../decisions.md#r2) · [R1 补证](./R01-search-recovery-baseline.md) · [原始基线](../02-baseline.md#r1) · 2026-12-18 · **离线验收通过，人工 Review 待审**
 
-**R1 与 R2 联合 Review**　R1 发现恢复时漏算了一次未改善。R2 让正常和恢复路径共用 [`settle_pending()`](../../../ar2s/astra63/grasp_alignment/search.py#L153-L182)。复核完整记录时三组结果一致，替换或截断评价文件时又发现两处问题。
+**R1 与 R2 联合 Review**　R1 发现恢复时漏算了一次未改善。R2 让正常和恢复路径共用 [`settle_pending()`](../../../ar2s/astra63/grasp_alignment/search.py#L177-L202)。复核完整记录时三组结果一致，替换或截断评价文件时又发现两处问题。
 
 | Review 发现 | 追加修正 |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Before / After
 
-初始 `calls=3`、`stale=2`。使用同一份 c004 评价，最佳候选仍为 c003。表中依次为连续未改善次数、进入 `propose` 的索引和停止决定。
+首次对照设 `calls=3`、`stale=2`。使用同一份 c004 评价，最佳候选仍为 c003。[R12.2 之后的复验](../02-baseline.md#compare-recovery)在临时副本里让 c001 排第一，保证计数与候选一致。表中依次为连续未改善次数、进入 `propose` 的索引和停止决定。
 
 | 场景 | Before · R1 基线 `53eea87` | After · R2 |
 | --- | --- | --- |
@@ -23,7 +23,7 @@
 
 ## 代码改了哪里？
 
-1. [接受提案](../../../ar2s/astra63/grasp_alignment/search.py#L201-L207)时仍先保存尝试、调用次数和 `pending`。评价完成后，由同一个函数处理正常执行和重启恢复。
+1. [接受提案](../../../ar2s/astra63/grasp_alignment/search.py#L248-L251)时仍先保存尝试、调用次数和 `pending`。评价完成后，由同一个函数处理正常执行和重启恢复。
 2. 历史里没有这条候选就读回评价或沿用原执行路径。已有时核对后复用。计算原最佳排名时排除这条候选，避免在 C 中拿新结果和它自己比较。
 3. 有效且改善时清零，有效但未改善时加一，无效时保持计数。候选、计数和清除 `pending` 的结果一起保存。保存后再次启动不会重复结算。
 
@@ -42,12 +42,12 @@ python -B -m unittest discover -s tests -p 'test_astra_sample_scripts.py'
 python -B -m unittest discover -s tests -p 'test_astra_grasp_alignment.py' -k best -k reject -k placement -k task
 ```
 
-- [8 项恢复测试](../../../tests/test_astra_search_recovery.py#L110-L172)还覆盖结算后再中断、改善清零、无效候选维持原值、未到阈值时只加一和初始 c000 不扣预算。改善和无效两组只调整临时评价。另有 9 项离线检查、2 项入口检查和 5 项抓取规则测试。
+- 首次的 8 项[恢复测试](../../../tests/test_astra_search_recovery.py#L113-L180)还覆盖结算后再中断、改善清零、无效候选维持原值、未到阈值时只加一和初始 c000 不扣预算。改善和无效两组只调整临时评价。另有 9 项离线检查、2 项入口检查和 5 项抓取规则测试。
 - [原离线检查](../check_extraction.py#L133-L174)现在要求正常与恢复的完整历史相等。隔离目录中，同一套新断言在旧版能检出缺陷，换入本次 `search.py` 后通过。B、C 中断时的历史文件分别与 R1 实际写出的文件逐字节相同。
 - 单独从 `53eea87` 导出必要的依赖和样例，只加入当前 `search.py` 与两个搜索测试文件，在临时目录和独立 HOME 下复跑，29 项搜索测试全部通过。
 
 ## 请 Review
 
-**怎样区分“候选已保存”和“这次未改善已计入”？** 对照[中断时磁盘状态](../../../tests/test_astra_search_recovery.py#L57-L98)和[结算代码](../../../ar2s/astra63/grasp_alignment/search.py#L174-L185)。旧状态 C 仍有 `pending`，需要补计。新状态完成结算后没有 `pending`，再次启动直接判断停止条件。
+**怎样区分“候选已保存”和“这次未改善已计入”？** 对照[中断时磁盘状态](../../../tests/test_astra_search_recovery.py#L59-L101)和[结算代码](../../../ar2s/astra63/grasp_alignment/search.py#L183-L201)。旧状态 C 仍有 `pending`，需要补计。新状态完成结算后没有 `pending`，再次启动直接判断停止条件。
 
 **边界与回退**　[版本校验](../../../ar2s/astra63/grasp_alignment/experiment.py#L83-L118)保持启用。测试在临时目录模拟旧历史结构，未迁移冻结实验。真实目录若源码摘要不同仍会拒绝恢复。用截断文件模拟读取失败，未测试真实断电、并发写入和实际仿真。若正常路径或排序、预算发生额外变化，保留现场，回退本项代码与回归断言，按匹配的冻结版本运行。R10 仍受其他前置项限制。

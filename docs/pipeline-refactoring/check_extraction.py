@@ -16,7 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tests'))
-from astra_history_fixture import seed_history
+from astra_history_fixture import patience_history, seed_history
 from ar2s.astra63 import scene_spec
 from ar2s.astra63.dimension_consensus import aggregate_dimensions
 from ar2s.astra63.grasp_alignment import proposer, search
@@ -116,6 +116,7 @@ class Extraction(unittest.TestCase):
         memory = read(ALIGN / "calls/007/memory.json")
         proposal = read(ALIGN / "calls/007/proposal.json")
         ev = read(ALIGN / "candidates/c008/evaluation.json")
+        memory["attempts"].append(dict(call=7, status="accepted", candidate="c008", proposal=proposal))
         state = dict(candidates=memory["candidates"], calls=8, attempts=memory["attempts"], stale=0,
                      pending=dict(id="c008", delta=ev["translation_world_m"], proposal=proposal))
         with TemporaryDirectory() as tmp, patch.object(search, "Experiment") as experiment, \
@@ -138,9 +139,8 @@ class Extraction(unittest.TestCase):
 
     def test_interrupted_patience(self):
         # Interrupt before c004 reaches history. Recovery must preserve the stop decision.
-        prior = read(ALIGN / "calls/003/memory.json")
+        initial = patience_history(ALIGN)
         proposal = read(ALIGN / "calls/003/proposal.json")
-        initial = dict(candidates=prior["candidates"], attempts=prior["attempts"], calls=3, stale=2)
         write = search.write_json
 
         def replay(interrupt):

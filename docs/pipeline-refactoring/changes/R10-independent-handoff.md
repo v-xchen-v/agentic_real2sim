@@ -22,7 +22,7 @@
 | 只改变清单里的引用路径 | 原摘要前 12 位 | 临时对照摘要 | 后果 |
 | --- | --- | --- | --- |
 | 粗包中的两处彩色前景引用和立体标定引用改为预览路径 | `161e5823fb73` | `03281208787f` | 已不满足精细标注的 `baseline_sha256` |
-| 精细包中的粗包引用改为 `../cp2/m7/background_package.json` | `c998dc6f766f` | `7f1fc8829a86` | [frozen_batches](../../../ar2s/astra63/parameter_identification/observations.py#L139-L150) 实际拒绝旧观测，报 `Observation crop source changed` |
+| 精细包中的粗包引用改为 `../cp2/m7/background_package.json` | `c998dc6f766f` | `7f1fc8829a86` | [frozen_batches](../../../ar2s/astra63/parameter_identification/observations.py#L146-L157) 实际拒绝旧观测，报 `Observation crop source changed` |
 
 对照使用原清单副本和项目的 JSON 写法，未重建背景。临时摘要仅用于说明来源差异。保留原引用和检查规则。准备脚本将相互引用的旧包一起复制，或为重建预留全新输出目录。
 
@@ -38,7 +38,7 @@
 | 运动观测 | [原观测](../../../samples/droid_one_rpl/cp2_m8_parameter_identification/real_observations/observations.json) `7ea7372ad449` 绑定时间表 `f54bb052aa4a` 和精细包 `c998dc6f766f` | 只复制原 `real_observations/` 或新做两机位各 4 批，均用 `motion/`。不复制历史 M8 结果和 M9 搜索 |
 | 新扫描 → 发布 → 搜索 | 只用本次输入与原机器人命令 | `scan/` → `published/` → `search/`。由 [M8](../../../ar2s/astra63/parameter_identification/working_friction.py#L49-L77) 产生工作候选。原独立验收版本要求 0.75 倍，[R10.4](./R10.4-working-friction.md) 起新搜索使用 M8 已验证的倍率 |
 
-**预算依据**　重建新增 [16 次精细标注](../../../ar2s/astra63/static_background/fine_masks/observations.py#L264-L292)和 [8 次运动观测](../../../ar2s/astra63/parameter_identification/observations.py#L193-L217)。[摩擦扫描](../../../ar2s/astra63/parameter_identification/config.json)跑 5 次，发布只渲染。搜索最多 [12 次提案、10 个配置](../../../ar2s/astra63/grasp_alignment/experiment.py#L19-L25)，其中零位移复用扫描结果，最多执行 9 个新配置。连续 3 次有效执行未改善时停止。[拒绝与停止](./R08-search-budget.md#comparison)也消耗提案机会。调用次数上限无法直接换算费用。
+**预算依据**　重建新增 [16 次精细标注](../../../ar2s/astra63/static_background/fine_masks/observations.py#L245-L273)和 [8 次运动观测](../../../ar2s/astra63/parameter_identification/observations.py#L200-L224)。[摩擦扫描](../../../ar2s/astra63/parameter_identification/config.json)跑 5 次，发布只渲染。搜索最多 [12 次提案、10 个配置](../../../ar2s/astra63/grasp_alignment/experiment.py#L19-L25)，其中零位移复用扫描结果，最多执行 9 个新配置。连续 3 次有效执行未改善时停止。[拒绝与停止](./R08-search-budget.md#comparison)也消耗提案机会。调用次数上限无法直接换算费用。
 
 **人工介入**　运行前选方式和预算。若回复缺失、精细标注几何校验失败或需要额外修正，先留证再决定是否追加。跑完按[双机位方法](../human.md#review)单独复核本次结果，不能套用固定回放的候选、页面或意见。
 
@@ -132,7 +132,7 @@ PYTHONPATH=tests python -B -m unittest \
 
 ### 首次记录后追加的只读核对
 
-`preview.log` 与 `cp2.log` 的八步命令顺序、参数一致，CP2 清单内 1,930 条资产记录的大小和 SHA-256 均相符。**16 份回复中，13 份写出了 `polygons.json`。** [标注函数](../../../ar2s/astra63/static_background/fine_masks/observations.py#L358-L395)并发提交各帧，保存回复后才校验几何。单帧通过后写出多边形，主线程取回结果后才更新索引。因此，索引为空时仍需核对各帧实际请求与文件。
+`preview.log` 与 `cp2.log` 的八步命令顺序、参数一致，CP2 清单内 1,930 条资产记录的大小和 SHA-256 均相符。**16 份回复中，13 份写出了 `polygons.json`。** [标注函数](../../../ar2s/astra63/static_background/fine_masks/observations.py#L339-L376)并发提交各帧，保存回复后才校验几何。单帧通过后写出多边形，主线程取回结果后才更新索引。因此，索引为空时仍需核对各帧实际请求与文件。
 
 把 16 份原始回复分别传给 [validate_reply](../../../ar2s/astra63/static_background/fine_masks/masks.py#L17-L50) 离线复验，13 份通过。没有写出多边形的三帧都在 `robot_detail` 裁剪图中出现内孔越界。下表序号从 0 开始，分母是该内孔的顶点数。日志未注明最先抛错的帧。
 
@@ -144,7 +144,7 @@ PYTHONPATH=tests python -B -m unittest \
 
 本机对照图位于仓库下的 `outputs/pipeline-refactoring/R10-rebuild-VHLdux2a-mask-check.png`。它使用当次原图与回复顶点绘制，保存在首次目录以外。
 
-**下一步建议**　[原命令续跑](../../../ar2s/astra63/static_background/fine_masks/observations.py#L293-L311)会先校验已有回复，遇到同一越界仍会停止。建议在副本中保留通过的 13 帧，只为失败的 3 帧申请补标预算，记录每帧原回复、失败位置和修订结果。沿用同一几何标准，全部通过后再构建精细背景。
+**下一步建议**　[原命令续跑](../../../ar2s/astra63/static_background/fine_masks/observations.py#L274-L292)会先校验已有回复，遇到同一越界仍会停止。建议在副本中保留通过的 13 帧，只为失败的 3 帧申请补标预算，记录每帧原回复、失败位置和修订结果。沿用同一几何标准，全部通过后再构建精细背景。
 
 **审阅问题**　是否接受以三帧补标作为单独的恢复实验？本次只记录缺口，程序、样例与验收条件均未改动。保留原目录，后续另行授权的复验单独记录。本次停在 R10。
 

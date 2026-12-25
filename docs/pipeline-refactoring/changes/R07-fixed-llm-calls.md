@@ -34,7 +34,7 @@ report=$(mktemp)
 | 仅导出 `git archive 5458e08 samples/droid_one_rpl` 的样例 | 271 / 271 | 18 / 271 | 0 / 42 |
 
 - 计数含重复图片。Git 直接提供 16 张场景预览和 2 张早期筛查图。其余图片需要匹配的本机文件或单独恢复。脚本对已有文件核对字节，缺失时只核对清单。在临时导出中交换 `pair_000` 前两张左右眼图片，再单独给被拒回复加一个换行。两次分别因图片顺序和原回复摘要不符被拦截。建模复用测试在该导出中也通过。
-- `transport` 为 `verified` 表示按[客户端编码](../../../ar2s/astra63/astra_client.py#L45-L63)重建请求体后，字节数及 SHA-256 一致。`metadata` 仅核对图片数、字节数记录和 4,800,000 字节上限。场景与早期区域两份为 `unrecorded`。旧回复没有独立记录请求体摘要，无法单凭体积排除同大小的替换。[当前复用检查](../../../ar2s/astra63/pipeline_sources.py#L28-L48)还核对已有产物和登记的回复摘要。
+- `transport` 为 `verified` 表示按[客户端编码](../../../ar2s/astra63/astra_client.py#L45-L63)重建请求体后，字节数及 SHA-256 一致。`metadata` 仅核对图片数、字节数记录和 4,800,000 字节上限。场景与早期区域两份为 `unrecorded`。旧回复没有独立记录请求体摘要，无法单凭体积排除同大小的替换。[当前复用检查](../../../ar2s/astra63/pipeline_sources.py#L30-L65)还核对已有产物和登记的回复摘要。
 - 9 项流程检查、255 项 Astra 测试均通过。包含[故障替身](../../../tests/test_astra_scene_spec.py#L159-L225)验证失败留痕、不自动重试，以及[精细标注与运动观测续用](../../../tests/test_astra_pipeline_inputs.py)。这些测试的模拟故障单独计，真实历史见下节。
 
 <details>

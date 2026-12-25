@@ -63,7 +63,7 @@ B、C 中断时均有完整的 `evaluation.json`。两组都已记入第 4 条�
 
 三组均为 c000–c004，c004 只有一条。四条 `attempts` 均为 `accepted`，索引 0–3 依次对应 c001–c004。`pending` 均已清除。测试逐项比对候选与尝试的完整内容。
 
-`calls` 是累计写入的计数，提案次数只统计本次对照，含恢复前后。[循环](../../ar2s/astra63/grasp_alignment/search.py#L191-L201)先进入 `propose`，返回或处理请求失败后才增加计数。B、C 的替身在第二次进入时就截停。三组真实模型请求、物理重跑、渲染均为零。无法据此判断历史实验发生过中断或产生了额外费用。
+`calls` 是累计写入的计数，提案次数只统计本次对照，含恢复前后。[循环](../../ar2s/astra63/grasp_alignment/search.py#L220-L242)先进入 `propose`，返回或处理请求失败后才增加计数。B、C 的替身在第二次进入时就截停。三组真实模型请求、物理重跑、渲染均为零。无法据此判断历史实验发生过中断或产生了额外费用。
 
 ### 复核
 
@@ -86,7 +86,9 @@ R1 的三项原始测试保存在提交 `0f1310e`，业务代码与 `53eea87` �
 MUJOCO_GL=egl python -B docs/pipeline-refactoring/compare_search_recovery.py
 ```
 
-[对照脚本](./compare_search_recovery.py)在临时目录导出旧版依赖和三份样例，用[同一组中断条件](../../tests/test_astra_search_recovery.py#L47-L108)先跑旧版，再只换入工作区的 `search.py`。C 按旧版写入顺序构造仍带 `pending` 的历史。两版分别启动独立 Python 进程，不切换工作区分支。
+**当前复验与首次基线的区别**　[R12.2 补修](./changes/R12.2-w4-contract.md#review-fix)后，复验在临时副本中下调 c001 的损失，让 c002、c003 确实连续两次未改善。两版共用这份副本，比较的中断点和停止结果不变。首次基线保留上方原始条件。
+
+[对照脚本](./compare_search_recovery.py)在临时目录导出旧版依赖和样例，用[同一组中断条件](../../tests/test_astra_search_recovery.py#L46-L111)先跑旧版，再只换入工作区的 `search.py`。C 按旧版写入顺序构造仍带 `pending` 的历史。两版分别启动独立 Python 进程，不切换工作区分支。
 
 | 2026-12-18 实测 | A 正常 | B 写回前恢复 | C 写回后恢复 |
 | --- | --- | --- | --- |
@@ -190,7 +192,7 @@ MUJOCO_GL=egl python -B docs/pipeline-refactoring/compare_search_recovery.py
 
 **旧版为什么会通过？** `5737047` 的 `Experiment` 逐项校验摘要后，用 states 的上两级目录定位 `override.json`。两个候选都在同一清单内，单个文件的摘要都正确。测试用最小清单和缓存替身执行真实初始化与冻结，替换了上游加载，未执行动作。
 
-[运动标注](../../ar2s/astra63/parameter_identification/observations.py#L184-L196)写入裁剪来源摘要。[save_observations](../../ar2s/astra63/parameter_identification/bundle.py#L35-L64)只遍历传入的机位，逐机位检查采样、视频和请求图片，未比对这份摘要。后三组直接调用该函数。重复索引在读取视频前被拒，其余两组从历史视频重建图片并核对已保存的回复。仅修改摘要的实验未改变裁剪框或图片内容。以上结果只覆盖这两个消费入口。
+[运动标注](../../ar2s/astra63/parameter_identification/observations.py#L191-L203)写入裁剪来源摘要。[save_observations](../../ar2s/astra63/parameter_identification/bundle.py#L35-L64)只遍历传入的机位，逐机位检查采样、视频和请求图片，未比对这份摘要。后三组直接调用该函数。重复索引在读取视频前被拒，其余两组从历史视频重建图片并核对已保存的回复。仅修改摘要的实验未改变裁剪框或图片内容。以上结果只覆盖这两个消费入口。
 
 <a name="r3-checks"></a>
 

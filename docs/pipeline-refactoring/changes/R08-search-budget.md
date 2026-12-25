@@ -30,7 +30,7 @@
 ### 为什么会这样？
 
 1. [`proposer.validate`](../../../ar2s/astra63/grasp_alignment/proposer.py#L38-L49) 先检查父候选、比较对象、每轴 10 mm 的步长和 50 mm 的累计上限。零增量是 [Prompt 的停止约定](../../../ar2s/astra63/grasp_alignment/proposer.py#L10-L14)。通过校验后函数返回绝对位移，单位为米。
-2. [`search.run`](../../../ar2s/astra63/grasp_alignment/search.py#L199-L227) 对拒绝写入 `rejected_or_call_failed` 和具体原因，扣一次提案机会，重新判断预算。对合法 `stop` 也扣一次，保存 `astra_stop` 后跳出。只有获准执行的 `propose` 才写 `pending`。
+2. [`search.run`](../../../ar2s/astra63/grasp_alignment/search.py#L219-L255) 对拒绝写入 `rejected_or_call_failed` 和具体原因，扣一次提案机会，重新判断预算。对合法 `stop` 也扣一次，保存 `astra_stop` 后跳出。只有获准执行的 `propose` 才写 `pending`。
 3. 停止后从已有候选中[按任务优先规则选择](../../../ar2s/astra63/grasp_alignment_review/selection.py#L37-L53)。本例即使算出了 X = −7 mm，也不会拿这个未经执行的位置替换 c007。
 
 <a name="resume"></a>
@@ -46,11 +46,11 @@
 | 停止已保存，选择文件尚未写入 | 多进入一次提案和执行函数，`calls=9`，留下待执行的 c008 | 补写选择文件，选 c007，`calls=8`，提案和执行均未进入 |
 | 选择文件也已写完 | 沿用 c007，`calls=8` | 同样沿用已有选择，未重写历史或选择 |
 
-[恢复入口](../../../ar2s/astra63/grasp_alignment/search.py#L187-L201)直接读取原有停止原因。合法停止已计入预算，重启跳过提案循环，从已评价候选中选择。已有停止记录时，[选择前不再重复写历史](../../../ar2s/astra63/grasp_alignment/search.py#L223-L227)。无需新增文件。
+[恢复入口](../../../ar2s/astra63/grasp_alignment/search.py#L204-L220)按[当前停止规则](../../../ar2s/astra63/grasp_alignment/search.py#L300-L312)核对已保存的停止原因。合法停止已计入预算，重启跳过提案循环，从已评价候选中选择。已有停止记录时，[选择前不再重复写历史](../../../ar2s/astra63/grasp_alignment/search.py#L253-L263)。无需新增文件。
 
 **遇到冲突先停下。** 旧缺陷可能同时留下 `astra_stop` 和 `pending`。直接结算会误执行候选。若没有候选，直接初始化又会多跑 c000。若最后一条尝试并非停止，就无法用它确认停止决定。三种情况均报 `inconsistent astra_stop record`，保留原记录供核对。
 
-[中断测试](../../../tests/test_astra_search_budget.py#L113-L163)在补修前有两组失败，均发生在写选择文件之前。补修后四组通过，[三组冲突](../../../tests/test_astra_search_budget.py#L165-L183)均被拒绝。另用真实的 `Experiment` 初始化和版本检查复验上述四组，重启后提案与执行次数均为 0。提案、执行和展示使用替身，测试在读取保留集前截停。
+[中断测试](../../../tests/test_astra_search_budget.py#L115-L166)在补修前有两组失败，均发生在写选择文件之前。补修后四组通过，[三组冲突](../../../tests/test_astra_search_budget.py#L168-L187)均被拒绝。另用真实的 `Experiment` 初始化和版本检查复验上述四组，重启后提案与执行次数均为 0。提案、执行和展示使用替身，测试在读取保留集前截停。
 
 **适用范围**　同版代码和输入，历史已完整写入。未模拟写到一半的损坏或并发写入。[实验版本校验](../../../ar2s/astra63/grasp_alignment/experiment.py#L118-L137)仍然生效，更新代码后请保留旧目录，在新目录开始实验。
 
@@ -71,7 +71,7 @@ export MUJOCO_GL=egl
 
 - **首次结果**　R8 共 4 项测试，越界后继续的测试同时覆盖 `propose` 和 `stop`。工作区和 `2f5c132` 导出副本加首轮测试均通过 33 项搜索测试、9 项流程检查。
 - **补修复验**　工作区及 `2f5c132` 导出副本叠加本次代码和测试，均通过 35 项搜索测试（含 6 项 R8 测试）和 9 项流程检查。工作区另通过 32 项输入交接测试。
-- **证据边界**　[测试](../../../tests/test_astra_search_budget.py#L41-L83)使用临时目录，在下一次提案前读取已保存的历史，在 `selected_alignment.json` 写完后、读取保留集之前截停。实验初始化、提案、执行和展示使用替身。没有新模型请求、仿真、渲染或质量验收。
+- **证据边界**　[测试](../../../tests/test_astra_search_budget.py#L45-L85)使用临时目录，在下一次提案前读取已保存的历史，在 `selected_alignment.json` 写完后、读取保留集之前截停。实验初始化、提案、执行和展示使用替身。没有新模型请求、仿真、渲染或质量验收。
 - **对后续项的影响与回退**　R10 应单列提案和执行预算。若将合法非零停止改成拒绝，可能多消耗提案机会。此变更需要另行决策。若正常恢复受阻，保留现场，在同版副本核查。回退本次修复会重新引入上述中断风险。
 
 **待复核**　停止已保存、选择尚未保存时，重启能否只补选择，保持已用 8 次提案和 8 个配置不变？

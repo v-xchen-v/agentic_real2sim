@@ -193,7 +193,7 @@ python -B -m ar2s.astra63.parameter_identification --validate "$m8/identificatio
 
 ## R2 · 正常执行和中断恢复共用候选结算
 
-同一份 c004 评价，旧版在恢复后会多进入一次提案函数。现在两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L171-L200) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
+同一份 c004 评价，旧版在恢复后会多进入一次提案函数。重启先核对[计数与获准时的预算](./changes/R12.2-w4-contract.md#review-2)，再查[提案能否解释实际位移](./changes/R12.2-w4-contract.md#review-3)。遇到冲突就保留现场并停止。核对通过后，两条路径都由 [`settle_pending()`](../../ar2s/astra63/grasp_alignment/search.py#L177-L202) 确认候选、更新计数并清除 `pending`，随后再判断是否继续。
 
 ```text
 接受提案 → 先保存 calls、attempts、pending

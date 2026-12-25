@@ -22,7 +22,7 @@
 
 - **抓起**　[程序评价](../../../samples/droid_one_rpl/cp2_m9_grasp_alignment/candidates/c008/evaluation.json#L20-L29)给出的稳定举起区间为 8.565–17.285 s。7 s 是观察开始时刻。
 - **入碗**　仿真首次检测到罐子与碗接触的时刻为 17.3385 s，最后一次记录到夹爪与罐子接触是在 [17.590 s](../../../samples/droid_one_rpl/cp2_m9_grasp_alignment/candidates/c008/evaluation.json#L63-L76)。仅凭这两个时间无法判断碰撞是否自然。
-- **末态**　[程序](../../../ar2s/astra63/grasp_alignment/evaluator.py#L68-L89)在仿真最后 0.5 s 检查放置、静止、碗接触和释放，结果为 `task_accepted=true`。两路实拍的最后采集时刻分别是 20.201 s 和 20.206 s，无法据此确认实物一直稳定到仿真结束。
+- **末态**　[程序](../../../ar2s/astra63/grasp_alignment/evaluator.py#L105-L126)在仿真最后 0.5 s 检查放置、静止、碗接触和释放，结果为 `task_accepted=true`。两路实拍的最后采集时刻分别是 20.201 s 和 20.206 s，无法据此确认实物一直稳定到仿真结束。
 
 [展示时间表](../../../samples/droid_one_rpl/cp2_m6_replay_review/timeline.json)按最近采集帧配对。该文件与本次展示使用的精细背景时间表逐字节一致。表中时间均为秒。
 

@@ -11,7 +11,7 @@ CP3-M1 工作摩擦 + CP2-M3 场景 + CP2-M1 命令/标定 + CP3-M1 真实标注
   → 全部历史、程序评分、零偏移/最佳/最近图片 → Astra 提议
   → 单轮/累计范围与重复检查 → 独立模型从头回放
   → 追加实际结果 → 下一轮（可回到任一已评估有效父候选）
-  → 仅用拟合集锁定候选 → 一次保留复查 → 三方对照页
+  → 优先选完整通过任务的候选，再比拟合 → 锁定后复查保留集 → 三方对照页
 ```
 
 `experiment.py` 冻结输入与预算；`executor.py` 只修改声明的初始平移和工作摩擦；`evaluator.py` 输出可计算的证据；`proposer.py` 接本地 Astra；`search.py` 负责预算、历史和选择；`review.py` 展示带彩色物体、透明碗和背景的对比。
@@ -34,6 +34,8 @@ M9 在写入 `experiment.json` 前核对 `working_friction.json`、辨识报告�
 
 在 `experiment.json` 和 `alignment_report.json` 中查看 `working_friction`。例如历史样例为 `mu_0p75`，重建副本为 `mu_2p00`。两者的 `range_only` 均表示多个倍率表现接近，真实材料参数仍未知。[固定 c008 回放](../../../scripts/astra_replay_c008.py)继续要求历史 0.75 倍。[交接与复核](../../../docs/pipeline-refactoring/03-workflow.md#r4)
 
+恢复时，程序从同一候选的 `fit_components` 核对拟合损失与两项对齐误差，并检查稳定搬运判断是否有对应的 `lift_intervals`。遇到冲突应保留原目录，核对实验版本和原评价。[查看评分错配如何改变下一轮](../../../docs/pipeline-refactoring/changes/R12.4-ranking-evidence.md)
+
 ### 只在整轮未成功时换倍率
 
 开始新搜索时可在上述命令末尾加 `--friction-sweep 2`，允许最多两次额外物理回放。默认 0 次，续跑保持相同设置。主搜索仍按原预算在同一倍率下探索位移。
@@ -44,7 +46,17 @@ M9 在写入 `experiment.json` 前核对 `working_friction.json`、辨识报告�
 
 ### 续跑和结果解读
 
-恢复时，历史中的每个候选都要有对应的评价或失败文件。有效回放如果缺少抓取、释放或放置判断，程序会停止。补试目录只复用本次报告已登记的尝试。页面丢失时，先用原交付清单核对两路视频。首次交付前中断则用 `render.json` 中的候选和视频摘要。遇到缺件或错配，保留现场并核对原文件。[恢复反例与复验方法](../../../docs/pipeline-refactoring/changes/R10.5-friction-sweep.md#review-2)
+恢复时，历史中的每个候选都要有对应的评价或失败文件。抓取、释放和入碗判断缺失或冲突，或者停止原因与计数不符时，程序会停止。补试目录只复用本次报告已登记的尝试。
+
+若 `search_history.json` 报[计数冲突](../../../docs/pipeline-refactoring/changes/R12.2-w4-contract.md#review-fix)，保留原目录，核对同次实验的记录和备份。`calls` 要与从 0 连续编号的尝试一一对应，`stale` 只统计最佳候选之后已结算的有效候选。`pending` 已占一次提案，仍在等待结算。
+
+[最后一次获准的提案](../../../docs/pipeline-refactoring/changes/R12.2-w4-contract.md#review-2)可以恢复。程序核对获准前的预算与停止条件，确认 `pending` 的候选和提案与最后一次批准记录一致。保存的 `stop` 也要通过原有提案校验。
+
+若模型已经回复，历史还没登记，第一个要看的是 `calls/NNN/`，其中 `NNN` 是 `calls` 当前值补足三位。程序会先[核对回复归属](../../../docs/pipeline-refactoring/changes/R12.2-w4-contract.md#review-5)，再比较回复与提案。若有 `response.json`，请一并保留本次的 `request_transport.json`。传输记录缺失、文件损坏或内容冲突时会停止，不扣预算或重发请求。
+
+若报[提案或位移冲突](../../../docs/pipeline-refactoring/changes/R12.2-w4-contract.md#review-3)，按尝试中的 `call` 和 `candidate` 找到调用目录和候选目录。对照两处已有的 `proposal.json`、历史与评价或失败记录。提案是相对父候选的增量（毫米），评价记录的是绝对位置（米）。保留原件，先查明差异来源。
+
+只缺页面时，沿用原命令和预算。程序核对选定场景、保留集结果、原报告和两路视频后恢复页面，保留原清单。首次交付前中断则使用 `run.json` 中的场景摘要和 `render.json` 中的候选与视频摘要。遇到缺件或错配，保留现场并核对原文件。[恢复反例与复验方法](../../../docs/pipeline-refactoring/changes/R10.5-friction-sweep.md#review-3)
 
 历史兼容默认输出（新实验请显式传 `--output outputs/astra63_droid_checkpoint3/<run_id>`）：`samples/droid_one_rpl/cp2_m9_grasp_alignment/`。可用 `--output` 指定新实验目录。相同输入和源码下重复命令可继续已保存搜索；冻结源码或配置变化会拒绝续跑。已有 `selected_alignment.json` 时不继续搜索，也不重新向模型提供最终验证。
 

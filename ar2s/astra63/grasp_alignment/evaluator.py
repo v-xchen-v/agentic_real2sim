@@ -5,12 +5,37 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from ..astra_client import write_json
 from ..dynamic_replay.diagnostics import summarize
+from ..grasp_alignment_review.selection import POLICY
 from ..parameter_identification.contacts import diagnose
 from ..parameter_identification.scoring import score
 from ..replay_review.events import analyze
 from ..replay_review.render import set_recorded_state
 from ..scene_spec import require
 from .experiment import CONFIG
+
+
+def _alignment_eligible(parts, source):
+    """Use the same two pixel limits for fresh evaluations and saved results."""
+    require(isinstance(parts, dict) and isinstance(parts.get('fit'), dict)
+            and 'loss' in parts['fit'] and 'precontact_can_median_px' in parts
+            and 'static_bowl_median_px' in parts, f"{source}: incomplete fit_components")
+    pre, bowl = parts['precontact_can_median_px'], parts['static_bowl_median_px']
+    require(all(v is None or (type(v) in (int, float) and math.isfinite(v) and v >= 0)
+                for v in (pre, bowl, parts['fit']['loss'])), f"{source}: invalid fit_components")
+    return (pre is not None and pre <= CONFIG['precontact_limit_px']
+            and bowl is not None and bowl <= CONFIG['bowl_limit_px'])
+
+
+def _valid_hold(interval):
+    if not isinstance(interval, dict):
+        return False
+    start, end, duration, drift = (interval.get(k) for k in
+                                   ('start_s', 'end_s', 'duration_s', 'max_COM_drift_in_TCP_m'))
+    limits = POLICY['thresholds_inherited_from_evaluator']
+    return (all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in (start, end, duration, drift))
+            and math.isclose(end - start, duration)
+            and duration >= limits['minimum_hold_duration_s']
+            and drift <= limits['maximum_COM_drift_in_TCP_m'])
 
 
 def check_evidence(ev, source):
@@ -27,11 +52,23 @@ def check_evidence(ev, source):
             f"{source}: invalid task evidence")
     if ev['valid']:
         containment = task.get('containment', {})
-        flags = (task.get('lift_and_hold'), task.get('placement_success'),
-                 containment.get('final_settled_in_assumed_bowl'), containment.get('contained_all_tail_samples'),
-                 containment.get('rest_all_tail_samples'), containment.get('bowl_contact_all_tail_samples'),
-                 containment.get('gripper_released'))
-        require(all(type(flag) is bool for flag in flags), f"{source}: incomplete task evidence")
+        tail = (containment.get('contained_all_tail_samples'), containment.get('rest_all_tail_samples'),
+                containment.get('bowl_contact_all_tail_samples'), containment.get('gripper_released'))
+        lift = task.get('lift_and_hold')
+        require(all(type(flag) is bool for flag in (*tail, lift)), f"{source}: incomplete task evidence")
+        # The two summaries are derived from the same checks in containment_evidence().
+        settled = all(tail)
+        success = lift and settled
+        require(containment.get('final_settled_in_assumed_bowl') is settled
+                and containment.get('task_success') is success and task.get('placement_success') is success,
+                f"{source}: inconsistent task evidence")
+        intervals = task.get('lift_intervals')
+        require(isinstance(intervals, list) and bool(intervals) is lift and all(map(_valid_hold, intervals)),
+                f"{source}: task evidence conflicts with lift_intervals")
+        parts = ev.get('fit_components')
+        require(_alignment_eligible(parts, source) is ev['eligible'],
+                f"{source}: eligible conflicts with alignment errors")
+        require(parts['fit']['loss'] == loss, f"{source}: fit_loss conflicts with fit_components")
 
 
 def closure_trace(model,states,cat,payload,observed):
@@ -113,8 +150,7 @@ def evaluate(exp,folder,delta,result):
         r=next((r for r in positive if r['side']==side),None)
         if r:compact_contacts.append({k:r[k] for k in ('time_s','side','surface_role','world_point_m','point_TCP_m','point_can_m','normal_force_N','tangent_speed_m_s')})
     valid=numerical['numerical_budget_status']=='within_declared_diagnostic_budgets'
-    pre=loss['summary']['precontact_can_median_px'];bowl=loss['summary']['static_bowl_median_px']
-    eligible=bool(valid and pre is not None and pre<=CONFIG['precontact_limit_px'] and bowl is not None and bowl<=CONFIG['bowl_limit_px'])
+    eligible=valid and _alignment_eligible(loss['summary'], folder)
     evidence=events['simulated_evidence'];lift=evidence['lift_and_hold_candidates']
     placement=containment_evidence(states,cat,exp.vertices['beverage_can'],exp.bowl_plan,contact,lift)
     task={'lift_and_hold':bool(lift),'lift_intervals':lift,'max_mesh_bottom_clearance_mm':evidence['max_mesh_bottom_clearance_m']*1000,

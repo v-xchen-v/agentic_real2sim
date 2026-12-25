@@ -5,7 +5,7 @@
 | 任务 | 谁依次调用，传什么 | 失败或中断时 |
 | --- | --- | --- |
 | 重建 CP2 基线 | [R5 核对场景和末步输入](./03-workflow.md#r5)后，[`astra_sample.cp2`](../../scripts/astra_sample.py#L17-L31) 串起 8 个模块。输入 → 碰撞资产 → 场景 → 预检 → 动态回放 → 对照 → 彩色外观 → 粗背景。末步按同一组选源传粗标注、补充标注和标定。 | 入口发现缺件时不建输出目录。M4 预检失败时保留诊断，不启动 M5。精细 mask 绑定原粗背景，没有自动接到新基线。[R3 调度与摘要对照](./02-baseline.md#r3) |
-| 探索位移 | [`search.run`](../../ar2s/astra63/grasp_alignment/search.py#L91-L119) 先冻结配置和来源，再按 `search_history.json` 处理待完成候选和预算。 | [实验版本匹配](../../ar2s/astra63/grasp_alignment/experiment.py#L101-L146)才能续跑。先检查 `pending` 和候选目录，不能仅凭最后一个目录名判断是否完成。 |
+| 探索位移 | [`search.run`](../../ar2s/astra63/grasp_alignment/search.py#L93-L122) 先冻结配置和来源，再按 `search_history.json` 处理待完成候选和预算。 | [实验版本匹配](../../ar2s/astra63/grasp_alignment/experiment.py#L101-L146)才能续跑。先检查 `pending` 和候选目录，不能仅凭最后一个目录名判断是否完成。 |
 | 固定回放 | [`main`](../../scripts/astra_sample.py#L58-L86) 启动一次 [`alignment`](../../scripts/astra_replay_c008.py#L28-L70)，复用 c000、重算 c008，最后渲染和返回。 | 无搜索、续跑或隐式重试。保留失败记录，核实输入后换新输出目录。[实际结果](./02-baseline.md) |
 
 **先核对来源，再冻结。** [R3](./changes/R03-input-sources.md) 复现了新目录读取旧缓存。[R4](./03-workflow.md#r4) 由 M8 在扫描和发布时各写一份交接。M9 读取所选发布目录的文件，核对同版报告和五份候选引用，再写入 `experiment.json`。若清单版本不符，请回到对应发布目录核查，保留原包。
@@ -27,7 +27,7 @@
 ```
 
 - **还原模型当时所见**　读 `calls/007/memory.json`、`images.json` 和 `proposal.json`。[前后状态](./half-agentic.md#proposal)解释为什么不能用最新历史重验旧动作。
-- **决定下一步**　读 `search_history.json` 的 `calls`、`candidates`、`attempts`、`stale` 和可选的 `pending`。已存在 `selected_alignment.json` 时跳过提案循环，继续后续验证和发布。
+- **决定下一步**　恢复时[先核对 `search_history.json` 的计数](./changes/R12.2-w4-contract.md#review-fix)。`calls` 对应全部尝试，`stale` 仅根据已结算候选计算。`pending` 已占一次尝试，暂不参与排名。冲突时保留现场。已有 `selected_alignment.json` 也要先通过检查。
 - **分开算两种预算**　最多 12 次提案调用、10 个配置（含零偏移）。被拒只扣调用机会。已进入执行但失败的候选也写入历史，会占配置名额。有效候选连续 3 次未改善即可停止。当前实现按任务优先排序判断改善，[历史实现](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/selection_v1/source_code/search.py)按旧标准判断。
 
 <a name="friction-sweep"></a>
@@ -63,7 +63,9 @@ flowchart TD
 
 **边界**　M8 的 `range_only` 说明多个倍率在原位移下拟合接近。不同位移下能否稳定夹持和释放要逐次验证。[主搜索](./changes/R10.4-working-friction.md#review)每轮只接收一个工作候选。[补试](../../ar2s/astra63/grasp_alignment/friction_sweep.py#L90-L125)使用独立子目录，保留主搜索历史与 `working_friction.json`。
 
-**中断恢复**　物理回放前先在 `alignment_report.json` 中登记 `friction_sweep.pending`。恢复时核对已登记的倍率、位移、顺序与预算，复用已有结果前核对轨迹、接触记录和模型。目录未登记、已登记目录丢失或有效回放缺少任务判断时停止。只缺页面时先核对原视频，再重建页面。[第一轮](./changes/R10.5-friction-sweep.md#review) · [第二轮反例](./changes/R10.5-friction-sweep.md#review-2)
+**中断恢复**　先[核对主搜索停止条件](../../ar2s/astra63/grasp_alignment/search.py#L300-L312)。物理回放前在 `alignment_report.json` 中登记 `friction_sweep.pending`。恢复时核对已登记的倍率、位移、顺序与预算，复用已有结果前核对轨迹、接触记录和模型。目录未登记、已登记目录丢失、有效回放缺少任务判断或判断相互矛盾时停止，保留本次机会的记录。
+
+**只缺页面时**　用原清单核对选定场景、保留集结果、历史、选择、报告、渲染记录和两路视频，核对通过后恢复页面。原清单保持不变，避免把另一轮的验证结果登记到本轮。[第一轮](./changes/R10.5-friction-sweep.md#review) · [第二轮](./changes/R10.5-friction-sweep.md#review-2) · [第三轮反例](./changes/R10.5-friction-sweep.md#review-3)
 
 ## 2. 从同一个状态分叉，结果有什么不同？
 
@@ -74,7 +76,7 @@ flowchart TD
 | 原提案沿 X 增加 0.5 mm | 4 / 1 | 保存 c008 的评价，[下一轮记忆](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/calls/008/memory.json)已包含它。历史观察。 |
 | 改为 `stop`，增量为 0 或 +0.5 mm | 4 / 2 | 两者均以 `astra_stop` 结束，未执行新位移，仍选 c007。[R8](./changes/R08-search-budget.md#comparison) |
 | 把这一次改成 11 mm | 4 / 2 | 即使写着 `stop` 也会先拒绝，继续下一轮。若下一轮合法停止，剩余 3 / 2。[两次调用的落盘对照](./changes/R08-search-budget.md#comparison) |
-| 连续五次提交 11 mm | 0 / 2 | 没有执行新配置，耗尽提案预算，以 `budget_exhausted` 结束。[R8 测试](../../tests/test_astra_search_budget.py#L108-L111) |
+| 连续五次提交 11 mm | 0 / 2 | 没有执行新配置，耗尽提案预算，以 `budget_exhausted` 结束。[R8 测试](../../tests/test_astra_search_budget.py#L110-L113) |
 | 已存 c008 的评价，尚未追加历史就中断 | 4 / 1 | 恢复后 c008 在历史中只有一条，清除 `pending`，未再次执行物理。[test_recovery](./README.md#checks) |
 
 历史最终用掉 9 次提案和 10 个配置，停止原因是 `budget_exhausted`。此时还剩 3 次调用，耗尽的是配置。见[搜索历史](../../samples/droid_one_rpl/cp2_m9_grasp_alignment/search_history.json)。
@@ -85,18 +87,24 @@ flowchart TD
 
 **先核对历史文件本身。** [首次验收](./changes/R06.3-input-isolation.md#resume)中，外部历史让 M9 跳过 c000，断链又让它重新进入 c000。[修复后](./changes/R06.2-pipeline-inputs.md#resume-fix)，M9 先核对实验版本，再确认历史链接指向本次搜索目录内的有效文件。外部链接或断链都会在读取历史、写候选状态之前停止。
 
-**停止决定何时生效？** `search_history.json` 保存 `astra_stop` 后，搜索已结束。即使还剩提案预算、`selected_alignment.json` 尚未写入，重启也只从已有候选中选择。若同时有 `pending`、没有候选或最后一次尝试与停止决定不符，先报错并保留历史。[R8 两个中断点的对照](./changes/R08-search-budget.md#resume)。
+**回复已保存，历史还没登记怎么办？** 先[核对回复对应的请求](./changes/R12.2-w4-contract.md#review-5)，再[核对回复与提案](./changes/R12.2-w4-contract.md#review-4)。匹配的成功回复可直接复用，匹配的失败回复只计一次。冲突或损坏时不改历史，不扣预算。若历史写着拒绝，但当时的候选足以让提案通过，也要停止排查。
 
-[`settle_pending`](../../ar2s/astra63/grasp_alignment/search.py#L171-L200) 在恢复时用加入该候选前的历史重算位移，核对 `pending`。随后按下表处理。读到损坏或冲突的证据就报错停止，保留原文件供排查。
+**最后一次获准的动作能恢复吗？** [按每次提案前的历史核对](./changes/R12.2-w4-contract.md#review-2)。若当时只用了 11 次，第 12 次获准后中断仍可结算。`pending` 的候选和完整提案必须与最后一次批准记录一致。即使另一个位移本身合法，也不能直接替换。
+
+**已有候选是否与提案一致？** [按每轮可见的候选重算绝对位移](./changes/R12.2-w4-contract.md#review-3)，与评价或失败记录对照。已有的调用和候选提案文件也要匹配，保留原件。否则下一轮可能拿到与评价矛盾的动作，或按错误记录开始补试。
+
+**停止决定何时生效？** 保存的 `stop` 必须是最后一次尝试，恢复时仍要通过提案校验。确认 `astra_stop` 后，搜索已结束。即使还剩提案预算、`selected_alignment.json` 尚未写入，重启也只从已有候选中选择。若同时有 `pending`、没有候选或最后一次尝试与停止决定不符，先报错并保留历史。[R8 两个中断点的对照](./changes/R08-search-budget.md#resume)。
+
+[`settle_pending`](../../ar2s/astra63/grasp_alignment/search.py#L177-L202) 在恢复时用加入该候选前的历史重算位移，核对 `pending`。随后按下表处理。读到损坏或冲突的证据就报错停止，保留原文件供排查。
 
 | 当前候选的证据 | 当前行为 | 覆盖情况 |
 | --- | --- | --- |
 | 历史中已有候选 | 必须有对应的评价或失败文件。核对编号、位移和排序依据。若旧记录仍有 `pending`，通过后只补计数 | [R2.1 历史与磁盘冲突](./changes/R02.1-candidate-identity.md) · [R10.5 缺件](./changes/R10.5-friction-sweep.md#review-2) |
 | `evaluation.json` | 校验后补入历史。错放 c003 或文件截断都不结算 | [c004 两类反例](./changes/R02-search-recovery-fix.md)与 [c008 正常恢复](./README.md#checks) |
-| `failure.json` | 复用失败记录，不重复执行。与评价并存时停止 | [R2.2 失败恢复](./changes/R02.2-recovery-errors.md) |
-| 只有执行结果，尚无评价 | 核对 `override.json` 的位移和垫片参数，c000 另核对两份缓存与 M8 一致，再重评 | [替身验证重评一次、物理执行零次](../../tests/test_astra_search_integrity.py#L199-L218) |
-| 只有状态缓存，缺执行报告 | 可读则沿用中断失败规则，损坏则停下。两者都不重跑 | [损坏缓存](../../tests/test_astra_search_integrity.py#L183-L190)与[可读缓存](../../tests/test_astra_search_integrity.py#L259-L260) |
-| 新候选尚未写入历史，且没有以上结果 | 调用 `execute`。普通实验失败占用一个配置名额，`stale` 不变 | [失败替身对照](../../tests/test_astra_search_integrity.py#L219-L260) |
+| `failure.json` | 提案和位移一致才复用失败记录，不重复执行。与评价并存时停止 | [R2.2 失败恢复](./changes/R02.2-recovery-errors.md) |
+| 只有执行结果，尚无评价 | 核对 `override.json` 的位移和垫片参数，c000 另核对两份缓存与 M8 一致，再重评 | [替身验证重评一次、物理执行零次](../../tests/test_astra_search_integrity.py#L202-L221) |
+| 只有状态缓存，缺执行报告 | 可读则沿用中断失败规则，损坏则停下。两者都不重跑 | [损坏缓存](../../tests/test_astra_search_integrity.py#L186-L193)与[可读缓存](../../tests/test_astra_search_integrity.py#L262-L263) |
+| 新候选尚未写入历史，且没有以上结果 | 调用 `execute`。普通实验失败占用一个配置名额，`stale` 不变 | [失败替身对照](../../tests/test_astra_search_integrity.py#L222-L263) |
 
 <a name="patience"></a>
 
@@ -111,4 +119,4 @@ flowchart TD
 
 在 [R1 基线](./02-baseline.md#r1)中，原程序将“保存候选”和“更新计数”分成两次写入。恢复路径清除了 `pending`，却漏掉了计数更新。
 
-**R2 已修复。** 同一个结算函数比较包含和排除本候选时的最佳排名。有效改善清零，有效未改善加一，无效保持原值。候选、计数和移除 `pending` 后的状态一起写入历史。再启动时没有 `pending` 就跳过结算。[回归检查](./check_extraction.py#L133-L174)现在要求两条路径的完整历史一致。[三个场景和结算后再中断的对照](./changes/R02-search-recovery-fix.md)都按预期停止。
+**R2 已修复。** 正常执行和恢复共用结算函数。[R12.2 补修](./changes/R12.2-w4-contract.md#review-fix)后，两条路径都数最后一次改善后有效的候选。有效改善清零，有效未改善加一，无效保持原值。候选、计数和移除 `pending` 后的状态一起写入历史。再启动时没有 `pending` 就跳过结算。[回归检查](./check_extraction.py#L133-L174)现在要求两条路径的完整历史一致。[三个场景和结算后再中断的对照](./changes/R02-search-recovery-fix.md)都按预期停止。

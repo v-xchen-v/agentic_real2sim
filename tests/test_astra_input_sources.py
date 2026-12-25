@@ -21,6 +21,7 @@ from ar2s.astra63.replay_inputs import check_reference, reference
 from ar2s.astra63.scene_spec import sha256
 from ar2s.astra63.static_background import observations as coarse_labels
 from ar2s.astra63.static_background.fine_masks import bundle as fine
+from astra_history_fixture import seed_scene
 
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples/droid_one_rpl"
@@ -808,6 +809,7 @@ class WorkingFrictionSearch(InputFixture, unittest.TestCase):
                     self.assertEqual(exp.override["multiplier"], multiplier)
                     image.write_bytes(b"stand-in")
                     write_json(folder / "catalogue.json", {})
+                    seed_scene(folder)
 
                 execute.side_effect = reuse
                 report = search.run(out, m8=self.root)

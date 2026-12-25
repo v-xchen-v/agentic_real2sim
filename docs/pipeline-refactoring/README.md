@@ -46,15 +46,30 @@
 
 ## 本轮进展
 
+**2026-12-25 · 六项 Workflow 已完成离线核对。** [合并复验](./changes/R12.3-priorities.md)通过 347 项测试和 9 项流程检查。想直接审阅代码，打开 [M9 评分](./changes/R12.4-ranking-evidence.md)和 [M8 旧请求](./changes/R10.2-motion-observation-recovery.md#request-check)的修复对照。
+
+| 关键问题 | 当前结论 |
+| --- | --- |
+| [W1 换目录](./changes/R12.2-w1-inputs.md)和 [W2 建场景](./changes/R12.2-w2-scene.md) | 显式指定共享资产后可隔离原样例。测量未知的尺寸保留假设标记 |
+| [W3 基线](./changes/R12.2-w3-baseline.md)和 [W4 搜索](./workflow-discovery.md#w4-contract) | 基线跑完也可能抓取失败。人选定实验后，程序管理受限提案、预算与恢复 |
+| [W5 验收](./changes/R12.2-w5-selection.md)和 [W6 交付](./changes/R12.2-w6-delivery.md) | 先看稳定搬运和释放入碗，再比拟合。固定 c008 与新搜索各自交付 |
+
+<details>
+<summary>展开查看历次结果、独立验收与原始失败记录</summary>
+
+**[R12.2 W4 · 受限搜索](./workflow-discovery.md#w4-contract)**　[第五轮技术复核通过](./changes/R12.2-w4-contract.md#recheck-5)。M9 会核对回复归属，错配不扣预算。人工未签收。
+
+**[R12.1 · 抓取失败后，谁决定下一步？](./workflow-discovery.md#w4)**　[用户选定平移实验](./changes/R12.1-w4-decision-trace.md#session)，[M9 复用有效的 M8 发布包](./workflow-discovery.md#handoff)。先看[第 3 次提案如何回到 c001](./changes/R12.1-w4-decision-trace.md#rounds)，再看[旧规则为何选中任务失败的 c009](./changes/R12.1-w4-decision-trace.md#revision)。[八个反例](./changes/R12.1-w4-decision-trace.md#review-fix)已复核。
+
 **[R10.5 · 重建副本已完成 M9 搜索与技术交付](./changes/R10.5-friction-sweep.md#run)**　2 倍下 9 次新回放有 8 次通过仿真验收，选中 c009，整体平移 `[-7.5, 0, 0] mm`。[条件补试](./orchestration.md#friction-sweep)跳过，额外回放 0 次。换档效果未实测，人工未复核。打开本机 `outputs/r10.2-recovery-FjMQtPcT/search/index.html` 查看双机位对照。
 
-[第二轮恢复修复](./changes/R10.5-friction-sweep.md#review-2)已通过离线复验。缺失任务证据、未登记的补试目录和丢失的主搜索评价都会阻止继续补试。恢复页面会先核对两路视频，避免用旧实验画面覆盖本次交付。
+[第三轮恢复修复](./changes/R10.5-friction-sweep.md#review-3)已通过离线复验。换入 c007 的验证结果或删除 c009 的场景都会阻止恢复页面。放回原件后页面与原交付一致，清单仍为 273 项。任务判断冲突或停止条件未达到时，程序不会追加补试。
 
 **[R10.4 · M9 从 M8 读取工作摩擦](./changes/R10.4-working-friction.md)。** 0.75 和 2 倍交接均通过离线验证。模型只提议位移，主搜索期间固定倍率。历史固定 c008 继续使用 0.75 倍。[续跑时核对已结算候选](./changes/R10.5-friction-sweep.md#review)也适用于关闭补试的实验。
 
 **[R10.3 · 五档摩擦扫描通过](./changes/R10.3-friction-scan.md)。** 5 次回放全部完成，零新增模型请求。本次按拟合损失选出 2 倍，原 M9 入口只接受 0.75 倍。[对照实验](./changes/R10.3-friction-scan.md#comparison)表明，只改变观测的不确定度就足以交换两档的名次。两次结论均为 `range_only`。
 
-**[R10.2 · M8 运动观测已离线恢复](./changes/R10.2-motion-observation-recovery.md)。** 两机位 8 批共 32 条，4 个不可见的罐底点均不计分。恢复过程保留原回复，零新增请求和回放。[Review 发现请求文件错配风险](./changes/R10.2-motion-observation-recovery.md#review)，本次扫描前已逐批核对真实副本，通用校验待补。
+**[R10.2 · M8 运动观测已离线恢复](./changes/R10.2-motion-observation-recovery.md)。** 两机位 8 批共 32 条，4 个不可见的罐底点均不计分。恢复过程保留原回复，零新增请求和回放。[旧版占位值补修](./changes/R10.2-motion-observation-recovery.md#request-check)已拦截请求错配。
 
 **[R10.1 · 精细标注恢复](./changes/R10.1-fine-mask-recovery.md)技术检查通过，已提交 `ac56a1c`。** 在重建副本中复用 13 帧，另 3 帧各请求一次，只移除越界内孔。两轮补修已拦截[跨帧回复、混合几何错误](./changes/R10.1-fine-mask-recovery.md#review-fix)及[同帧不同批次的补丁](./changes/R10.1-fine-mask-recovery.md#review-prior)。16 帧重新校验通过，补修未增加请求。[三帧视觉抽查](./changes/R10.1-fine-mask-recovery.md#review)可选。
 
@@ -70,19 +85,18 @@
 
 **[R7 · 固定 LLM 调用](./changes/R07-fixed-llm-calls.md)已离线核对，待人工复核。** 核对 44 份历史请求和回复，未发新请求。先看[调用清单](./fixed-llm-calls.md#inventory)，再跟一帧看[为什么 HTTP 200 仍被拒绝](./fixed-llm-calls.md#repair)。
 
-**2026-12-23：新增独立步骤 [R12 · Workflow发现](./workflow-discovery.md)。** 从历史Agent探索中提取可复用步骤和条件分支，已列出W1–W6六项候选及W4“抓取失败后的诊断与受限调整”初稿。区分开发时Codex、运行时Astra、程序与人的决定，并映射到现有R工作项。发现工作先做 R12.1 原始证据核验，再逐项形成合同和实施计划。工程线与发现线分别推进。
-
 **[R6.3 · 双目录隔离复验](./changes/R06.3-input-isolation.md#recheck)已离线通过。** 按用户要求跳过本次 Review，未作人工签收。移走历史样例 A 前后，新实验 B 在 8 项检查中读取的路径和次数一致。20 组对照全部符合预期。M9 遇到外部历史或断链会停下，保留候选状态。
 
+</details>
+
 - **想运行**　先读[清单与分步命令](./03-workflow.md#r6-2)。可只预览 CP2 的八步。精细标注、运动标注和搜索都要单独启动。
-- **想复核**　对照[首次失败](./changes/R06.3-input-isolation.md#resume)、[R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix)和[复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
-- **工程线下一步**　[Review R10.5](#r10-5-next)，核对恢复修复、c009 的选择和补试跳过依据。[复用运行的 c007 双机位画面](./changes/R10-independent-handoff.md#c007)另行复核。固定 c008 的意见记在 [R9](./changes/R09-visual-review.md#observations)。
+- **想追溯输入**　[首次失败](./changes/R06.3-input-isolation.md#resume) · [R6.2 续跑修复](./changes/R06.2-pipeline-inputs.md#resume-fix) · [复验命令](./changes/R06.3-input-isolation.md#checks)。旧版实验保留原目录，使用新代码时另开搜索目录。
+- **想复核**　[M9 恢复评分](#r12-4-next)、[M8 旧版兼容](#r10-2-next)和[摩擦补试](#r10-5-next)都有离线对照。视觉意见可另记在 [c007](./changes/R10-independent-handoff.md#c007) 和 [c008](./changes/R09-visual-review.md#observations)。
+- **下一步**　[已处理的缺口与暂缓项](./changes/R12.3-priorities.md)。若要验证迁移，选择另一条有独立成功标准的录制，从 W1 检查输入，分开记录适配和任务结果。
 
 此前的 [R1 补证](./changes/R01-search-recovery-baseline.md)与 [R2 修复](./changes/R02-search-recovery-fix.md)解决了搜索恢复漏计，另有 [R2.1 候选错配](./changes/R02.1-candidate-identity.md)和 [R2.2 记录损坏](./changes/R02.2-recovery-errors.md)的处理。[复核修复前后](./02-baseline.md#compare-recovery)。
 
 [整体计划与优先级](./decisions.md#backlog) · [七项判断](./decisions.md#questions) · [目标流程](./decisions.md#target) · [按阶段核对来源](./decisions.md#plan) · [固定回放独立验收](#fixed-verification)
-
-**发现线的下一步：`执行 R12.1`。** [任务拆分和接续指令](./workflow-discovery.md)已落盘。发现记录先回答“哪些决策可以重复”，各R工作项再负责实现与验收。已有实现满足合同就保留；c008、0.75及最终位移仅作为样例结果，不当成通用规则。
 
 <a name="work-item"></a>
 
@@ -105,11 +119,29 @@
 
 提交时将本项代码、测试和记录放在一起。用 `git log --oneline --fixed-strings --grep='(R1)'` 查该编号的提交，用记录文件的 Git 历史查对应版本。
 
+<a name="r12-4-next"></a>
+
+### R12.4 · M9 评分复核
+
+> Review R12.4。比较[首次反例](./changes/R12.2-w5-selection.md#gap)与[修复后的结果](./changes/R12.4-ranking-evidence.md)。核对评分和区间冲突能否改变排名或消耗补试次数，重排历史候选并检查旧入口的交付。只读，不调用模型或重跑物理。
+
+<a name="r12-2-w4-next"></a>
+
+### R12.2 W4 · 抓取失败后的诊断与受限调整
+
+> Review R12.2 W4。核对[当前合同](./changes/R12.2-w4-contract.md#contract)和代码，检查主搜索与补试各自何时停止。按[复核命令](./changes/R12.2-w4-contract.md#checks)重验[计数](./changes/R12.2-w4-contract.md#review-fix)和[预算边界](./changes/R12.2-w4-contract.md#review-2)。确认第 12 次合法提案只结算一次，第 13 次被拦截。按[第五轮对照](./changes/R12.2-w4-contract.md#review-5)核对同大小错配、外来失败回复和缺失传输记录是否在扣预算、写提案或执行前停止。检查无摘要的旧样例是否仍能恢复。区分复用回复和新请求。只读，不启动模型或物理回放。
+
+<a name="r12-1-next"></a>
+
+### R12.1 · W4 历史决策链
+
+> Review R12.1。核对[流程图](./workflow-discovery.md#handoff)是否区分人工选择实验方向和 M9 依赖 M8 发布包。按[复核命令](./changes/R12.1-w4-decision-trace.md#checks)检查交接、九轮提案、两版选取和[误通过反例](./changes/R12.1-w4-decision-trace.md#review-fix)。只读，不调用模型或重跑物理。
+
 <a name="r10-5-next"></a>
 
 ### R10.5 · 摩擦补试
 
-> Review R10.5。按[第二轮修复](./changes/R10.5-friction-sweep.md#review-2)检查任务证据缺失、未登记目录、主搜索评价丢失和视频错配能否被拦截。复核[第一轮恢复规则](./changes/R10.5-friction-sweep.md#review)，并按[实跑记录](./changes/R10.5-friction-sweep.md#run)核对 2 倍 c009、9 次回放和补试 0 次。区分原版本交付与新版离线复验。只读，不启动搜索或回放。
+> Review R10.5。按[第三轮修复](./changes/R10.5-friction-sweep.md#review-3)核对 c009 缺页恢复、验证文件错配和场景丢失。确认互相矛盾的任务判断、尚未达到的停止条件都不能触发补试。区分[原版实跑](./changes/R10.5-friction-sweep.md#run)与新版离线复验。只读，不启动搜索或回放。
 
 <a name="r10-4-next"></a>
 
@@ -132,18 +164,18 @@ Review R10.4。只读核对 0.75、2 倍发布包，查 M9 的零位移状态、
 ```text
 Review R10.3。只读复核五档扫描与输入来源。检查 1 倍能否复现 M5、不可见点是否排除、
 拟合和保留数据有没有混用，以及工作候选能否由报告推导。分开说明倍率选择、材料辨识和抓取结果。
-保留 R10.2 的来源校验限制。不发请求，不重跑物理，不发布、不搜索。
+核对 R10.2 的历史副本与后续兼容规则。不发请求，不重跑物理，不发布、不搜索。
 ```
 
 <a name="r10-2-next"></a>
 
 ### R10.2 · M8 运动观测
 
-[已核对的恢复副本](./changes/R10.2-motion-observation-recovery.md#review)为 `outputs/r10.2-recovery-FjMQtPcT/`。另有请求文件错配的反例，通用校验待补。
+[已核对的恢复副本](./changes/R10.2-motion-observation-recovery.md#review)为 `outputs/r10.2-recovery-FjMQtPcT/`。[请求错配补修](./changes/R10.2-motion-observation-recovery.md#request-check)仅在使用旧版 `-1` 时需要该批原图。
 
 ```text
 Review R10.2。只读核对 8 批 32 条观测、原回复和输入来源，确认旧版缺失占位值仅用于不可见点。
-复核重复收尾零写入、4 个不可见罐底点不计分、新请求拒绝负数。
+复核重复收尾零写入、4 个不可见罐底点不计分、新请求拒绝负数。核对换入旧请求与同长度提示词时能否拒绝补写和扫描。
 不新增模型请求，不启动扫描、搜索或物理回放。
 ```
 

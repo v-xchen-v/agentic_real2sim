@@ -32,13 +32,13 @@
 | 末段静止在假设的碗内 | 是 | 是 |
 | 完整任务 | 通过 | 未通过 |
 
-[`evaluate`](../../ar2s/astra63/grasp_alignment/evaluator.py#L114-L125) 生成证据。[`select`](../../ar2s/astra63/grasp_alignment_review/selection.py) 按以下次序消费证据。
+[`evaluate`](../../ar2s/astra63/grasp_alignment/evaluator.py#L152-L161) 生成证据。[`select`](../../ar2s/astra63/grasp_alignment_review/selection.py) 按以下次序消费证据。
 
 1. 先排除数值无效、拟合损失非有限值或对齐不合格的候选。当前配置要求接触前罐子和静态碗的两项中位误差各不超过 20 px。
 2. 再查稳定抓起、释放、末段持续在碗内并静止等证据。只看最后一帧会放过 c009。
 3. 完成任务的候选优先。组内先比拟合损失，再比位移范数，最后按候选 ID 排序。若只剩可诊断的失败候选，必须保留 `diagnostic_only_no_task_success`。没有合格的对齐候选则抛错。
 
-**可直接复用**　对保存的 `search_history.json` 调用 `select(history["candidates"])`，同时读取 `selected_candidate` 和 `status`。完整集合得到 c008，移除它得到 c007，仅留 c009 只能诊断。[为什么修改标准](./human.md#selection) · [复核 test_selection](./README.md#checks)
+**可直接复用**　先确认候选来源与[评价明细](./changes/R12.4-ranking-evidence.md)一致。对核对过的 `search_history.json` 调用 `select(history["candidates"])`，同时读取 `selected_candidate` 和 `status`。完整集合得到 c008，移除它得到 c007，仅留 c009 只能诊断。[为什么修改标准](./human.md#selection) · [复核 test_selection](./README.md#checks)
 
 ## 3. 重放已选方案并检查交付
 

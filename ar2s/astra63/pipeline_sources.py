@@ -27,17 +27,25 @@ def asset(root, manifest, name):
     return check_reference(records[0], root)
 
 
-def saved_response(root, name, model):
-    """Read a completed model call, keeping its actual response separate from derived data."""
+def saved_response(root, name, model, *, allow_failed=False):
+    """Match a reply to its request. M9 also counts a matched failed request once."""
     response = load_json(local_file(root, f'{name}/response.json'))
     transport = load_json(local_file(root, f'{name}/request_transport.json'))
-    require(response['success'] and response['model'] == model, f'Failed or wrong model call: {name}')
+    require(isinstance(response, dict) and type(response.get('success')) is bool
+            and isinstance(transport, dict), f'Invalid saved call: {name}')
     # Older responses recorded the request size but not its payload digest.
-    require(response['request_bytes'] == transport['bytes'] and
+    require(type(response.get('request_bytes')) is int and response['request_bytes'] == transport.get('bytes') and
             ('request_payload_sha256' not in response or
-             response['request_payload_sha256'] == transport['payload_sha256']),
+             (isinstance(response['request_payload_sha256'], str)
+              and response['request_payload_sha256'] == transport.get('payload_sha256'))),
             f'Response belongs to a different request: {name}')
-    return json.loads(response['text'])
+    require(response.get('requested_model', model) == model, f'Wrong requested model: {name}')
+    if allow_failed and not response['success']:
+        return None
+    require(response['success'] and response.get('model') == model, f'Failed or wrong model call: {name}')
+    reply = json.loads(response['text'])
+    require(isinstance(reply, dict), f'Expected a response object: {name}')
+    return reply
 
 
 def checked_result(root, name, filename, recorded, reply):

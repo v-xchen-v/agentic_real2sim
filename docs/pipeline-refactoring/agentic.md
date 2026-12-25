@@ -5,7 +5,7 @@
 | 场景 | 图片从哪里来 | 模型下一步能做什么 |
 | --- | --- | --- |
 | [固定回放](../../scripts/astra_replay_c008.py) | 程序生成双机位视频和对照图 | 没有模型参与 |
-| [Astra 位移搜索](../../ar2s/astra63/grasp_alignment/proposer.py#L52-L73) | 程序提供实拍、零偏移、最佳和最新有效候选的对照图，去掉重复项 | 换父候选、调位移或停下。`max_extra_views=0` |
+| [Astra 位移搜索](../../ar2s/astra63/grasp_alignment/proposer.py#L52-L71) | 程序提供实拍、零偏移、最佳和最新有效候选的对照图，去掉重复项 | 换父候选、调位移或停下。`max_extra_views=0` |
 | [原 AR2S 选视角](../../ar2s/agents_sysid/agents/grasp_loop/view_sufficiency_agent.py#L453-L526) | 程序先给基准图，模型可再要自选机位的新图 | 看结果后可再次渲染或提交已有视角。它不负责改位移 |
 
 ## 一次工具选择怎样进入下一轮？
