@@ -48,7 +48,7 @@
 
 ## 本轮进展
 
-**2026-12-25 · [R13.1 精细标注自动修正](./changes/R13.1-mask-repair-budget.md)**　新实验用 [`--mask-repair-budget 3`](./03-workflow.md#mask-repair-budget) 可预先允许最多 3 帧局部修正，每帧一次，默认关闭。单帧和三帧离线对照通过，366 项测试与 9 项流程检查通过。新版在线独立验收待做。[Review 提示词](#r13-1-next)
+**2026-12-25 · [R13.1 新 Session 首轮在线验收通过](./changes/R13.1-mask-repair-budget.md#online)**　用 [`--mask-repair-budget 3`](./03-workflow.md#mask-repair-budget) 启动。程序自行修正 2 帧，从 CP1 到 M9 一次完成，耗时 46 分 40 秒。选中本轮 c009，仿真任务与技术交付通过，人工视觉质量未签收。打开本机 `outputs/r13.1-independent-2YdT1tch/search/index.html` 查看交付。[Review 提示词](#r13-1-next)
 
 **2026-12-25 · [R13 新 Session 在线验收](./changes/R13-pipeline.md#online)**　首轮独立重建因一帧内孔越界停止。副本中人工授权并单独修正一次后，统一入口续跑到 M9，仿真任务和技术交付通过。原始记录保留，人工视觉质量未复核。
 
