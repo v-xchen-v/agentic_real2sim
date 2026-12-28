@@ -66,6 +66,16 @@ aside{justify-content:center}
 #count{width:78px;padding:9px}
 #start,#stop{background:#006f61;color:white;border:none;justify-content:center;padding:11px 21px;font-weight:650}
 #stop{background:#a43128}
+.recordBar{display:flex;align-items:center;gap:10px 16px;padding:12px 18px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line)}
+.recordBar label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.recordBar input{margin:0;accent-color:var(--accent)}
+.recordBar a{font-weight:650;color:var(--accent);text-underline-offset:3px}
+#record{padding:6px 11px;font-weight:600}
+#record::before{content:'';background:#bf4228;border-radius:50%;width:10px;height:10px}
+#record.live{background:#a43128;border-color:#a43128;color:white}
+#record.live::before{border-radius:2px;background:white}
+#recState{color:#50636a}
+#record.live~#recState{font-family:ui-monospace,monospace;color:#a43128}
 #log{margin:14px 0 0;padding:0;display:grid;gap:6px;list-style:none;max-height:260px;overflow:auto}
 #log li{background:#f4f8f7;padding:8px 12px;border-radius:5px;font-size:14px}
 #log summary{cursor:pointer}
@@ -96,6 +106,13 @@ footer{margin:11px 0}
 <div><span class="sub">末端 Y · mm</span><output id="y">—</output></div>
 <div><span class="sub">末端 Z · mm</span><output id="z">—</output></div>
 <div><span class="sub">指垫中心距 · mm</span><output id="pad">—</output></div>
+</div>
+<div class="recordBar">
+  <button type="button" id="record" disabled>开始录制</button>
+  <label><input type="checkbox" id="follow"> 随 GPT 任务录制</label>
+  <span id="recState" role="status">视频含任务原文与动作摘要</span>
+  <a id="videoFile" hidden>下载视频</a>
+  <a id="textFile" hidden>下载记录 TXT</a>
 </div>
 </article>
 <aside>
@@ -165,7 +182,160 @@ function stepText(event,index){
  else if(event.name==='rotate_joint')reading='实测角度 '+o.joints_deg[event.arguments.joint_id-1].toFixed(2)+'°';
  return {call,reading};
 }
-function update(s,force){
+// The captioned canvas contains only the simulation and submitted task, never the desktop.
+const capture=(()=>{
+ const feed=get('feed'),button=get('record'),follow=get('follow'),notice=get('recState');
+ const supported=!!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
+ let recording=null,agent=null,goal='';
+ if(!supported){
+   follow.disabled=true;
+   notice.textContent='当前浏览器不支持画布录制，请使用新版 Chrome 或 Edge';
+ }
+ function elapsed(r){
+   const secs=Math.floor((performance.now()-r.start)/1000);
+   return [Math.floor(secs/60),secs%60].map(n=>String(n).padStart(2,'0')).join(':');
+ }
+ function lines(ctx,text,width){
+   const out=[];
+   let line='';
+   for(const c of text){
+     if(c==='\n'||ctx.measureText(line+c).width>width){
+       out.push(line);line='';
+     }
+     if(c!=='\n')line+=c;
+   }
+   out.push(line);
+   return out;
+ }
+ function draw(r){
+   // Wait for the new camera frame before changing its caption.
+   if(!feed.complete||!feed.naturalWidth)return;
+   const ctx=r.ctx;
+   ctx.fillStyle='#102d32';ctx.fillRect(0,0,1280,960);
+   ctx.drawImage(feed,0,128,1280,720);
+   ctx.font='600 20px system-ui,sans-serif';ctx.fillStyle='#83dfc7';
+   ctx.fillText('REAL2SIM   /   '+get('scene').textContent+'   /   '+cam.toUpperCase()+
+                '   ·   仿真 '+last.time_s.toFixed(2)+' s',28,35,680);
+   ctx.textAlign='right';
+   ctx.fillText(r.phase+'   ·   '+elapsed(r),1252,35,520);
+   ctx.textAlign='left';
+   ctx.fillStyle='#ffffff';ctx.font='500 27px system-ui,sans-serif';
+   const page=Math.floor((performance.now()-r.pageStart)/4000)%Math.ceil(r.title.length/2);
+   r.title.slice(page*2,page*2+2).forEach((line,i)=>ctx.fillText(line,28,74+36*i,1224));
+   ctx.fillStyle='#83dfc7';ctx.font='600 26px ui-monospace,monospace';
+   ctx.fillText(r.step.call,28,890,1224);
+   ctx.fillStyle='#ffffff';ctx.font='500 27px system-ui,sans-serif';
+   ctx.fillText(r.step.reading,28,932,1224);
+ }
+ function title(r,text){
+   r.ctx.font='500 27px system-ui,sans-serif';
+   r.title=lines(r.ctx,text,1210);r.pageStart=performance.now();
+   r.log.push('',elapsed(r)+'  '+text);
+ }
+ function step(r,event,n){
+   r.step=stepText(event,n);
+   r.log.push(elapsed(r)+'  '+r.step.call+'  '+r.step.reading);
+ }
+ function beginTask(r,fromNow){
+   title(r,goal||'GPT 任务');
+   r.phase='GPT 运行中';
+   r.seen=fromNow?agent.events.length:0;
+   r.step={call:fromNow?'从当前画面开始录制':'任务开始',reading:poseText(last)};
+ }
+ function download(id,blob,name){
+   const link=get(id);
+   if(link.href)URL.revokeObjectURL(link.href);
+   link.href=URL.createObjectURL(blob);link.download=name;link.hidden=false;
+ }
+ function finish(r){
+   clearInterval(r.timer);clearTimeout(r.tail);
+   r.media.stream.getTracks().forEach(track=>track.stop());
+   const name='mujoco-'+r.stamp;
+   const type=r.chunks[0]?.type||r.media.mimeType||'video/webm';
+   if(r.chunks.length){
+     download('videoFile',new Blob(r.chunks,{type}),name+(type.includes('mp4')?'.mp4':'.webm'));
+   }
+   download('textFile',new Blob(['\uFEFF',r.log.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}),name+'.txt');
+   notice.textContent=r.failed||!r.chunks.length?'录制异常，请检查已保存的内容':'录制完成，请下载保存';
+   button.classList.remove('live');button.textContent='开始录制';button.disabled=false;
+   follow.disabled=false;recording=null;
+ }
+ function stop(){
+   const r=recording;
+   if(!r||r.media.state==='inactive')return;
+   clearInterval(r.timer);clearTimeout(r.tail);
+   draw(r);
+   r.log.push(elapsed(r)+'  录制结束');
+   notice.textContent='正在生成视频…';button.disabled=true;
+   r.media.stop();
+ }
+ function start(auto){
+   const canvas=document.createElement('canvas');
+   canvas.width=1280;canvas.height=960;
+   let stream;
+   try{
+     const mimeType=['video/mp4;codecs=avc1.42E028','video/webm;codecs=vp8','video/webm','video/mp4']
+       .find(t=>MediaRecorder.isTypeSupported(t));
+     stream=canvas.captureStream(10);
+     const media=new MediaRecorder(stream,mimeType?{mimeType}:{});
+     const r={media,ctx:canvas.getContext('2d'),auto,start:performance.now(),chunks:[],
+       stamp:new Date().toISOString().replace(/[:.]/g,'-'),phase:'手动操作',manual:0,seen:null,
+       log:['MuJoCo  /  '+get('scene').textContent+'  /  '+new Date().toLocaleString()]};
+     if(auto||active)beginTask(r,!auto);
+     else{
+       title(r,'手动操作');
+       r.step={call:'初始状态',reading:poseText(last)};
+     }
+     media.ondataavailable=e=>{if(e.data.size)r.chunks.push(e.data)};
+     media.onerror=()=>{r.failed=true};
+     media.onstop=()=>finish(r);
+     media.start(1000);
+     recording=r;
+     for(const id of ['videoFile','textFile'])get(id).hidden=true;
+     button.textContent='停止录制';button.classList.add('live');follow.disabled=true;
+     notice.textContent='录制中 00:00';
+     r.timer=setInterval(()=>{draw(r);notice.textContent='录制中 '+elapsed(r)},200);
+     draw(r);
+   }catch(e){
+     stream?.getTracks().forEach(track=>track.stop());
+     notice.textContent='无法开始录制 · '+e.message;
+   }
+ }
+ button.onclick=()=>recording?stop():start(false);
+ function update(next,command){
+   const began=command?.goal!==undefined||(next?.status==='running'&&agent?.status!=='running');
+   agent=next;
+   if(!recording)button.disabled=!supported||!last;
+   if(began){
+     goal=command?.goal||'';
+     if(recording){
+       clearTimeout(recording.tail);
+       recording.tail=null;
+       beginTask(recording,false);
+     }else if(follow.checked)start(true);
+   }
+   const r=recording;
+   if(!r||r.media.state==='inactive')return;
+   if(r.tail)return;
+   if(command?.name){
+     if(r.phase!=='手动操作'){r.phase='手动操作';title(r,'手动操作')}
+     step(r,{...command,observation:last},++r.manual);
+   }
+   if(!agent||r.seen===null)return;
+   while(r.seen<agent.events.length){
+     const event=agent.events[r.seen++];
+     step(r,event,r.seen);
+   }
+   if(agent.status!=='running'){
+     r.phase=get('agentStatus').textContent;
+     r.log.push(elapsed(r)+'  '+r.phase,agent.message);
+     r.seen=null;
+     if(r.auto)r.tail=setTimeout(stop,1800);
+   }
+ }
+ return {update};
+})();
+function update(s,force,command){
  const first=!last;
  last=s.observation;
  if(first){
@@ -173,6 +343,7 @@ function update(s,force){
    if(!s.background)get('bg').textContent='无背景包';
    get('mode').textContent=s.model?s.model+' · '+(s.vision?'发送任务、数值与任务启动机位的图像':'发送任务和数值观测'):'手动模式。使用 --model 启动可启用 GPT。';
    get('form').hidden=!s.model;
+   get('follow').parentElement.hidden=!s.model;
    get('count').value=get('count').max=s.max_calls;
  }
  if(s.revision!==revision||force){revision=s.revision;frame()}
@@ -187,10 +358,11 @@ function update(s,force){
  get('start').hidden=active;get('stop').hidden=!active;
  if(active)status('GPT 正在控制仿真');
  else if(force||first||!get('status').classList.contains('warn'))status('就绪 · 等待操作');
- if(!agent)return;
+ if(!agent){capture.update(null,command);return}
  const labels={running:'运行中',finished:'已结束',limit:'达到上限',stopped:'已停止',error:'调用失败'};
  get('agentStatus').textContent=labels[agent.status]+'  ·  '+agent.calls+' / '+agent.limit+' 次';
  get('message').textContent=agent.message;
+ capture.update(agent,command);
  if(force||get('log').childElementCount!==agent.events.length){
    const rows=agent.events.map((event,i)=>{
      const li=document.createElement('li'),code=document.createElement('code'),obs=document.createElement('span');
@@ -211,7 +383,7 @@ async function request(path,body,force=false){
   if(!r.headers.get('content-type')?.includes('application/json'))throw Error('控制服务没有返回 JSON，请检查地址和端口（HTTP '+r.status+'）');
   const s=await r.json();
   if(!r.ok)throw Error(s.error||'请求失败');
-  if(id===epoch)update(s,force);
+  if(id===epoch)update(s,force,body);
  }catch(e){
   if(id===epoch)status(e.message,true);
  }finally{if(body)busy=false}
