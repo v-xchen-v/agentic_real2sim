@@ -1,15 +1,14 @@
 # CP1-M6：已导出局部场景，技术验证通过，独立验收待完成
 
-从 M5 的 `neutral_geometry/selected` 继续，完成零模型调用的场景导出、实际资产检查和双视角重渲染。**完整本地场景包可独立加载；CP1 状态为 `not_accepted`**，因为真实几何和尺度仍未独立验收。
+从 M5 的 `neutral_geometry/selected` 继续，完成零模型调用的场景导出、实际资产检查和双视角重渲染。**Git 中的场景包可独立加载。CP1 状态为 `not_accepted`**，因为真实几何和尺度仍未独立验收。
 
 ## 从哪里开始看？
 
-- **[打开 Real / Sim 交互对比网页](viewer/index.html)**：切换两个机位，全景/任务区域/单物体局部，以及并排/透明叠加模式。可下载当前对照；HTML 内嵌全部图片，可直接本地打开或单文件分享，无需网络。另有 [两机位静态总览](viewer/overview.jpg)。
 - [scene_package.json](scene_package.json)：下游入口，包含 episode/初始时刻、对象参数及来源、位姿、相机、材质和资产清单。
 - [validation_report.json](validation_report.json)：技术验证结果、未知尺寸及 M5 未解决问题。
-- [ext1 实拍与重渲染](verification/renders/ext1_comparison.jpg)、[ext2 实拍与重渲染](verification/renders/ext2_comparison.jpg)：左侧实拍、右侧重新加载外观 Blend 后的渲染。
 - [碗 ext2 中性几何对照](evidence/m5_panels/ext2_receiving_bowl_detail.jpg)：保留的 M5 审阅证据，帮助区分形状和材质问题。
-- 本机可直接打开 [外观场景](assets/appearance/scene.blend) 或 [几何伴随场景](assets/geometry/scene.blend)。
+- 可用 Blender 直接打开 [外观场景](assets/appearance/scene.blend) 或 [几何伴随场景](assets/geometry/scene.blend)。
+- 如需双机位实拍与渲染对照，按下方步骤[生成离线网页](#viewer)。
 
 本包只包含罐、碗和假设的局部台面支撑片，原来的相机与坐标保持不变。没有完整静态背景、水槽或机器人。OBJ 为物体局部米制坐标，应用 manifest 中的位姿一次；Blend 中已经摆放好。透射材质保存在 Blend，OBJ RGB 不包含这种光学材质。
 
@@ -35,20 +34,40 @@ M5 留下的 ext2 碗下缘歧义继续存在：真实外壁、透射背景和�
 
 63 项 Astra 测试通过。另做真实搬移验证以及两项负例：修改网格被哈希检查拒绝；同步更新哈希后，重新打开 Blend 仍检测到 OBJ 顶点不一致并拒绝。记录见 [portability_validation.json](portability_validation.json)，实际网格/相机检查见 [inspection.json](verification/inspection.json)。
 
-## 如何使用与恢复？
+## 从 Git 检出后怎样使用？
 
-完整本地包约 65 MB。JSON 交付、证据与检查结果由 Git 跟踪；Blend、OBJ、参考/渲染图片和执行缓存本地完整保存、Git 忽略。`SHA256SUMS` 覆盖可跟踪文件，`scene_package.json` 的资产清单则覆盖加载/审阅需要的完整缓存。Git clone 得到清单并不意味着重数据已经下载或恢复。
+[CP2](../../../docs/pipeline-refactoring/03-workflow.md#r5) 可以直接读取 `scene_package.json`。Git 包含清单中的全部 32 份资产，分别为 10 份 JSON、2 份 Blend、6 份 OBJ、2 张实拍图和 12 张 M5 审阅图。无需恢复 M4/M5 缓存或运行 Blender。
 
-验证本机完整包，不调用 Astra：
+在仓库根目录检查本包所有跟踪文件的完整性。
 
 ```bash
-python -m ar2s.astra63.checkpoint \
-  --verify-package samples/droid_one_rpl/cp1_m6_checkpoint/scene_package.json \
-  --blender /path/to/blender \
-  --output outputs/astra63_droid_checkpoint1/astra/cp1_m6_verified
+(cd samples/droid_one_rpl/cp1_m6_checkpoint && sha256sum -c SHA256SUMS)
 ```
 
-只有 Git 文件时，先按 [M5 恢复说明](../cp1_m5_refinement/README.md)恢复配套场景缓存，再执行中性审阅的零调用重放，最后重新导出到新目录：
+<a name="viewer"></a>
+
+## 可选 · 重新验证场景并生成离线网页
+
+`verification/renders/`、`viewer/` 和 Blender 运行日志可重新生成，Git 忽略这些文件。以下 Bash 命令将场景复制到新目录，验证两份 Blend，生成双机位对照图和网页。请替换 Blender 路径。整个过程无需调用模型，也不会改写样例中的验证记录。
+
+```bash
+src=samples/droid_one_rpl/cp1_m6_checkpoint
+mkdir -p outputs
+out=$(mktemp -d outputs/cp1-check-XXXXXXXX)
+cp -R "$src"/{assets,evidence,scene_package.json,validation_report.json} "$out/"
+python -m ar2s.astra63.checkpoint \
+  --verify-package "$out/scene_package.json" \
+  --blender /path/to/blender \
+  --output "$out/verification"
+python -m ar2s.astra63.checkpoint_viewer \
+  --package "$out/scene_package.json" --output "$out/viewer"
+```
+
+打开命令打印的 `viewer/index.html`，可以切换机位、全景、任务区域和单个物体，也可以并排查看或透明叠加。两侧使用相同的裁剪坐标。静态总览在 `viewer/overview.jpg`，各机位对照图在 `verification/renders/ext1_comparison.jpg` 和 `ext2_comparison.jpg`。
+
+## 可选 · 从 M5 重新导出
+
+只有需要重新建包时才按 [M5 恢复说明](../cp1_m5_refinement/README.md)准备配套场景并重放中性审阅。将新包导出到独立目录。
 
 ```bash
 python -m ar2s.astra63.checkpoint \
@@ -60,15 +79,3 @@ python -m ar2s.astra63.checkpoint \
 如果原本已有完整 M5 sample 缓存，可省略 `--m5-run` 使用默认输入。新环境重建可能改变 Blend 元数据与文件哈希，生成的新 manifest 应如实保存；不要把新资产填入旧清单后声称字节一致。来源快照里的历史路径不作为运行依赖。
 
 完整输入输出、流程图、检查边界与状态定义见 [M6 模块文档](../../../ar2s/astra63/checkpoint.md)。下一步是独立核查真实形状/布局或补充测量，再形成有证据的 CP1 验收结论。
-
-## 重新生成结果网页
-
-网页直接使用已有 M6 重渲染和初始实拍，两侧同坐标裁剪；不调用模型，不重渲染，不做额外对齐、形变或调色。局部框复用 M5 对照区域，任务区域为两个对象框的并集加边距。页面明确显示 Blender 静态渲染和本次重建范围，不将缺失机器人/背景伪装成完整仿真。
-
-```bash
-python -m ar2s.astra63.checkpoint_viewer \
-  --package samples/droid_one_rpl/cp1_m6_checkpoint/scene_package.json \
-  --output samples/droid_one_rpl/cp1_m6_checkpoint/viewer
-```
-
-输出 `index.html`、`overview.jpg`、`viewer_manifest.json`（源图哈希、裁剪坐标、展示规则）。已有目录不覆盖，重做时指定新的输出目录。`viewer/` 整体作为可恢复缓存忽略，生成器和页面模板跟踪。

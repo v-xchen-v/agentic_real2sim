@@ -30,7 +30,7 @@ Episode：`RPL+32cba90c+2023-11-30-20h-49m-27s`。已装配并重新加载验证
 
 `scene.xml` 及 `robot/`、`collision/`、`visual/`、`preview/` 全部本地保留、Git 忽略，可恢复。JSON、README 与 Git 规则拟跟踪；顶层 `SHA256SUMS` 只覆盖跟踪文件，manifest 另记录完整资产哈希。机器人许可证复制在本地 `robot/` 中，原件已由 repo 提供。
 
-先恢复 CP1/M2 缓存，再恢复本目录缺失缓存：
+CP1 场景随 Git 提供。先恢复 [M2 缓存](../cp2_m2_physics_assets/README.md)，再运行以下命令补齐本目录的缓存。
 
 ```bash
 MUJOCO_GL=egl python -m ar2s.astra63.sim_scene \

@@ -42,7 +42,7 @@
 
 ## 恢复与查看
 
-先恢复原CP1/CP2所需缓存，再执行：
+CP1 场景随 Git 提供。恢复 CP2 上游缓存后运行以下命令。
 
 ```bash
 # 本机 Python：/Data/agentic_real2sim_xichen6/envs/cp2-sim/bin/python

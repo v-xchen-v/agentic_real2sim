@@ -100,7 +100,7 @@ MUJOCO_GL=egl python -m ar2s.astra63.sim_scene \
 
 输出目录必须不存在且不能位于任一上游输入目录内。程序先检查 M1/M2/CP1 来源，在临时目录组装，导出后从 XML 重新加载、验证、渲染，通过后发布完整目录；不修改旧输出或源文件，不调用模型。
 
-恢复本 sample 的忽略缓存前，先恢复 CP1 和 M2 的完整缓存，然后运行：
+CP1 场景随 Git 提供。先按 [M2 说明](physics_assets.md)恢复碰撞资产缓存，再运行以下命令补齐 M3 缓存。
 
 ```bash
 MUJOCO_GL=egl python -m ar2s.astra63.sim_scene \

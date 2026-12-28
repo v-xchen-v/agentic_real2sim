@@ -95,4 +95,4 @@ python -m ar2s.astra63.checkpoint \
 
 结果展示可独立运行 `python -m ar2s.astra63.checkpoint_viewer --package /path/to/scene_package.json --output /path/to/new-viewer`。它读取已保存的 M6 渲染，输出图片内嵌的离线 HTML、两机位静态总览及展示来源清单；支持机位、全景/局部区域、并排/透明叠加切换及下载。两侧裁剪一致，无额外图像对齐或颜色修正，不调用模型或重新建模。
 
-样例跟踪 JSON 交付、证据与验证报告；可重建的 Blend/OBJ/图片/脚本缓存本地完整保存、Git 忽略。Git clone 后先恢复 M4/M5 的缓存，再运行 M6 到新目录。重建可能改变 Blend/PNG 元数据及文件哈希，因此应生成新的 manifest；不能将新资产放进旧 manifest 后声称逐字节复现。完整本地包搬移后则应严格通过原清单验证。
+[样例场景包](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)的 32 份资产全部随 Git 提供，可直接验证或交给 CP2。额外渲染、网页和运行日志可按样例说明在新目录生成。只有从 M5 重新导出时才需要上游场景缓存。重建可能改变 Blend/PNG 元数据和文件哈希，请随新包保存对应的清单。

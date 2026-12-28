@@ -15,7 +15,7 @@ python scripts/astra_case.py
 | 何时运行 | 命令 | 实际覆盖 |
 |---|---|---|
 | 平时修改代码 | `python scripts/astra_case.py` | 21 个阶段。复算可离线执行的逻辑，检查已保存的交接和证据 |
-| 修改物理、渲染或编排 | `python scripts/astra_case.py --rebuild` | 额外从 CP1 场景包重建 CP2 九步，再独立复演 c008，共 22 项。需要 [CP1 资产](../../../docs/pipeline-refactoring/03-workflow.md#r5)、原 c008 依赖的完整样例缓存、EGL、FFmpeg 和 ffprobe |
+| 修改物理、渲染或编排 | `python scripts/astra_case.py --rebuild` | 额外从 CP1 场景包重建 CP2 九步，再独立复演 c008，共 22 项。[CP1 资产](../../../docs/pipeline-refactoring/03-workflow.md#r5)随 Git 提供。另需原 c008 依赖的 CP2/CP3 缓存、EGL、FFmpeg 和 ffprobe |
 | 已有上次完整回归目录 | `python scripts/astra_case.py --inspect outputs/droid-case-XXXXXXXX` | 用当前检查代码复核原目录的 CP2 和 fixed。保留原目录，另写报告。适用于上述回归布局 |
 | 只在测试中检查 | `python -m unittest discover -s tests -p 'test_astra_case.py'` | 运行快速案例及反例，使用临时目录。已纳入 `test_astra*.py` 测试发现 |
 
@@ -32,7 +32,7 @@ python scripts/astra_case.py
 | M3 估尺 | 8 份回复 → `measurements.json` | 重新聚合。罐高 104 mm，碗外径 198 mm，碗高未知 |
 | M4 建模 | 尺寸与建模方案 → `scene_candidate.json` | 核对闭合罐和开口碗，检查碗高假设 |
 | M5 修形 | 候选与两视角指标 → `refinement_report.json` | 重算接受条件，逐机位比较修改前后 IoU |
-| M6 导出 | 已选几何与外观 → `scene_package.json` | 复核几何、单位、相机与导出记录。保留真实几何未签收状态 |
+| M6 导出 | 已选几何与外观 → `scene_package.json` | 逐一校验 32 份资产的大小和 SHA-256，复核几何、单位、相机与导出记录。保留真实几何未签收状态 |
 | CP2 · M1 控制 | 场景、轨迹 → `replay_inputs.json` | 从 H5 重建全部 270 条控制指令，核对跳过的 16 行 |
 | M2 碰撞 | 回放输入 → `physics_assets.json` | 1,042 个接触探针，重建时可查看碰撞页 |
 | M3 装配 | 物理资产与机器人 → `sim_scene.json` | 29 维位置、8 个执行器、2 个机位。重建时查看初姿 |

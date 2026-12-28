@@ -26,7 +26,7 @@ Episode：`RPL+32cba90c+2023-11-30-20h-49m-27s`。本目录是已执行 M1 的�
 - [run.json](run.json)：实际检查、环境版本与实现哈希。`success=true` 仅表示 M1 成功。
 - `recorded_streams.npz`：本地完整保存、Git 忽略，可从 H5 重建；缺失不阻塞合同加载。若存在则校验其 payload 哈希。
 
-除 NPZ 外，本目录文件均拟跟踪；`SHA256SUMS` 只覆盖这些跟踪文件。源 H5 中保留原始动作与观测，`replay_inputs.json` 另记录 NPZ 和源文件哈希。CP1 完整网格/图片本来就是可恢复缓存，运行源完整性校验前须存在，恢复方法见 [CP1-M6](../cp1_m6_checkpoint/README.md)。
+除 NPZ 外，本目录文件均拟跟踪；`SHA256SUMS` 只覆盖这些跟踪文件。源 H5 中保留原始动作与观测，`replay_inputs.json` 另记录 NPZ 和源文件哈希。[CP1-M6](../cp1_m6_checkpoint/README.md) 的网格和图片随 Git 提供，运行源完整性校验时会读取这些文件。
 
 零模型调用重建到新目录：
 

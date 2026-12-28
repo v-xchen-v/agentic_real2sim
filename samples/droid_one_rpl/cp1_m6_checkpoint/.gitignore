@@ -1,9 +1,16 @@
-# Complete scene cache remains local; manifests/reports/evidence JSON are tracked.
+# Keep generated previews and Blender backups out of the sample.
 *.blend*
 *.obj
 *.png
 *.jpg
 *.jpeg
+
+# Ship the scene_package.json assets with the sample.
+!/assets/*/scene.blend
+!/assets/*/meshes/*.obj
+!/evidence/observations/ext[12]_000000_left.png
+!/evidence/m5_panels/ext[12]_*.jpg
+
 *.pyc
 __pycache__/
 blender_checkpoint.py

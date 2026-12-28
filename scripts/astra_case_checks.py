@@ -9,7 +9,7 @@ import h5py
 import numpy as np
 
 from ar2s.astra63 import observations, robot_alignment as alignment, scene_spec
-from ar2s.astra63.checkpoint_contract import load_json as read, local_file, validate_candidate
+from ar2s.astra63.checkpoint_contract import load_json as read, local_file, validate_candidate, verify_inventory
 from ar2s.astra63.dimension_consensus import aggregate_dimensions
 from ar2s.astra63.grasp_alignment_review.selection import accepted, select
 from ar2s.astra63.parameter_identification import scoring
@@ -193,6 +193,7 @@ def measure(key, sample, output, live, preview=None):
         return {'修改被接受': decision['accepted'], '平均 IoU 增益': round(decision['mean_iou_gain'], 6),
                 '停止原因': a['stop_reason']}
     if key == 'checkpoint':
+        verify_inventory(a, p)
         previous = sample/'cp1_m5_refinement'
         validate_candidate(read(previous/'selected/scene_candidate.json'),
                            read(previous/'selected_geometry/scene_candidate.json'),

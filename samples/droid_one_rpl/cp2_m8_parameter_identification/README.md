@@ -87,7 +87,7 @@ python -m http.server 8774 --bind 127.0.0.1 \
   --directory samples/droid_one_rpl/cp2_m8_parameter_identification
 ```
 
-先恢复 CP1/CP2 及 M7 的上游缓存。恢复会先比较全部构建资产哈希，再补缺失项，拒绝覆盖已修改文件。`--validate <identification.json>` 校验交付与源引用。`SHA256SUMS` 覆盖拟跟踪文件，manifest 另包含忽略缓存。
+CP1 场景随 Git 提供。先恢复 CP2 上游缓存，包括 M7 背景。恢复会先比较全部构建资产哈希，再补缺失项，拒绝覆盖已修改文件。`--validate <identification.json>` 校验交付与源引用。`SHA256SUMS` 覆盖拟跟踪文件，manifest 另包含忽略缓存。
 
 正式实验五次；开发期间另有一次完成物理但后处理失败的基线回放，见 [开发记录](development/record.json)，没有额外参数候选。恢复验证的重复执行单独计数，见 [验证记录](verification.json)。完整方法见 [实现说明](../../../ar2s/astra63/parameter_identification/README.md)。
 

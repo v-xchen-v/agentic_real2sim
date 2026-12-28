@@ -41,6 +41,6 @@ python docs/astra-real2sim-demo/build.py --package
 
 `astra_sample.py` 的固定命令不支持续跑。单独运行某个模块时，可复制脚本中的 `python -m ...` 命令。完整阶段说明见 [Astra 文档](../ar2s/astra63/README.md)。
 
-运行前需要已有 CP1 场景及其资产；c008 还依赖历史 CP2/CP3 状态、接触日志、背景和展示资产，并会校验 `alignment_package.json` 的全部成员。Git 中的小型清单不等于这些缓存已经存在。缺文件时按对应 sample README 恢复；上面的 M3/M5 恢复命令不覆盖所有依赖。当前没有经验证的全新 checkout 一键恢复流程。
+`cp2` 可直接使用 Git 中的 [CP1 场景包](../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)，无需从 M5 重建场景。`c008` 还依赖历史 CP2/CP3 状态、接触日志、背景和展示资产，并会校验 `alignment_package.json` 的全部成员。这些历史缓存需要另行准备，缺文件时按对应样例的 README 恢复。上面的 M3/M5 恢复命令只覆盖部分依赖。
 
 无显示器环境需可用 EGL；脚本只在未设置 `MUJOCO_GL` 时默认设为 `egl`。当前命令经过连接、输出隔离及页面检查，但精简后的 CLI 没有再做完整物理回放。已完成的物理验证使用撤下的旧入口，详见 [Phase 0：运行链、决策与证据](../docs/astra-checkpoints.md#phase-0)。c008 的通过条件是状态哈希一致且满足当前任务门槛；它不进行新搜索或独立保留验证。

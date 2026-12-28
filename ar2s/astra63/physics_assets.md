@@ -105,7 +105,7 @@ python -m ar2s.astra63.physics_assets \
 
 `--output` 必须是新目录且不能位于 M1/CP1/准备数据输入目录内。若碰撞探针失败，仍保存带 `blocked` 状态的完整诊断包，CLI 非零退出；不得将失败包当成可用物理输入。
 
-新 checkout 先恢复 CP1 完整资产，再恢复本 sample 的忽略缓存：
+CP1 场景随 Git 提供。若需补齐已保存的 M2 样例缓存，运行以下命令。
 
 ```bash
 python -m ar2s.astra63.physics_assets \

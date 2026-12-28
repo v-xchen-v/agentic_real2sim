@@ -54,7 +54,7 @@ flowchart TD
 
 ## 使用与复现
 
-从 repo 根目录运行，依赖 NumPy、OpenCV、h5py；本机已用 `/Data/agentic_real2sim_xichen6/envs/droid-prep/bin/python` 执行。无需 Astra、Blender、MuJoCo 或 CoACD 运行时，但 CP1 完整资产必须在磁盘上；新 checkout 若缺忽略资产，先按 [CP1-M6 说明](checkpoint.md)恢复。
+从 repo 根目录运行，依赖 NumPy、OpenCV、h5py；本机已用 `/Data/agentic_real2sim_xichen6/envs/droid-prep/bin/python` 执行。无需 Astra、Blender、MuJoCo 或 CoACD 运行时。Git 已包含 [CP1-M6 样例](../../samples/droid_one_rpl/cp1_m6_checkpoint/README.md)的全部场景资产。
 
 ```bash
 python -m ar2s.astra63.replay_inputs \

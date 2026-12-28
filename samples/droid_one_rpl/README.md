@@ -56,9 +56,9 @@ droid_one_rpl/
 
 - [cp1_m5_refinement/](cp1_m5_refinement/README.md)：两次审阅、一次碗形局部修改后因证据不足停止；随后一次[中性几何审阅](cp1_m5_refinement/neutral_geometry/README.md)仍无法消除实拍边界歧义，没有追加修改。selected 候选、模型调用和修改过程跟踪，重数据缓存可零调用重放。
 
-- [cp1_m6_checkpoint/](cp1_m6_checkpoint/README.md)：零模型调用导出两份场景，重新加载验证并生成双视角对照。JSON 交付和报告跟踪，Blend/OBJ/图片本地保留并忽略。技术验证通过；真实几何、尺寸与外观仍待独立验收。
+- [cp1_m6_checkpoint/](cp1_m6_checkpoint/README.md)：零模型调用导出两份场景，重新加载验证并生成双视角对照。Git 包含全部 32 份场景资产，检出后可直接用于 CP2。额外渲染和网页可按说明生成。技术验证通过；真实几何、尺寸与外观仍待独立验收。
 
-各部分有独立的 `SHA256SUMS`，M1/M3/M4/M5/M6 顶层校验表只覆盖跟踪文件；M6 `scene_package.json` 另记录完整场景所需资产（包括忽略缓存）的哈希。数据流为 `source_data → prepared_episode → cp1_m1_observations → cp1_m2_scene_spec → cp1_m3_measurements → cp1_m4_scene → cp1_m5_refinement → cp1_m6_checkpoint`。CP1-M1～M6 已运行：M5 保留一次碗形修正，M6 交付技术可用的局部场景包；尺寸、摆放与外观仍待独立复核，CP1 尚未验收通过。
+各部分有独立的 `SHA256SUMS`，M1/M3/M4/M5/M6 顶层校验表只覆盖跟踪文件；M6 `scene_package.json` 另记录 32 份资产的路径、大小和哈希。数据流为 `source_data → prepared_episode → cp1_m1_observations → cp1_m2_scene_spec → cp1_m3_measurements → cp1_m4_scene → cp1_m5_refinement → cp1_m6_checkpoint`。CP1-M1～M6 已运行：M5 保留一次碗形修正，M6 交付技术可用的局部场景包；尺寸、摆放与外观仍待独立复核，CP1 尚未验收通过。
 
 - [cp2_m1_replay_inputs/](cp2_m1_replay_inputs/README.md)：已运行第二个检查点的输入准备。引用 CP1 包、prepared 数据和已有 Panda/Robotiq 模型，保存 270 条有效命令、20.475 秒时间轴及双机位逐帧映射。合同、控制目标和报告拟跟踪；原始数组副本 NPZ 可恢复并忽略。尚未执行动态仿真。
 

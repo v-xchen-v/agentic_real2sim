@@ -107,7 +107,7 @@ def check_cp2_inputs(inputs=None):
 
     inputs = inputs or PipelineInputs.sample(SAMPLE)
     cp1 = inputs.cp1_package.parent
-    provider = 'Get the matching CP1-M6 package from the sample maintainer or rebuild it from M5.'
+    provider = 'Restore the CP1-M6 sample from the same Git revision or supply a complete matching scene package.'
     manifest = inputs.cp1_package
     need(manifest, provider)
     need(cp1 / 'validation_report.json', provider)
