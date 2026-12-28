@@ -48,6 +48,8 @@
 
 ## 本轮进展
 
+**2026-12-28 · [R15 单条样例回归](./changes/R15-droid-case.md)**　修改代码后用 `python scripts/astra_case.py` 生成[逐阶段审阅页](../../samples/droid_one_rpl/regression/README.md)。快速检查 21 项，另跑物理时可复查固定 c008，共 22 项。两个入口都不请求模型。
+
 **2026-12-28 · [R14 机器人与相机对齐](./changes/R14-robot-alignment.md)**　[可在 M4 之后暂停](./03-workflow.md#robot-alignment)。同一条录制的双机位 16 组实测，整体 IoU 均值 0.736，夹爪 IoU 均值 0.603。参考来自背景粗标注，独立精度未验收。新实验保留在 `outputs/robot-checkpoint-Udq211JB/cp2/robot_alignment/index.html`。
 
 **2026-12-25 · [R13.1 新 Session 首轮在线验收通过](./changes/R13.1-mask-repair-budget.md#online)**　用 [`--mask-repair-budget 3`](./03-workflow.md#mask-repair-budget) 启动。程序自行修正 2 帧，从 CP1 到 M9 一次完成，耗时 46 分 40 秒。选中本轮 c009，仿真任务与技术交付通过，人工视觉质量未签收。打开本机 `outputs/r13.1-independent-2YdT1tch/search/index.html` 查看交付。[Review 提示词](#r13-1-next)

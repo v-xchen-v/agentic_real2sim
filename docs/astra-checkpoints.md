@@ -1,5 +1,7 @@
 # Astra 检查点
 
+[逐阶段输入、输出与审阅材料](../samples/droid_one_rpl/regression/README.md)　用固定样例复算关键决策，比较原始侧倒与校正后入碗两种结果。
+
 **2026-12-28 更新**　新增独立可停的 `robot_alignment` 检查点，位于 CP2-M4 预检与 M5 动力学回放之间。保留 CP1、CP2、CP3 的交付编号和旧实验。[查看实测对照图与分数](pipeline-refactoring/changes/R14-robot-alignment.md) · [只跑到这里](pipeline-refactoring/03-workflow.md#robot-alignment)
 
 2026-12-16 按用户确认调整：**静态背景仍属 CP2；其后的物理参数辨识与抓取对齐归入 CP3。** 检查点表示交付边界，不改变已经执行的实验或结果。

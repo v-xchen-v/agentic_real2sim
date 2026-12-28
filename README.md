@@ -44,6 +44,8 @@ fine-tuning.
 
 [Astra checkpoints](docs/astra-checkpoints.md) cover CP1 scene reconstruction, [robot-to-camera alignment](docs/pipeline-refactoring/changes/R14-robot-alignment.md) before CP2 dynamic replay, and CP3 feedback-driven calibration.
 
+[DROID regression case](samples/droid_one_rpl/regression/README.md) pairs each Astra stage’s inputs and outputs with a review question and an offline check. Run `python scripts/astra_case.py` in the CP2 environment.
+
 ## Installation
 
 The full pipeline is designed for a Linux machine with an NVIDIA GPU. You will

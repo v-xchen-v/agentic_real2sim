@@ -1,5 +1,7 @@
 # 单条 DROID 样例：输入、CP1 场景、CP2 基线与 CP3 校正
 
+**[离线回归与逐阶段审阅](regression/README.md)**　运行 `python scripts/astra_case.py`，查看 21 个阶段的输入、输出、预期值和人工复核材料。物理回归加 `--rebuild`。
+
 重复执行：[简短脚本说明](../../scripts/astra_sample.md)。`python scripts/astra_sample.py cp2 outputs/my_cp2` 在新目录串行生成 CP2 基线。
 
 检查点边界：[CP1 / CP2 / CP3](../../docs/astra-checkpoints.md)。CP2 截止 M7 静态背景；原 CP2-M8/M9 现归 CP3-M1/M2，历史实验包仍保留原路径与编号。

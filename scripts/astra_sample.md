@@ -2,6 +2,8 @@
 
 从准备好的 CP1 场景包开始新实验时，使用 [`astra_pipeline.py` 和输入清单](../docs/pipeline-refactoring/03-workflow.md#r13)。可先用 `--dry-run` 预览，用 [`--until robot_alignment`](../docs/pipeline-refactoring/03-workflow.md#robot-alignment) 停在机器人与相机对齐检查点，或用 `--until cp2` 只跑基线。下方的固定命令继续单独使用。
 
+**[样例回归测试](../samples/droid_one_rpl/regression/README.md)**　在 CP2 环境运行 `python scripts/astra_case.py`。快速检查 21 个阶段并生成本地审阅页。添加 `--rebuild` 可重建 CP2 并单独复演 c008，均不调用模型。
+
 首次跑 CP2 请先看[场景、机器人、轨迹和标注的准备说明](../docs/pipeline-refactoring/03-workflow.md#r5)。脚本会在启动前提示缺少的场景资产、立体标定或粗标注。
 
 从仓库根目录，在装好依赖的 Python 环境执行。物理及渲染依赖见 [requirements-cp2-render.txt](../ar2s/astra63/requirements-cp2-render.txt)；它是附加依赖清单，不是整个数据准备、Blender、模型服务环境的完整锁定文件。
