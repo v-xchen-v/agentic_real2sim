@@ -42,6 +42,8 @@ fine-tuning.
 
 [Real2Sim 需要哪些输入？](docs/astra-real2sim-inputs.md) 从双目视频、机器人轨迹与标定开始，检查时钟、场景资产和机器人投影，再用 Astra 样例启动一次独立实验。
 
+[MuJoCo 网页控制台](ar2s/mujoco_control/README.md) 加载导出的物理场景，切换双机位与静态背景，用键盘操作，或让 GPT 根据每步实测结果选择下一步。
+
 [Astra 样例图文演示](docs/astra-real2sim-demo/README.md)：以一条 DROID 罐子入碗记录，展示新增可选 Astra 路径的最终 real / sim 视频、六阶段流程图和反馈闭环。
 
 [Astra checkpoints](docs/astra-checkpoints.md) cover CP1 scene reconstruction, [robot-to-camera alignment](docs/pipeline-refactoring/changes/R14-robot-alignment.md) before CP2 dynamic replay, and CP3 feedback-driven calibration.

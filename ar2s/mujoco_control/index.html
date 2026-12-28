@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuJoCo · Panda 控制台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e35;--line:#d5dfde;--accent:#006f61;--bg:#eef3f2}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(1390px,95%);margin:22px auto}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:20px}
+small,.mono,kbd,output{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+small{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.5px}
+h1{font-size:clamp(21px,2.1vw,28px);letter-spacing:-1px;margin:3px 0 0}
+h2{font-size:16px;margin:0}
+#status{color:var(--accent);font-weight:650}
+#status.warn{color:#ac3811}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:20px}
+article,aside{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article>.row{padding:12px 18px}
+#feed{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#e8e9e6}
+aside{padding:20px;display:flex;flex-direction:column;gap:12px}
+.sub{font-size:13px;color:#51666b}
+button{border:1px solid #c9d6d4;border-radius:8px;background:white;color:var(--ink);padding:10px 11px;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;touch-action:manipulation}
+button:hover{background:#eef7f4;border-color:#8facaa}
+button:active,button.on{background:var(--accent);border-color:var(--accent);color:white}
+button.on kbd{color:var(--accent);background:white}
+kbd{color:#39505a;min-width:23px;display:inline-block;text-align:center;background:#edf2f2;border-radius:4px;padding:2px 5px;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sep{height:1px;background:var(--line);margin:6px 0}
+#joints{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#joints button{justify-content:center;padding:7px 0}
+#jointValue{font-weight:bold;color:var(--accent)}
+.readings{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:7px;padding:16px 20px}
+.readings output{display:block;font-size:clamp(16px,1.5vw,24px);font-weight:650;margin-top:3px}
+.readings div:last-child{border-left:1px solid var(--line);padding-left:15px}
+footer{margin:18px 0;color:#50636a;flex-wrap:wrap;font-size:13px}
+footer button,.row button{padding:6px 10px;font-size:13px}
+@media(max-width:920px){.layout{display:flex;flex-direction:column}.readings{grid-template-columns:1fr 1fr}.readings div:last-child{border:0;padding:0}aside{gap:10px}header{align-items:start;flex-wrap:wrap}}
+[hidden]{display:none!important}
+#title,#source,.tools,.submit,.tabs,.budget{display:flex;align-items:center;gap:10px}
+#title{flex-wrap:wrap}
+#scene{font:600 13px ui-monospace,monospace;letter-spacing:.4px;color:#d9fff1;background:#123b39;padding:5px 10px;border-radius:5px}
+header{margin-bottom:14px}
+#status{font-size:14px}
+#status:before{content:"";display:inline-block;width:8px;height:8px;margin:0 7px 1px 0;border-radius:50%;background:currentColor}
+#time{font-size:14px}
+.tabs{gap:3px;border-radius:7px;padding:3px;background:var(--bg)}
+.tabs button{border:none;background:transparent;padding:5px 12px;font:600 13px ui-monospace,monospace}
+.tabs button.on{background:white;color:var(--accent);box-shadow:0 1px 3px #10333c24}
+#bg.on{color:white;background:var(--accent)}
+#bg{font-size:13px}
+#bg[aria-pressed=true]::before{content:"✓"}
+input,textarea{font:inherit;color:var(--ink);border:1px solid #bbcaca;border-radius:7px;background:#fafcfb;padding:9px 12px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #56b3a6;outline-offset:2px}
+button:disabled,input:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+article>.row{flex-wrap:wrap}
+aside{justify-content:center}
+.agent{margin-top:17px;border-radius:14px;border:1px solid var(--line);background:white;padding:17px 20px}
+.agent>.row{flex-wrap:wrap}
+#mode{color:var(--accent);font-size:13px}
+#agentStatus{font-size:13px;color:#50636a}
+#form{display:flex;align-items:center;gap:12px;margin-top:13px}
+#goal{min-width:0;flex:1;resize:vertical;min-height:47px}
+#count{width:78px;padding:9px}
+#start,#stop{background:#006f61;color:white;border:none;justify-content:center;padding:11px 21px;font-weight:650}
+#stop{background:#a43128}
+#log{margin:14px 0 0;padding:0;display:grid;gap:6px;list-style:none;max-height:260px;overflow:auto}
+#log li{background:#f4f8f7;padding:8px 12px;border-radius:5px;font-size:14px}
+#log summary{cursor:pointer}
+#log summary span{display:inline-block;margin-left:12px}
+#log pre{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#log code{color:#006557;overflow-wrap:anywhere}
+#log:empty,#message:empty{display:none}
+#message{margin:12px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+footer{margin:11px 0}
+@media(max-width:780px){#form{align-items:stretch;flex-direction:column}.submit{justify-content:space-between}.tools{gap:5px}article>.row{padding:8px}.readings{padding:12px}.tabs button{padding:5px 7px}.agent{padding:15px}.layout{gap:12px}#title{gap:8px}}
+</style>
+<main>
+<header><div><small>REAL2SIM &nbsp;/&nbsp; PANDA + ROBOTIQ</small>
+<div id="title"><h1>MuJoCo 控制台</h1><span id="scene">—</span></div></div>
+<div id="status" role="status">正在连接仿真…</div></header>
+<div class="layout">
+<article>
+<div class="row">
+  <div class="tools">
+    <div class="tabs" aria-label="相机"><button id="ext1">EXT 1</button><button id="ext2">EXT 2</button></div>
+    <button id="bg" aria-pressed="false">静态背景</button>
+  </div>
+  <span class="mono" id="time">—</span>
+</div>
+<img id="feed" alt="当前仿真相机画面">
+<div class="readings">
+<div><span class="sub">末端 X · mm</span><output id="x">—</output></div>
+<div><span class="sub">末端 Y · mm</span><output id="y">—</output></div>
+<div><span class="sub">末端 Z · mm</span><output id="z">—</output></div>
+<div><span class="sub">指垫中心距 · mm</span><output id="pad">—</output></div>
+</div>
+</article>
+<aside>
+<div class="row"><h2>移动末端</h2><span class="sub">世界坐标 · 20 mm</span></div>
+<div class="grid">
+<button data-key="w">X + <kbd>W</kbd></button><button data-key="s">X − <kbd>S</kbd></button>
+<button data-key="a">Y + <kbd>A</kbd></button><button data-key="d">Y − <kbd>D</kbd></button>
+<button data-key="q">上移 Z + <kbd>Q</kbd></button><button data-key="e">下移 Z − <kbd>E</kbd></button>
+</div>
+<div class="sep"></div>
+<div class="row"><h2>转动关节</h2><span id="jointValue" class="mono">—</span></div>
+<div id="joints"></div>
+<div class="grid"><button data-key="arrowleft">− 5° <kbd>←</kbd></button><button data-key="arrowright">+ 5° <kbd>→</kbd></button></div>
+<div class="sep"></div>
+<h2>夹爪与仿真</h2>
+<div class="grid"><button data-key="o">打开 <kbd>O</kbd></button><button data-key="c">闭合 <kbd>C</kbd></button>
+<button data-key="h">保持 0.5 s <kbd>H</kbd></button><button data-key="r">重置 <kbd>R</kbd></button></div>
+</aside>
+</div>
+<section class="agent">
+<div class="row"><div id="titleAgent"><h2>GPT 任务</h2><span id="mode"></span></div><span id="agentStatus"></span></div>
+<form id="form" hidden>
+  <textarea id="goal" aria-label="仿真任务" rows="1" maxlength="1000" placeholder="例如，先上移 20 mm，确认实际升高至少 18 mm 后再闭合夹爪并停止。" required></textarea>
+  <div class="submit"><label class="budget sub">最多调用 <input id="count" type="number" min="1" required> 次</label>
+  <button id="start" type="submit">开始任务</button><button id="stop" type="button" hidden>停止任务</button></div>
+</form>
+<ol id="log"></ol><p id="message" aria-live="polite"></p>
+</section>
+<footer><span>仅仿真 · 动作推进 0.5 s 后暂停 · 1–7 选择关节 · V 切换机位 · B 切换背景</span><button data-key="f">刷新状态 <kbd>F</kbd></button></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+let busy=false,selected=1,last=null,cam='ext1',background=null,revision=-1,active=false,epoch=0;
+const moves={w:[20,0,0],s:[-20,0,0],a:[0,20,0],d:[0,-20,0],q:[0,0,20],e:[0,0,-20]};
+const keys={o:'open_gripper',c:'close_gripper',r:'reset',h:'hold',f:'observe'};
+for(let i=1;i<=7;i++){
+ const b=document.createElement('button');
+ b.dataset.key=String(i);b.textContent=i;get('joints').appendChild(b);
+}
+function select(j){
+ selected=j;
+ for(const el of get('joints').children) el.classList.toggle('on',+el.dataset.key===j);
+ get('jointValue').textContent=last?'J'+j+'   '+last.joints_deg[j-1].toFixed(1)+'°':'—';
+}
+function status(text,warn=false){
+ get('status').classList.toggle('warn',warn);
+ get('status').textContent=text;
+}
+function frame(){
+ for(const id of ['ext1','ext2'])get(id).classList.toggle('on',id===cam);
+ get('bg').classList.toggle('on',!!background);
+ get('bg').setAttribute('aria-pressed',String(!!background));
+ get('feed').src='./frame.jpg?camera='+cam+'&background='+Number(background)+'&rev='+revision;
+}
+get('feed').onerror=()=>status('画面读取失败，请按 F 刷新',true);
+get('ext1').onclick=()=>{cam='ext1';frame()};
+get('ext2').onclick=()=>{cam='ext2';frame()};
+get('bg').onclick=()=>{background=!background;frame()};
+const xyz=pos=>'['+pos.map(v=>v.toFixed(1)).join(', ')+'] mm';
+const poseText=o=>'末端 '+xyz(o.tcp_mm)+'  ·  指垫 '+o.pad_distance_mm.toFixed(1)+' mm';
+function stepText(event,index){
+ const call=index+'  '+event.name+'('+Object.entries(event.arguments||{}).map(([k,v])=>k+'='+v).join(', ')+')';
+ const o=event.observation;
+ let reading=poseText(o);
+ if(event.error)reading=event.error;
+ else if(event.name==='get_object_pose')reading=xyz(o.objects[event.arguments.object_id].position_mm);
+ else if(event.name==='rotate_joint')reading='实测角度 '+o.joints_deg[event.arguments.joint_id-1].toFixed(2)+'°';
+ return {call,reading};
+}
+function update(s,force){
+ const first=!last;
+ last=s.observation;
+ if(first){
+   background=s.background;get('bg').disabled=!s.background;
+   if(!s.background)get('bg').textContent='无背景包';
+   get('mode').textContent=s.model?s.model+' · '+(s.vision?'发送任务、数值与任务启动机位的图像':'发送任务和数值观测'):'手动模式。使用 --model 启动可启用 GPT。';
+   get('form').hidden=!s.model;
+   get('count').value=get('count').max=s.max_calls;
+ }
+ if(s.revision!==revision||force){revision=s.revision;frame()}
+ get('scene').textContent=s.scene;
+ get('time').textContent=last.time_s.toFixed(2)+' s';
+ ['x','y','z'].forEach((id,i)=>get(id).textContent=last.tcp_mm[i].toFixed(2));
+ get('pad').textContent=last.pad_distance_mm.toFixed(2);
+ select(selected);
+ const agent=s.agent;
+ active=agent?.status==='running';
+ document.querySelectorAll('aside button,#goal,#count').forEach(b=>b.disabled=active);
+ get('start').hidden=active;get('stop').hidden=!active;
+ if(active)status('GPT 正在控制仿真');
+ else if(force||first||!get('status').classList.contains('warn'))status('就绪 · 等待操作');
+ if(!agent)return;
+ const labels={running:'运行中',finished:'已结束',limit:'达到上限',stopped:'已停止',error:'调用失败'};
+ get('agentStatus').textContent=labels[agent.status]+'  ·  '+agent.calls+' / '+agent.limit+' 次';
+ get('message').textContent=agent.message;
+ if(force||get('log').childElementCount!==agent.events.length){
+   const rows=agent.events.map((event,i)=>{
+     const li=document.createElement('li'),code=document.createElement('code'),obs=document.createElement('span');
+     const {call,reading}=stepText(event,i+1),o=event.observation;
+     code.textContent=call;obs.textContent=reading;
+     const details=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');
+     summary.append(code,obs);pre.textContent=JSON.stringify(o,null,2);
+     details.append(summary,pre);li.append(details);return li;
+   });
+   get('log').replaceChildren(...rows);get('log').scrollTop=get('log').scrollHeight;
+ }
+}
+async function request(path,body,force=false){
+ const id=++epoch;
+ if(body)busy=true;
+ try{
+  const r=await fetch('./'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  if(!r.headers.get('content-type')?.includes('application/json'))throw Error('控制服务没有返回 JSON，请检查地址和端口（HTTP '+r.status+'）');
+  const s=await r.json();
+  if(!r.ok)throw Error(s.error||'请求失败');
+  if(id===epoch)update(s,force);
+ }catch(e){
+  if(id===epoch)status(e.message,true);
+ }finally{if(body)busy=false}
+}
+async function trigger(k){
+ if(k==='v'){get(cam==='ext1'?'ext2':'ext1').click();return}
+ if(k==='b'){get('bg').click();return}
+ if(busy)return;
+ if(k==='f')return request('state',null,true);
+ if(active||!last)return;
+ if(/^[1-7]$/.test(k)){select(+k);return}
+ let name=keys[k],args={};
+ if(k in moves){
+  const [dx,dy,dz]=moves[k];name='move_ee';args={dx,dy,dz};
+ }else if(k==='arrowleft'||k==='arrowright'){
+  name='rotate_joint';args={joint_id:selected,angle:k==='arrowleft'?-5:5};
+ }
+ if(!name)return;
+ const button=document.querySelector('[data-key="'+k+'"]');
+ button?.classList.add('on');status('正在执行动作…');
+ await request('step',{name,arguments:args},true);
+ button?.classList.remove('on');
+}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>trigger(b.dataset.key));
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea'))return;
+ const k=e.key.toLowerCase();
+ if(k in moves||k in keys||['v','b','arrowleft','arrowright'].includes(k)||/^[1-7]$/.test(k)){
+  e.preventDefault();if(!e.repeat)trigger(k);
+ }
+});
+get('form').onsubmit=e=>{
+ e.preventDefault();
+ if(!active&&!busy)request('agent',{goal:get('goal').value,max_calls:Number(get('count').value),camera:cam,background},true);
+};
+get('stop').onclick=()=>request('stop',{},true);
+async function poll(){
+ if(!busy)await request('state');
+ setTimeout(poll,active?350:1200);
+}
+select(1);poll();
+</script>
+</html>
