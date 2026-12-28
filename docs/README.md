@@ -1,5 +1,7 @@
 # 项目文档
 
+- [从真实录制到 MuJoCo，要准备哪些输入？](astra-real2sim-inputs.md)　逐项核对录制、标定、机器人动作、场景包与标注，查看样例命令和新数据的适配要求。
+
 - [Astra × Agentic Real2Sim 样例介绍](astra-real2sim-demo/README.md)：最终 real / sim 视频、六阶段流程图、简要过程与可离线分享的页面。
 
 - [Astra 检查点](astra-checkpoints.md)　CP1 场景、[机器人投影对齐](pipeline-refactoring/changes/R14-robot-alignment.md)、CP2 首次回放与背景、CP3 反馈校正。

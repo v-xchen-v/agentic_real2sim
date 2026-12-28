@@ -40,6 +40,8 @@ fine-tuning.
 
 [Installation](#installation) · [Data preparation](#data-preparation) · [Running the pipeline](#running-the-pipeline) · [Artifacts](#artifacts) · [Code structure](#code-structure) · [VLM backends](#vlm-backends)
 
+[Real2Sim 需要哪些输入？](docs/astra-real2sim-inputs.md) 从双目视频、机器人轨迹与标定开始，检查时钟、场景资产和机器人投影，再用 Astra 样例启动一次独立实验。
+
 [Astra 样例图文演示](docs/astra-real2sim-demo/README.md)：以一条 DROID 罐子入碗记录，展示新增可选 Astra 路径的最终 real / sim 视频、六阶段流程图和反馈闭环。
 
 [Astra checkpoints](docs/astra-checkpoints.md) cover CP1 scene reconstruction, [robot-to-camera alignment](docs/pipeline-refactoring/changes/R14-robot-alignment.md) before CP2 dynamic replay, and CP3 feedback-driven calibration.
