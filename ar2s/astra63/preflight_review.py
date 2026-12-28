@@ -13,9 +13,11 @@ from .scene_spec import require
 from .replay_inputs import check_reference
 
 
-def projection_evidence(scene_path,payload,physics,replay,replay_root,alignment,joints,gripper,output,config):
+def observed_projections(scene_path, payload, physics, replay, replay_root, alignment, joints, gripper, indices):
+    """Share the measured-state clock, pose and visible geometry between M4 and alignment."""
     model=isolated_robot(scene_path,[o['object_id'] for o in physics['objects']],physics['support']['object_id'])
-    mapping=control_mapping(model);output.mkdir();items=[]
+    mapping=control_mapping(model)
+    gripper_geoms = np.array([model.body(i).name.startswith('robot_gripper_') for i in model.geom_bodyid])
     opts=mujoco.MjvOption();opts.geomgroup[:]=[1,1,1,0,0,0];opts.sitegroup[:]=0
     for role,camera in payload['cameras'].items():
         width,height=camera['eye_size'];source=alignment['cameras'][role]
@@ -23,7 +25,7 @@ def projection_evidence(scene_path,payload,physics,replay,replay_root,alignment,
         capture=cv2.VideoCapture(str(video))
         try:
             with mujoco.Renderer(model,height,width) as renderer:
-                for index in config['overlay_frames']:
+                for index in indices:
                     require(index<len(source['frames']),'Overlay frame beyond video coverage')
                     frame=source['frames'][index];row=frame['last_available_observed_state_h5_row'];initial_approx=row is None
                     if initial_approx:row=payload['control_schedule']['initial_state']['source_h5_row']
@@ -37,18 +39,33 @@ def projection_evidence(scene_path,payload,physics,replay,replay_root,alignment,
                     mask=(seg[:,:,1]==mujoco.mjtObj.mjOBJ_GEOM)&(seg[:,:,0]>=0)
                     capture.set(cv2.CAP_PROP_POS_FRAMES,index);ok,bgr=capture.read()
                     require(ok and bgr.shape[:2]==(height,2*width),'Cannot decode SBS source frame')
-                    real=bgr[:,:width].copy();sim=cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR);overlay=real.copy()
-                    overlay[mask]=(.55*real[mask]+.45*sim[mask]).astype(np.uint8)
-                    contours,_=cv2.findContours(mask.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
-                    cv2.drawContours(overlay,contours,-1,(0,255,255),1)
-                    prefix=f'{role}_{index:06d}';paths={}
-                    for suffix,value in [('real',real),('robot',sim),('overlay',overlay)]:
-                        p=output/f'{prefix}_{suffix}.png';require(cv2.imwrite(str(p),value),'Cannot save overlay');paths[suffix]='alignment/'+p.name
+                    real=bgr[:,:width].copy();sim=cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR)
                     offset=1000*(alignment['h5_rows'][row]['state_read_midpoint_time_s']-frame['capture_time_s'])
-                    items.append({'camera':role,'video_frame':index,'capture_time_s':frame['capture_time_s'],'observed_h5_row':row,
-                                  'state_midpoint_minus_capture_ms':offset,'initial_nearest_state_approximation':initial_approx,
-                                  'rendered_robot_pixels':int(mask.sum()),'images':paths})
+                    view = dict(camera=role, video_frame=index, capture_time_s=frame['capture_time_s'],
+                                observed_h5_row=row, state_midpoint_minus_capture_ms=offset,
+                                initial_nearest_state_approximation=initial_approx, rendered_robot_pixels=int(mask.sum()))
+                    gripper_mask = np.zeros_like(mask)
+                    gripper_mask[mask] = gripper_geoms[seg[:, :, 0][mask]]
+                    yield view, real, sim, mask, gripper_mask
         finally:capture.release()
+
+
+def projection_evidence(scene_path,payload,physics,replay,replay_root,alignment,joints,gripper,output,config):
+    output.mkdir()
+    items = []
+    for view, real, sim, mask, _ in observed_projections(
+            scene_path, payload, physics, replay, replay_root, alignment, joints, gripper, config['overlay_frames']):
+        overlay = real.copy()
+        overlay[mask] = (.55 * real[mask] + .45 * sim[mask]).astype(np.uint8)
+        contours, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        cv2.drawContours(overlay, contours, -1, (0, 255, 255), 1)
+        prefix = f"{view['camera']}_{view['video_frame']:06d}"
+        paths = {}
+        for suffix, value in [('real',real), ('robot',sim), ('overlay',overlay)]:
+            p = output / f'{prefix}_{suffix}.png'
+            require(cv2.imwrite(str(p), value), 'Cannot save overlay')
+            paths[suffix] = 'alignment/' + p.name
+        items.append(dict(view, images=paths))
     return {'passed':all(i['rendered_robot_pixels']>0 for i in items),'views':items,
             'meaning':'passed means evidence rendered only. Kinematic measured robot states, not simulated task trajectories. No object pose invented beyond CP1. Real occluders absent; no silhouette/landmark accuracy threshold or independent image acceptance.',
             'independent_alignment_status':'unverified','hardware_identity':'Robotiq family supported by pinned collector source; exact episode variant not independently verified.'}

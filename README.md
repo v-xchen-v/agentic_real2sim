@@ -42,7 +42,7 @@ fine-tuning.
 
 [Astra 样例图文演示](docs/astra-real2sim-demo/README.md)：以一条 DROID 罐子入碗记录，展示新增可选 Astra 路径的最终 real / sim 视频、六阶段流程图和反馈闭环。
 
-Astra checkpoint boundaries: [CP1 scene reconstruction → CP2 baseline replay and background → CP3 feedback-driven calibration](docs/astra-checkpoints.md).
+[Astra checkpoints](docs/astra-checkpoints.md) cover CP1 scene reconstruction, [robot-to-camera alignment](docs/pipeline-refactoring/changes/R14-robot-alignment.md) before CP2 dynamic replay, and CP3 feedback-driven calibration.
 
 ## Installation
 

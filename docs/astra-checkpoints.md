@@ -1,16 +1,21 @@
-# Astra 路径的三个检查点
+# Astra 检查点
+
+**2026-12-28 更新**　新增独立可停的 `robot_alignment` 检查点，位于 CP2-M4 预检与 M5 动力学回放之间。保留 CP1、CP2、CP3 的交付编号和旧实验。[查看实测对照图与分数](pipeline-refactoring/changes/R14-robot-alignment.md) · [只跑到这里](pipeline-refactoring/03-workflow.md#robot-alignment)
 
 2026-12-16 按用户确认调整：**静态背景仍属 CP2；其后的物理参数辨识与抓取对齐归入 CP3。** 检查点表示交付边界，不改变已经执行的实验或结果。
 
 | 检查点 | 要回答的问题 | 模块范围 | 交付与验收 |
 | --- | --- | --- | --- |
 | CP1：初始场景重建 | 视频是否还原成合理的三维布局？ | CP1-M1～M6：观测、理解、估尺、建模、修正、导出 | 米制网格、颜色、位姿、相机和双视角静态对照；假设与未知项可检查 |
+| **Robot-to-Camera Alignment** | 实测关节姿态投影到相机后，与实拍轮廓差多少？ | CP2-M4 后的 `robot_alignment` | 双机位同帧对照、整体与夹爪 IoU、边界和中心距离。只诊断，未独立验收精度。 |
 | CP2：完整场景与首次动态回放 | 接入已有机器人，执行原动作会发生什么？ | CP2-M1～M7：输入约定、物理资产、装配、预检查、回放、诊断、静态背景合成 | 原配置的完整状态/接触日志与带背景 real / sim 视频；成功或失败均是有效基线，背景质量另行验收 |
 | CP3：反馈驱动的物理与抓取校正 | 为什么失败，怎样通过有依据的调整改善？ | CP3-M1 参数辨识；CP3-M2 历史驱动抓取对齐 | 参数范围、全部候选及失败、独立回放与基线对照；检查真实对齐、稳定抓起、搬运、释放及入碗，不保证总能改善 |
 
 ```mermaid
 flowchart LR
-  C1[CP1 初始场景] --> C2[CP2 已有机器人 + 原命令回放]
+  C1[CP1 初始场景] --> M4[CP2 装配与预检] --> RA[机器人与相机对齐]
+  RA -->|证据齐全| C2[CP2 原命令回放]
+  RA -->|证据缺失或错配| X[停止并查来源]
   C2 --> B[CP2-M7 静态背景合成]
   C2 --> P[CP3-M1 物理参数辨识]
   B -.显示资产.-> R[CP3 候选对照]
@@ -26,6 +31,7 @@ CP2 保留固定基线。CP3 的参数或场景调整只作用于独立候选；
 
 | 当前编号 | 历史编号 | 代码入口（保持稳定） | 当前样例入口 |
 | --- | --- | --- | --- |
+| `robot_alignment` | 旧 M4 只有投影图 | [`ar2s.astra63.robot_alignment`](../ar2s/astra63/robot_alignment.py) | [运行与复核](pipeline-refactoring/changes/R14-robot-alignment.md) |
 | CP2-M7 | CP2-M7 | `ar2s.astra63.static_background` | [静态背景](../samples/droid_one_rpl/cp2_m7_static_background_fine_masks/README.md) |
 | CP3-M1 | CP2-M8 | `ar2s.astra63.parameter_identification` | [参数辨识](../samples/droid_one_rpl/cp3_m1_parameter_identification/README.md) |
 | CP3-M2 | CP2-M9 | `ar2s.astra63.grasp_alignment`；结果选择/发布为 `grasp_alignment_review` | [抓取对齐](../samples/droid_one_rpl/cp3_m2_grasp_alignment/README.md) |
@@ -36,6 +42,7 @@ CP2 保留固定基线。CP3 的参数或场景调整只作用于独立候选；
 
 ## 当前样例状态
 
+- [机器人与相机对齐](pipeline-refactoring/changes/R14-robot-alignment.md)已对同一条录制补算 16 组视图。整体 IoU 均值 0.736，夹爪 IoU 均值 0.603。仅用于诊断。
 - CP2：完成首次回放，罐侧倒/未入碗；静态背景已生成，视觉质量仍有待验收项。
 - CP3-M1：五组摩擦均未稳定抓起，结论 `range_only`；0.75 倍是暂定工作参数，不是实测真值。
 - CP3-M2：9 次新回放，用户复查后按 V2 完整任务门槛选 c008，整体平移 `[−7, −7, +3] mm`，稳定夹持约 8.72 秒后释放入碗；没有单独的 c008 保留验证。

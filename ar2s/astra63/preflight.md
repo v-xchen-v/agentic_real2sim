@@ -2,6 +2,8 @@
 
 M4 已实现并在这条 DROID 样例上运行，入口是 [preflight.py](preflight.py)，输出在 [sample](../../samples/droid_one_rpl/cp2_m4_preflight/README.md)。结果为 `passed_for_assumption_labeled_baseline`：允许在既有假设下做第一次 M5 回放；不是几何验收、真实控制器验证或抓取成功结论。原 AR2S 入口与默认行为不变，模型调用为 0。
 
+新建 CP2 实验会在 M4 与 M5 之间执行[机器人投影对齐检查点](../../docs/pipeline-refactoring/changes/R14-robot-alignment.md)。保留本页的四帧图示，额外按实拍标注帧重投影和计分。
+
 ## 输入、处理和输出
 
 ```mermaid

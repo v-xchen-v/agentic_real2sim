@@ -250,7 +250,7 @@ class InputSelection(InputFixture, unittest.TestCase):
         run = Mock()
         with patch.object(astra_sample, "SAMPLE", self.a):
             astra_sample.cp2(self.b, run)
-        self.assertEqual(run.call_count, 8)
+        self.assertEqual(run.call_count, 9)
         first = run.call_args_list[0].args
         self.assertEqual(first[2], self.a / "cp1_m6_checkpoint/scene_package.json")
         last = run.call_args.args

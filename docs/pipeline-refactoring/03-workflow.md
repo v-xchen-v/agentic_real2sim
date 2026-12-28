@@ -8,7 +8,10 @@
 
 ```mermaid
 flowchart TD
-    A["rebuild · CP1 场景包"] --> B["cp2 · 装配、回放和粗背景"]
+    A["rebuild · CP1 场景包"] --> M["CP2 · 装配与 M4 预检"]
+    M --> RA["robot_alignment · 机器人与相机对齐"]
+    RA -->|证据齐全| B["cp2 · M5 回放至 M7 粗背景"]
+    RA -->|输入不匹配或缺证| X["停止，检查来源"]
     B --> C["masks · 精细标注"] -->|全部通过| D["fine · 背景构建"] --> E["motion · 运动观测"]
     C -->|仅内孔越界且整批预算充足| R["每个越界帧只修正一次"]
     R -->|全批复检通过| D
@@ -33,6 +36,18 @@ python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json -
 ```bash
 python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json
 ```
+
+<a name="robot-alignment"></a>
+
+**只跑到机器人投影对齐**　新建实验时可在 M4 和 M5 之间停下。使用清单指定的已有实拍粗标注，零新增模型请求。查看 `cp2/robot_alignment/index.html` 和 `robot_alignment.json`。前两行是启动与查看，在本地查看器按 Ctrl+C 退出后，可用第三行继续到粗背景。
+
+```bash
+python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json --until robot_alignment
+python scripts/astra_sample.py view outputs/B/cp2/robot_alignment --port 8781
+python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json --resume --until cp2
+```
+
+[实测图示、指标含义与单独补算](./changes/R14-robot-alignment.md)。检查点会拒绝错机位、错帧、来源错配和缺失的对照图。粗标注尚无独立真值，分数只供诊断。常规 `rebuild` 会自动经过这里，`reuse` 和旧版进度保持原步骤。单独加 `--resume` 保持上次停止点。若启动时指定预算，续跑时保持相同参数。
 
 **或先运行到粗背景**　以下为另一种启动方式，使用新目录。第一条只跑 CP2，不调用模型。第二条预览续跑命令，第三条才运行后续阶段。续跑不指定 `--until` 时会保留原来的停止点。
 
@@ -83,7 +98,8 @@ python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json -
 
 | 停在哪里 | 续跑行为 |
 |---|---|
-| CP2、背景构建、扫描或发布 | 跳过已经登记且仍有交接文件的步骤。当前步尚未留下正式输出目录时可再次启动，可能重新消耗该步的计算量。已有未登记的目录则保留现场并停止 |
+| `robot_alignment` | 报告已生成但进度未登记时，核对来源、指标和图片后直接登记。输出尚未生成时只重跑对齐，证据错配时停止 |
+| CP2 其他步骤、背景构建、扫描或发布 | 跳过已经登记且仍有交接文件的步骤。当前步尚未留下正式输出目录时可再次启动，可能重新消耗该步的计算量。已有未登记的目录则保留现场并停止 |
 | `masks` | 正常标注可请求缺失帧。进入[局部修正](#mask-repair-budget)后只检查已有回复并使用剩余名额，证据不完整时保留现场 |
 | `motion` | 已有目录时只执行离线收尾。缺回复或回复错配即停，详见[分步排查](#r6-2) |
 | `publish` 已结束但无工作倍率 | 保留 M8 诊断，不启动 M9。查看 `published/working_friction.json` |
@@ -116,7 +132,7 @@ python scripts/astra_pipeline.py --mode rebuild --inputs outputs/B/inputs.json -
 
 ### 2. 先预览，再按需运行
 
-以下命令在同一 Bash 终端使用。**只看参数时，运行到 `--dry-run` 即可**，它会解析清单并打印 8 条命令，不创建实验产物。
+以下命令在同一 Bash 终端使用。**只看参数时，运行到 `--dry-run` 即可**，它会解析清单并打印 9 条命令，不创建实验产物。
 
 ```bash
 export MUJOCO_GL=egl
@@ -125,7 +141,7 @@ inputs="$b/inputs.json"
 python scripts/astra_sample.py cp2 "$b/cp2" --inputs "$inputs" --dry-run
 ```
 
-实际重建会运行物理和渲染。CP2 走原八步，止于粗背景。M4 未通过就读 `$b/cp2/m4/preflight.json`，先解决失败原因。
+实际重建会运行物理和渲染。CP2 共九步，包含机器人投影对齐，止于粗背景。M4 未通过就读 `$b/cp2/m4/preflight.json`，先解决失败原因。
 
 ```bash
 python scripts/astra_sample.py cp2 "$b/cp2" --inputs "$inputs"
@@ -194,7 +210,7 @@ python -m ar2s.astra63.parameter_identification --finalize-observations "$b/moti
 确认场景和末步输入在位
   → M1 整理动作 → M2 碰撞资产 → M3 装配 → M4 预检
                                           ├─ 未通过 → 停止，保留诊断
-                                          └─ 通过 → M5 回放 → M6 对照 → 彩色前景 → M7 粗背景
+                                          └─ 通过 → robot_alignment → M5 回放 → M6 对照 → 彩色前景 → M7 粗背景
 ```
 
 ### 准备哪些材料？
@@ -208,7 +224,7 @@ python -m ar2s.astra63.parameter_identification --finalize-observations "$b/moti
 | 动作与标定 | 从 Git 取完整 [prepared_episode/](../../samples/droid_one_rpl/prepared_episode/README.md)，包括 `trajectory.h5`、双机位视频、时间戳和相机内外参。M1 据此重建命令表、时间映射和 `recorded_streams.npz`。M7 另读 Git 中的 `cp1_m3_measurements/rectified_stereo.json`。 |
 | 区域标注 | 从 Git 取 [CP2-M7](../../samples/droid_one_rpl/cp2_m7_static_background/README.md) 的整个 `annotations/`，含 ext1、ext2、supplemental 的原回复、请求和配置。已有 CP1 包包含外观网格，仅重做外观时才需要 [CP1 区域轮廓](../../samples/droid_one_rpl/cp1_m4_scene/appearance_m3_masks/README.md)。 |
 
-**什么会调用模型？** 默认八步复用标注，M7 从视频重建配图。单独选择 [`--annotate-output`](../../ar2s/astra63/static_background/__main__.py#L18-L24) 才会新请求粗标注，补充遮罩还需另行取得。精细标注绑定原粗包，不会自动用于新输出。
+**什么会调用模型？** 默认九步复用标注，M7 从视频重建配图。单独选择 [`--annotate-output`](../../ar2s/astra63/static_background/__main__.py#L18-L24) 才会新请求粗标注，补充遮罩还需另行取得。精细标注绑定原粗包，不会自动用于新输出。
 
 <details>
 <summary>只有 Git 文件，怎样补齐 22 份场景资产？</summary>
@@ -237,7 +253,7 @@ python scripts/astra_sample.py cp2 outputs/my_cp2 --dry-run
 python scripts/astra_sample.py cp2 outputs/my_cp2
 ```
 
-[入口](../../scripts/astra_sample.py#L83-L89)先检查场景资产和末步要用的标定、标注文件是否存在。缺件时按提示补齐即可重试。内容和来源仍由 [M1](../../ar2s/astra63/replay_inputs.py#L99-L139) 与 [M7](../../ar2s/astra63/static_background/bundle.py#L85-L123)核对。M4 返回 `blocked` 时，先读 `m4/preflight.json` 的失败项，修好后换新目录运行。正常结束检查 `m7/background_package.json` 和 `m7/index.html`。[本轮验证范围](./changes/R05-cp2-inputs.md)
+[入口](../../scripts/astra_sample.py#L84-L91)先检查场景资产和末步要用的标定、标注文件是否存在。缺件时按提示补齐即可重试。内容和来源由 [M1](../../ar2s/astra63/replay_inputs.py#L99-L139)、[机器人投影对齐](#robot-alignment)和 [M7](../../ar2s/astra63/static_background/bundle.py#L85-L123)核对。M4 返回 `blocked` 时，先读 `m4/preflight.json` 的失败项，修好后换新目录运行。正常结束检查 `m7/background_package.json` 和 `m7/index.html`。[本轮验证范围](./changes/R05-cp2-inputs.md)
 
 <a name="r4"></a>
 

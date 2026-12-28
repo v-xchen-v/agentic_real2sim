@@ -1,6 +1,6 @@
 # Astra 样例：几个固定命令
 
-从准备好的 CP1 场景包开始新实验时，使用 [`astra_pipeline.py` 和输入清单](../docs/pipeline-refactoring/03-workflow.md#r13)。可先用 `--dry-run` 预览，或用 `--until cp2` 只跑基线。下方的固定命令继续单独使用。
+从准备好的 CP1 场景包开始新实验时，使用 [`astra_pipeline.py` 和输入清单](../docs/pipeline-refactoring/03-workflow.md#r13)。可先用 `--dry-run` 预览，用 [`--until robot_alignment`](../docs/pipeline-refactoring/03-workflow.md#robot-alignment) 停在机器人与相机对齐检查点，或用 `--until cp2` 只跑基线。下方的固定命令继续单独使用。
 
 首次跑 CP2 请先看[场景、机器人、轨迹和标注的准备说明](../docs/pipeline-refactoring/03-workflow.md#r5)。脚本会在启动前提示缺少的场景资产、立体标定或粗标注。
 
@@ -20,7 +20,7 @@ python scripts/astra_sample.py view outputs/my_cp2/m7 --port 8781
 
 加 `--dry-run` 只打印命令。相对路径按仓库根目录解释；必须使用新输出目录。进度直接显示在终端，出错即停，原模块保留各自的输入校验与结果报告。
 
-CP2 脚本就是八条顺序调用：输入 → 碰撞 → 装配 → 预检查 → 回放 → 对照 → 彩色外观 → 粗背景。各步使用本次新输出；精细 mask 绑定原粗背景，因此不自动接到新基线。c008 脚本复用原工作摩擦和已有算法，报告状态是否与历史一致。两者都不新增 Astra 调用。
+CP2 按九步运行。输入 → 碰撞 → 装配 → 预检查 → [机器人投影对齐](../docs/pipeline-refactoring/changes/R14-robot-alignment.md) → 回放 → 对照 → 彩色外观 → 粗背景。各步使用本次新输出；精细 mask 绑定原粗背景，因此不自动接到新基线。c008 脚本复用原工作摩擦和已有算法，报告状态是否与历史一致。两者都不新增 Astra 调用。
 
 以下单项操作仍使用各自的模块。
 

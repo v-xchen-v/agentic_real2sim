@@ -20,10 +20,13 @@ class SampleScriptsTests(unittest.TestCase):
         calls = []
         out = Path('/tmp/new-baseline')
         script.cp2(out, lambda *args: calls.append(args))
-        self.assertEqual(len(calls), 8)
+        self.assertEqual(len(calls), 9)
         self.assertEqual(calls[1][1:3], ('--replay-inputs', out/'m1/replay_inputs.json'))
         self.assertEqual(calls[4][1:3], ('--preflight', out/'m4/preflight.json'))
         self.assertEqual(calls[-1][1:3], ('--colored-review', out/'colored/textured_review.json'))
+        self.assertEqual(calls[4][0], 'robot_alignment')
+        self.assertEqual(calls[4][4], calls[-1][4])
+        self.assertEqual(calls[5][:3], ('dynamic_replay', '--preflight', out/'m4/preflight.json'))
         self.assertIn('--annotations', calls[-1])
 
     def cp2_fixture(self, root):
@@ -63,7 +66,7 @@ class SampleScriptsTests(unittest.TestCase):
                 self.assertFalse((b/'cp2').exists())
                 (shared/'held').rename(missing)
                 self.assertEqual(script.main(args), 0)
-                self.assertEqual(launch.call_count, 8)
+                self.assertEqual(launch.call_count, 9)
                 first, last = launch.call_args_list[0].args[0], launch.call_args_list[-1].args[0]
                 self.assertIn(str(shared/'cp1_m6_checkpoint/scene_package.json'), first)
                 self.assertIn(str(shared/'prepared_episode'), first)
@@ -93,8 +96,8 @@ class SampleScriptsTests(unittest.TestCase):
                         (sample / 'held').rename(missing)
                 run.assert_not_called()
 
-    def test_cp2_stops_at_failed_preflight_and_otherwise_runs_all_eight_steps(self):
-        expected = ['replay_inputs', 'physics_assets', 'sim_scene', 'preflight', 'dynamic_replay',
+    def test_cp2_stops_at_failed_preflight_and_otherwise_runs_all_nine_steps(self):
+        expected = ['replay_inputs', 'physics_assets', 'sim_scene', 'preflight', 'robot_alignment', 'dynamic_replay',
                     'replay_review', 'textured_review', 'static_background']
         with tempfile.TemporaryDirectory() as tmp:
             sample = self.cp2_fixture(Path(tmp))

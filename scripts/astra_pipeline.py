@@ -31,12 +31,12 @@ def steps(inputs, manifest, mode, sweep, mask_repair_budget=0):
                 or inputs.background != root/'fine/background_package.json'):
             raise ValueError('Rebuild expects cp2/m5/replay_run.json and fine/background_package.json')
         outputs = {'m1': 'replay_inputs.json', 'm2': 'physics_assets.json', 'm3': 'sim_scene.json',
-                   'm4': 'preflight.json', 'm5': 'replay_run.json', 'm6': 'replay_review.json',
-                   'colored': 'textured_review.json', 'm7': 'background_package.json'}
+                   'm4': 'preflight.json', 'robot_alignment': 'robot_alignment.json', 'm5': 'replay_run.json',
+                   'm6': 'replay_review.json', 'colored': 'textured_review.json', 'm7': 'background_package.json'}
 
         def collect(module, *args):
             folder = args[args.index('--output') + 1]
-            name = 'cp2' if folder.name == 'm7' else 'cp2/' + folder.name
+            name = {'m7': 'cp2', 'robot_alignment': 'robot_alignment'}.get(folder.name, 'cp2/' + folder.name)
             add(name, folder/outputs[folder.name], module, *args)
 
         cp2(root/'cp2', collect, inputs)
@@ -102,14 +102,19 @@ def prepare(args, manifest, inputs):
     root = inputs.root
     progress = root/'pipeline.json'
     plan = steps(inputs, manifest, args.mode, args.friction_sweep, args.mask_repair_budget)
-    names = [name for name, _, _ in plan]
     config = dict(mode=args.mode, friction_sweep=args.friction_sweep, mask_repair_budget=args.mask_repair_budget,
                   inputs={k: str(v) for k, v in asdict(inputs).items()})
+    if args.mode == 'rebuild':
+        config['robot_alignment'] = True
     if progress.is_symlink() or manifest == progress:
         raise ValueError(f'Expected a separate local progress file: {progress}')
     if args.resume:
         state = read(progress)
         recorded = {'mask_repair_budget': 0, **state['config']}  # Original R13 runs authorized no repairs.
+        if args.mode == 'rebuild' and 'robot_alignment' not in recorded:
+            # R13/R13.1 runs have no such evidence. Preserve their original stage order.
+            config.pop('robot_alignment')
+            plan = [step for step in plan if step[0] != 'robot_alignment']
         if recorded != config:
             raise ValueError('Inputs, mode or budget changed since the first run')
     else:
@@ -117,9 +122,10 @@ def prepare(args, manifest, inputs):
             raise ValueError(f'Run already exists. Use --resume with {manifest}')
         state = dict(config=config, completed=[], current=None, until='search')
     # Continuing a short run must not silently authorize later model calls.
+    names = [name for name, _, _ in plan]
     until = args.until or state['until']
     if until not in names:
-        raise ValueError('reuse starts at scan')
+        raise ValueError('reuse starts at scan' if args.mode == 'reuse' else 'Legacy run lacks robot_alignment')
     done = state['completed']
     active = state['current']
     if (not isinstance(done, list) or done != names[:len(done)]
@@ -134,6 +140,8 @@ def prepare(args, manifest, inputs):
         if name in done:
             if not handoff.is_file():
                 raise ValueError(f'Missing completed {name} output: {handoff}')
+        elif name == active == 'robot_alignment' and handoff.is_file():
+            continue  # Atomic publication completed before pipeline.json was advanced.
         elif folder.exists() and not (name == active and name in ('masks', 'motion', 'search')):
             raise ValueError(f'Refusing to overwrite {folder}. Inspect the previous run or use a new directory.')
     if args.mode == 'reuse':
@@ -142,9 +150,18 @@ def prepare(args, manifest, inputs):
                 raise ValueError(f'Missing reuse input: {path}')
     elif not args.dry_run:
         check_cp2_inputs(inputs)
+    if 'robot_alignment' in done and not args.dry_run:
+        verify_alignment(inputs)
     if names.index(until) + 1 < len(done) or (active and names.index(until) < len(done)):
         raise ValueError(f'Cannot go back to {until}. Inspect {progress} for the current stage.')
     return state, until, plan[len(done):names.index(until) + 1]
+
+
+def verify_alignment(inputs):
+    from ar2s.astra63.robot_alignment import validate_checkpoint
+    cp2_root = inputs.root/'cp2'
+    validate_checkpoint(cp2_root/'robot_alignment/robot_alignment.json', cp2_root/'m4/preflight.json',
+                        inputs.coarse_annotations/'annotations.json')
 
 
 def run(args, manifest, lock):
@@ -163,7 +180,9 @@ def run(args, manifest, lock):
             friction = read(root/'published/working_friction.json')
             if friction['status'] != 'provisional_working_candidate':
                 raise ValueError('No M8 working friction. See published/working_friction.json')
-        print(f'[{name}] {shlex.join(cmd)}', flush=True)
+        recover = name == state['current'] == 'robot_alignment' and handoff.is_file()
+        action = f'Verify existing {handoff}' if recover else shlex.join(cmd)
+        print(f'[{name}] {action}', flush=True)
         if args.dry_run:
             continue
         if PipelineInputs.load(manifest) != inputs:
@@ -172,13 +191,17 @@ def run(args, manifest, lock):
         state.pop('exit_code', None)
         save(progress, state)
         try:
-            run_command(cmd, cwd=ROOT, env=env, check=True, pass_fds=(lock,))
+            if not recover:
+                run_command(cmd, cwd=ROOT, env=env, check=True, pass_fds=(lock,))
         except CalledProcessError as exc:
             state['exit_code'] = exc.returncode
             save(progress, state)
             raise
         if not handoff.is_file() or handoff.is_symlink():
             raise ValueError(f'Missing {name} handoff: {handoff}')
+        if name == 'robot_alignment':
+            verify_alignment(inputs)
+            print('Robot alignment (diagnostic only):', handoff.parent/'index.html')
         if name == 'search':
             state['delivery'] = delivery(handoff.parent)
         done.append(name)
@@ -202,7 +225,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inputs', type=Path, required=True, help='Experiment inputs.json, relative to repo')
     parser.add_argument('--mode', choices=('rebuild', 'reuse'), required=True)
-    parser.add_argument('--until', choices=('cp2', 'masks', 'fine', 'motion', 'scan', 'publish', 'search'),
+    parser.add_argument('--until', choices=('robot_alignment', 'cp2', 'masks', 'fine', 'motion', 'scan', 'publish', 'search'),
                         help='Last stage (default search, resume keeps previous limit). Masks, motion and search call Astra.')
     parser.add_argument('--friction-sweep', type=int, default=0, metavar='N', help='Extra M9 replays, default 0')
     parser.add_argument('--mask-repair-budget', type=int, default=0, metavar='N',

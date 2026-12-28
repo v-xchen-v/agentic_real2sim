@@ -53,6 +53,7 @@ class PipelineTests(unittest.TestCase):
         self.pass_task = False
         self.mode = 'rebuild'
         for mock in (patch.object(pipeline, 'check_cp2_inputs'),
+                     patch.object(pipeline, 'verify_alignment'),
                      patch.object(pipeline, 'run_command', side_effect=self.launch)):
             mock.start()
             self.addCleanup(mock.stop)
@@ -85,6 +86,7 @@ class PipelineTests(unittest.TestCase):
         else:
             file = {'cp2/m1': 'replay_inputs.json', 'cp2/m2': 'physics_assets.json',
                     'cp2/m3': 'sim_scene.json', 'cp2/m4': 'preflight.json', 'cp2/m5': 'replay_run.json',
+                    'cp2/robot_alignment': 'robot_alignment.json',
                     'cp2/m6': 'replay_review.json', 'cp2/colored': 'textured_review.json',
                     'cp2/m7': 'background_package.json', 'masks': 'annotations.json',
                     'fine': 'background_package.json', 'motion': 'observations.json',
@@ -93,7 +95,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_preview_runs_no_commands_and_does_not_reserve_outputs(self):
         preview = self.invoke('--dry-run')
-        self.assertEqual(preview.count(' -m ar2s.astra63.'), 14)
+        self.assertEqual(preview.count(' -m ar2s.astra63.'), 15)
         self.assertNotIn('--mask-repair-budget', preview)
         self.assertEqual(list(self.root.iterdir()), [self.inputs])
         self.assertFalse(self.calls)
@@ -110,7 +112,7 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('budget changed', self.invoke('--resume', *changed, expected=1))
         self.invoke('--resume', *budget)
         self.invoke('--resume', *budget)
-        self.assertEqual([name for name, _ in self.calls[8:]], ['masks', 'masks', 'fine'])
+        self.assertEqual([name for name, _ in self.calls[9:]], ['masks', 'masks', 'fine'])
         self.assertEqual([name for name, cmd in self.calls if budget[0] in cmd], ['masks', 'masks'])
 
     def test_legacy_progress_allows_only_zero_mask_repair_budget(self):
@@ -120,7 +122,7 @@ class PipelineTests(unittest.TestCase):
         write(self.progress, state)
         self.invoke('--resume', '--mask-repair-budget', '1', '--until', 'fine', expected=1)
         self.invoke('--resume', '--until', 'masks')
-        self.assertEqual(len(self.calls), 9)
+        self.assertEqual(len(self.calls), 10)
         self.assertNotIn('--mask-repair-budget', self.calls[-1][1])
 
     def test_negative_or_reuse_mask_budget_rejected_before_running(self):
@@ -135,20 +137,63 @@ class PipelineTests(unittest.TestCase):
     def test_rebuild_wiring_and_separate_diagnostic_delivery(self):
         self.invoke('--friction-sweep', '2')
         self.assertEqual([name for name, _ in self.calls],
-                         ['cp2/m1', 'cp2/m2', 'cp2/m3', 'cp2/m4', 'cp2/m5', 'cp2/m6', 'cp2/colored',
+                         ['cp2/m1', 'cp2/m2', 'cp2/m3', 'cp2/m4', 'cp2/robot_alignment', 'cp2/m5', 'cp2/m6', 'cp2/colored',
                           'cp2/m7', 'masks', 'fine', 'motion', 'scan', 'published', 'search'])
-        for _, cmd in self.calls[8:]:
+        for _, cmd in self.calls[9:]:
             self.assertEqual(cmd[cmd.index('--inputs')+1], str(self.inputs))
-        for i, flag, source in ((9, '--annotations', 'masks/annotations.json'),
-                                (11, '--observations', 'motion/observations.json'),
-                                (12, '--publish-from', 'scan/identification.json'),
-                                (13, '--m8', 'published')):
+        for i, flag, source in ((10, '--annotations', 'masks/annotations.json'),
+                                (12, '--observations', 'motion/observations.json'),
+                                (13, '--publish-from', 'scan/identification.json'),
+                                (14, '--m8', 'published')):
             cmd = self.calls[i][1]
             self.assertEqual(cmd[cmd.index(flag)+1], str(self.root/source))
         self.assertEqual(self.calls[-1][1][-2:], ['--friction-sweep', '2'])
         summary = pipeline.read(self.progress)['delivery']
         self.assertFalse(summary['primary_task_success'])
         self.assertTrue(summary['friction_sweep']['task_success_demonstrated'])
+
+    def test_alignment_can_stop_resume_and_recheck_before_m5(self):
+        self.invoke('--until', 'robot_alignment')
+        self.assertEqual(self.calls[-1][0], 'cp2/robot_alignment')
+        self.assertEqual(len(self.calls), 5)
+        self.assertEqual(pipeline.read(self.progress)['completed'][-1], 'robot_alignment')
+        self.invoke('--resume')
+        with patch.object(pipeline, 'verify_alignment', side_effect=ValueError('bad alignment')):
+            self.assertIn('bad alignment', self.invoke('--resume', '--until', 'cp2', expected=1))
+        self.assertEqual(len(self.calls), 5)
+        self.invoke('--resume', '--until', 'cp2')
+        self.assertEqual(self.calls[5][0], 'cp2/m5')
+
+    def test_failed_alignment_cannot_reach_m5_or_repeat_m4(self):
+        self.fail = 'cp2/robot_alignment'
+        self.invoke('--until', 'cp2', expected=1)
+        self.assertEqual(pipeline.read(self.progress)['current'], 'robot_alignment')
+        self.assertEqual(len(self.calls), 5)
+        self.fail = None
+        self.invoke('--resume')
+        self.assertEqual(self.calls[5][0], 'cp2/robot_alignment')
+        self.assertEqual(self.calls[6][0], 'cp2/m5')
+
+    def test_recover_published_checkpoint_without_rerendering(self):
+        self.invoke('--until', 'robot_alignment')
+        state = pipeline.read(self.progress)
+        state['current'] = state['completed'].pop()
+        write(self.progress, state)
+        with patch.object(pipeline, 'verify_alignment') as validate:
+            self.invoke('--resume')
+            validate.assert_called_once()
+        self.assertEqual(len(self.calls), 5)
+        self.assertIsNone(pipeline.read(self.progress)['current'])
+
+    def test_legacy_cp2_preserves_progress_without_claiming_alignment(self):
+        self.invoke('--until', 'cp2')
+        state = pipeline.read(self.progress)
+        del state['config']['robot_alignment']
+        state['completed'].remove('robot_alignment')
+        write(self.progress, state)
+        self.invoke('--resume')
+        self.assertEqual(pipeline.read(self.progress), state)
+        self.assertIn('Legacy run', self.invoke('--resume', '--until', 'robot_alignment', expected=1))
 
     def test_preflight_stops_and_does_not_repeat_previous_steps(self):
         self.fail = 'cp2/m4'
@@ -160,9 +205,9 @@ class PipelineTests(unittest.TestCase):
         self.invoke('--resume')
         self.assertNotIn('exit_code', pipeline.read(self.progress))
         self.assertEqual([name for name, _ in self.calls[4:]],
-                         ['cp2/m4', 'cp2/m5', 'cp2/m6', 'cp2/colored', 'cp2/m7'])
+                         ['cp2/m4', 'cp2/robot_alignment', 'cp2/m5', 'cp2/m6', 'cp2/colored', 'cp2/m7'])
         self.invoke('--resume')
-        self.assertEqual(len(self.calls), 9)
+        self.assertEqual(len(self.calls), 10)
 
     def test_partial_motion_uses_offline_finalization_only(self):
         self.fail = 'motion'
@@ -253,7 +298,7 @@ class PipelineTests(unittest.TestCase):
         self.fail = None
         self.invoke('--resume')
         self.assertEqual(self.calls[-2], self.calls[-1])
-        self.assertEqual(len(self.calls), 10)
+        self.assertEqual(len(self.calls), 11)
 
     def test_zero_exit_without_handoff_is_not_a_completed_step(self):
         self.reuse()

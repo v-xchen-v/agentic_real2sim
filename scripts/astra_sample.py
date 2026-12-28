@@ -24,6 +24,8 @@ def cp2(output, run, inputs=None):
     run('physics_assets', '--replay-inputs', output/'m1/replay_inputs.json', '--output', output/'m2')
     run('sim_scene', '--physics-assets', output/'m2/physics_assets.json', '--output', output/'m3')
     run('preflight', '--scene', output/'m3/sim_scene.json', '--output', output/'m4')
+    run('robot_alignment', '--preflight', output/'m4/preflight.json',
+        '--annotations', inputs.coarse_annotations/'annotations.json', '--output', output/'robot_alignment')
     run('dynamic_replay', '--preflight', output/'m4/preflight.json', '--output', output/'m5')
     run('replay_review', '--replay-run', output/'m5/replay_run.json', '--output', output/'m6')
     run('textured_review', '--review', output/'m6/replay_review.json', '--output', output/'colored')
